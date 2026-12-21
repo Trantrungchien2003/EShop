@@ -229,6 +229,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/categories | Visible categories |
 | GET /api/products/{slug} | Product details |
 | GET /api/products/{id}/accessories | Visible accessories of a product |
+| POST /api/cart/summary | Current prices, totals and availability for the products in a cart |
 | POST /api/orders | Create an order |
 | GET /api/orders/lookup | Track an order |
 | POST /api/leads | Send a quote request |

@@ -227,6 +227,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/categories | Các danh mục đang hiển thị |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
 | GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
+| POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng |
 | POST /api/orders | Tạo đơn |
 | GET /api/orders/lookup | Tra cứu đơn |
 | POST /api/leads | Gửi yêu cầu báo giá |

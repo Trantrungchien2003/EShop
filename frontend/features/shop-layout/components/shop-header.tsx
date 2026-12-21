@@ -7,6 +7,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
 
+import { CartLink } from "./cart-link";
 import { CategoryNav } from "./category-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { RegionSelect, type RegionSelectLabels } from "./region-select";
@@ -20,7 +21,7 @@ async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
 function RegionSelectSkeleton() {
   return (
     <div
-      className="h-10 w-36 animate-pulse rounded-lg bg-muted sm:h-8 sm:w-40"
+      className="h-10 w-32 animate-pulse rounded-lg bg-muted sm:h-8 sm:w-40"
       aria-hidden="true"
     />
   );
@@ -138,6 +139,15 @@ export async function ShopHeader() {
               }}
             />
           </Suspense>
+
+          <CartLink
+            locale={locale}
+            labels={{
+              empty: site.cart,
+              singular: site.cartWithCountSingular,
+              plural: site.cartWithCountPlural,
+            }}
+          />
 
           <Suspense
             fallback={

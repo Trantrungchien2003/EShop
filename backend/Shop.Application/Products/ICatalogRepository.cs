@@ -19,4 +19,8 @@ public interface ICatalogRepository
     Task<CatalogFiltersDto> GetFiltersAsync(CatalogFiltersQuery query, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<CatalogCategoryDto>> GetCategoriesAsync(CancellationToken cancellationToken);
+
+    /// <summary>Reads visible products and their stock for the given ids in one query.</summary>
+    Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
+        IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken);
 }

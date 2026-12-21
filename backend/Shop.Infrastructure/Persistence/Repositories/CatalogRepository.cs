@@ -224,6 +224,22 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return [.. categories.Select(ToCategoryDto)];
     }
 
+    public async Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
+        IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken)
+    {
+        var ids = productIds.Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            return new Dictionary<int, ProductCardWithStockDto>();
+        }
+
+        var now = timeProvider.GetUtcNow();
+        var products = context.Products.AsNoTracking()
+            .Where(product => product.IsActive && ids.Contains(product.Id));
+        var rows = await ProjectCardRowsAsync(products, language, now, cancellationToken);
+        return rows.ToDictionary(row => row.Id, row => new ProductCardWithStockDto(ToCardDto(row), row.Stock));
+    }
+
     private static CatalogCategoryDto ToCategoryDto(Category category)
     {
         return new(category.Id, CategoryTextIn(category, Language.Vi), CategoryTextIn(category, Language.En));
@@ -238,7 +254,13 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
     private static async Task<List<ProductCardDto>> ProjectCardsAsync(
         IQueryable<Product> products, Language language, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var rows = await products
+        var rows = await ProjectCardRowsAsync(products, language, now, cancellationToken);
+        return [.. rows.Select(ToCardDto)];
+    }
+
+    private static Task<List<ProductCardRow>> ProjectCardRowsAsync(
+        IQueryable<Product> products, Language language, DateTimeOffset now, CancellationToken cancellationToken) =>
+        products
             .Select(product => new ProductCardRow
             {
                 Id = product.Id,
@@ -252,6 +274,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
                 PriceUsd = product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Usd)
                     .Select(price => (decimal?)price.Price).FirstOrDefault(),
                 IsQuoteOnly = product.IsQuoteOnly,
+                Stock = product.Stock,
                 Sale = product.Discounts
                     .Where(discount => discount.StartAt <= now && discount.EndAt > now)
                     .OrderBy(discount => discount.Id)
@@ -260,24 +283,20 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             })
             .ToListAsync(cancellationToken);
 
-        return
-        [
-            .. rows.Select(row =>
-            {
-                var priceVnd = row.IsQuoteOnly ? null : row.PriceVnd;
-                var priceUsd = row.IsQuoteOnly ? null : row.PriceUsd;
-                return new ProductCardDto(
-                    row.Id,
-                    row.Sku,
-                    row.Name,
-                    row.Slug,
-                    row.ImageUrl,
-                    priceVnd,
-                    priceUsd,
-                    row.IsQuoteOnly,
-                    ToSaleDto(row.IsQuoteOnly, priceVnd, priceUsd, row.Sale));
-            }),
-        ];
+    private static ProductCardDto ToCardDto(ProductCardRow row)
+    {
+        var priceVnd = row.IsQuoteOnly ? null : row.PriceVnd;
+        var priceUsd = row.IsQuoteOnly ? null : row.PriceUsd;
+        return new ProductCardDto(
+            row.Id,
+            row.Sku,
+            row.Name,
+            row.Slug,
+            row.ImageUrl,
+            priceVnd,
+            priceUsd,
+            row.IsQuoteOnly,
+            ToSaleDto(row.IsQuoteOnly, priceVnd, priceUsd, row.Sale));
     }
 
     private static ProductText ProductTextIn(Product product, Language language)
@@ -425,6 +444,8 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         public decimal? PriceUsd { get; init; }
 
         public bool IsQuoteOnly { get; init; }
+
+        public int Stock { get; init; }
 
         public ActiveSale? Sale { get; init; }
     }

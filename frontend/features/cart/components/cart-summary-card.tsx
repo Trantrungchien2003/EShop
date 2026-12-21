@@ -1,0 +1,122 @@
+"use client";
+
+import { cn } from "cn";
+import { AlertTriangleIcon } from "lucide-react";
+import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
+import { formatPrice, type Currency } from "@/lib/format-price";
+import type { Locale } from "@/lib/i18n/locales";
+
+import type { CartLabels, CartSummary } from "../types";
+
+type CartSummaryCardProps = {
+  summary: CartSummary;
+  locale: Locale;
+  currency: Currency;
+  labels: CartLabels;
+  isLoading: boolean;
+  hasError: boolean;
+  hasBlockingItems: boolean;
+};
+
+export function CartSummaryCard({
+  summary,
+  locale,
+  currency,
+  labels,
+  isLoading,
+  hasError,
+  hasBlockingItems,
+}: CartSummaryCardProps) {
+  const canProceedToCheckout = !isLoading && !hasError && summary.canCheckOut;
+
+  return (
+    <aside
+      aria-labelledby="cart-summary-heading"
+      className="space-y-4 rounded-xl border border-border bg-card p-5 lg:sticky lg:top-6"
+    >
+      <h2
+        id="cart-summary-heading"
+        className="text-lg font-bold tracking-tight text-foreground"
+      >
+        {labels.summaryHeading}
+      </h2>
+
+      {hasBlockingItems && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+        >
+          <AlertTriangleIcon
+            className="mt-0.5 size-4 shrink-0 text-amber-700"
+            aria-hidden="true"
+          />
+          <p>{labels.blockingNotice}</p>
+        </div>
+      )}
+
+      <dl
+        aria-busy={isLoading}
+        className={cn(
+          "space-y-2.5 text-sm transition-opacity motion-reduce:transition-none",
+          isLoading && "opacity-60",
+        )}
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-muted-foreground">{labels.subtotal}</dt>
+          <dd className="font-medium text-foreground">
+            {formatPrice(summary.subtotal, currency)}
+          </dd>
+        </div>
+
+        {summary.savings > 0 && (
+          <div className="flex items-baseline justify-between gap-4 text-destructive">
+            <dt>{labels.savings}</dt>
+            <dd className="font-medium">
+              -{formatPrice(summary.savings, currency)}
+            </dd>
+          </div>
+        )}
+
+        <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
+          <dt>{labels.total}</dt>
+          <dd>{formatPrice(summary.total, currency)}</dd>
+        </div>
+      </dl>
+
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {labels.shippingNote}
+      </p>
+
+      <div className="space-y-2 pt-1">
+        {canProceedToCheckout ? (
+          <Button
+            size="lg"
+            className="min-h-11 w-full text-base font-semibold"
+            nativeButton={false}
+            render={<Link href={`/${locale}/checkout`} />}
+          >
+            {labels.checkOut}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            size="lg"
+            disabled
+            className="min-h-11 w-full text-base font-semibold"
+          >
+            {labels.checkOut}
+          </Button>
+        )}
+
+        <Link
+          href={`/${locale}`}
+          className="inline-flex min-h-10 w-full items-center justify-center rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+        >
+          {labels.continueShopping}
+        </Link>
+      </div>
+    </aside>
+  );
+}

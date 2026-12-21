@@ -1,17 +1,13 @@
 "use client";
 
-import { useId, useState, type ChangeEvent } from "react";
-import { CheckIcon, MinusIcon, PlusIcon, ShoppingCartIcon } from "lucide-react";
+import { useId, useState } from "react";
+import { CheckIcon, ShoppingCartIcon } from "lucide-react";
+import Link from "next/link";
 
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { Button } from "@/components/ui/button";
-import {
-  addToCart,
-  clampCartQuantity,
-  MAX_CART_QUANTITY,
-  MIN_CART_QUANTITY,
-} from "@/lib/cart/cart-storage";
-
-import { parseQuantityInput, stepQuantity } from "../product-detail-helpers";
+import { addToCart, MIN_CART_QUANTITY } from "@/lib/cart/cart-storage";
+import type { Locale } from "@/lib/i18n/locales";
 
 export type AddToCartLabels = {
   quantity: string;
@@ -19,12 +15,14 @@ export type AddToCartLabels = {
   increaseQuantity: string;
   addToCart: string;
   addedToCart: string;
+  viewCart: string;
   cartStorageError: string;
   cartFullError: string;
 };
 
 type AddToCartControlsProps = {
   productId: number;
+  locale: Locale;
   labels: AddToCartLabels;
 };
 
@@ -35,47 +33,15 @@ type CartFeedback = {
 
 export function AddToCartControls({
   productId,
+  locale,
   labels,
 }: AddToCartControlsProps) {
   const inputId = useId();
   const [quantity, setQuantity] = useState(MIN_CART_QUANTITY);
-  const [inputValue, setInputValue] = useState(String(MIN_CART_QUANTITY));
   const [feedback, setFeedback] = useState<CartFeedback | null>(null);
 
-  function updateQuantity(next: number) {
-    const clamped = clampCartQuantity(next);
-    setQuantity(clamped);
-    setInputValue(String(clamped));
-  }
-
-  function handleDecrease() {
-    const base = parseQuantityInput(inputValue);
-    updateQuantity(stepQuantity(base, -1));
-  }
-
-  function handleIncrease() {
-    const base = parseQuantityInput(inputValue);
-    updateQuantity(stepQuantity(base, 1));
-  }
-
-  function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
-    const raw = event.target.value;
-    setInputValue(raw);
-    const trimmed = raw.trim();
-    if (/^\d+$/.test(trimmed)) {
-      setQuantity(clampCartQuantity(Number(trimmed)));
-    }
-  }
-
-  function handleInputBlur() {
-    updateQuantity(parseQuantityInput(inputValue));
-  }
-
   function handleAddToCart() {
-    const corrected = parseQuantityInput(inputValue);
-    updateQuantity(corrected);
-
-    const result = addToCart(productId, corrected);
+    const result = addToCart(productId, quantity);
     if (result.ok) {
       setFeedback({ kind: "added", message: labels.addedToCart });
     } else if (result.error === "cartFull") {
@@ -95,36 +61,13 @@ export function AddToCartControls({
           >
             {labels.quantity}
           </label>
-          <div className="inline-flex items-center">
-            <button
-              type="button"
-              onClick={handleDecrease}
-              disabled={quantity <= MIN_CART_QUANTITY}
-              aria-label={labels.decreaseQuantity}
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-l-lg border border-r-0 border-input bg-background text-foreground transition-colors hover:bg-muted focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
-            >
-              <MinusIcon className="size-4" aria-hidden="true" />
-            </button>
-            <input
-              id={inputId}
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              value={inputValue}
-              onChange={handleInputChange}
-              onBlur={handleInputBlur}
-              className="h-10 w-14 border border-input bg-background text-center text-sm font-medium text-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            />
-            <button
-              type="button"
-              onClick={handleIncrease}
-              disabled={quantity >= MAX_CART_QUANTITY}
-              aria-label={labels.increaseQuantity}
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-r-lg border border-l-0 border-input bg-background text-foreground transition-colors hover:bg-muted focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
-            >
-              <PlusIcon className="size-4" aria-hidden="true" />
-            </button>
-          </div>
+          <QuantityStepper
+            id={inputId}
+            value={quantity}
+            onChange={setQuantity}
+            decreaseLabel={labels.decreaseQuantity}
+            increaseLabel={labels.increaseQuantity}
+          />
         </div>
 
         <Button
@@ -139,20 +82,25 @@ export function AddToCartControls({
       </div>
 
       <div aria-live="polite" aria-atomic="true" className="min-h-5">
-        {feedback && (
-          <p
-            className={
-              feedback.kind === "error"
-                ? "text-sm font-medium text-destructive"
-                : "inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700"
-            }
-          >
-            {feedback.kind === "added" && (
-              <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
-            )}
-            <span>{feedback.message}</span>
-          </p>
-        )}
+        {feedback &&
+          (feedback.kind === "error" ? (
+            <p className="text-sm font-medium text-destructive">
+              {feedback.message}
+            </p>
+          ) : (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-emerald-700">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+                <span>{feedback.message}</span>
+              </span>
+              <Link
+                href={`/${locale}/cart`}
+                className="inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+              >
+                {labels.viewCart}
+              </Link>
+            </div>
+          ))}
       </div>
     </div>
   );

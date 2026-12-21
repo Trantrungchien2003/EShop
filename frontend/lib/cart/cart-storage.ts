@@ -16,7 +16,17 @@ export type CartError = "storageUnavailable" | "cartFull";
 export type AddToCartResult =
   { ok: true; items: CartItem[] } | { ok: false; error: CartError };
 
+export type CartWriteResult =
+  { ok: true; items: CartItem[] } | { ok: false; error: "storageUnavailable" };
+
 export type StorageLike = Pick<Storage, "getItem" | "setItem">;
+
+const EMPTY_CART: CartItem[] = [];
+
+const cartListeners = new Set<() => void>();
+
+let cachedRaw: string | null = null;
+let cachedSnapshot: CartItem[] = EMPTY_CART;
 
 export function clampCartQuantity(value: number): number {
   if (!Number.isFinite(value)) return MIN_CART_QUANTITY;
@@ -24,6 +34,21 @@ export function clampCartQuantity(value: number): number {
     MAX_CART_QUANTITY,
     Math.max(MIN_CART_QUANTITY, Math.trunc(value)),
   );
+}
+
+/** Parses and clamps a typed quantity input into the allowed 1..99 range. */
+export function parseQuantityInput(raw: string): number {
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return MIN_CART_QUANTITY;
+  return clampCartQuantity(Number(trimmed));
+}
+
+export function stepQuantity(current: number, delta: number): number {
+  return clampCartQuantity(current + delta);
+}
+
+export function getCartItemCount(items: readonly CartItem[]): number {
+  return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
 function getDefaultStorage(): StorageLike | null {
@@ -37,6 +62,17 @@ function getDefaultStorage(): StorageLike | null {
 
 function resolveStorage(storage?: StorageLike | null): StorageLike | null {
   return storage === undefined ? getDefaultStorage() : storage;
+}
+
+function notifyCartListeners(): void {
+  for (const listener of cartListeners) {
+    listener();
+  }
+}
+
+function updateSnapshotCache(raw: string | null, items: CartItem[]): void {
+  cachedRaw = raw;
+  cachedSnapshot = items.length === 0 ? EMPTY_CART : items;
 }
 
 function parseCartJson(raw: string | null): CartItem[] {
@@ -101,6 +137,26 @@ function parseCartJson(raw: string | null): CartItem[] {
   return items;
 }
 
+function saveCartItems(
+  target: StorageLike,
+  items: CartItem[],
+  isDefaultStorage: boolean,
+): boolean {
+  const serialized = JSON.stringify(items);
+  try {
+    target.setItem(CART_STORAGE_KEY, serialized);
+  } catch {
+    return false;
+  }
+
+  if (isDefaultStorage) {
+    updateSnapshotCache(serialized, items);
+    notifyCartListeners();
+  }
+
+  return true;
+}
+
 /** Reads [{productId, quantity}] from storage, ignoring broken or foreign entries. */
 export function readCart(storage?: StorageLike | null): CartItem[] {
   const target = resolveStorage(storage);
@@ -111,6 +167,64 @@ export function readCart(storage?: StorageLike | null): CartItem[] {
   } catch {
     return [];
   }
+}
+
+/** Cached client snapshot for React's useSyncExternalStore. */
+export function getCartSnapshot(): CartItem[] {
+  const target = getDefaultStorage();
+  if (!target) {
+    updateSnapshotCache(null, EMPTY_CART);
+    return EMPTY_CART;
+  }
+
+  let raw: string | null;
+  try {
+    raw = target.getItem(CART_STORAGE_KEY);
+  } catch {
+    updateSnapshotCache(null, EMPTY_CART);
+    return EMPTY_CART;
+  }
+
+  if (raw === cachedRaw) {
+    return cachedSnapshot;
+  }
+
+  const parsed = parseCartJson(raw);
+  updateSnapshotCache(raw, parsed);
+  return cachedSnapshot;
+}
+
+/** Stable empty server snapshot for React's useSyncExternalStore. */
+export function getCartServerSnapshot(): CartItem[] {
+  return EMPTY_CART;
+}
+
+/**
+ * Subscribes to cart updates in this tab (after our writes) and from other tabs
+ * via the browser's "storage" event.
+ */
+export function subscribeCart(listener: () => void): () => void {
+  cartListeners.add(listener);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === CART_STORAGE_KEY) {
+      listener();
+    }
+  };
+
+  const hasWindow =
+    typeof window !== "undefined" &&
+    typeof window.addEventListener === "function";
+  if (hasWindow) {
+    window.addEventListener("storage", handleStorage);
+  }
+
+  return () => {
+    cartListeners.delete(listener);
+    if (hasWindow) {
+      window.removeEventListener("storage", handleStorage);
+    }
+  };
 }
 
 /**
@@ -165,9 +279,87 @@ export function addToCart(
     ];
   }
 
+  if (!saveCartItems(target, nextItems, storage === undefined)) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  return { ok: true, items: nextItems };
+}
+
+/**
+ * Updates the stored quantity (clamped to 1..99) for an existing item in the cart.
+ * Leaves the cart unchanged if the item is not present. Never throws on storage errors.
+ */
+export function setCartQuantity(
+  productId: number,
+  quantity: number,
+  storage?: StorageLike | null,
+): CartWriteResult {
+  const target = resolveStorage(storage);
+  if (!target) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  let raw: string | null;
   try {
-    target.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
+    raw = target.getItem(CART_STORAGE_KEY);
   } catch {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  const items = parseCartJson(raw);
+  const existingIndex = items.findIndex((item) => item.productId === productId);
+  if (existingIndex < 0) {
+    return { ok: true, items };
+  }
+
+  const safeQuantity = clampCartQuantity(quantity);
+  const nextItems = items.map((item, index) =>
+    index === existingIndex
+      ? { productId: item.productId, quantity: safeQuantity }
+      : { productId: item.productId, quantity: item.quantity },
+  );
+
+  if (!saveCartItems(target, nextItems, storage === undefined)) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  return { ok: true, items: nextItems };
+}
+
+/**
+ * Removes a product from the cart. Never throws on private mode or quota errors.
+ */
+export function removeFromCart(
+  productId: number,
+  storage?: StorageLike | null,
+): CartWriteResult {
+  const target = resolveStorage(storage);
+  if (!target) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  let raw: string | null;
+  try {
+    raw = target.getItem(CART_STORAGE_KEY);
+  } catch {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  const items = parseCartJson(raw);
+  const nextItems = items
+    .filter((item) => item.productId !== productId)
+    .map((item) => ({ productId: item.productId, quantity: item.quantity }));
+
+  if (!saveCartItems(target, nextItems, storage === undefined)) {
     return { ok: false, error: "storageUnavailable" };
   }
 

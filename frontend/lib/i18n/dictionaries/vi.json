@@ -10,7 +10,10 @@
     "searchSubmit": "Tìm kiếm",
     "deliverTo": "Giao đến",
     "regionVn": "Việt Nam – VND",
-    "regionInternational": "Quốc tế – USD"
+    "regionInternational": "Quốc tế – USD",
+    "cart": "Giỏ hàng",
+    "cartWithCountSingular": "Giỏ hàng, {count} sản phẩm",
+    "cartWithCountPlural": "Giỏ hàng, {count} sản phẩm"
   },
   "home": {
     "title": "Thiết bị bán hàng cho cửa hàng của bạn",
@@ -98,6 +101,7 @@
     "increaseQuantity": "Tăng số lượng",
     "addToCart": "Thêm vào giỏ hàng",
     "addedToCart": "Đã thêm vào giỏ hàng",
+    "viewCart": "Xem giỏ hàng",
     "cartStorageError": "Không thể lưu giỏ hàng trên trình duyệt này. Vui lòng thử lại hoặc tắt chế độ duyệt web riêng tư.",
     "cartFullError": "Giỏ hàng đã đạt tối đa 50 sản phẩm khác nhau.",
     "requestQuote": "Yêu cầu báo giá",
@@ -188,5 +192,46 @@
     "description": "Xem và lọc các sản phẩm đang giảm giá tại EShop.",
     "emptyTitle": "Hiện chưa có sản phẩm giảm giá.",
     "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm sản phẩm đang giảm giá."
+  },
+  "cart": {
+    "title": "Giỏ hàng",
+    "breadcrumb": "Giỏ hàng",
+    "itemCountSingular": "{count} sản phẩm",
+    "itemCountPlural": "{count} sản phẩm",
+    "emptyHeading": "Giỏ hàng của bạn đang trống",
+    "emptyDescription": "Hãy chọn thiết bị phù hợp với cửa hàng của bạn từ các danh mục bên dưới.",
+    "browseCategories": "Xem theo danh mục",
+    "continueShopping": "Tiếp tục mua sắm",
+    "sku": "Mã sản phẩm",
+    "quantityLabel": "Số lượng {name}",
+    "decreaseQuantity": "Giảm số lượng {name}",
+    "increaseQuantity": "Tăng số lượng {name}",
+    "remove": "Xóa",
+    "removeItem": "Xóa {name} khỏi giỏ hàng",
+    "removeUnavailableItem": "Xóa sản phẩm không còn bán khỏi giỏ hàng",
+    "notEnoughStockSingular": "Chỉ còn {count} sản phẩm",
+    "notEnoughStockPlural": "Chỉ còn {count} sản phẩm",
+    "changeQuantityTo": "Đổi thành {count}",
+    "outOfStock": "Sản phẩm tạm hết hàng",
+    "quoteOnly": "Sản phẩm báo giá theo ngày, không đặt trực tiếp",
+    "requestQuote": "Yêu cầu báo giá",
+    "unavailable": "Sản phẩm không còn bán",
+    "blockingNotice": "Một số sản phẩm chưa thể đặt mua. Hãy chỉnh hoặc xóa chúng để tiếp tục.",
+    "summaryHeading": "Tóm tắt đơn hàng",
+    "subtotal": "Tạm tính",
+    "savings": "Tiết kiệm",
+    "total": "Tổng cộng",
+    "shippingNote": "Phí vận chuyển được báo khi cửa hàng xác nhận đơn",
+    "checkOut": "Đặt hàng",
+    "loadError": "Không thể tải thông tin giỏ hàng. Giỏ hàng của bạn vẫn được giữ.",
+    "retry": "Thử lại",
+    "storageError": "Không thể cập nhật giỏ hàng trên trình duyệt này. Vui lòng thử lại.",
+    "totalsAnnouncement": "Tổng cộng {total}",
+    "totalsWithSavingsAnnouncement": "Tổng cộng {total}, tiết kiệm {savings}"
+  },
+  "checkout": {
+    "title": "Đặt hàng",
+    "comingSoon": "Phần đặt hàng đang được hoàn thiện. Giỏ hàng của bạn vẫn được giữ.",
+    "backToCart": "Quay lại giỏ hàng"
   }
 }

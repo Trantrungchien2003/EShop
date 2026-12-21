@@ -1,12 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   addToCart,
   CART_STORAGE_KEY,
   clampCartQuantity,
+  getCartItemCount,
+  getCartServerSnapshot,
+  getCartSnapshot,
   MAX_CART_ITEMS,
   MAX_CART_QUANTITY,
+  parseQuantityInput,
   readCart,
+  removeFromCart,
+  setCartQuantity,
+  stepQuantity,
+  subscribeCart,
   type StorageLike,
 } from "./cart-storage";
 
@@ -25,6 +33,36 @@ function createFakeStorage(
   };
 }
 
+function createFakeWindow(initial: Record<string, string> = {}) {
+  const storage = createFakeStorage(initial);
+  const listeners = new Set<(event: StorageEvent) => void>();
+
+  const fakeWindow = {
+    localStorage: storage,
+    addEventListener(type: string, listener: (event: StorageEvent) => void) {
+      if (type === "storage") listeners.add(listener);
+    },
+    removeEventListener(type: string, listener: (event: StorageEvent) => void) {
+      if (type === "storage") listeners.delete(listener);
+    },
+    dispatchStorage(key: string | null) {
+      const event = { key } as StorageEvent;
+      for (const listener of listeners) {
+        listener(event);
+      }
+    },
+    listenerCount() {
+      return listeners.size;
+    },
+  };
+
+  return { storage, fakeWindow };
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe("clampCartQuantity", () => {
   it("clamps quantities to 1..99 and handles non-finite or decimal values", () => {
     expect(clampCartQuantity(0)).toBe(1);
@@ -35,6 +73,20 @@ describe("clampCartQuantity", () => {
     expect(clampCartQuantity(150)).toBe(99);
     expect(clampCartQuantity(Number.NaN)).toBe(1);
     expect(clampCartQuantity(Number.POSITIVE_INFINITY)).toBe(1);
+  });
+
+  it("parses, steps, and sums cart quantities", () => {
+    expect(parseQuantityInput("")).toBe(1);
+    expect(parseQuantityInput("07")).toBe(7);
+    expect(parseQuantityInput("120")).toBe(99);
+    expect(stepQuantity(1, -1)).toBe(1);
+    expect(stepQuantity(4, 1)).toBe(5);
+    expect(
+      getCartItemCount([
+        { productId: 1, quantity: 3 },
+        { productId: 2, quantity: 5 },
+      ]),
+    ).toBe(8);
   });
 });
 
@@ -212,5 +264,198 @@ describe("addToCart", () => {
       ok: false,
       error: "storageUnavailable",
     });
+  });
+});
+
+describe("setCartQuantity", () => {
+  it("updates an existing product's quantity in place and clamps to 1..99", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([
+        { productId: 10, quantity: 2 },
+        { productId: 20, quantity: 4 },
+      ]),
+    });
+
+    expect(setCartQuantity(10, 7, storage)).toEqual({
+      ok: true,
+      items: [
+        { productId: 10, quantity: 7 },
+        { productId: 20, quantity: 4 },
+      ],
+    });
+
+    expect(setCartQuantity(20, 250, storage)).toEqual({
+      ok: true,
+      items: [
+        { productId: 10, quantity: 7 },
+        { productId: 20, quantity: MAX_CART_QUANTITY },
+      ],
+    });
+
+    expect(setCartQuantity(10, 0, storage)).toEqual({
+      ok: true,
+      items: [
+        { productId: 10, quantity: 1 },
+        { productId: 20, quantity: MAX_CART_QUANTITY },
+      ],
+    });
+  });
+
+  it("leaves the cart unchanged when the product is not in the cart", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([{ productId: 10, quantity: 2 }]),
+    });
+
+    expect(setCartQuantity(99, 5, storage)).toEqual({
+      ok: true,
+      items: [{ productId: 10, quantity: 2 }],
+    });
+  });
+
+  it("tolerates missing or failing storage", () => {
+    expect(setCartQuantity(1, 3, null)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+
+    const throwingSet: StorageLike = {
+      getItem() {
+        return JSON.stringify([{ productId: 1, quantity: 1 }]);
+      },
+      setItem() {
+        throw new Error("QuotaExceededError");
+      },
+    };
+    expect(setCartQuantity(1, 3, throwingSet)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+  });
+});
+
+describe("removeFromCart", () => {
+  it("removes the matching product and preserves the order of remaining items", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 2, quantity: 3 },
+        { productId: 3, quantity: 1 },
+      ]),
+    });
+
+    expect(removeFromCart(2, storage)).toEqual({
+      ok: true,
+      items: [
+        { productId: 1, quantity: 2 },
+        { productId: 3, quantity: 1 },
+      ],
+    });
+    expect(storage.data.get(CART_STORAGE_KEY)).toBe(
+      JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 3, quantity: 1 },
+      ]),
+    );
+
+    expect(removeFromCart(1, storage)).toEqual({
+      ok: true,
+      items: [{ productId: 3, quantity: 1 }],
+    });
+    expect(removeFromCart(3, storage)).toEqual({ ok: true, items: [] });
+  });
+
+  it("tolerates missing or failing storage", () => {
+    expect(removeFromCart(1, null)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+
+    const throwingGet: StorageLike = {
+      getItem() {
+        throw new Error("SecurityError");
+      },
+      setItem() {},
+    };
+    expect(removeFromCart(1, throwingGet)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+  });
+});
+
+describe("snapshots and subscription", () => {
+  it("returns a stable empty server snapshot", () => {
+    const first = getCartServerSnapshot();
+    const second = getCartServerSnapshot();
+
+    expect(first).toEqual([]);
+    expect(first).toBe(second);
+  });
+
+  it("caches client snapshots until storage changes", () => {
+    const { storage, fakeWindow } = createFakeWindow({
+      [CART_STORAGE_KEY]: JSON.stringify([{ productId: 5, quantity: 2 }]),
+    });
+    vi.stubGlobal("window", fakeWindow);
+
+    const first = getCartSnapshot();
+    const second = getCartSnapshot();
+    expect(first).toEqual([{ productId: 5, quantity: 2 }]);
+    expect(first).toBe(second);
+
+    storage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify([{ productId: 5, quantity: 4 }]),
+    );
+    const third = getCartSnapshot();
+    expect(third).toEqual([{ productId: 5, quantity: 4 }]);
+    expect(third).not.toBe(first);
+    expect(getCartSnapshot()).toBe(third);
+  });
+
+  it("notifies subscribers after same-tab writes and cross-tab storage events", () => {
+    const { storage, fakeWindow } = createFakeWindow();
+    vi.stubGlobal("window", fakeWindow);
+
+    const listener = vi.fn();
+    const unsubscribe = subscribeCart(listener);
+    expect(fakeWindow.listenerCount()).toBe(1);
+
+    addToCart(1, 2);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(getCartSnapshot()).toEqual([{ productId: 1, quantity: 2 }]);
+
+    setCartQuantity(1, 5);
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(getCartSnapshot()).toEqual([{ productId: 1, quantity: 5 }]);
+
+    removeFromCart(1);
+    expect(listener).toHaveBeenCalledTimes(3);
+    expect(getCartSnapshot()).toEqual([]);
+
+    // Cross-tab update for our key notifies subscribers.
+    storage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify([{ productId: 9, quantity: 3 }]),
+    );
+    fakeWindow.dispatchStorage(CART_STORAGE_KEY);
+    expect(listener).toHaveBeenCalledTimes(4);
+    expect(getCartSnapshot()).toEqual([{ productId: 9, quantity: 3 }]);
+
+    // Storage clear (key === null) also notifies subscribers.
+    storage.data.clear();
+    fakeWindow.dispatchStorage(null);
+    expect(listener).toHaveBeenCalledTimes(5);
+    expect(getCartSnapshot()).toEqual([]);
+
+    // Unrelated storage key is ignored.
+    fakeWindow.dispatchStorage("other-key");
+    expect(listener).toHaveBeenCalledTimes(5);
+
+    unsubscribe();
+    expect(fakeWindow.listenerCount()).toBe(0);
+
+    addToCart(2, 1);
+    expect(listener).toHaveBeenCalledTimes(5);
   });
 });

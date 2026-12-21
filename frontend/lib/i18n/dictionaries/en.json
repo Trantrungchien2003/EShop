@@ -10,7 +10,10 @@
     "searchSubmit": "Search",
     "deliverTo": "Deliver to",
     "regionVn": "Vietnam – VND",
-    "regionInternational": "International – USD"
+    "regionInternational": "International – USD",
+    "cart": "Cart",
+    "cartWithCountSingular": "Cart, {count} item",
+    "cartWithCountPlural": "Cart, {count} items"
   },
   "home": {
     "title": "Point-of-sale equipment for your store",
@@ -98,6 +101,7 @@
     "increaseQuantity": "Increase quantity",
     "addToCart": "Add to cart",
     "addedToCart": "Added to cart",
+    "viewCart": "View cart",
     "cartStorageError": "Could not save your cart in this browser. Please try again or disable private browsing.",
     "cartFullError": "Your cart has reached the maximum of 50 different products.",
     "requestQuote": "Request a quote",
@@ -188,5 +192,46 @@
     "description": "Browse and filter products currently on sale at EShop.",
     "emptyTitle": "There are currently no products on sale.",
     "emptyFilteredDescription": "Try removing some filters to see more products on sale."
+  },
+  "cart": {
+    "title": "Cart",
+    "breadcrumb": "Cart",
+    "itemCountSingular": "{count} item",
+    "itemCountPlural": "{count} items",
+    "emptyHeading": "Your cart is empty",
+    "emptyDescription": "Browse equipment for your store from the categories below.",
+    "browseCategories": "Browse categories",
+    "continueShopping": "Continue shopping",
+    "sku": "SKU",
+    "quantityLabel": "Quantity for {name}",
+    "decreaseQuantity": "Decrease quantity for {name}",
+    "increaseQuantity": "Increase quantity for {name}",
+    "remove": "Remove",
+    "removeItem": "Remove {name} from cart",
+    "removeUnavailableItem": "Remove unavailable product from cart",
+    "notEnoughStockSingular": "Only {count} item left",
+    "notEnoughStockPlural": "Only {count} items left",
+    "changeQuantityTo": "Change to {count}",
+    "outOfStock": "Out of stock",
+    "quoteOnly": "Quote-only product; cannot be ordered directly",
+    "requestQuote": "Request a quote",
+    "unavailable": "Product no longer available",
+    "blockingNotice": "Some items cannot be ordered yet. Adjust or remove them to continue.",
+    "summaryHeading": "Order summary",
+    "subtotal": "Subtotal",
+    "savings": "Savings",
+    "total": "Total",
+    "shippingNote": "The shipping fee is given when the store confirms your order",
+    "checkOut": "Check out",
+    "loadError": "Could not load your cart. Your items are still saved.",
+    "retry": "Try again",
+    "storageError": "Could not update your cart in this browser. Please try again.",
+    "totalsAnnouncement": "Total {total}",
+    "totalsWithSavingsAnnouncement": "Total {total}, saving {savings}"
+  },
+  "checkout": {
+    "title": "Check out",
+    "comingSoon": "Checkout is still being finished. Your cart is still saved.",
+    "backToCart": "Back to cart"
   }
 }

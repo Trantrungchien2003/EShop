@@ -238,12 +238,14 @@ export function ProductDetailView({
               <AddToCartControls
                 key={product.id}
                 productId={product.id}
+                locale={locale}
                 labels={{
                   quantity: detail.quantity,
                   decreaseQuantity: detail.decreaseQuantity,
                   increaseQuantity: detail.increaseQuantity,
                   addToCart: detail.addToCart,
                   addedToCart: detail.addedToCart,
+                  viewCart: detail.viewCart,
                   cartStorageError: detail.cartStorageError,
                   cartFullError: detail.cartFullError,
                 }}

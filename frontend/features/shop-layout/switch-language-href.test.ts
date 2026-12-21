@@ -55,7 +55,7 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en");
   });
 
-  it("keeps path and query string for search, on-sale, and quote-request pages", () => {
+  it("keeps path and query string for search, on-sale, quote-request, cart, and checkout pages", () => {
     expect(
       getSwitchLanguageHref("/vi/search", "q=may+in&brand=2", "vi", CATEGORIES),
     ).toBe("/en/search?q=may+in&brand=2");
@@ -95,6 +95,20 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/vi/quote-request", "", "vi", CATEGORIES),
     ).toBe("/en/quote-request");
+
+    expect(getSwitchLanguageHref("/vi/cart", "", "vi", CATEGORIES)).toBe(
+      "/en/cart",
+    );
+    expect(
+      getSwitchLanguageHref("/en/cart/", "?from=p", "en", CATEGORIES),
+    ).toBe("/vi/cart?from=p");
+
+    expect(getSwitchLanguageHref("/vi/checkout", "", "vi", CATEGORIES)).toBe(
+      "/en/checkout",
+    );
+    expect(
+      getSwitchLanguageHref("/en/checkout/", "?step=1", "en", CATEGORIES),
+    ).toBe("/vi/checkout?step=1");
   });
 
   it("maps product pages to the other language with the same slug and drops the query", () => {
@@ -141,6 +155,12 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/vi/quote-request/extra", "", "vi", CATEGORIES),
     ).toBe("/en");
+    expect(getSwitchLanguageHref("/vi/cart/extra", "", "vi", CATEGORIES)).toBe(
+      "/en",
+    );
+    expect(
+      getSwitchLanguageHref("/en/checkout/extra", "", "en", CATEGORIES),
+    ).toBe("/vi");
     expect(
       getSwitchLanguageHref(
         "/vi/categories/may-in-hoa-don/extra",

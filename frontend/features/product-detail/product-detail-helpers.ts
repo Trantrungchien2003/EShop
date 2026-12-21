@@ -1,4 +1,5 @@
-import { clampCartQuantity, MIN_CART_QUANTITY } from "@/lib/cart/cart-storage";
+export { parseQuantityInput, stepQuantity } from "@/lib/cart/cart-storage";
+export { formatTemplate } from "@/lib/format-template";
 
 const DEFAULT_META_DESCRIPTION_LENGTH = 155;
 
@@ -66,34 +67,10 @@ export function getVisibleSpecEntries(
   return rows;
 }
 
-/** Parses and clamps a typed quantity input into the allowed 1..99 range. */
-export function parseQuantityInput(raw: string): number {
-  const trimmed = raw.trim();
-  if (!/^\d+$/.test(trimmed)) return MIN_CART_QUANTITY;
-  return clampCartQuantity(Number(trimmed));
-}
-
-export function stepQuantity(current: number, delta: number): number {
-  return clampCartQuantity(current + delta);
-}
-
 /** Splits plain-text compatibility notes into trimmed, non-empty lines. */
 export function parseCompatibilityLines(compatibility: string): string[] {
   return compatibility
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line.length > 0);
-}
-
-/** Replaces {key} placeholders without interpreting special $ replacement tokens. */
-export function formatTemplate(
-  template: string,
-  values: Record<string, string | number>,
-): string {
-  let result = template;
-  for (const [key, value] of Object.entries(values)) {
-    const replacement = String(value);
-    result = result.replace(`{${key}}`, () => replacement);
-  }
-  return result;
 }

@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CatalogCategoryLinks } from "@/components/catalog-category-links";
 import { readCatalogFilters } from "@/features/catalog/catalog-filters";
-import { CatalogCategoryLinks } from "@/features/catalog/components/catalog-category-links";
 import { CatalogPageSkeleton } from "@/features/catalog/components/catalog-skeleton";
 import { ProductCatalog } from "@/features/catalog/components/product-catalog";
 import { readSearchQuery } from "@/lib/catalog/search-query";
