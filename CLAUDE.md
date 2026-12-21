@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in through the API. There are no other features yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -57,6 +57,7 @@ npx vitest run proxy.test.ts -t "redirects"   # single file or test
 npx shadcn@latest add <component>             # adds to components/ui
 ```
 
+- The admin area needs the API running too. `API_URL` (default `http://localhost:5180`) tells Next.js where it is; production needs it both when building and when running.
 - Next.js 16 differs from older versions. Read the relevant guide in `frontend/node_modules/next/dist/docs/` before using an API; `frontend/AGENTS.md` is maintained by Next.js itself.
 - `frontend/eslint.config.mjs` fails on non-kebab-case files and folders, names such as `userID`, imports against the layering, and imports between features.
 
@@ -82,6 +83,15 @@ In every project, code is grouped by feature in plural folders (`Products`, `Ord
 In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
 
 There are two root layouts, `app/(shop)/[lang]/layout.tsx` and `app/admin/layout.tsx` (Vietnamese only), and no `app/layout.tsx`. `proxy.ts` redirects customer URLs without a language using `Accept-Language`. Server Components read text through `getDictionary()` in `lib/i18n/`, without passing the language down; `vi.json` defines the keys and a key missing from `en.json` fails the type check. `cacheComponents` is on: pages are static unless they read request data, which must sit inside `<Suspense>`.
+
+Browsers call the API as `/api/*` on the frontend's own site, which `next.config.ts` forwards; Server Components call `API_URL` directly and pass the session cookie on (`lib/auth/current-user.ts`). Next.js forwards the visitor's `X-Forwarded-*` headers unchanged, so production needs a web server in front that sets `X-Forwarded-For` and `X-Forwarded-Proto` and redirects to HTTPS. Without it, all visitors share one sign-in limit or can fake their address.
+
+Admin pages go in `app/admin/(staff)/<name>/`:
+
+- Every page calls `requireStaff()` and checks the role itself, because Next.js does not run a layout again when moving between its pages. `proxy.ts` only checks that a session cookie exists.
+- `features/admin-layout/menu-items.ts` lists the menu and the roles for each item. An item without a folder is served by the placeholder in `[section]`; adding the folder replaces it.
+- Each page folder needs its own `loading.tsx`, or `npm run dev` reports a blocked navigation. The build does not report it.
+- After signing in or out, load the full page (`window.location.assign`) so nothing from the previous user stays in memory.
 
 Authentication is ASP.NET Core Identity with an HttpOnly, Secure, SameSite=Lax cookie:
 

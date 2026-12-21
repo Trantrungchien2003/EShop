@@ -3,13 +3,11 @@ import { describe, expect, it } from "vitest";
 
 import { proxy } from "./proxy";
 
-function requestFor(path: string, acceptLanguage: string) {
-  return new NextRequest(`https://shop.test${path}`, {
-    headers: { "accept-language": acceptLanguage },
-  });
+function requestFor(path: string, headers: Record<string, string>) {
+  return new NextRequest(`https://shop.test${path}`, { headers });
 }
 
-describe("proxy", () => {
+describe("proxy on customer pages", () => {
   it.each([
     ["/", "vi-VN", "/vi"],
     ["/", "en-US", "/en"],
@@ -19,14 +17,42 @@ describe("proxy", () => {
       "/en/products/thermal-printer?page=2",
     ],
     ["/video", "vi", "/vi/video"],
+    ["/administration", "vi", "/vi/administration"],
   ])("redirects %s for %s to %s", (path, acceptLanguage, expected) => {
-    const response = proxy(requestFor(path, acceptLanguage));
+    const response = proxy(
+      requestFor(path, { "accept-language": acceptLanguage }),
+    );
     expect(response?.headers.get("location")).toBe(
       `https://shop.test${expected}`,
     );
   });
 
   it("keeps the language already in the URL", () => {
-    expect(proxy(requestFor("/en/products", "vi"))).toBeUndefined();
+    expect(
+      proxy(requestFor("/en/products", { "accept-language": "vi" })),
+    ).toBeUndefined();
   });
+});
+
+describe("proxy on admin pages", () => {
+  it.each([
+    ["/admin", "%2Fadmin"],
+    ["/admin/orders?page=2", "%2Fadmin%2Forders%3Fpage%3D2"],
+  ])("sends visitors of %s to the sign-in page", (path, returnUrl) => {
+    const response = proxy(requestFor(path, {}));
+    expect(response?.headers.get("location")).toBe(
+      `https://shop.test/admin/sign-in?returnUrl=${returnUrl}`,
+    );
+  });
+
+  it("lets visitors open the sign-in page", () => {
+    expect(proxy(requestFor("/admin/sign-in", {}))).toBeUndefined();
+  });
+
+  it.each(["EShop.Session=x", "EShop.SessionC1=x"])(
+    "leaves a request with the cookie %s to the page",
+    (cookie) => {
+      expect(proxy(requestFor("/admin/orders", { cookie }))).toBeUndefined();
+    },
+  );
 });

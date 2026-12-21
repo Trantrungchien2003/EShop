@@ -27,7 +27,8 @@ builder.Services.AddRateLimiter(options =>
         _ => new FixedWindowRateLimiterOptions { PermitLimit = signInsPerMinute, Window = TimeSpan.FromMinutes(1) }));
 });
 
-// Next.js forwards the requests, so the visitor's address is in a header. Only a proxy on this machine is trusted.
+// Browsers reach the API through Next.js, so the visitor's address and HTTPS are only known from headers.
+// Only a proxy on this machine is trusted. There is no redirect to HTTPS here: the public web server does that.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
 
@@ -48,7 +49,6 @@ switch (args)
 app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-app.UseHttpsRedirection();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();

@@ -12,7 +12,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     // Browser extensions change <html> before React loads; this ignores only that tag.
     <html lang="vi" className={inter.variable} suppressHydrationWarning>
-      <body className="min-h-dvh p-6">{children}</body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }
