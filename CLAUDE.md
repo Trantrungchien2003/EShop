@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories and brands. The product API (`/api/admin/products`) exists without a screen. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products (without image upload). The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -38,7 +38,7 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
-- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in the frontend.
+- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in `frontend/features/products/spec-labels.ts` (a test compares both).
 - Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
 - `User` lives in `Shop.Infrastructure/Users` because it depends on Identity, so Domain entities keep only the `int` id; `UserConfiguration` adds the foreign keys.
 - The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
@@ -81,6 +81,8 @@ The backend follows Clean Architecture; the full rules and folder tree are in th
 
 Categories are the model for a new admin feature: `CategoriesController` → `CategoryService` → `ICategoryRepository`. A service throws `DuplicateValueException` with the JSON names of the fields (`vi.slug`) when a unique value is taken, and the API answers 409 with `fields`. Repositories save with `SaveUniqueChangesAsync`, which covers two people saving at the same moment. Rules that attributes cannot check go in a validator (`ProductValidator`), and `InvalidValueException` answers 400 with `errors` by JSON field name, as attribute errors do. `Products.Version` is a row version: the form sends back the version it opened, and an outdated one answers 412, so an open form never restores stock that an order took. Slugs follow `Slug.Pattern`, repeated in `frontend/lib/slug.ts`.
 
+What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak.
+
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 
 In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
@@ -94,7 +96,8 @@ Admin pages go in `app/admin/(staff)/<name>/`:
 - Every page wraps its content in `<RoleGate allowed={[...]}>` (administrators only without `allowed`) and loads data in a component inside it. The layout is not enough, because Next.js does not run it again when moving between its pages. `proxy.ts` only checks that a session cookie exists.
 - `features/admin-layout/menu-items.ts` lists the menu and the roles for each item. An item without a folder is served by the placeholder in `[section]`; adding the folder replaces it.
 - Each page folder needs its own `loading.tsx`, or `npm run dev` reports a blocked navigation. The build does not report it.
-- Read data with `getFromApi()` in Server Components. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `name-slug-fields`, `visible-field`, `save-bar`).
+- Lists keep their filters in the address bar. Read them with a function that ignores bad values (`readProductFilters`), because the API answers 400 to them.
+- Read data with `getFromApi()` in Server Components. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `select-field`, `textarea-field`, `name-slug-fields`, `visible-field`, `save-bar`).
 - Next.js keeps pages hidden instead of removing them, state included. `RoleGate` resets them on every link; customer pages with forms need the same care.
 - After signing in or out, load the full page (`window.location.assign`) so nothing from the previous user stays in memory.
 

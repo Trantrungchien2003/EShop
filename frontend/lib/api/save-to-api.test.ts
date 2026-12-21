@@ -10,10 +10,10 @@ describe("saveToApi", () => {
   it.each<[number | "networkError", SaveResult]>([
     [200, { status: "saved" }],
     [201, { status: "saved" }],
-    [400, { status: "invalid" }],
     [401, { status: "signedOut" }],
     [403, { status: "forbidden" }],
     [404, { status: "notFound" }],
+    [412, { status: "outdated" }],
     [500, { status: "failed" }],
     ["networkError", { status: "failed" }],
   ])("maps %s to %j", async (outcome, expected) => {
@@ -26,6 +26,44 @@ describe("saveToApi", () => {
     await expect(
       saveToApi("POST", "/api/admin/brands", { name: "Xprinter" }),
     ).resolves.toEqual(expected);
+  });
+
+  it("returns invalid with the error keys for 400 with errors", async () => {
+    const response = new Response(
+      JSON.stringify({
+        errors: {
+          priceVnd: ["Invalid"],
+          "specs.connectivity": ["Too many values"],
+        },
+      }),
+      {
+        status: 400,
+        headers: { "content-type": "application/json" },
+      },
+    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+
+    await expect(
+      saveToApi("POST", "/api/admin/products", { sku: "XP-1" }),
+    ).resolves.toEqual({
+      status: "invalid",
+      fields: ["priceVnd", "specs.connectivity"],
+    });
+  });
+
+  it("returns invalid with empty fields for 400 without errors", async () => {
+    const response = new Response(JSON.stringify({}), {
+      status: 400,
+      headers: { "content-type": "application/json" },
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+
+    await expect(
+      saveToApi("POST", "/api/admin/products", { sku: "XP-1" }),
+    ).resolves.toEqual({
+      status: "invalid",
+      fields: [],
+    });
   });
 
   it("returns duplicate with the taken fields for 409", async () => {
@@ -70,10 +108,11 @@ describe("getSaveErrorMessage", () => {
 
     const errors: SaveResult[] = [
       { status: "duplicate", fields: ["slug"] },
-      { status: "invalid" },
+      { status: "invalid", fields: ["sku"] },
       { status: "signedOut" },
       { status: "forbidden" },
       { status: "notFound" },
+      { status: "outdated" },
       { status: "failed" },
     ];
     for (const result of errors) {

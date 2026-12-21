@@ -1,0 +1,51 @@
+export type ProductText = {
+  name: string;
+  slug: string;
+  description: string;
+};
+
+export type Product = {
+  id: number;
+  /** Send it back when saving, so that newer changes are not overwritten. */
+  version: string;
+  sku: string;
+  categoryId: number;
+  brandId: number;
+  stock: number;
+  warrantyMonths: number;
+  isQuoteOnly: boolean;
+  isActive: boolean;
+  /** Both prices are null when quote-only. */
+  priceVnd: number | null;
+  priceUsd: number | null;
+  specs: Record<string, string[]>;
+  vi: ProductText;
+  en: ProductText;
+};
+
+export type ProductSummary = {
+  id: number;
+  sku: string;
+  name: string;
+  categoryName: string;
+  brandName: string;
+  imageUrl: string | null;
+  stock: number;
+  priceVnd: number | null;
+  priceUsd: number | null;
+  isQuoteOnly: boolean;
+  isActive: boolean;
+};
+
+export type ProductPage = {
+  items: ProductSummary[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+};
+
+/** A category or brand to choose from. */
+export type Option = {
+  id: number;
+  label: string;
+};

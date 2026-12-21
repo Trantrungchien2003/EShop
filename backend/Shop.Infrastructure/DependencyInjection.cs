@@ -33,6 +33,7 @@ public static class DependencyInjection
             sqlServer => sqlServer.UseCompatibilityLevel(SqlServerCompatibilityLevel)));
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<IBrandRepository, BrandRepository>();
+        services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<SampleDataSeeder>();

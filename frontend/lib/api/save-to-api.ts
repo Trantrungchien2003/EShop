@@ -2,23 +2,27 @@ export type SaveResult =
   | { status: "saved" }
   /** The fields whose value is already used, for example "vi.slug". */
   | { status: "duplicate"; fields: string[] }
+  /** The fields that break a rule, for example "specs.connectivity". */
+  | { status: "invalid"; fields: string[] }
   | { status: SaveError };
 
-type SaveError = "invalid" | "signedOut" | "forbidden" | "notFound" | "failed";
+type SaveError = "signedOut" | "forbidden" | "notFound" | "outdated" | "failed";
 
 const ERRORS_BY_STATUS: Record<number, SaveError> = {
-  400: "invalid",
   401: "signedOut",
   403: "forbidden",
   404: "notFound",
+  412: "outdated",
 };
 
-const ERROR_MESSAGES: Record<SaveError | "duplicate", string> = {
+const ERROR_MESSAGES: Record<Exclude<SaveResult["status"], "saved">, string> = {
   duplicate: "Có thông tin bị trùng. Vui lòng kiểm tra lại.",
   invalid: "Thông tin chưa hợp lệ. Vui lòng kiểm tra lại.",
   signedOut: "Phiên đăng nhập đã hết. Hãy mở tab mới, đăng nhập rồi lưu lại.",
   forbidden: "Bạn không có quyền thực hiện việc này.",
   notFound: "Mục này không còn tồn tại.",
+  outdated:
+    "Mục này vừa thay đổi ở nơi khác, ví dụ có đơn hàng mới. Hãy tải lại trang rồi sửa lại.",
   failed: "Chưa lưu được. Vui lòng thử lại sau.",
 };
 
@@ -38,6 +42,10 @@ export async function saveToApi(
     if (response.status === 409) {
       const { fields } = await response.json();
       return { status: "duplicate", fields };
+    }
+    if (response.status === 400) {
+      const { errors } = await response.json();
+      return { status: "invalid", fields: Object.keys(errors ?? {}) };
     }
     return { status: ERRORS_BY_STATUS[response.status] ?? "failed" };
   } catch {

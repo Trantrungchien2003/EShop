@@ -1,0 +1,18 @@
+export const SPEC_LABELS: Record<string, string> = {
+  connectivity: "Cổng kết nối",
+  barcodeTypes: "Loại mã vạch",
+  paperWidth: "Khổ giấy",
+  printMethod: "Công nghệ in",
+  printSpeed: "Tốc độ in",
+  printResolution: "Độ phân giải in",
+  screenSize: "Kích thước màn hình (inch)",
+  operatingSystem: "Hệ điều hành",
+  processor: "Bộ xử lý",
+  memory: "RAM",
+  storage: "Bộ nhớ trong",
+  batteryMah: "Dung lượng pin (mAh)",
+  billSlots: "Số ngăn tiền giấy",
+  coinSlots: "Số ngăn tiền xu",
+  dimensions: "Kích thước",
+  weight: "Trọng lượng",
+};
