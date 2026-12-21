@@ -15,6 +15,16 @@ public interface IProductRepository
     /// </summary>
     Task<Product?> FindAsync(int id, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// The products with these SKUs, with their translations and prices. Changes to them are saved by
+    /// <see cref="SaveChangesAsync"/>.
+    /// </summary>
+    Task<IReadOnlyList<Product>> FindBySkusAsync(
+        IReadOnlyCollection<string> skus, CancellationToken cancellationToken);
+
+    /// <summary>The product that uses each slug, for checking many products at once.</summary>
+    Task<Dictionary<(Language Language, string Slug), int>> GetSlugOwnersAsync(CancellationToken cancellationToken);
+
     /// <param name="exceptId">The product being edited, which may keep its own SKU.</param>
     Task<bool> IsSkuTakenAsync(string sku, int? exceptId, CancellationToken cancellationToken);
 

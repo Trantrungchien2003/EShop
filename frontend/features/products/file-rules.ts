@@ -13,6 +13,9 @@ export const DOWNLOAD_EXTENSIONS = [
 export const MAX_DOWNLOAD_BYTES = 200 * 1024 * 1024;
 export const MAX_DOWNLOADS = 20;
 
+export const IMPORT_EXTENSIONS = [".xlsx", ".csv"];
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
 type FileInfo = {
   name: string;
   size: number;
@@ -39,12 +42,23 @@ const DOWNLOAD_RULE: FileRule = {
   maxLabel: "200 MB",
 };
 
+const IMPORT_RULE: FileRule = {
+  extensions: IMPORT_EXTENSIONS,
+  allowedLabel: ".xlsx hoặc .csv",
+  maxBytes: MAX_IMPORT_BYTES,
+  maxLabel: "5 MB",
+};
+
 export function findImageProblem(file: FileInfo): string | null {
   return findFileProblem(file, IMAGE_RULE);
 }
 
 export function findDownloadProblem(file: FileInfo): string | null {
   return findFileProblem(file, DOWNLOAD_RULE);
+}
+
+export function findImportProblem(file: FileInfo): string | null {
+  return findFileProblem(file, IMPORT_RULE);
 }
 
 function findFileProblem(file: FileInfo, rule: FileRule): string | null {

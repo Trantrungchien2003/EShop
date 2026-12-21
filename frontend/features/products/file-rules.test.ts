@@ -6,11 +6,14 @@ import {
   DOWNLOAD_EXTENSIONS,
   findDownloadProblem,
   findImageProblem,
+  findImportProblem,
   IMAGE_EXTENSIONS,
+  IMPORT_EXTENSIONS,
   MAX_DOWNLOAD_BYTES,
   MAX_DOWNLOADS,
   MAX_IMAGE_BYTES,
   MAX_IMAGES,
+  MAX_IMPORT_BYTES,
 } from "./file-rules";
 
 describe("findImageProblem", () => {
@@ -103,8 +106,48 @@ it("matches the limits in the backend FileRules", () => {
 
   expect(MAX_IMAGE_BYTES).toBe(readCsharpNumber(source, "MaxImageBytes"));
   expect(MAX_DOWNLOAD_BYTES).toBe(readCsharpNumber(source, "MaxDownloadBytes"));
+  expect(MAX_IMPORT_BYTES).toBe(readCsharpNumber(source, "MaxImportBytes"));
   expect(MAX_IMAGES).toBe(readCsharpNumber(source, "MaxImages"));
   expect(MAX_DOWNLOADS).toBe(readCsharpNumber(source, "MaxDownloads"));
+});
+
+describe("findImportProblem", () => {
+  it.each(IMPORT_EXTENSIONS)("allows %s", (extension) => {
+    expect(
+      findImportProblem({ name: `products${extension}`, size: 1024 }),
+    ).toBeNull();
+  });
+
+  it("allows uppercase extensions", () => {
+    expect(findImportProblem({ name: "PRODUCTS.XLSX", size: 1024 })).toBeNull();
+  });
+
+  it("rejects wrong extensions", () => {
+    expect(findImportProblem({ name: "manual.pdf", size: 1024 })).toContain(
+      "manual.pdf",
+    );
+  });
+
+  it("rejects names without an extension", () => {
+    expect(findImportProblem({ name: "products", size: 1024 })).toContain(
+      "products",
+    );
+  });
+
+  it("rejects empty files", () => {
+    expect(findImportProblem({ name: "empty.csv", size: 0 })).toContain(
+      "empty.csv",
+    );
+  });
+
+  it("allows the exact size limit and rejects one byte over", () => {
+    expect(
+      findImportProblem({ name: "exact.xlsx", size: MAX_IMPORT_BYTES }),
+    ).toBeNull();
+    expect(
+      findImportProblem({ name: "large.xlsx", size: MAX_IMPORT_BYTES + 1 }),
+    ).toContain("large.xlsx");
+  });
 });
 
 function readCsharpNumber(source: string, name: string): number {

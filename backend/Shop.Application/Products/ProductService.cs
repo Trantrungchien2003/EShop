@@ -20,7 +20,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
         await EnsureValidAsync(request, id: null, cancellationToken);
 
         var product = new Product { Sku = request.Sku };
-        Apply(request, product);
+        ProductMapper.Apply(request, product);
         products.Add(product);
         await products.SaveChangesAsync(cancellationToken);
         return ToDto(product);
@@ -39,7 +39,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
         }
 
         await EnsureValidAsync(request, id, cancellationToken);
-        Apply(request, product);
+        ProductMapper.Apply(request, product);
         products.RequireVersion(product, request.Version!);
         await products.SaveChangesAsync(cancellationToken);
         return ToDto(product);
@@ -72,59 +72,6 @@ public class ProductService(IProductRepository products, ProductValidator valida
         if (takenFields.Count > 0)
         {
             throw new DuplicateValueException(takenFields);
-        }
-    }
-
-    private static void Apply(SaveProductRequest request, Product product)
-    {
-        product.Sku = request.Sku;
-        product.CategoryId = request.CategoryId;
-        product.BrandId = request.BrandId;
-        product.Stock = request.Stock;
-        product.WarrantyMonths = request.WarrantyMonths;
-        product.IsQuoteOnly = request.IsQuoteOnly;
-        product.IsActive = request.IsActive;
-        product.Specs = request.Specs.ToDictionary(
-            spec => spec.Key,
-            spec => spec.Value.Select(value => value.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray());
-        ApplyText(Language.Vi, request.Vi);
-        ApplyText(Language.En, request.En);
-        ApplyPrice(CurrencyCode.Vnd, request.PriceVnd);
-        ApplyPrice(CurrencyCode.Usd, request.PriceUsd);
-
-        void ApplyText(Language language, ProductText text)
-        {
-            var name = text.Name.Trim();
-            var translation = product.Translations.SingleOrDefault(item => item.Language == language);
-            if (translation is null)
-            {
-                translation = new ProductTranslation { Language = language, Name = name, Slug = text.Slug };
-                product.Translations.Add(translation);
-            }
-
-            translation.Name = name;
-            translation.Slug = text.Slug;
-            translation.Description = text.Description.Trim();
-        }
-
-        void ApplyPrice(CurrencyCode currency, decimal? amount)
-        {
-            var price = product.Prices.SingleOrDefault(item => item.CurrencyCode == currency);
-            if (amount is null)
-            {
-                if (price is not null)
-                {
-                    product.Prices.Remove(price);
-                }
-            }
-            else if (price is null)
-            {
-                product.Prices.Add(new ProductPrice { CurrencyCode = currency, Price = amount.Value });
-            }
-            else
-            {
-                price.Price = amount.Value;
-            }
         }
     }
 

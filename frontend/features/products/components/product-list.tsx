@@ -45,14 +45,23 @@ export function ProductList({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-heading text-2xl font-semibold">Sản phẩm</h1>
-        <Button
-          nativeButton={false}
-          render={<Link href={`${PRODUCTS_PATH}/new`} />}
-        >
-          Thêm sản phẩm
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={`${PRODUCTS_PATH}/import`} />}
+          >
+            Nhập từ Excel
+          </Button>
+          <Button
+            nativeButton={false}
+            render={<Link href={`${PRODUCTS_PATH}/new`} />}
+          >
+            Thêm sản phẩm
+          </Button>
+        </div>
       </div>
 
       <ProductFilterForm

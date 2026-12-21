@@ -243,6 +243,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Server từ chối lưu sản phẩm nếu sản phẩm đã thay đổi sau khi mở ra sửa, ví dụ vì có đơn hàng vừa trừ tồn kho.
 - Ảnh sản phẩm: JPG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh, 20 ảnh mỗi sản phẩm; ảnh đầu tiên là ảnh chính. Driver và tài liệu: ZIP, RAR, 7Z, EXE, MSI hoặc PDF, tối đa 200 MB mỗi tệp, 20 tệp mỗi sản phẩm. Server nhận diện loại tệp bằng nội dung, không dựa vào tên.
 - Link driver vẫn dùng được khi sản phẩm bị ẩn, để khách đã mua còn cài đặt được. Xóa driver thì link ngừng hoạt động.
+- Nhập hàng loạt: tệp .xlsx hoặc CSV UTF-8, tối đa 5 MB và 1.000 dòng, SKU là cột bắt buộc. SKU đã có thì cập nhật, SKU mới thì thêm. Khi cập nhật, ô trống và cột không có trong tệp giữ nguyên giá trị cũ. Nhân viên xem trước từng thay đổi và từng lỗi rồi mới nhập; dòng lỗi bị bỏ qua, các dòng còn lại được lưu cùng lúc.
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.

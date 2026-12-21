@@ -1,0 +1,22 @@
+namespace Shop.Application.ProductImports;
+
+/// <summary>What is wrong with a cell. The site has a Vietnamese message for each code.</summary>
+public enum ProductImportErrorCode
+{
+    Required,
+    InvalidNumber,
+    InvalidPrice,
+    InvalidYesNo,
+    InvalidSku,
+    InvalidSlug,
+    InvalidSpec,
+    OutOfRange,
+    TooLong,
+    UnreadableCell,
+    UnknownCategory,
+    UnknownBrand,
+    RepeatedSku,
+    SlugTaken,
+    PriceNotAllowed,
+    OnSale,
+}

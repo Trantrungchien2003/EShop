@@ -21,10 +21,7 @@ public class ProductValidator(
     public async Task<Dictionary<string, string[]>> FindErrorsAsync(
         SaveProductRequest request, int? id, CancellationToken cancellationToken)
     {
-        Dictionary<string, string[]> errors = [];
-        CheckPrice("priceVnd", CurrencyCode.Vnd, request.PriceVnd);
-        CheckPrice("priceUsd", CurrencyCode.Usd, request.PriceUsd);
-        CheckSpecs(request.Specs, errors);
+        var errors = FindPriceAndSpecErrors(request);
 
         if (await categories.FindAsync(request.CategoryId, cancellationToken) is null)
         {
@@ -50,6 +47,17 @@ public class ProductValidator(
             }
         }
 
+        return errors;
+    }
+
+    /// <summary>The rules that need nothing but the request.</summary>
+    /// <returns>The messages by request field in JSON form.</returns>
+    public static Dictionary<string, string[]> FindPriceAndSpecErrors(SaveProductRequest request)
+    {
+        Dictionary<string, string[]> errors = [];
+        CheckPrice("priceVnd", CurrencyCode.Vnd, request.PriceVnd);
+        CheckPrice("priceUsd", CurrencyCode.Usd, request.PriceUsd);
+        CheckSpecs(request.Specs, errors);
         return errors;
 
         void CheckPrice(string field, CurrencyCode currency, decimal? price)

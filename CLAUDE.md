@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers. The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, and import products from Excel or CSV. The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -38,7 +38,7 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
-- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in `frontend/features/products/spec-labels.ts` (a test compares both).
+- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in `frontend/features/products/spec-labels.ts` and `SpecHeaders` (tests compare them).
 - Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
 - `User` lives in `Shop.Infrastructure/Users` because it depends on Identity, so Domain entities keep only the `int` id; `UserConfiguration` adds the foreign keys.
 - The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
@@ -83,6 +83,8 @@ Categories are the model for a new admin feature: `CategoriesController` → `Ca
 
 Images and drivers are changed one at a time (`ProductImageService`, `ProductDownloadService`), apart from the product form, and do not change `Products.Version`. `FileRules` recognizes files by their content and holds the limits, repeated in `frontend/features/products/file-rules.ts` (a test compares both). `IFileStorage` keeps files under random names in `FileStorage:RootPath`: `backend/uploads` in Development, required elsewhere, and it must be outside the program's folder and in the backups. `FilesController` serves them at `/api/files/*` without sign-in; drivers are always sent as attachments. Pictures of the sample products are not in this storage.
 
+`ProductImportService` plans every row of an import file and either returns the plan (preview) or saves it, so both always agree. `ProductImportColumns` lists the columns; each reads a cell into a `SaveProductRequest` and shows the value again to compare old and new. The rules come from the request's attributes and `ProductValidator`, so a new product field or rule needs a column but no second check. The API answers with codes (`ProductImportErrorCode`), whose messages are in `frontend/features/products/import-messages.ts`. Enums in JSON are camelCase text.
+
 What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak.
 
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
@@ -101,7 +103,7 @@ Admin pages go in `app/admin/(staff)/<name>/`:
 - `features/admin-layout/menu-items.ts` lists the menu and the roles for each item. An item without a folder is served by the placeholder in `[section]`; adding the folder replaces it.
 - Each page folder needs its own `loading.tsx`, or `npm run dev` reports a blocked navigation. The build does not report it.
 - Lists keep their filters in the address bar. Read them with a function that ignores bad values (`readProductFilters`), because the API answers 400 to them.
-- Read data with `getFromApi()` in Server Components. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `select-field`, `textarea-field`, `name-slug-fields`, `visible-field`, `save-bar`).
+- Read data with `getFromApi()` in Server Components. A link that looks like a button needs `cn(buttonVariants(...))`, or it loses its border. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `select-field`, `textarea-field`, `name-slug-fields`, `visible-field`, `save-bar`).
 - Next.js keeps pages hidden instead of removing them, state included. `RoleGate` resets them on every link; customer pages with forms need the same care.
 - After signing in or out, load the full page (`window.location.assign`) so nothing from the previous user stays in memory.
 

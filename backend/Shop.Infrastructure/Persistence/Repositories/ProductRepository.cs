@@ -45,6 +45,21 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
             .AsSplitQuery()
             .SingleOrDefaultAsync(product => product.Id == id, cancellationToken);
 
+    public async Task<IReadOnlyList<Product>> FindBySkusAsync(
+        IReadOnlyCollection<string> skus, CancellationToken cancellationToken) =>
+        await context.Products
+            .Include(product => product.Translations)
+            .Include(product => product.Prices)
+            .AsSplitQuery()
+            .Where(product => skus.Contains(product.Sku))
+            .ToListAsync(cancellationToken);
+
+    public Task<Dictionary<(Language Language, string Slug), int>> GetSlugOwnersAsync(
+        CancellationToken cancellationToken) =>
+        context.ProductTranslations
+            .Select(text => new { text.Language, text.Slug, text.ProductId })
+            .ToDictionaryAsync(text => (text.Language, text.Slug), text => text.ProductId, cancellationToken);
+
     public Task<bool> IsSkuTakenAsync(string sku, int? exceptId, CancellationToken cancellationToken) =>
         context.Products.AnyAsync(product => product.Sku == sku && product.Id != exceptId, cancellationToken);
 

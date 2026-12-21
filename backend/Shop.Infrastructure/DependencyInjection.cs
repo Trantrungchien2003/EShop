@@ -9,12 +9,14 @@ using Microsoft.Extensions.Logging;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
 using Shop.Application.Files;
+using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Users;
 using Shop.Infrastructure.Files;
 using Shop.Infrastructure.Persistence;
 using Shop.Infrastructure.Persistence.Repositories;
 using Shop.Infrastructure.Persistence.Seeding;
+using Shop.Infrastructure.ProductImports;
 using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure;
@@ -46,6 +48,7 @@ public static class DependencyInjection
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<SampleDataSeeder>();
         return services.AddUsers();

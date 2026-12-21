@@ -10,6 +10,9 @@ public static class FileRules
 
     public const long MaxDownloadBytes = 200 * 1024 * 1024;
 
+    /// <summary>For Excel and CSV files with products.</summary>
+    public const long MaxImportBytes = 5 * 1024 * 1024;
+
     /// <summary>For each product.</summary>
     public const int MaxImages = 20;
 

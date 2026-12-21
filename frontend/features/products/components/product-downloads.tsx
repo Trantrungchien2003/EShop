@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { getSaveErrorMessage, saveToApi } from "@/lib/api/save-to-api";
 import { formatFileSize } from "@/lib/format-file-size";
+import { cn } from "@/lib/utils";
 
 import {
   DOWNLOAD_EXTENSIONS,
@@ -185,7 +186,9 @@ export function ProductDownloads({
                   href={download.url}
                   download
                   aria-label={`Tải xuống ${download.title}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "sm" }),
+                  )}
                 >
                   Tải xuống
                 </a>
