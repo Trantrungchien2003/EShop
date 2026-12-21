@@ -67,7 +67,7 @@ backend/
     Controllers/          ProductsController.cs, Admin/
   Shop.Tests/             folders mirror the project under test
 frontend/
-  app/                    routes only: (shop)/ customer pages, admin/ admin pages
+  app/                    routes only: (shop)/[lang]/ customer pages, admin/ admin pages
   features/               one folder per feature: products/, cart/, orders/
     products/             components/, api/, types.ts
   components/             shared components; ui/ holds shadcn/ui

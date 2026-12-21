@@ -67,7 +67,7 @@ backend/
     Controllers/          ProductsController.cs, Admin/
   Shop.Tests/             thư mục theo đúng project được test
 frontend/
-  app/                    chỉ chứa route: (shop)/ trang khách, admin/ trang quản trị
+  app/                    chỉ chứa route: (shop)/[lang]/ trang khách, admin/ trang quản trị
   features/               mỗi chức năng một thư mục: products/, cart/, orders/
     products/             components/, api/, types.ts
   components/             component dùng chung; ui/ chứa shadcn/ui

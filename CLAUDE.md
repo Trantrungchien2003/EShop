@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend is scaffolded (projects, conventions, health check) but has no features, database or authentication yet. `frontend/` does not exist yet; add its commands here when it is created. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells) but have no features, database or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
 
 ## Commands
 
-Run from the repository root. `global.json` pins the .NET 10 SDK, because newer SDKs may also be installed.
+Run the backend commands from the repository root. `global.json` pins the .NET 10 SDK, because newer SDKs may also be installed.
 
 ```bash
 dotnet build backend/Shop.slnx
@@ -23,6 +23,23 @@ The API serves `/health`, and `/openapi/v1.json` in Development.
 - Warnings fail the build. `backend/.editorconfig` enforces the naming conventions through IDE1006, including the `Async` suffix on test methods.
 - Shared build settings are in `backend/Directory.Build.props`. Package versions go in `backend/Directory.Packages.props`, never in a `.csproj`.
 - `Shop.Tests/Architecture/CleanArchitectureTests.cs` fails when a project breaks the layering or a file is not named after its only top-level type. Fix the code, not the test.
+
+Run the frontend commands from `frontend/` (Node.js 26, npm):
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run build
+npm run lint           # ESLint, including naming and layering rules
+npm run format         # Prettier; format:check only reports
+npm run typecheck
+npm test               # Vitest
+npx vitest run proxy.test.ts -t "redirects"   # single file or test
+npx shadcn@latest add <component>             # adds to components/ui
+```
+
+- Next.js 16 differs from older versions. Read the relevant guide in `frontend/node_modules/next/dist/docs/` before using an API; `frontend/AGENTS.md` is maintained by Next.js itself.
+- `frontend/eslint.config.mjs` fails on non-kebab-case files and folders, names such as `userID`, imports against the layering, and imports between features.
 
 ## Specification
 
@@ -43,7 +60,9 @@ The backend follows Clean Architecture; the full rules and folder tree are in th
 
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 
-In `frontend/`, `app/` holds routes only (`(shop)` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
+In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
+
+There are two root layouts, `app/(shop)/[lang]/layout.tsx` and `app/admin/layout.tsx` (Vietnamese only), and no `app/layout.tsx`. `proxy.ts` redirects customer URLs without a language using `Accept-Language`. Server Components read text through `getDictionary()` in `lib/i18n/`, without passing the language down; `vi.json` defines the keys and a key missing from `en.json` fails the type check. `cacheComponents` is on: pages are static unless they read request data, which must sit inside `<Suspense>`.
 
 Authentication is ASP.NET Core Identity with an HttpOnly cookie. Hangfire runs background jobs. The AI assistant (phase 2) is called from .NET through Microsoft.Extensions.AI with function calling.
 

@@ -1,0 +1,15 @@
+{
+  "site": {
+    "name": "EShop",
+    "description": "Máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền cho cửa hàng của bạn.",
+    "switchLanguage": "Chuyển sang tiếng Anh"
+  },
+  "home": {
+    "title": "Thiết bị bán hàng cho cửa hàng của bạn"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+    "backHome": "Về trang chủ"
+  }
+}

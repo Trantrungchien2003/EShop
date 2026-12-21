@@ -1,0 +1,15 @@
+{
+  "site": {
+    "name": "EShop",
+    "description": "POS machines, barcode scanners, thermal printers and cash drawers for your store.",
+    "switchLanguage": "Switch to Vietnamese"
+  },
+  "home": {
+    "title": "Point-of-sale equipment for your store"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
+  }
+}
