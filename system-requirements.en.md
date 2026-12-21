@@ -1,0 +1,235 @@
+# System Requirements: AI-Assisted Point-of-Sale Equipment Store
+
+Draft 1 · 2026-12-21
+
+## 1. Overview
+
+An online store for POS machines, handheld POS and PDAs, barcode scanners, thermal printers and cash drawers. Visitors can browse, compare, order or request a quote, with help from an AI assistant.
+
+- **Goals:** generate orders and leads, cut repetitive consulting time, support customers after sale.
+- **Customers:** shop owners, restaurants and cafes, mini-marts, warehouses, resellers.
+- **Language and currency:** Vietnamese and English; VND for Vietnam, USD for international.
+- **Technology:** C# .NET backend, SQL Server database, Next.js frontend.
+- **Out of scope:** separate mobile app, multi-vendor marketplace, sales software running on the POS terminals.
+
+### Two markets: Vietnam and international
+
+One website, one codebase and one database serve both markets.
+
+| Item | Vietnam | International |
+|---|---|---|
+| Default language | Vietnamese, `/vi` | English, `/en` |
+| Currency | VND | USD |
+| Payment | COD, QR, VNPay, MoMo | PayPal, card, international transfer; no COD |
+| Shipping | GHN, GHTK | DHL, FedEx or quoted separately |
+| Contact | Zalo | WhatsApp, email |
+| Documents | VAT e-invoice | Commercial invoice, customs papers |
+
+- Customers can switch language at any time. Currency follows the delivery country, not the language.
+- The site suggests a market from the visitor's location and confirms it from the delivery address at checkout.
+- VND and USD prices are entered separately, not converted by exchange rate. Money columns use `decimal(18,2)`.
+- Reports keep VND and USD apart and never add them together.
+- The AI replies in the customer's language and quotes the matching currency.
+- International orders need a check of plug types and shipping rules for devices with lithium batteries.
+- Extra data: `ProductPrices` (ProductId, CurrencyCode, Price), `ProductTranslations` (ProductId, Language, Name, Slug, Description, SearchName), `CategoryTranslations` (CategoryId, Language, Name, Slug).
+- Phase 1: two languages, two price lists, sales in Vietnam; international customers request a quote. Phase 2: international payment and shipping.
+- Legal: get advice on showing USD prices before opening to international customers.
+
+### Technology and architecture
+
+| Layer | Choice |
+|---|---|
+| Backend | ASP.NET Core Web API, .NET 10 (LTS), C# |
+| Data access | Entity Framework Core 10, code-first migrations |
+| Database | SQL Server 2025 |
+| Frontend | Next.js 16 (React, TypeScript), Tailwind CSS, shadcn/ui |
+| Authentication | ASP.NET Core Identity, HttpOnly cookie |
+| Background jobs | Hangfire: email and order notifications |
+| AI assistant | Called from .NET through Microsoft.Extensions.AI, with function calling |
+| Search | SearchName column, lowercase with accents removed |
+
+Request flow: browser → Next.js → ASP.NET Core API → SQL Server. The frontend never accesses the database directly.
+
+```
+backend/
+  Shop.Api             controllers, authentication, configuration
+  Shop.Application     use cases, DTOs
+  Shop.Domain          entities, rules
+  Shop.Infrastructure  EF Core, email, payments, AI
+frontend/
+  app/(shop)           customer pages
+  app/admin            admin pages
+```
+
+### Naming conventions
+
+All source code in this project follows this table.
+
+| Scope | Convention | Example |
+|---|---|---|
+| C#: namespace, class, record, enum, method, property, constant | PascalCase | `OrderService`, `ProductDto`, `MaxItems` |
+| C#: interface | I + PascalCase | `IOrderService` |
+| C#: local variable, parameter | camelCase | `totalPrice` |
+| C#: private field | _camelCase | `_dbContext` |
+| C#: async method | Async suffix | `CreateOrderAsync` |
+| TypeScript: variable, function, property | camelCase | `isLoggedIn`, `calculateTotalPrice` |
+| TypeScript: type, interface, React component | PascalCase | `UserProfile`, `ProductCard` |
+| TypeScript: global constant | UPPER_SNAKE_CASE | `API_BASE_URL` |
+| SQL Server: table, column | PascalCase | `OrderItems.UnitPrice` |
+| API JSON | camelCase | `unitPrice` |
+| URL | lowercase with hyphens | `/products/thermal-printer` |
+| Acronyms | treated as ordinary words | `userId`, `HttpClient`, `ApiUrl` |
+
+Enforced by `.editorconfig` and .NET analyzers (backend), ESLint and Prettier (frontend).
+
+## 2. Roles and permissions
+
+| Role | Permissions |
+|---|---|
+| Guest | Browse, search, chat with AI, order, request a quote, track an order |
+| Registered customer | Plus order history, wishlist, reviews, warranty |
+| Sales staff | Handle orders, leads and conversations handed over by AI |
+| Warehouse and technical staff | Stock in and out, serial numbers, warranty |
+| Administrator | Full access, including products, prices, users and settings |
+
+## 3. Customer features
+
+| ID | Requirement | Phase |
+|---|---|---|
+| CU-01 | Home page: banner, categories, shop by industry, best sellers, consultation form | 1 |
+| CU-02 | Category page: filter by price, brand, connectivity, paper width, 1D/2D; sorting and paging | 1 |
+| CU-03 | Search by name, SKU or brand, ignoring accents | 1 |
+| CU-04 | Product page: photos, video, price, specs, compatibility, drivers, accessories | 1 |
+| CU-05 | Cart and guest checkout | 1 |
+| CU-06 | Vietnam: cash on delivery and QR bank transfer (confirmed manually) | 1 |
+| CU-07 | Order tracking by order code and phone number | 1 |
+| CU-08 | Quote request form and Zalo chat button | 1 |
+| CU-09 | Policy, about and contact pages | 1 |
+| CU-10 | VND: VNPay or MoMo, GHN or GHTK fees. USD: PayPal or card gateway, DHL or FedEx fees | 2 |
+| CU-11 | Bundle builder and PDF quotes | 2 |
+| CU-12 | Customer account, order history and status | 3 |
+| CU-13 | Warranty lookup by serial number, repair requests | 3 |
+| CU-14 | Compare, wishlist, reviews, questions and answers | 4 |
+| CU-15 | Discount codes, volume pricing, reseller pricing | 4 |
+| CU-16 | Blog, guides, Zalo OA integration | 4 |
+
+## 4. Admin features
+
+| ID | Requirement | Phase |
+|---|---|---|
+| AD-01 | Sign-in and role-based access | 1 |
+| AD-02 | Add, edit and hide products, categories and brands; upload images and drivers | 1 |
+| AD-03 | Bulk product import from Excel or CSV | 1 |
+| AD-04 | Order processing, notes, status history | 1 |
+| AD-05 | Quote request list with assigned staff | 1 |
+| AD-06 | Review AI conversations, take over handed-off customers | 2 |
+| AD-07 | Inventory: stock in and out, serial numbers, low-stock alerts | 3 |
+| AD-08 | Warranty and repair tickets; e-invoices | 3 |
+| AD-09 | Promotions, banners, articles | 4 |
+| AD-10 | Customer profiles and follow-up schedule | 4 |
+| AD-11 | Reports: revenue, best sellers, conversion rate | 4 |
+| AD-12 | AI drafts product descriptions, approved by a person before publishing | 4 |
+
+## 5. AI sales assistant (phase 2)
+
+### Features
+
+- **AI-01:** asks about business type, budget, software and current devices, then suggests up to 3 options with reasons.
+- **AI-02:** answers questions on specs and compatibility from product data.
+- **AI-03:** guides driver installation and common fixes from uploaded documents.
+- **AI-04:** creates a quote request when the customer agrees to leave contact details.
+- **AI-05:** hands over to staff on request, for complaints or discounts, or when it has no data.
+
+### Functions the AI can call
+
+| Function | Input | Result |
+|---|---|---|
+| SearchProducts | keyword, category, price range, specs | Product list |
+| GetProduct | product ID | Price, specs, documents |
+| CheckStock | product ID | In stock or not |
+| CreateLead | name, phone, needs | Request ID |
+| HandoffToStaff | reason, summary | Staff notification |
+
+### Rules
+
+- Prices, stock and promotions come only from the database. The AI never guesses or promises discounts.
+- Never reveal cost prices, other customers' data or system configuration.
+- Answer only about the store's products and services.
+- The chat window states that the customer is talking to an AI and always offers a staff button.
+- The API key stays on the server. Proposed limit: 30 messages per session.
+- If the AI service fails, show the contact form and Zalo button.
+
+## 6. Data
+
+All money columns are `decimal(18,2)` in VND or USD.
+
+| Table | Main fields | Phase |
+|---|---|---|
+| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
+| Categories, Brands | Name, Slug | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsActive | 1 |
+| ProductImages, Downloads | ProductId, Url, SortOrder or Title | 1 |
+| Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode | 1 |
+| OrderItems | OrderId, ProductId, Quantity, UnitPrice | 1 |
+| OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
+| Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
+| ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
+| StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |
+| Warranties | SerialId, StartDate, EndDate, Status | 3 |
+| Coupons, Reviews, Posts | per feature | 4 |
+
+## 7. Main API
+
+| Method and path | Purpose |
+|---|---|
+| GET /api/products | List, filter, search |
+| GET /api/products/{slug} | Product details |
+| POST /api/orders | Create an order |
+| GET /api/orders/lookup | Track an order |
+| POST /api/leads | Send a quote request |
+| POST /api/chat | Chat with AI |
+| /api/admin/* | Administration; sign-in and correct role required |
+
+## 8. Business rules
+
+- Order status: new → confirmed → shipping → completed. Cancellation is allowed before shipping.
+- The server calculates prices and totals; it never accepts amounts from the browser.
+- An order keeps the unit price at the time of purchase.
+- Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
+- Warranty starts on the delivery date.
+
+## 9. Non-functional requirements
+
+- **Interface:** mobile first; works on Chrome, Safari and Edge.
+- **Speed (proposed):** main content visible within 2.5 seconds on 4G.
+- **Security:** HTTPS, hashed passwords, input validation, protection against spam and password guessing.
+- **Personal data:** ask for consent before saving, state the purpose, allow deletion requests.
+- **Backup:** daily, with tested restores.
+- **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
+- **Legal:** check the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
+
+## 10. Acceptance criteria
+
+**Phase 1**
+
+- [ ] A customer can order on a phone and track the order.
+- [ ] A new product added by an admin appears on the site immediately.
+- [ ] Changing the price in a request does not change the order total.
+- [ ] Users who are not signed in cannot call admin APIs.
+
+**Phase 2**
+
+- [ ] On a set of 30 sample questions, AI prices and specs match the database.
+- [ ] Asked about a product not sold, the AI says so and invents nothing.
+- [ ] A request for staff creates a notification.
+- [ ] Successful and failed test payments both update the order correctly.
+
+**Phases 3 and 4:** write the criteria before each phase starts.
+
+## 11. Open questions
+
+- Which countries will international orders ship to?
+- Are all prices public, or are some products quote-only?
+- How many products at launch, and are photos and specs ready?
+- Which AI model provider, and what monthly budget?
+- Must inventory sync with software already in use?

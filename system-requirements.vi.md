@@ -1,0 +1,232 @@
+# Yêu cầu hệ thống: Web bán thiết bị bán hàng tích hợp AI
+
+Bản nháp 1 · 21/12/2026
+
+## 1. Tổng quan
+
+Website bán máy POS, POS cầm tay và PDA, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền. Web cho phép xem, so chọn, đặt hàng hoặc yêu cầu báo giá, và có trợ lý AI tư vấn.
+
+- **Mục tiêu:** tạo đơn hàng và khách tiềm năng, giảm thời gian tư vấn lặp lại, hỗ trợ sau bán.
+- **Khách hàng:** chủ cửa hàng, quán ăn/cafe, siêu thị mini, kho hàng, đại lý.
+- **Ngôn ngữ, tiền tệ:** tiếng Việt và tiếng Anh; VND cho Việt Nam, USD cho nước ngoài.
+- **Công nghệ:** C# .NET cho backend, SQL Server cho database, Next.js cho frontend.
+- **Ngoài phạm vi:** ứng dụng di động riêng, sàn nhiều người bán, phần mềm quản lý bán hàng chạy trên máy POS.
+
+### Hai thị trường: Việt Nam và quốc tế
+
+Một website, một mã nguồn và một database phục vụ cả hai thị trường.
+
+| Hạng mục | Việt Nam | Quốc tế |
+|---|---|---|
+| Ngôn ngữ mặc định | Tiếng Việt, `/vi` | Tiếng Anh, `/en` |
+| Tiền tệ | VND | USD |
+| Thanh toán | COD, QR, VNPay, MoMo | PayPal, thẻ, chuyển khoản quốc tế; không COD |
+| Vận chuyển | GHN, GHTK | DHL, FedEx hoặc báo phí riêng |
+| Liên hệ | Zalo | WhatsApp, email |
+| Chứng từ | Hóa đơn VAT điện tử | Hóa đơn thương mại, hồ sơ hải quan |
+
+- Khách đổi ngôn ngữ bất kỳ lúc nào. Tiền tệ đi theo nước nhận hàng, không theo ngôn ngữ.
+- Web gợi ý thị trường theo vị trí truy cập và chốt theo địa chỉ nhận khi đặt hàng.
+- Giá VND và USD nhập riêng, không tự quy đổi theo tỷ giá. Cột tiền dùng `decimal(18,2)`.
+- Báo cáo tách VND và USD, không cộng chung.
+- AI trả lời theo ngôn ngữ của khách và báo giá đúng loại tiền.
+- Đơn quốc tế cần kiểm tra loại phích cắm và điều kiện gửi thiết bị có pin lithium.
+- Dữ liệu thêm: `ProductPrices` (ProductId, CurrencyCode, Price), `ProductTranslations` (ProductId, Language, Name, Slug, Description, SearchName), `CategoryTranslations` (CategoryId, Language, Name, Slug).
+- Đợt 1: hai ngôn ngữ, hai bảng giá, bán tại Việt Nam; khách nước ngoài gửi yêu cầu báo giá. Đợt 2: thanh toán và giao hàng quốc tế.
+- Pháp lý: hỏi người tư vấn về việc hiển thị giá USD trước khi mở cho khách nước ngoài.
+
+### Công nghệ và kiến trúc
+
+| Phần | Lựa chọn |
+|---|---|
+| Backend | ASP.NET Core Web API, .NET 10 (LTS), C# |
+| Truy cập dữ liệu | Entity Framework Core 10, code-first migrations |
+| Database | SQL Server 2025 |
+| Frontend | Next.js 16 (React, TypeScript), Tailwind CSS, shadcn/ui |
+| Đăng nhập | ASP.NET Core Identity, cookie HttpOnly |
+| Tác vụ nền | Hangfire: gửi email, thông báo đơn |
+| Trợ lý AI | Gọi từ .NET qua Microsoft.Extensions.AI, có function calling |
+| Tìm không dấu | Cột SearchName đã bỏ dấu, đổi cả đ thành d |
+
+Luồng xử lý: trình duyệt → Next.js → ASP.NET Core API → SQL Server. Frontend không truy cập database trực tiếp.
+
+```
+backend/
+  Shop.Api             controller, xác thực, cấu hình
+  Shop.Application     nghiệp vụ, DTO
+  Shop.Domain          entity, quy tắc
+  Shop.Infrastructure  EF Core, email, thanh toán, AI
+frontend/
+  app/(shop)           trang khách
+  app/admin            trang quản trị
+```
+
+### Quy ước đặt tên
+
+Mọi mã nguồn của dự án phải theo bảng này.
+
+| Phạm vi | Quy ước | Ví dụ |
+|---|---|---|
+| C#: namespace, class, record, enum, method, property, hằng số | PascalCase | `OrderService`, `ProductDto`, `MaxItems` |
+| C#: interface | I + PascalCase | `IOrderService` |
+| C#: biến cục bộ, tham số | camelCase | `totalPrice` |
+| C#: field private | _camelCase | `_dbContext` |
+| C#: method bất đồng bộ | hậu tố Async | `CreateOrderAsync` |
+| TypeScript: biến, hàm, thuộc tính | camelCase | `isLoggedIn`, `calculateTotalPrice` |
+| TypeScript: type, interface, React component | PascalCase | `UserProfile`, `ProductCard` |
+| TypeScript: hằng số toàn cục | UPPER_SNAKE_CASE | `API_BASE_URL` |
+| SQL Server: bảng, cột | PascalCase | `OrderItems.UnitPrice` |
+| JSON của API | camelCase | `unitPrice` |
+| URL | chữ thường, nối bằng gạch ngang | `/san-pham/may-in-nhiet` |
+| Từ viết tắt | viết như một từ thường | `userId`, `HttpClient`, `ApiUrl` |
+
+Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, ESLint và Prettier cho frontend.
+
+## 2. Vai trò và quyền
+
+| Vai trò | Quyền |
+|---|---|
+| Khách vãng lai | Xem, tìm kiếm, chat AI, đặt hàng, gửi yêu cầu báo giá, tra cứu đơn |
+| Khách có tài khoản | Thêm lịch sử đơn, yêu thích, đánh giá, bảo hành |
+| Nhân viên bán hàng | Xử lý đơn, khách tiềm năng, hội thoại chuyển từ AI |
+| Nhân viên kho, kỹ thuật | Nhập xuất kho, serial, bảo hành |
+| Quản trị viên | Toàn quyền, gồm sản phẩm, giá, người dùng, cấu hình |
+
+## 3. Chức năng phía khách
+
+| Mã | Yêu cầu | Đợt |
+|---|---|---|
+| KH-01 | Trang chủ: banner, danh mục, chọn theo ngành, bán chạy, form tư vấn | 1 |
+| KH-02 | Danh mục: lọc theo giá, hãng, cổng kết nối, khổ giấy, loại mã 1D/2D; sắp xếp, phân trang | 1 |
+| KH-03 | Tìm kiếm theo tên, mã, hãng, gõ được không dấu | 1 |
+| KH-04 | Trang sản phẩm: ảnh, video, giá, thông số, tương thích, driver, phụ kiện mua kèm | 1 |
+| KH-05 | Giỏ hàng và đặt hàng không cần tài khoản | 1 |
+| KH-06 | Việt Nam: COD và chuyển khoản QR (xác nhận thủ công) | 1 |
+| KH-07 | Tra cứu đơn bằng mã đơn và số điện thoại | 1 |
+| KH-08 | Form yêu cầu báo giá, nút chat Zalo | 1 |
+| KH-09 | Trang chính sách, giới thiệu, liên hệ | 1 |
+| KH-10 | VND: VNPay hoặc MoMo, phí GHN hoặc GHTK. USD: PayPal hoặc cổng thẻ, phí DHL hoặc FedEx | 2 |
+| KH-11 | Ghép combo thiết bị, xuất báo giá PDF | 2 |
+| KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng | 3 |
+| KH-13 | Tra cứu bảo hành theo serial, gửi yêu cầu sửa chữa | 3 |
+| KH-14 | So sánh, yêu thích, đánh giá, hỏi đáp | 4 |
+| KH-15 | Mã giảm giá, giá theo số lượng và giá đại lý | 4 |
+| KH-16 | Blog, bài hướng dẫn, kết nối Zalo OA | 4 |
+
+## 4. Chức năng quản trị
+
+| Mã | Yêu cầu | Đợt |
+|---|---|---|
+| QT-01 | Đăng nhập, phân quyền theo vai trò | 1 |
+| QT-02 | Thêm, sửa, ẩn sản phẩm, danh mục, hãng; tải ảnh và driver | 1 |
+| QT-03 | Nhập sản phẩm hàng loạt từ Excel/CSV | 1 |
+| QT-04 | Xử lý đơn, ghi chú, lịch sử đổi trạng thái | 1 |
+| QT-05 | Danh sách yêu cầu báo giá, gán nhân viên phụ trách | 1 |
+| QT-06 | Xem hội thoại AI, tiếp nhận khách được chuyển | 2 |
+| QT-07 | Kho: nhập, xuất, serial, cảnh báo sắp hết | 3 |
+| QT-08 | Phiếu bảo hành, sửa chữa; hóa đơn điện tử | 3 |
+| QT-09 | Khuyến mãi, banner, bài viết | 4 |
+| QT-10 | Hồ sơ khách hàng, lịch chăm sóc | 4 |
+| QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi | 4 |
+| QT-12 | AI viết nháp mô tả sản phẩm, người duyệt trước khi đăng | 4 |
+
+## 5. Trợ lý AI bán hàng (đợt 2)
+
+### Chức năng
+
+- **AI-01:** hỏi ngành hàng, ngân sách, phần mềm và thiết bị đang dùng, rồi gợi ý tối đa 3 lựa chọn kèm lý do.
+- **AI-02:** trả lời về thông số và độ tương thích dựa trên dữ liệu sản phẩm.
+- **AI-03:** hướng dẫn cài driver, xử lý lỗi thường gặp dựa trên tài liệu đã tải lên.
+- **AI-04:** tạo yêu cầu báo giá khi khách đồng ý để lại thông tin.
+- **AI-05:** chuyển cho nhân viên khi khách yêu cầu, khiếu nại, xin giảm giá, hoặc AI không có dữ liệu.
+
+### Hàm AI được gọi
+
+| Hàm | Đầu vào | Kết quả |
+|---|---|---|
+| SearchProducts | từ khóa, danh mục, khoảng giá, thông số | Danh sách sản phẩm |
+| GetProduct | mã sản phẩm | Giá, thông số, tài liệu |
+| CheckStock | mã sản phẩm | Còn hàng hay hết |
+| CreateLead | tên, điện thoại, nhu cầu | Mã yêu cầu |
+| HandoffToStaff | lý do, tóm tắt | Thông báo cho nhân viên |
+
+### Quy tắc
+
+- Giá, tồn kho, khuyến mãi chỉ lấy từ database. AI không tự đoán và không tự hứa giảm giá.
+- Không tiết lộ giá nhập, dữ liệu khách khác hay cấu hình hệ thống.
+- Chỉ trả lời về sản phẩm và dịch vụ của cửa hàng.
+- Khung chat ghi rõ khách đang nói chuyện với AI và luôn có nút gặp nhân viên.
+- API key chỉ nằm ở server. Đề xuất giới hạn 30 tin nhắn mỗi phiên.
+- Khi dịch vụ AI lỗi, hiện form liên hệ và nút Zalo.
+
+## 6. Dữ liệu
+
+| Bảng | Trường chính | Đợt |
+|---|---|---|
+| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
+| Categories, Brands | Name, Slug | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsActive | 1 |
+| ProductImages, Downloads | ProductId, Url, SortOrder hoặc Title | 1 |
+| Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode | 1 |
+| OrderItems | OrderId, ProductId, Quantity, UnitPrice | 1 |
+| OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
+| Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
+| ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
+| StockMovements, Serials | ProductId, Quantity hoặc SerialNumber, OrderItemId | 3 |
+| Warranties | SerialId, StartDate, EndDate, Status | 3 |
+| Coupons, Reviews, Posts | theo chức năng | 4 |
+
+## 7. API chính
+
+| Phương thức và đường dẫn | Công dụng |
+|---|---|
+| GET /api/products | Danh sách, lọc, tìm kiếm |
+| GET /api/products/{slug} | Chi tiết sản phẩm |
+| POST /api/orders | Tạo đơn |
+| GET /api/orders/lookup | Tra cứu đơn |
+| POST /api/leads | Gửi yêu cầu báo giá |
+| POST /api/chat | Chat với AI |
+| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền |
+
+## 8. Quy tắc nghiệp vụ
+
+- Trạng thái đơn: mới → đã xác nhận → đang giao → hoàn tất. Được hủy trước khi giao.
+- Server tự tính giá và tổng tiền, không nhận số tiền từ trình duyệt.
+- Đơn hàng giữ nguyên đơn giá tại lúc đặt, dù giá sản phẩm đổi sau đó.
+- Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
+- Bảo hành tính từ ngày giao hàng.
+
+## 9. Yêu cầu phi chức năng
+
+- **Giao diện:** ưu tiên điện thoại, chạy tốt trên Chrome, Safari, Edge.
+- **Tốc độ (đề xuất):** nội dung chính hiện trong 2,5 giây trên 4G.
+- **Bảo mật:** HTTPS, mật khẩu được băm, kiểm tra dữ liệu đầu vào, chống spam và thử mật khẩu liên tục.
+- **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa.
+- **Sao lưu:** hằng ngày, có thử khôi phục.
+- **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
+- **Pháp lý:** đối chiếu Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
+
+## 10. Tiêu chí nghiệm thu
+
+**Đợt 1**
+
+- [ ] Khách đặt được đơn trên điện thoại và tra cứu lại được.
+- [ ] Quản trị viên thêm sản phẩm mới và thấy ngay trên web.
+- [ ] Sửa giá trong request không làm đổi tổng tiền của đơn.
+- [ ] Người chưa đăng nhập không gọi được API quản trị.
+
+**Đợt 2**
+
+- [ ] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
+- [ ] Hỏi sản phẩm không bán, AI nói không có và không bịa.
+- [ ] Yêu cầu gặp nhân viên tạo được thông báo.
+- [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
+
+**Đợt 3 và 4:** viết tiêu chí trước khi bắt đầu từng đợt.
+
+## 11. Cần chốt thêm
+
+- Hiển thị giá công khai hay một số sản phẩm chỉ báo giá?
+- Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
+- Dùng nhà cung cấp mô hình AI nào, ngân sách mỗi tháng?
+- Có cần đồng bộ kho với phần mềm đang dùng không?
