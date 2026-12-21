@@ -14,4 +14,9 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
     public Task<PagedResult<ProductCardDto>> SearchAsync(
         [FromQuery] CatalogQuery query, CancellationToken cancellationToken) =>
         catalog.SearchAsync(query, cancellationToken);
+
+    [HttpGet("filters")]
+    public Task<CatalogFiltersDto> GetFiltersAsync(
+        [FromQuery] CatalogFiltersQuery query, CancellationToken cancellationToken) =>
+        catalog.GetFiltersAsync(query, cancellationToken);
 }

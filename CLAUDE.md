@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public `GET /api/products` pages through visible products with their running sale; search and filters come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public API can search, filter and sort visible products (`GET /api/products`), offer the filter values (`/filters`) and list categories; its pages come next. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -87,7 +87,7 @@ Images and drivers are changed one at a time (`ProductImageService`, `ProductDow
 
 `SalePrice.Calculate` (Domain) is the only place that calculates a sale price, and `ProductDiscount.StatusAt` decides whether a sale runs. When rounding would make a product free or not cheaper, the original price stays. `POST /api/admin/discounts` saves all products or none and answers 400 with a `DiscountErrorCode` under `products.{id}` for each refused product. A running sale can only change its end or be ended; only an upcoming one can be deleted.
 
-What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak.
+What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak. `SalePriceSql` repeats `SalePrice.Calculate` in SQL for price filters and sorting; change both together (a test compares them). LINQ cannot look inside `Specs`, so spec filters use `OPENJSON` through `SqlQuery`, composed into the same query. Search matches the start of words, so "in" finds "máy in" but not "machine"; brand and category names are normalized in memory.
 
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 

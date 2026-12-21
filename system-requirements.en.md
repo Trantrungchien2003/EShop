@@ -224,6 +224,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Method and path | Purpose |
 |---|---|
 | GET /api/products | List, filter, search |
+| GET /api/products/filters | Brands and specs to filter by, with the number of products |
+| GET /api/categories | Visible categories |
 | GET /api/products/{slug} | Product details |
 | POST /api/orders | Create an order |
 | GET /api/orders/lookup | Track an order |

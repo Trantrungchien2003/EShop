@@ -222,6 +222,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | Phương thức và đường dẫn | Công dụng |
 |---|---|
 | GET /api/products | Danh sách, lọc, tìm kiếm |
+| GET /api/products/filters | Thương hiệu và thông số dùng để lọc, kèm số sản phẩm |
+| GET /api/categories | Các danh mục đang hiển thị |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
 | POST /api/orders | Tạo đơn |
 | GET /api/orders/lookup | Tra cứu đơn |
