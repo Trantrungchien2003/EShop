@@ -14,10 +14,22 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+if (args.Contains("seed"))
+{
+    if (!app.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Sample data is only for the Development environment.");
+    }
+
+    var added = await app.Services.SeedSampleDataAsync();
+    Console.WriteLine($"Sample products added: {added}");
+    return;
+}
+
 app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
 app.MapHealthChecks("/health");
 
-app.Run();
+await app.RunAsync();

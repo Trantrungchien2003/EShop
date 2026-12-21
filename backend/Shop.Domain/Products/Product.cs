@@ -37,6 +37,8 @@ public class Product
 
     public ICollection<ProductPrice> Prices { get; } = [];
 
+    public ICollection<ProductDiscount> Discounts { get; } = [];
+
     public ICollection<ProductImage> Images { get; } = [];
 
     public ICollection<Download> Downloads { get; } = [];

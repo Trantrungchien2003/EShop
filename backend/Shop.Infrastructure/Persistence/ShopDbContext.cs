@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
+using Shop.Domain.Leads;
+using Shop.Domain.Orders;
 using Shop.Domain.Products;
 using Shop.Infrastructure.Persistence.Converters;
 
@@ -21,7 +23,17 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(
 
     public DbSet<Download> Downloads => Set<Download>();
 
+    public DbSet<Lead> Leads => Set<Lead>();
+
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+
+    public DbSet<OrderLog> OrderLogs => Set<OrderLog>();
+
+    public DbSet<Order> Orders => Set<Order>();
+
     public DbSet<Product> Products => Set<Product>();
+
+    public DbSet<ProductDiscount> ProductDiscounts => Set<ProductDiscount>();
 
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();
 
@@ -44,5 +56,7 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(
             .HaveConversion<LanguageConverter>().HaveMaxLength(2).AreFixedLength().AreUnicode(false);
         configurationBuilder.Properties<CurrencyCode>()
             .HaveConversion<CurrencyCodeConverter>().HaveMaxLength(3).AreFixedLength().AreUnicode(false);
+        configurationBuilder.Properties<Enum>()
+            .HaveConversion<string>().HaveMaxLength(20).AreUnicode(false);
     }
 }

@@ -8,4 +8,8 @@
     <ProjectReference Include="..\Shop.Application\Shop.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Persistence\Seeding\SampleCatalog.json" />
+  </ItemGroup>
+
 </Project>

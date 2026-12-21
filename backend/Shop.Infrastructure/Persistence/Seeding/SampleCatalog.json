@@ -1,0 +1,1045 @@
+{
+  "brand": {
+    "name": "OCOM",
+    "slug": "ocom"
+  },
+  "categories": [
+    {
+      "key": "thermal-printers",
+      "vi": {
+        "name": "Máy in nhiệt",
+        "slug": "may-in-nhiet"
+      },
+      "en": {
+        "name": "Thermal printers",
+        "slug": "thermal-printers"
+      }
+    },
+    {
+      "key": "barcode-scanners",
+      "vi": {
+        "name": "Máy quét mã vạch",
+        "slug": "may-quet-ma-vach"
+      },
+      "en": {
+        "name": "Barcode scanners",
+        "slug": "barcode-scanners"
+      }
+    },
+    {
+      "key": "pos-machines",
+      "vi": {
+        "name": "Máy POS bán hàng",
+        "slug": "may-pos-ban-hang"
+      },
+      "en": {
+        "name": "POS machines",
+        "slug": "pos-machines"
+      }
+    },
+    {
+      "key": "handheld-pos-and-pda",
+      "vi": {
+        "name": "Máy POS cầm tay và PDA",
+        "slug": "may-pos-cam-tay-va-pda"
+      },
+      "en": {
+        "name": "Handheld POS and PDA",
+        "slug": "handheld-pos-and-pda"
+      }
+    },
+    {
+      "key": "cash-drawers",
+      "vi": {
+        "name": "Ngăn kéo đựng tiền",
+        "slug": "ngan-keo-dung-tien"
+      },
+      "en": {
+        "name": "Cash drawers",
+        "slug": "cash-drawers"
+      }
+    }
+  ],
+  "products": [
+    {
+      "sku": "OCBS-2087",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1290000,
+      "priceUsd": 52,
+      "stock": 40,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch có dây OCOM OCBS-2087",
+        "slug": "may-quet-ma-vach-co-day-ocom-ocbs-2087",
+        "description": "OCOM OCBS-2087 là máy quét mã vạch cầm tay có dây kết nối USB, hỗ trợ đọc mã 1D và 2D. Thiết bị có khung màu xanh quanh cửa sổ quét. Sản phẩm phù hợp cho quầy thu ngân tại cửa hàng bán lẻ và quán cà phê."
+      },
+      "en": {
+        "name": "OCOM OCBS-2087 corded barcode scanner",
+        "slug": "ocom-ocbs-2087-corded-barcode-scanner",
+        "description": "The OCOM OCBS-2087 is a corded handheld scanner that reads 1D and 2D barcodes over a USB connection. It features a blue frame around the scanning window. It suits checkout counters in retail shops and cafes."
+      }
+    },
+    {
+      "sku": "OCBS-2088",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1390000,
+      "priceUsd": 56,
+      "stock": 35,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch có dây OCOM OCBS-2088",
+        "slug": "may-quet-ma-vach-co-day-ocom-ocbs-2088",
+        "description": "OCOM OCBS-2088 là máy quét mã vạch cầm tay có dây dùng cổng USB, đọc được mã 1D và 2D. Máy có thiết kế đầu quét thon gọn và bo tròn. Thiết bị phù hợp cho cửa hàng tiện lợi, hiệu sách và quán cà phê."
+      },
+      "en": {
+        "name": "OCOM OCBS-2088 corded barcode scanner",
+        "slug": "ocom-ocbs-2088-corded-barcode-scanner",
+        "description": "The OCOM OCBS-2088 is a corded handheld USB scanner built to read 1D and 2D barcodes. It has a slim, rounded scanning head for everyday counter use. It fits retail shops, bookstores, and cafes."
+      }
+    },
+    {
+      "sku": "OCBS-2089",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1490000,
+      "priceUsd": 60,
+      "stock": 30,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch có dây OCOM OCBS-2089",
+        "slug": "may-quet-ma-vach-co-day-ocom-ocbs-2089",
+        "description": "OCOM OCBS-2089 là máy quét mã vạch cầm tay có dây kết nối qua cổng USB, hỗ trợ đọc cả mã 1D và 2D. Đầu máy được bao quanh bởi viền đệm màu xanh. Sản phẩm phù hợp cho cửa hàng tạp hóa, kho nhỏ và quầy thu ngân."
+      },
+      "en": {
+        "name": "OCOM OCBS-2089 corded barcode scanner",
+        "slug": "ocom-ocbs-2089-corded-barcode-scanner",
+        "description": "The OCOM OCBS-2089 is a corded handheld scanner with USB connectivity for reading 1D and 2D barcodes. A blue bumper surrounds the scanner head. It works well for grocery shops, small warehouses, and checkout desks."
+      }
+    },
+    {
+      "sku": "OCBS-T214",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1990000,
+      "priceUsd": 80,
+      "stock": 20,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch để bàn OCOM OCBS-T214",
+        "slug": "may-quet-ma-vach-de-ban-ocom-ocbs-t214",
+        "description": "OCOM OCBS-T214 là máy quét mã vạch để bàn rảnh tay kết nối USB, đọc được mã 1D và 2D. Thiết bị sở hữu cửa sổ quét lớn cùng loa tích hợp sẵn. Sản phẩm phù hợp cho quầy thanh toán tại cửa hàng, quán cà phê và nhà hàng."
+      },
+      "en": {
+        "name": "OCOM OCBS-T214 desktop barcode scanner",
+        "slug": "ocom-ocbs-t214-desktop-barcode-scanner",
+        "description": "The OCOM OCBS-T214 is a desktop hands-free USB scanner that reads both 1D and 2D barcodes. It comes with a large scanning window and a built-in speaker. It suits checkout counters in shops, cafes, and restaurants."
+      }
+    },
+    {
+      "sku": "OCBS-T288",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 2190000,
+      "priceUsd": 88,
+      "stock": 18,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch để bàn OCOM OCBS-T288",
+        "slug": "may-quet-ma-vach-de-ban-ocom-ocbs-t288",
+        "description": "OCOM OCBS-T288 là máy quét mã vạch để bàn rảnh tay đặt trên chân đế, kết nối USB và đọc được mã 1D, 2D. Kiểu dáng chân đế giúp đặt cố định trên quầy làm việc. Thiết bị phù hợp cho cửa hàng bán lẻ, nhà thuốc và quán cà phê."
+      },
+      "en": {
+        "name": "OCOM OCBS-T288 desktop barcode scanner",
+        "slug": "ocom-ocbs-t288-desktop-barcode-scanner",
+        "description": "The OCOM OCBS-T288 is a desktop hands-free scanner mounted on a stand with a USB connection for 1D and 2D barcodes. Its standing design keeps the counter organized during scanning. It suits retail shops, pharmacies, and cafes."
+      }
+    },
+    {
+      "sku": "OCBS-W287",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1690000,
+      "priceUsd": 68,
+      "stock": 25,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch không dây OCOM OCBS-W287",
+        "slug": "may-quet-ma-vach-khong-day-ocom-ocbs-w287",
+        "description": "OCOM OCBS-W287 là máy quét mã vạch cầm tay không dây đi kèm đầu thu USB, hỗ trợ kết nối 2.4G và USB. Thiết bị đọc được cả mã 1D và 2D. Sản phẩm phù hợp cho cửa hàng bán lẻ, kho hàng và khu vực đóng gói."
+      },
+      "en": {
+        "name": "OCOM OCBS-W287 wireless barcode scanner",
+        "slug": "ocom-ocbs-w287-wireless-barcode-scanner",
+        "description": "The OCOM OCBS-W287 is a wireless handheld 1D and 2D barcode scanner supplied with a USB receiver. It supports both 2.4G wireless and USB connections. It suits retail shops, stockrooms, and warehouses."
+      }
+    },
+    {
+      "sku": "OCBS-W288",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1790000,
+      "priceUsd": 72,
+      "stock": 25,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch không dây OCOM OCBS-W288",
+        "slug": "may-quet-ma-vach-khong-day-ocom-ocbs-w288",
+        "description": "OCOM OCBS-W288 là máy quét mã vạch cầm tay không dây kèm đầu thu USB, hỗ trợ 2.4G, USB và đọc mã 1D, 2D. Máy có thiết kế đầu quét thon gọn và bo tròn. Sản phẩm phù hợp cho cửa hàng bán lẻ, quầy thu ngân và kho hàng."
+      },
+      "en": {
+        "name": "OCOM OCBS-W288 wireless barcode scanner",
+        "slug": "ocom-ocbs-w288-wireless-barcode-scanner",
+        "description": "The OCOM OCBS-W288 is a wireless handheld scanner with a USB receiver, offering 2.4G and USB connectivity for 1D and 2D codes. It has a slim, rounded head. It fits retail shops, boutiques, and warehouses."
+      }
+    },
+    {
+      "sku": "OCBS-W289",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 1890000,
+      "priceUsd": 76,
+      "stock": 22,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch không dây OCOM OCBS-W289",
+        "slug": "may-quet-ma-vach-khong-day-ocom-ocbs-w289",
+        "description": "OCOM OCBS-W289 là máy quét mã vạch cầm tay không dây đi kèm đầu thu USB, hỗ trợ kết nối 2.4G, USB và đọc mã 1D, 2D. Đầu máy có viền đệm màu xanh bao quanh. Thiết bị phù hợp cho kho hàng, cửa hàng bán lẻ và xưởng đóng gói."
+      },
+      "en": {
+        "name": "OCOM OCBS-W289 wireless barcode scanner",
+        "slug": "ocom-ocbs-w289-wireless-barcode-scanner",
+        "description": "The OCOM OCBS-W289 is a wireless handheld 1D and 2D scanner with a USB receiver and both 2.4G and USB connectivity. It has a blue bumper around the head. It suits warehouses, retail shops, and packing stations."
+      }
+    },
+    {
+      "sku": "OCBS-W289C",
+      "category": "barcode-scanners",
+      "isQuoteOnly": false,
+      "priceVnd": 2390000,
+      "priceUsd": 96,
+      "stock": 15,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ]
+      },
+      "vi": {
+        "name": "Máy quét mã vạch không dây OCOM OCBS-W289C",
+        "slug": "may-quet-ma-vach-khong-day-ocom-ocbs-w289c",
+        "description": "OCOM OCBS-W289C là máy quét mã vạch cầm tay không dây hỗ trợ 2.4G và USB, đọc được mã 1D và 2D. Bộ sản phẩm đi kèm đế sạc giúp đặt máy gọn gàng trên quầy. Thiết bị phù hợp cho cửa hàng bán lẻ, siêu thị và kho hàng."
+      },
+      "en": {
+        "name": "OCOM OCBS-W289C wireless barcode scanner",
+        "slug": "ocom-ocbs-w289c-wireless-barcode-scanner",
+        "description": "The OCOM OCBS-W289C is a wireless handheld 1D and 2D barcode scanner supporting 2.4G and USB connections. It includes a charging cradle to dock the scanner between uses. It suits retail shops, counters, and warehouses."
+      }
+    },
+    {
+      "sku": "ECD-330H",
+      "category": "cash-drawers",
+      "isQuoteOnly": false,
+      "priceVnd": 990000,
+      "priceUsd": 40,
+      "stock": 30,
+      "warrantyMonths": 12,
+      "imageCount": 5,
+      "specs": {
+        "billSlots": [
+          "4"
+        ],
+        "coinSlots": [
+          "5"
+        ]
+      },
+      "vi": {
+        "name": "Ngăn kéo đựng tiền OCOM ECD-330H",
+        "slug": "ngan-keo-dung-tien-ocom-ecd-330h",
+        "description": "OCOM ECD-330H là ngăn kéo đựng tiền bằng kim loại màu xám kiểu dáng gọn, gồm 4 ngăn tiền giấy và 5 ngăn tiền xu. Ngăn kéo có khóa chìa và khay đựng tháo rời được. Sản phẩm phù hợp cho quán cà phê, tiệm bánh và cửa hàng nhỏ."
+      },
+      "en": {
+        "name": "OCOM ECD-330H cash drawer",
+        "slug": "ocom-ecd-330h-cash-drawer",
+        "description": "The OCOM ECD-330H is a compact grey metal cash drawer with 4 bill slots and 5 coin slots. It comes with a key lock and a removable tray for organizing cash. It suits cafes, bakeries, and small retail shops."
+      }
+    },
+    {
+      "sku": "ECD-335-X",
+      "category": "cash-drawers",
+      "isQuoteOnly": false,
+      "priceVnd": 1050000,
+      "priceUsd": 42,
+      "stock": 30,
+      "warrantyMonths": 12,
+      "imageCount": 8,
+      "specs": {
+        "billSlots": [
+          "4"
+        ],
+        "coinSlots": [
+          "5"
+        ]
+      },
+      "vi": {
+        "name": "Ngăn kéo đựng tiền OCOM ECD-335-X",
+        "slug": "ngan-keo-dung-tien-ocom-ecd-335-x",
+        "description": "OCOM ECD-335-X là ngăn kéo đựng tiền kim loại màu đen nhỏ gọn với 4 ngăn tiền giấy và 5 ngăn tiền xu. Thiết bị có khóa chìa cùng khe mặt trước để cất chứng từ. Sản phẩm phù hợp cho quán cà phê, cửa hàng tiện lợi và quầy thu ngân nhỏ."
+      },
+      "en": {
+        "name": "OCOM ECD-335-X cash drawer",
+        "slug": "ocom-ecd-335-x-cash-drawer",
+        "description": "The OCOM ECD-335-X is a compact black metal cash drawer featuring 4 bill slots and 5 coin slots. It includes a key lock and a front slot for storing documents. It fits cafes, small shops, and compact checkout counters."
+      }
+    },
+    {
+      "sku": "ECD-410G",
+      "category": "cash-drawers",
+      "isQuoteOnly": false,
+      "priceVnd": 1250000,
+      "priceUsd": 50,
+      "stock": 24,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "billSlots": [
+          "5"
+        ],
+        "coinSlots": [
+          "8"
+        ]
+      },
+      "vi": {
+        "name": "Ngăn kéo đựng tiền OCOM ECD-410G",
+        "slug": "ngan-keo-dung-tien-ocom-ecd-410g",
+        "description": "OCOM ECD-410G là ngăn kéo đựng tiền bằng kim loại màu đen có 5 ngăn tiền giấy và 8 ngăn tiền xu. Ngăn kéo trang bị khóa chìa và khay đựng tiền xu có thể tháo rời. Sản phẩm phù hợp cho nhà hàng, quán cà phê và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM ECD-410G cash drawer",
+        "slug": "ocom-ecd-410g-cash-drawer",
+        "description": "The OCOM ECD-410G is a black metal cash drawer equipped with 5 bill slots and 8 coin slots. It includes a key lock and a removable coin tray for sorting cash. It suits restaurants, cafes, and retail shops."
+      }
+    },
+    {
+      "sku": "ECD-410H",
+      "category": "cash-drawers",
+      "isQuoteOnly": false,
+      "priceVnd": 1390000,
+      "priceUsd": 56,
+      "stock": 24,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "billSlots": [
+          "5"
+        ],
+        "coinSlots": [
+          "8"
+        ]
+      },
+      "vi": {
+        "name": "Ngăn kéo đựng tiền OCOM ECD-410H",
+        "slug": "ngan-keo-dung-tien-ocom-ecd-410h",
+        "description": "OCOM ECD-410H là ngăn kéo đựng tiền kim loại màu đen với 5 ngăn tiền giấy và 8 ngăn tiền xu. Thiết bị dùng ray trượt bi, đi kèm khóa chìa và khay tháo rời. Sản phẩm phù hợp cho cửa hàng bán lẻ, quán cà phê và nhà hàng."
+      },
+      "en": {
+        "name": "OCOM ECD-410H cash drawer",
+        "slug": "ocom-ecd-410h-cash-drawer",
+        "description": "The OCOM ECD-410H is a black metal cash drawer with 5 bill slots and 8 coin slots. It features ball-bearing slides, a key lock, and a removable cash tray. It fits retail shops, cafes, and restaurants."
+      }
+    },
+    {
+      "sku": "ECD-420X",
+      "category": "cash-drawers",
+      "isQuoteOnly": false,
+      "priceVnd": 1490000,
+      "priceUsd": 60,
+      "stock": 20,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "billSlots": [
+          "5"
+        ],
+        "coinSlots": [
+          "8"
+        ]
+      },
+      "vi": {
+        "name": "Ngăn kéo đựng tiền OCOM ECD-420X",
+        "slug": "ngan-keo-dung-tien-ocom-ecd-420x",
+        "description": "OCOM ECD-420X là ngăn kéo đựng tiền kim loại màu đen bản rộng, gồm 5 ngăn tiền giấy và 8 ngăn tiền xu. Ngăn kéo có khóa chìa và khe mặt trước để bỏ chứng từ. Thiết bị phù hợp cho nhà hàng, siêu thị và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM ECD-420X cash drawer",
+        "slug": "ocom-ecd-420x-cash-drawer",
+        "description": "The OCOM ECD-420X is a wide black metal cash drawer offering 5 bill slots and 8 coin slots. It features a key lock along with a front slot for documents. It suits restaurants, supermarkets, and retail shops."
+      }
+    },
+    {
+      "sku": "OCBS-M63S",
+      "category": "handheld-pos-and-pda",
+      "isQuoteOnly": false,
+      "priceVnd": 6900000,
+      "priceUsd": 276,
+      "stock": 10,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "WiFi"
+        ],
+        "operatingSystem": [
+          "Android"
+        ]
+      },
+      "vi": {
+        "name": "Máy PDA OCOM OCBS-M63S",
+        "slug": "may-pda-ocom-ocbs-m63s",
+        "description": "OCOM OCBS-M63S là máy PDA bền chắc chạy hệ điều hành Android, kết nối WiFi và đọc được mã vạch 1D, 2D. Máy có bàn phím vật lý, phím quét riêng và dây đeo tay. Thiết bị phù hợp cho kho hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCBS-M63S rugged PDA",
+        "slug": "ocom-ocbs-m63s-rugged-pda",
+        "description": "The OCOM OCBS-M63S is a rugged Android PDA with WiFi connectivity that reads 1D and 2D barcodes. It includes a physical keypad, a dedicated scan key, and a hand strap. It suits warehouses, stockrooms, and retail shops."
+      }
+    },
+    {
+      "sku": "OCBS-M93",
+      "category": "handheld-pos-and-pda",
+      "isQuoteOnly": false,
+      "priceVnd": 7900000,
+      "priceUsd": 316,
+      "stock": 10,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "barcodeTypes": [
+          "1D",
+          "2D"
+        ],
+        "connectivity": [
+          "WiFi"
+        ],
+        "operatingSystem": [
+          "Android"
+        ]
+      },
+      "vi": {
+        "name": "Máy PDA cảm ứng OCOM OCBS-M93",
+        "slug": "may-pda-cam-ung-ocom-ocbs-m93",
+        "description": "OCOM OCBS-M93 là máy PDA cảm ứng toàn màn hình bền chắc chạy Android, kết nối WiFi và quét được mã 1D, 2D. Máy được trang bị nút quét bên hông và dây đeo tay. Thiết bị phù hợp cho kho hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCBS-M93 rugged PDA",
+        "slug": "ocom-ocbs-m93-rugged-pda",
+        "description": "The OCOM OCBS-M93 is a rugged full-touch Android PDA with WiFi connectivity and 1D and 2D barcode scanning. It features side scan buttons and a hand strap. It suits warehouses, stockrooms, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-T2Pro",
+      "category": "handheld-pos-and-pda",
+      "isQuoteOnly": false,
+      "priceVnd": 5490000,
+      "priceUsd": 220,
+      "stock": 12,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "WiFi",
+          "NFC"
+        ],
+        "operatingSystem": [
+          "Android"
+        ],
+        "paperWidth": [
+          "58mm"
+        ],
+        "screenSize": [
+          "5.5"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS cầm tay OCOM POS-T2Pro",
+        "slug": "may-pos-cam-tay-ocom-pos-t2pro",
+        "description": "OCOM POS-T2Pro là máy POS cầm tay chạy Android với màn hình 5.5 inch, kết nối WiFi và NFC. Thiết bị tích hợp sẵn máy in nhiệt khổ giấy 58mm. Sản phẩm phù hợp cho quán cà phê, nhà hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-T2Pro handheld POS",
+        "slug": "ocom-pos-t2pro-handheld-pos",
+        "description": "The OCOM POS-T2Pro is an Android handheld POS featuring a 5.5-inch screen, WiFi, and NFC connectivity. It has a built-in thermal printer for 58mm paper. It suits cafes, restaurants, and small retail shops."
+      }
+    },
+    {
+      "sku": "POS-T6",
+      "category": "handheld-pos-and-pda",
+      "isQuoteOnly": false,
+      "priceVnd": 6990000,
+      "priceUsd": 280,
+      "stock": 12,
+      "warrantyMonths": 12,
+      "imageCount": 5,
+      "specs": {
+        "connectivity": [
+          "WiFi",
+          "NFC"
+        ],
+        "operatingSystem": [
+          "Android"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
+        "screenSize": [
+          "6.5"
+        ],
+        "batteryMah": [
+          "6400"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS cầm tay OCOM POS-T6",
+        "slug": "may-pos-cam-tay-ocom-pos-t6",
+        "description": "OCOM POS-T6 là máy POS cầm tay chạy Android có màn hình 6.5 inch, pin 6400 mAh cùng kết nối WiFi và NFC. Máy tích hợp sẵn máy in nhiệt 80mm dùng cho cả hóa đơn và tem nhãn. Thiết bị phù hợp cho nhà hàng, cửa hàng và kho hàng."
+      },
+      "en": {
+        "name": "OCOM POS-T6 handheld POS",
+        "slug": "ocom-pos-t6-handheld-pos",
+        "description": "The OCOM POS-T6 is an Android handheld POS with a 6.5-inch screen, 6400 mAh battery, WiFi, and NFC. It includes a built-in 80mm thermal printer for both receipts and labels. It fits restaurants, shops, and warehouses."
+      }
+    },
+    {
+      "sku": "OCPC-002A",
+      "category": "pos-machines",
+      "isQuoteOnly": false,
+      "priceVnd": 5990000,
+      "priceUsd": 240,
+      "stock": 8,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ],
+        "operatingSystem": [
+          "Android"
+        ]
+      },
+      "vi": {
+        "name": "Máy kiểm tra giá OCOM OCPC-002A",
+        "slug": "may-kiem-tra-gia-ocom-ocpc-002a",
+        "description": "OCOM OCPC-002A là máy kiểm tra giá treo tường chạy Android, tích hợp máy quét mã vạch. Thiết bị hỗ trợ kết nối USB, LAN và có cổng PoE. Sản phẩm phù hợp cho siêu thị, cửa hàng tiện lợi và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCPC-002A price checker",
+        "slug": "ocom-ocpc-002a-price-checker",
+        "description": "The OCOM OCPC-002A is a wall-mounted Android price checker with a built-in barcode scanner. It offers USB and LAN connectivity along with a PoE port. It suits supermarkets, convenience stores, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-K2101-K2701-K3201",
+      "category": "pos-machines",
+      "isQuoteOnly": true,
+      "stock": 0,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "screenSize": [
+          "21.5",
+          "27",
+          "32"
+        ]
+      },
+      "vi": {
+        "name": "Kiosk tự đặt món OCOM POS-K2101-K2701-K3201",
+        "slug": "kiosk-tu-dat-mon-ocom-pos-k2101-k2701-k3201",
+        "description": "OCOM POS-K2101-K2701-K3201 là kiosk tự đặt món gắn chân đế có khay bên hông, tích hợp máy in hóa đơn và đầu quét mã. Dòng máy cung cấp ba tùy chọn kích thước màn hình gồm 21.5, 27 và 32 inch. Sản phẩm phù hợp cho nhà hàng, quán cà phê và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-K2101-K2701-K3201 self-service ordering kiosk",
+        "slug": "ocom-pos-k2101-k2701-k3201-self-service-ordering-kiosk",
+        "description": "The OCOM POS-K2101-K2701-K3201 is a self-service ordering kiosk on a stand with a side tray, receipt printer, and code scanner. It is available in three screen sizes: 21.5, 27, and 32 inches. It suits restaurants, cafes, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-K2104-K2704-K3204",
+      "category": "pos-machines",
+      "isQuoteOnly": true,
+      "stock": 0,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "screenSize": [
+          "21.5",
+          "27",
+          "32"
+        ]
+      },
+      "vi": {
+        "name": "Kiosk tự đặt món OCOM POS-K2104-K2704-K3204",
+        "slug": "kiosk-tu-dat-mon-ocom-pos-k2104-k2704-k3204",
+        "description": "OCOM POS-K2104-K2704-K3204 là kiosk tự đặt món đặt trên chân đế mảnh, tích hợp sẵn máy in hóa đơn và đầu quét mã. Máy có ba lựa chọn kích thước màn hình 21.5, 27 và 32 inch. Thiết bị phù hợp cho nhà hàng, quán cà phê và khu ẩm thực."
+      },
+      "en": {
+        "name": "OCOM POS-K2104-K2704-K3204 self-service ordering kiosk",
+        "slug": "ocom-pos-k2104-k2704-k3204-self-service-ordering-kiosk",
+        "description": "The OCOM POS-K2104-K2704-K3204 is a self-service ordering kiosk on a slim stand with an integrated receipt printer and code scanner. It comes in 21.5, 27, and 32-inch screen options. It suits restaurants, cafes, and food courts."
+      }
+    },
+    {
+      "sku": "POS-1528",
+      "category": "pos-machines",
+      "isQuoteOnly": false,
+      "priceVnd": 8900000,
+      "priceUsd": 356,
+      "stock": 8,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS bán hàng cảm ứng OCOM POS-1528",
+        "slug": "may-pos-ban-hang-cam-ung-ocom-pos-1528",
+        "description": "OCOM POS-1528 là máy POS cảm ứng tích hợp tất cả trong một đặt trên chân đế nghiêng được, hỗ trợ kết nối USB và LAN. Máy có cổng VGA để kết nối màn hình phụ. Sản phẩm phù hợp cho quầy thu ngân tại nhà hàng, quán cà phê và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-1528 touch POS machine",
+        "slug": "ocom-pos-1528-touch-pos-machine",
+        "description": "The OCOM POS-1528 is an all-in-one touch POS machine mounted on a tilting stand with USB and LAN connectivity. It includes a VGA port for adding a second screen. It suits checkout counters in restaurants, cafes, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-1566-WA",
+      "category": "pos-machines",
+      "isQuoteOnly": false,
+      "priceVnd": 9900000,
+      "priceUsd": 396,
+      "stock": 8,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS bán hàng cảm ứng OCOM POS-1566-WA",
+        "slug": "may-pos-ban-hang-cam-ung-ocom-pos-1566-wa",
+        "description": "OCOM POS-1566-WA là máy POS cảm ứng tích hợp thiết kế mỏng, đi kèm chân đế có thể điều chỉnh góc nghiêng. Thiết bị hỗ trợ kết nối USB và LAN cho các thiết bị ngoại vi tại quầy. Sản phẩm phù hợp cho quán cà phê, nhà hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-1566-WA touch POS machine",
+        "slug": "ocom-pos-1566-wa-touch-pos-machine",
+        "description": "The OCOM POS-1566-WA is a slim all-in-one touch POS machine seated on a tilting stand. It provides USB and LAN ports for connecting counter peripherals. It fits cafes, restaurants, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-1802-1803-W",
+      "category": "pos-machines",
+      "isQuoteOnly": true,
+      "stock": 0,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN",
+          "RS232"
+        ],
+        "screenSize": [
+          "18.5"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS bán hàng cảm ứng OCOM POS-1802-1803-W",
+        "slug": "may-pos-ban-hang-cam-ung-ocom-pos-1802-1803-w",
+        "description": "OCOM POS-1802-1803-W là máy POS cảm ứng tích hợp cỡ lớn với màn hình 18.5 inch và hai cấu hình 1802 và 1803. Máy trang bị cổng USB, LAN, RS232 cùng cổng HDMI và VGA. Thiết bị phù hợp cho nhà hàng, siêu thị và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-1802-1803-W touch POS machine",
+        "slug": "ocom-pos-1802-1803-w-touch-pos-machine",
+        "description": "The OCOM POS-1802-1803-W is a large 18.5-inch all-in-one touch POS machine offered in two configurations, 1802 and 1803. It includes USB, LAN, RS232, HDMI, and VGA ports. It suits restaurants, supermarkets, and retail shops."
+      }
+    },
+    {
+      "sku": "POS-K2102",
+      "category": "pos-machines",
+      "isQuoteOnly": true,
+      "stock": 0,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ],
+        "screenSize": [
+          "21.5"
+        ]
+      },
+      "vi": {
+        "name": "Kiosk tự đặt món OCOM POS-K2102",
+        "slug": "kiosk-tu-dat-mon-ocom-pos-k2102",
+        "description": "OCOM POS-K2102 là kiosk tự đặt món màn hình 21.5 inch có phần chân tủ đứng, tích hợp máy in hóa đơn và đầu quét mã. Thiết bị hỗ trợ kết nối USB và LAN. Sản phẩm phù hợp cho nhà hàng, quán cà phê và cửa hàng tự phục vụ."
+      },
+      "en": {
+        "name": "OCOM POS-K2102 self-service ordering kiosk",
+        "slug": "ocom-pos-k2102-self-service-ordering-kiosk",
+        "description": "The OCOM POS-K2102 is a 21.5-inch self-service ordering kiosk with a cabinet base, built-in receipt printer, and code scanner. It supports USB and LAN connectivity. It suits restaurants, cafes, and self-service shops."
+      }
+    },
+    {
+      "sku": "POS-T1101",
+      "category": "pos-machines",
+      "isQuoteOnly": false,
+      "priceVnd": 7900000,
+      "priceUsd": 316,
+      "stock": 10,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN",
+          "NFC"
+        ]
+      },
+      "vi": {
+        "name": "Máy POS để bàn OCOM POS-T1101",
+        "slug": "may-pos-de-ban-ocom-pos-t1101",
+        "description": "OCOM POS-T1101 là máy POS để bàn tích hợp sẵn máy in hóa đơn và đầu quét mã ngay trên thân máy. Thiết bị hỗ trợ các kết nối USB, LAN và NFC. Sản phẩm phù hợp cho quán cà phê, tiệm bánh và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM POS-T1101 tabletop POS machine",
+        "slug": "ocom-pos-t1101-tabletop-pos-machine",
+        "description": "The OCOM POS-T1101 is a tabletop POS machine with a built-in receipt printer and code scanner. It provides USB, LAN, and NFC connectivity at the counter. It suits cafes, bakeries, and retail shops."
+      }
+    },
+    {
+      "sku": "OCBP-401DT",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 2490000,
+      "priceUsd": 100,
+      "stock": 20,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ],
+        "paperWidth": [
+          "110mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ]
+      },
+      "vi": {
+        "name": "Máy in tem nhãn OCOM OCBP-401DT",
+        "slug": "may-in-tem-nhan-ocom-ocbp-401dt",
+        "description": "OCOM OCBP-401DT là máy in tem nhãn nhiệt trực tiếp khổ 110mm dùng để in đơn vận chuyển và tem mã vạch. Máy chứa cuộn giấy bên trong thân và hỗ trợ kết nối USB, LAN. Thiết bị phù hợp cho kho hàng, cửa hàng bán lẻ và đơn vị đóng gói."
+      },
+      "en": {
+        "name": "OCOM OCBP-401DT label printer",
+        "slug": "ocom-ocbp-401dt-label-printer",
+        "description": "The OCOM OCBP-401DT is a 110mm direct thermal label printer made for shipping and barcode labels. It holds the label roll inside the unit and connects via USB or LAN. It suits warehouses, fulfillment desks, and retail shops."
+      }
+    },
+    {
+      "sku": "OCBP-402DT",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 2290000,
+      "priceUsd": 92,
+      "stock": 20,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB"
+        ],
+        "paperWidth": [
+          "110mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ]
+      },
+      "vi": {
+        "name": "Máy in tem nhãn OCOM OCBP-402DT",
+        "slug": "may-in-tem-nhan-ocom-ocbp-402dt",
+        "description": "OCOM OCBP-402DT là máy in tem nhãn nhiệt trực tiếp khổ 110mm, kết nối qua cổng USB. Thiết bị dùng để in nhãn vận chuyển và tem mã vạch hàng hóa. Sản phẩm phù hợp cho cửa hàng trực tuyến, kho hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCBP-402DT label printer",
+        "slug": "ocom-ocbp-402dt-label-printer",
+        "description": "The OCOM OCBP-402DT is a 110mm direct thermal label printer with a USB connection. It is designed for printing shipping labels and barcode labels. It suits online shops, warehouses, and retail stores."
+      }
+    },
+    {
+      "sku": "OCBP-T4202-T4302",
+      "category": "thermal-printers",
+      "isQuoteOnly": true,
+      "stock": 0,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN",
+          "RS232"
+        ],
+        "paperWidth": [
+          "110mm"
+        ],
+        "printMethod": [
+          "thermalTransfer"
+        ]
+      },
+      "vi": {
+        "name": "Máy in tem nhãn OCOM OCBP-T4202-T4302",
+        "slug": "may-in-tem-nhan-ocom-ocbp-t4202-t4302",
+        "description": "OCOM OCBP-T4202-T4302 là dòng máy in tem nhãn truyền nhiệt khổ 110mm dùng ruy-băng cho tem bền lâu, gồm hai mẫu T4202 và T4302. Máy hỗ trợ kết nối USB, LAN và RS232. Thiết bị phù hợp cho kho hàng, nhà xưởng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCBP-T4202-T4302 label printer",
+        "slug": "ocom-ocbp-t4202-t4302-label-printer",
+        "description": "The OCOM OCBP-T4202-T4302 is a 110mm thermal transfer label printer in two models, T4202 and T4302, using ribbon for long-lasting labels. It connects via USB, LAN, and RS232. It suits warehouses, workshops, and retail shops."
+      }
+    },
+    {
+      "sku": "OCPP-80A",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 1590000,
+      "priceUsd": 64,
+      "stock": 35,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ]
+      },
+      "vi": {
+        "name": "Máy in hóa đơn OCOM OCPP-80A",
+        "slug": "may-in-hoa-don-ocom-ocpp-80a",
+        "description": "OCOM OCPP-80A là máy in hóa đơn nhiệt trực tiếp khổ giấy 80mm, hỗ trợ kết nối USB và LAN. Máy được trang bị cổng kết nối ngăn kéo đựng tiền tại quầy. Sản phẩm phù hợp cho nhà hàng, quán cà phê và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCPP-80A receipt printer",
+        "slug": "ocom-ocpp-80a-receipt-printer",
+        "description": "The OCOM OCPP-80A is an 80mm direct thermal receipt printer featuring USB and LAN connectivity. It includes a cash drawer port for counter setups. It suits restaurants, cafes, and retail shops."
+      }
+    },
+    {
+      "sku": "OCPP-80DL",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 1790000,
+      "priceUsd": 72,
+      "stock": 30,
+      "warrantyMonths": 12,
+      "imageCount": 2,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "LAN",
+          "RS232"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ]
+      },
+      "vi": {
+        "name": "Máy in hóa đơn OCOM OCPP-80DL",
+        "slug": "may-in-hoa-don-ocom-ocpp-80dl",
+        "description": "OCOM OCPP-80DL là máy in hóa đơn nhiệt trực tiếp khổ 80mm hỗ trợ ba cổng kết nối USB, LAN và RS232. Thiết bị tích hợp cổng kết nối ngăn kéo đựng tiền cho quầy thanh toán. Sản phẩm phù hợp cho nhà hàng, siêu thị và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCPP-80DL receipt printer",
+        "slug": "ocom-ocpp-80dl-receipt-printer",
+        "description": "The OCOM OCPP-80DL is an 80mm direct thermal receipt printer with USB, LAN, and RS232 connectivity. It comes with a cash drawer port for POS counters. It suits restaurants, supermarkets, and retail shops."
+      }
+    },
+    {
+      "sku": "OCPP-M086",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 1490000,
+      "priceUsd": 60,
+      "stock": 25,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ]
+      },
+      "vi": {
+        "name": "Máy in hóa đơn di động OCOM OCPP-M086",
+        "slug": "may-in-hoa-don-di-dong-ocom-ocpp-m086",
+        "description": "OCOM OCPP-M086 là máy in hóa đơn di động công nghệ nhiệt trực tiếp khổ 80mm, kết nối qua cổng USB. Thiết bị có pin tích hợp và kẹp thắt lưng để mang theo bên người. Sản phẩm phù hợp cho nhà hàng, kho hàng và cửa hàng bán lẻ."
+      },
+      "en": {
+        "name": "OCOM OCPP-M086 portable receipt printer",
+        "slug": "ocom-ocpp-m086-portable-receipt-printer",
+        "description": "The OCOM OCPP-M086 is a portable 80mm direct thermal receipt printer with USB connectivity. It comes with a battery and a belt clip for mobile use. It suits restaurants, warehouses, and retail shops."
+      }
+    },
+    {
+      "sku": "OCPP-M15",
+      "category": "thermal-printers",
+      "isQuoteOnly": false,
+      "priceVnd": 890000,
+      "priceUsd": 36,
+      "stock": 40,
+      "warrantyMonths": 12,
+      "imageCount": 4,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "Bluetooth"
+        ],
+        "paperWidth": [
+          "58mm"
+        ],
+        "printMethod": [
+          "directThermal"
+        ],
+        "batteryMah": [
+          "1500"
+        ]
+      },
+      "vi": {
+        "name": "Máy in hóa đơn di động OCOM OCPP-M15",
+        "slug": "may-in-hoa-don-di-dong-ocom-ocpp-m15",
+        "description": "OCOM OCPP-M15 là máy in hóa đơn di động cỡ nhỏ in nhiệt trực tiếp khổ 58mm, trang bị pin 1500 mAh. Thiết bị hỗ trợ kết nối USB và Bluetooth. Sản phẩm phù hợp cho quán cà phê, quầy bán hàng lưu động và cửa hàng nhỏ."
+      },
+      "en": {
+        "name": "OCOM OCPP-M15 portable receipt printer",
+        "slug": "ocom-ocpp-m15-portable-receipt-printer",
+        "description": "The OCOM OCPP-M15 is a small portable 58mm direct thermal receipt printer equipped with a 1500 mAh battery. It supports both USB and Bluetooth connections. It suits cafes, mobile stalls, and small retail shops."
+      }
+    }
+  ]
+}

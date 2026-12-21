@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), and the product catalog tables exist. There are no features or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), and the phase 1 tables exist (catalog, discounts, orders, leads) with sample products for development. There are no features or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -29,6 +29,7 @@ Database commands (EF Core, local SQL Server 2025 with Windows sign-in, database
 ```bash
 dotnet tool restore
 dotnet ef database update --project backend/Shop.Infrastructure --startup-project backend/Shop.Api
+dotnet run --project backend/Shop.Api -- seed                                       # sample products, only into an empty catalog
 dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
 ```
 
@@ -36,6 +37,10 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
 - `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`).
+- Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
+- `UserId` and `AssignedToId` are plain `int` columns: add their foreign keys together with the Identity tables (`IdentityUser<int>`).
+- The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
+- Sample products are in `Shop.Infrastructure/Persistence/Seeding/SampleCatalog.json`, with pictures in `frontend/public/images/products/<sku>/`. The products are real; prices, stock and warranty are invented.
 
 Run the frontend commands from `frontend/` (Node.js 26, npm):
 

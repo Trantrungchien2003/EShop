@@ -1,0 +1,25 @@
+using Shop.Domain.Products;
+
+namespace Shop.Domain.Orders;
+
+/// <summary>Keeps the prices at the time of purchase, in the currency of the order.</summary>
+public class OrderItem
+{
+    public int Id { get; private set; }
+
+    public int OrderId { get; private set; }
+
+    public int ProductId { get; set; }
+
+    public Product? Product { get; set; }
+
+    public required int Quantity { get; set; }
+
+    /// <summary>The price before the sale, or the agreed price for a quote-only product.</summary>
+    public required decimal OriginalUnitPrice { get; set; }
+
+    /// <summary>Zero when the product was not on sale.</summary>
+    public int DiscountPercent { get; set; }
+
+    public required decimal UnitPrice { get; set; }
+}
