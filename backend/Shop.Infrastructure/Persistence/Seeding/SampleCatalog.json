@@ -216,13 +216,16 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "2.4G",
-          "USB"
+        "batteryMah": [
+          "1500"
         ]
       },
       "vi": {
@@ -246,13 +249,16 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "2.4G",
-          "USB"
+        "batteryMah": [
+          "1500"
         ]
       },
       "vi": {
@@ -276,13 +282,16 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "2.4G",
-          "USB"
+        "batteryMah": [
+          "2000"
         ]
       },
       "vi": {
@@ -306,13 +315,16 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "2.4G",
+          "USB"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "2.4G",
-          "USB"
+        "batteryMah": [
+          "2000"
         ]
       },
       "vi": {
@@ -340,18 +352,24 @@
           "4"
         ],
         "coinSlots": [
-          "5"
+          "8"
+        ],
+        "dimensions": [
+          "330 x 335 x 90 mm"
+        ],
+        "weight": [
+          "4.7 kg"
         ]
       },
       "vi": {
         "name": "Ngăn kéo đựng tiền OCOM ECD-330H",
         "slug": "ngan-keo-dung-tien-ocom-ecd-330h",
-        "description": "OCOM ECD-330H là ngăn kéo đựng tiền bằng kim loại màu xám kiểu dáng gọn, gồm 4 ngăn tiền giấy và 5 ngăn tiền xu. Ngăn kéo có khóa chìa và khay đựng tháo rời được. Sản phẩm phù hợp cho quán cà phê, tiệm bánh và cửa hàng nhỏ."
+        "description": "OCOM ECD-330H là ngăn kéo đựng tiền bằng kim loại màu xám kiểu dáng gọn, gồm 4 ngăn tiền giấy và 8 ngăn tiền xu. Ngăn kéo có khóa chìa và khay đựng tháo rời được. Sản phẩm phù hợp cho quán cà phê, tiệm bánh và cửa hàng nhỏ."
       },
       "en": {
         "name": "OCOM ECD-330H cash drawer",
         "slug": "ocom-ecd-330h-cash-drawer",
-        "description": "The OCOM ECD-330H is a compact grey metal cash drawer with 4 bill slots and 5 coin slots. It comes with a key lock and a removable tray for organizing cash. It suits cafes, bakeries, and small retail shops."
+        "description": "The OCOM ECD-330H is a compact grey metal cash drawer with 4 bill slots and 8 coin slots. It comes with a key lock and a removable tray for organizing cash. It suits cafes, bakeries, and small retail shops."
       }
     },
     {
@@ -368,18 +386,24 @@
           "4"
         ],
         "coinSlots": [
-          "5"
+          "8"
+        ],
+        "dimensions": [
+          "335 x 368 x 90 mm"
+        ],
+        "weight": [
+          "3.5 kg"
         ]
       },
       "vi": {
         "name": "Ngăn kéo đựng tiền OCOM ECD-335-X",
         "slug": "ngan-keo-dung-tien-ocom-ecd-335-x",
-        "description": "OCOM ECD-335-X là ngăn kéo đựng tiền kim loại màu đen nhỏ gọn với 4 ngăn tiền giấy và 5 ngăn tiền xu. Thiết bị có khóa chìa cùng khe mặt trước để cất chứng từ. Sản phẩm phù hợp cho quán cà phê, cửa hàng tiện lợi và quầy thu ngân nhỏ."
+        "description": "OCOM ECD-335-X là ngăn kéo đựng tiền kim loại màu đen nhỏ gọn với 4 ngăn tiền giấy và 8 ngăn tiền xu. Thiết bị có khóa chìa cùng khe mặt trước để cất chứng từ. Sản phẩm phù hợp cho quán cà phê, cửa hàng tiện lợi và quầy thu ngân nhỏ."
       },
       "en": {
         "name": "OCOM ECD-335-X cash drawer",
         "slug": "ocom-ecd-335-x-cash-drawer",
-        "description": "The OCOM ECD-335-X is a compact black metal cash drawer featuring 4 bill slots and 5 coin slots. It includes a key lock and a front slot for storing documents. It fits cafes, small shops, and compact checkout counters."
+        "description": "The OCOM ECD-335-X is a compact black metal cash drawer featuring 4 bill slots and 8 coin slots. It includes a key lock and a front slot for storing documents. It fits cafes, small shops, and compact checkout counters."
       }
     },
     {
@@ -397,6 +421,12 @@
         ],
         "coinSlots": [
           "8"
+        ],
+        "dimensions": [
+          "410 x 415 x 110 mm"
+        ],
+        "weight": [
+          "6 kg"
         ]
       },
       "vi": {
@@ -425,6 +455,12 @@
         ],
         "coinSlots": [
           "8"
+        ],
+        "dimensions": [
+          "410 x 420 x 113 mm"
+        ],
+        "weight": [
+          "7 kg"
         ]
       },
       "vi": {
@@ -453,6 +489,12 @@
         ],
         "coinSlots": [
           "8"
+        ],
+        "dimensions": [
+          "405 x 420 x 110 mm"
+        ],
+        "weight": [
+          "4.5 kg"
         ]
       },
       "vi": {
@@ -476,15 +518,32 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "WiFi",
+          "4G",
+          "NFC"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "WiFi"
+        "screenSize": [
+          "4"
         ],
         "operatingSystem": [
-          "Android"
+          "Android 14"
+        ],
+        "processor": [
+          "MTK8768WA 2.0GHz"
+        ],
+        "memory": [
+          "4GB"
+        ],
+        "storage": [
+          "64GB"
+        ],
+        "batteryMah": [
+          "5000"
         ]
       },
       "vi": {
@@ -508,15 +567,32 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "WiFi",
+          "4G",
+          "NFC"
+        ],
         "barcodeTypes": [
           "1D",
           "2D"
         ],
-        "connectivity": [
-          "WiFi"
+        "screenSize": [
+          "6"
         ],
         "operatingSystem": [
-          "Android"
+          "Android 14"
+        ],
+        "processor": [
+          "Qualcomm SM6225 2.8GHz"
+        ],
+        "memory": [
+          "4GB"
+        ],
+        "storage": [
+          "64GB"
+        ],
+        "batteryMah": [
+          "5000"
         ]
       },
       "vi": {
@@ -542,27 +618,40 @@
       "specs": {
         "connectivity": [
           "WiFi",
+          "4G",
           "NFC"
-        ],
-        "operatingSystem": [
-          "Android"
         ],
         "paperWidth": [
           "58mm"
         ],
         "screenSize": [
-          "5.5"
+          "5.99"
+        ],
+        "operatingSystem": [
+          "Android 13"
+        ],
+        "processor": [
+          "Octa-core"
+        ],
+        "memory": [
+          "3GB"
+        ],
+        "storage": [
+          "16GB"
+        ],
+        "batteryMah": [
+          "6400"
         ]
       },
       "vi": {
         "name": "Máy POS cầm tay OCOM POS-T2Pro",
         "slug": "may-pos-cam-tay-ocom-pos-t2pro",
-        "description": "OCOM POS-T2Pro là máy POS cầm tay chạy Android với màn hình 5.5 inch, kết nối WiFi và NFC. Thiết bị tích hợp sẵn máy in nhiệt khổ giấy 58mm. Sản phẩm phù hợp cho quán cà phê, nhà hàng và cửa hàng bán lẻ."
+        "description": "OCOM POS-T2Pro là máy POS cầm tay chạy Android với màn hình 5.99 inch, kết nối WiFi, 4G và NFC. Thiết bị tích hợp sẵn máy in nhiệt khổ giấy 58mm. Sản phẩm phù hợp cho quán cà phê, nhà hàng và cửa hàng bán lẻ."
       },
       "en": {
         "name": "OCOM POS-T2Pro handheld POS",
         "slug": "ocom-pos-t2pro-handheld-pos",
-        "description": "The OCOM POS-T2Pro is an Android handheld POS featuring a 5.5-inch screen, WiFi, and NFC connectivity. It has a built-in thermal printer for 58mm paper. It suits cafes, restaurants, and small retail shops."
+        "description": "The OCOM POS-T2Pro is an Android handheld POS featuring a 5.99-inch screen, WiFi, 4G, and NFC connectivity. It has a built-in thermal printer for 58mm paper. It suits cafes, restaurants, and small retail shops."
       }
     },
     {
@@ -579,14 +668,23 @@
           "WiFi",
           "NFC"
         ],
-        "operatingSystem": [
-          "Android"
-        ],
         "paperWidth": [
           "80mm"
         ],
         "screenSize": [
           "6.5"
+        ],
+        "operatingSystem": [
+          "Android 14"
+        ],
+        "processor": [
+          "Octa-core 2.0GHz"
+        ],
+        "memory": [
+          "3GB"
+        ],
+        "storage": [
+          "32GB"
         ],
         "batteryMah": [
           "6400"
@@ -615,10 +713,24 @@
       "specs": {
         "connectivity": [
           "USB",
-          "LAN"
+          "LAN",
+          "WiFi",
+          "Bluetooth"
+        ],
+        "screenSize": [
+          "10.1"
         ],
         "operatingSystem": [
-          "Android"
+          "Android 11"
+        ],
+        "processor": [
+          "RK3566"
+        ],
+        "memory": [
+          "4GB"
+        ],
+        "storage": [
+          "32GB"
         ]
       },
       "vi": {
@@ -640,10 +752,33 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "WiFi",
+          "Bluetooth"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
         "screenSize": [
           "21.5",
           "27",
           "32"
+        ],
+        "operatingSystem": [
+          "Windows",
+          "Android"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5",
+          "RK3568"
+        ],
+        "memory": [
+          "8GB",
+          "4GB"
+        ],
+        "storage": [
+          "128GB",
+          "32GB"
         ]
       },
       "vi": {
@@ -665,10 +800,33 @@
       "warrantyMonths": 12,
       "imageCount": 4,
       "specs": {
+        "connectivity": [
+          "WiFi",
+          "Bluetooth"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
         "screenSize": [
           "21.5",
           "27",
           "32"
+        ],
+        "operatingSystem": [
+          "Windows",
+          "Android"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5",
+          "RK3568"
+        ],
+        "memory": [
+          "8GB",
+          "4GB"
+        ],
+        "storage": [
+          "128GB",
+          "32GB"
         ]
       },
       "vi": {
@@ -695,6 +853,18 @@
         "connectivity": [
           "USB",
           "LAN"
+        ],
+        "screenSize": [
+          "15.1"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5"
+        ],
+        "memory": [
+          "8GB"
+        ],
+        "storage": [
+          "128GB"
         ]
       },
       "vi": {
@@ -721,6 +891,21 @@
         "connectivity": [
           "USB",
           "LAN"
+        ],
+        "screenSize": [
+          "15.6"
+        ],
+        "operatingSystem": [
+          "Windows"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5"
+        ],
+        "memory": [
+          "8GB"
+        ],
+        "storage": [
+          "128GB"
         ]
       },
       "vi": {
@@ -749,6 +934,15 @@
         ],
         "screenSize": [
           "18.5"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5"
+        ],
+        "memory": [
+          "8GB"
+        ],
+        "storage": [
+          "128GB"
         ]
       },
       "vi": {
@@ -772,10 +966,31 @@
       "specs": {
         "connectivity": [
           "USB",
-          "LAN"
+          "LAN",
+          "WiFi",
+          "Bluetooth"
+        ],
+        "paperWidth": [
+          "80mm"
         ],
         "screenSize": [
           "21.5"
+        ],
+        "operatingSystem": [
+          "Windows",
+          "Android"
+        ],
+        "processor": [
+          "Intel Core i5 Gen 5",
+          "RK3568"
+        ],
+        "memory": [
+          "8GB",
+          "4GB"
+        ],
+        "storage": [
+          "128GB",
+          "32GB"
         ]
       },
       "vi": {
@@ -802,7 +1017,31 @@
         "connectivity": [
           "USB",
           "LAN",
+          "WiFi",
+          "Bluetooth",
+          "4G",
           "NFC"
+        ],
+        "paperWidth": [
+          "80mm"
+        ],
+        "screenSize": [
+          "11"
+        ],
+        "operatingSystem": [
+          "Android 14"
+        ],
+        "processor": [
+          "Octa-core 2.0GHz"
+        ],
+        "memory": [
+          "4GB"
+        ],
+        "storage": [
+          "64GB"
+        ],
+        "batteryMah": [
+          "6400"
         ]
       },
       "vi": {
@@ -827,25 +1066,30 @@
       "imageCount": 4,
       "specs": {
         "connectivity": [
-          "USB",
-          "LAN"
+          "USB"
         ],
         "paperWidth": [
           "110mm"
         ],
         "printMethod": [
           "directThermal"
+        ],
+        "printSpeed": [
+          "152mm/s"
+        ],
+        "printResolution": [
+          "203 DPI"
         ]
       },
       "vi": {
         "name": "Máy in tem nhãn OCOM OCBP-401DT",
         "slug": "may-in-tem-nhan-ocom-ocbp-401dt",
-        "description": "OCOM OCBP-401DT là máy in tem nhãn nhiệt trực tiếp khổ 110mm dùng để in đơn vận chuyển và tem mã vạch. Máy chứa cuộn giấy bên trong thân và hỗ trợ kết nối USB, LAN. Thiết bị phù hợp cho kho hàng, cửa hàng bán lẻ và đơn vị đóng gói."
+        "description": "OCOM OCBP-401DT là máy in tem nhãn nhiệt trực tiếp khổ 110mm dùng để in đơn vận chuyển và tem mã vạch. Máy chứa cuộn giấy bên trong thân và kết nối qua cổng USB. Thiết bị phù hợp cho kho hàng, cửa hàng bán lẻ và đơn vị đóng gói."
       },
       "en": {
         "name": "OCOM OCBP-401DT label printer",
         "slug": "ocom-ocbp-401dt-label-printer",
-        "description": "The OCOM OCBP-401DT is a 110mm direct thermal label printer made for shipping and barcode labels. It holds the label roll inside the unit and connects via USB or LAN. It suits warehouses, fulfillment desks, and retail shops."
+        "description": "The OCOM OCBP-401DT is a 110mm direct thermal label printer made for shipping and barcode labels. It holds the label roll inside the unit and connects via USB. It suits warehouses, fulfillment desks, and retail shops."
       }
     },
     {
@@ -866,6 +1110,9 @@
         ],
         "printMethod": [
           "directThermal"
+        ],
+        "printSpeed": [
+          "152mm/s"
         ]
       },
       "vi": {
@@ -888,26 +1135,32 @@
       "imageCount": 4,
       "specs": {
         "connectivity": [
-          "USB",
-          "LAN",
-          "RS232"
+          "USB"
         ],
         "paperWidth": [
           "110mm"
         ],
         "printMethod": [
+          "directThermal",
           "thermalTransfer"
+        ],
+        "printSpeed": [
+          "152mm/s"
+        ],
+        "printResolution": [
+          "203 DPI",
+          "300 DPI"
         ]
       },
       "vi": {
         "name": "Máy in tem nhãn OCOM OCBP-T4202-T4302",
         "slug": "may-in-tem-nhan-ocom-ocbp-t4202-t4302",
-        "description": "OCOM OCBP-T4202-T4302 là dòng máy in tem nhãn truyền nhiệt khổ 110mm dùng ruy-băng cho tem bền lâu, gồm hai mẫu T4202 và T4302. Máy hỗ trợ kết nối USB, LAN và RS232. Thiết bị phù hợp cho kho hàng, nhà xưởng và cửa hàng bán lẻ."
+        "description": "OCOM OCBP-T4202-T4302 là dòng máy in tem nhãn khổ 110mm gồm hai mẫu T4202 và T4302, in được cả nhiệt trực tiếp lẫn truyền nhiệt dùng ruy-băng cho tem bền lâu. Máy có sẵn cổng USB; LAN, Bluetooth và WiFi là tùy chọn khi đặt hàng. Thiết bị phù hợp cho kho hàng, nhà xưởng và cửa hàng bán lẻ."
       },
       "en": {
         "name": "OCOM OCBP-T4202-T4302 label printer",
         "slug": "ocom-ocbp-t4202-t4302-label-printer",
-        "description": "The OCOM OCBP-T4202-T4302 is a 110mm thermal transfer label printer in two models, T4202 and T4302, using ribbon for long-lasting labels. It connects via USB, LAN, and RS232. It suits warehouses, workshops, and retail shops."
+        "description": "The OCOM OCBP-T4202-T4302 is a 110mm label printer in two models, T4202 and T4302, that prints by direct thermal or by thermal transfer with ribbon for long-lasting labels. USB is standard; LAN, Bluetooth, and WiFi are optional when ordering. It suits warehouses, workshops, and retail shops."
       }
     },
     {
@@ -929,6 +1182,9 @@
         ],
         "printMethod": [
           "directThermal"
+        ],
+        "printSpeed": [
+          "220mm/s"
         ]
       },
       "vi": {
@@ -962,6 +1218,9 @@
         ],
         "printMethod": [
           "directThermal"
+        ],
+        "printSpeed": [
+          "300mm/s"
         ]
       },
       "vi": {
@@ -986,24 +1245,31 @@
       "imageCount": 4,
       "specs": {
         "connectivity": [
-          "USB"
+          "USB",
+          "Bluetooth"
         ],
         "paperWidth": [
           "80mm"
         ],
         "printMethod": [
           "directThermal"
+        ],
+        "printSpeed": [
+          "90mm/s"
+        ],
+        "batteryMah": [
+          "2000"
         ]
       },
       "vi": {
         "name": "Máy in hóa đơn di động OCOM OCPP-M086",
         "slug": "may-in-hoa-don-di-dong-ocom-ocpp-m086",
-        "description": "OCOM OCPP-M086 là máy in hóa đơn di động công nghệ nhiệt trực tiếp khổ 80mm, kết nối qua cổng USB. Thiết bị có pin tích hợp và kẹp thắt lưng để mang theo bên người. Sản phẩm phù hợp cho nhà hàng, kho hàng và cửa hàng bán lẻ."
+        "description": "OCOM OCPP-M086 là máy in hóa đơn di động công nghệ nhiệt trực tiếp khổ 80mm, kết nối USB và Bluetooth. Thiết bị có pin 2000 mAh và kẹp thắt lưng để mang theo bên người. Sản phẩm phù hợp cho nhà hàng, kho hàng và cửa hàng bán lẻ."
       },
       "en": {
         "name": "OCOM OCPP-M086 portable receipt printer",
         "slug": "ocom-ocpp-m086-portable-receipt-printer",
-        "description": "The OCOM OCPP-M086 is a portable 80mm direct thermal receipt printer with USB connectivity. It comes with a battery and a belt clip for mobile use. It suits restaurants, warehouses, and retail shops."
+        "description": "The OCOM OCPP-M086 is a portable 80mm direct thermal receipt printer with USB and Bluetooth connectivity. It comes with a 2000 mAh battery and a belt clip for mobile use. It suits restaurants, warehouses, and retail shops."
       }
     },
     {
@@ -1026,19 +1292,22 @@
         "printMethod": [
           "directThermal"
         ],
+        "printSpeed": [
+          "90mm/s"
+        ],
         "batteryMah": [
-          "1500"
+          "2000"
         ]
       },
       "vi": {
         "name": "Máy in hóa đơn di động OCOM OCPP-M15",
         "slug": "may-in-hoa-don-di-dong-ocom-ocpp-m15",
-        "description": "OCOM OCPP-M15 là máy in hóa đơn di động cỡ nhỏ in nhiệt trực tiếp khổ 58mm, trang bị pin 1500 mAh. Thiết bị hỗ trợ kết nối USB và Bluetooth. Sản phẩm phù hợp cho quán cà phê, quầy bán hàng lưu động và cửa hàng nhỏ."
+        "description": "OCOM OCPP-M15 là máy in hóa đơn di động cỡ nhỏ in nhiệt trực tiếp khổ 58mm, trang bị pin 2000 mAh. Thiết bị hỗ trợ kết nối USB và Bluetooth. Sản phẩm phù hợp cho quán cà phê, quầy bán hàng lưu động và cửa hàng nhỏ."
       },
       "en": {
         "name": "OCOM OCPP-M15 portable receipt printer",
         "slug": "ocom-ocpp-m15-portable-receipt-printer",
-        "description": "The OCOM OCPP-M15 is a small portable 58mm direct thermal receipt printer equipped with a 1500 mAh battery. It supports both USB and Bluetooth connections. It suits cafes, mobile stalls, and small retail shops."
+        "description": "The OCOM OCPP-M15 is a small portable 58mm direct thermal receipt printer equipped with a 2000 mAh battery. It supports both USB and Bluetooth connections. It suits cafes, mobile stalls, and small retail shops."
       }
     }
   ]
