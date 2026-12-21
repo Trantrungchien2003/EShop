@@ -4,6 +4,10 @@
     "description": "POS machines, barcode scanners, thermal printers and cash drawers for your store.",
     "switchLanguage": "Switch to Vietnamese",
     "categoriesNav": "Product categories",
+    "onSale": "On sale",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search products…",
+    "searchSubmit": "Search",
     "deliverTo": "Deliver to",
     "regionVn": "Vietnam – VND",
     "regionInternational": "International – USD"
@@ -54,5 +58,21 @@
     "emptyFilteredDescription": "Try removing some filters to see more products in this category.",
     "emptyCategoryDescription": "There are currently no products in this category.",
     "clearFilters": "Clear filters"
+  },
+  "search": {
+    "breadcrumb": "Search",
+    "emptyHeading": "Search products",
+    "emptyHint": "Enter a product name, product code, or brand in the search box above.",
+    "resultsHeading": "Search results for \"{query}\"",
+    "noResultsTitle": "No products found for \"{query}\"",
+    "noResultsTips": "Try fewer words or search by the product code.",
+    "emptyFilteredDescription": "Try removing some filters to see more results.",
+    "browseCategories": "Browse categories"
+  },
+  "onSale": {
+    "heading": "On sale",
+    "description": "Browse and filter products currently on sale at EShop.",
+    "emptyTitle": "There are currently no products on sale.",
+    "emptyFilteredDescription": "Try removing some filters to see more products on sale."
   }
 }

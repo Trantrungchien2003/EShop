@@ -1,5 +1,5 @@
-import { CategoryPageSkeleton } from "@/features/catalog/components/catalog-skeleton";
+import { CatalogPageSkeleton } from "@/features/catalog/components/catalog-skeleton";
 
 export default function CategoryLoading() {
-  return <CategoryPageSkeleton />;
+  return <CatalogPageSkeleton />;
 }

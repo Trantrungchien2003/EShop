@@ -31,7 +31,7 @@ export function CatalogResultsSkeleton() {
   );
 }
 
-export function CategoryPageSkeleton() {
+export function CatalogPageSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true">
       <div className="h-4 w-40 animate-pulse rounded bg-muted" />

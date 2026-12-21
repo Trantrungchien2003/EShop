@@ -12,6 +12,7 @@ import {
   SORT_OPTIONS,
   toQueryString,
   type CatalogFilters,
+  type CatalogScope,
   type SortOption,
 } from "../catalog-filters";
 
@@ -24,6 +25,7 @@ export type CatalogSortLabels = {
 
 type CatalogSortSelectProps = {
   basePath: string;
+  scope: CatalogScope;
   filters: CatalogFilters;
   labels: CatalogSortLabels;
 };
@@ -34,6 +36,7 @@ function isSortOption(value: string): value is SortOption {
 
 export function CatalogSortSelect({
   basePath,
+  scope,
   filters,
   labels,
 }: CatalogSortSelectProps) {
@@ -45,7 +48,8 @@ export function CatalogSortSelect({
   function handleChange(event: ChangeEvent<HTMLSelectElement>) {
     const value = event.target.value;
     if (!isSortOption(value)) return;
-    const href = basePath + toQueryString({ ...filters, sort: value, page: 1 });
+    const href =
+      basePath + toQueryString({ ...filters, sort: value, page: 1 }, scope);
     startTransition(() => {
       setSelectedSort(value);
       router.push(href);

@@ -10,6 +10,7 @@ import { getRegion } from "@/lib/region/get-region";
 import { CategoryNav } from "./category-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { RegionSelect, type RegionSelectLabels } from "./region-select";
+import { SearchBox, SearchBoxForm, type SearchBoxLabels } from "./search-box";
 
 async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
   const region = await getRegion();
@@ -45,9 +46,11 @@ async function LanguageSwitcherServer({
 async function CategoryNavServer({
   locale,
   navLabel,
+  onSaleLabel,
 }: {
   locale: Locale;
   navLabel: string;
+  onSaleLabel: string;
 }) {
   const categories = await getMenuCategories();
   const items = categories.map((category) => ({
@@ -55,16 +58,39 @@ async function CategoryNavServer({
     name: category[locale].name,
     slug: category[locale].slug,
   }));
-  return <CategoryNav categories={items} locale={locale} navLabel={navLabel} />;
+  return (
+    <CategoryNav
+      categories={items}
+      locale={locale}
+      navLabel={navLabel}
+      onSaleLabel={onSaleLabel}
+    />
+  );
 }
 
-function CategoryNavSkeleton() {
+function CategoryNavSkeleton({
+  locale,
+  navLabel,
+  onSaleLabel,
+}: {
+  locale: Locale;
+  navLabel: string;
+  onSaleLabel: string;
+}) {
   return (
-    <div className="flex items-center gap-2 py-2" aria-hidden="true">
-      <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />
-      <div className="h-7 w-28 animate-pulse rounded-md bg-muted" />
-      <div className="h-7 w-20 animate-pulse rounded-md bg-muted" />
-    </div>
+    <nav aria-label={navLabel} className="flex items-center gap-2 py-1">
+      <Link
+        href={`/${locale}/on-sale`}
+        className="inline-flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-destructive transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+      >
+        {onSaleLabel}
+      </Link>
+      <div className="flex items-center gap-2" aria-hidden="true">
+        <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />
+        <div className="h-7 w-28 animate-pulse rounded-md bg-muted" />
+        <div className="h-7 w-20 animate-pulse rounded-md bg-muted" />
+      </div>
+    </nav>
   );
 }
 
@@ -72,18 +98,37 @@ export async function ShopHeader() {
   const locale = await getLocale();
   const { site } = await getDictionary();
   const otherLocale: Locale = locale === "vi" ? "en" : "vi";
+  const searchLabels: SearchBoxLabels = {
+    label: site.searchLabel,
+    placeholder: site.searchPlaceholder,
+    submit: site.searchSubmit,
+  };
 
   return (
     <header className="border-b border-border bg-background">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2 sm:h-14 sm:flex-nowrap sm:gap-4 sm:py-0">
         <Link
           href={`/${locale}`}
-          className="inline-flex min-h-10 shrink-0 items-center text-lg font-semibold focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+          className="order-1 inline-flex min-h-10 shrink-0 items-center text-lg font-semibold focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
         >
           {site.name}
         </Link>
 
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+        <div className="order-3 w-full sm:order-2 sm:max-w-md sm:min-w-0 sm:flex-1">
+          <Suspense
+            fallback={
+              <SearchBoxForm
+                locale={locale}
+                initialQuery=""
+                labels={searchLabels}
+              />
+            }
+          >
+            <SearchBox locale={locale} labels={searchLabels} />
+          </Suspense>
+        </div>
+
+        <div className="order-2 flex min-w-0 items-center gap-1.5 sm:order-3 sm:shrink-0 sm:gap-3">
           <Suspense fallback={<RegionSelectSkeleton />}>
             <RegionSelectServer
               labels={{
@@ -122,8 +167,20 @@ export async function ShopHeader() {
 
       <div className="border-t border-border/60">
         <div className="mx-auto w-full max-w-6xl px-4">
-          <Suspense fallback={<CategoryNavSkeleton />}>
-            <CategoryNavServer locale={locale} navLabel={site.categoriesNav} />
+          <Suspense
+            fallback={
+              <CategoryNavSkeleton
+                locale={locale}
+                navLabel={site.categoriesNav}
+                onSaleLabel={site.onSale}
+              />
+            }
+          >
+            <CategoryNavServer
+              locale={locale}
+              navLabel={site.categoriesNav}
+              onSaleLabel={site.onSale}
+            />
           </Suspense>
         </div>
       </div>

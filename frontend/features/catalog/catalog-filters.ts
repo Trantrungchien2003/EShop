@@ -43,15 +43,19 @@ export type ActiveFilterChipLabels = {
   priceTo: string;
 };
 
+export type CatalogScope =
+  { categoryId?: number } | { search: string } | { onSale: true };
+
 type ApiQueryOptions = {
   language: Locale;
-  categoryId: number;
+  scope: CatalogScope;
   currency: Currency;
   pageSize?: number;
 };
 
 type ActiveFilterChipOptions = {
   basePath: string;
+  scope?: CatalogScope;
   currency: Currency;
   brands: ReadonlyArray<{ id: number; name: string }>;
   labels: ActiveFilterChipLabels;
@@ -174,9 +178,26 @@ export function readCatalogFilters(
   };
 }
 
+function appendScopeToApiQuery(query: URLSearchParams, scope: CatalogScope) {
+  if ("search" in scope) {
+    if (scope.search) query.set("search", scope.search);
+  } else if ("onSale" in scope) {
+    if (scope.onSale) query.set("onSale", "true");
+  } else if (scope.categoryId !== undefined) {
+    query.set("categoryId", String(scope.categoryId));
+  }
+}
+
 /** Builds the address-bar query string, omitting default sort and page 1. */
-export function toQueryString(filters: CatalogFilters): string {
+export function toQueryString(
+  filters: CatalogFilters,
+  scope?: CatalogScope,
+): string {
   const query = new URLSearchParams();
+
+  if (scope && "search" in scope && scope.search) {
+    query.set("q", scope.search);
+  }
 
   for (const id of filters.brand) query.append("brand", String(id));
   for (const value of filters.connectivity) query.append("connectivity", value);
@@ -208,7 +229,7 @@ export function toApiQuery(
 ): string {
   const query = new URLSearchParams();
   query.set("language", options.language);
-  query.set("categoryId", String(options.categoryId));
+  appendScopeToApiQuery(query, options.scope);
 
   for (const id of filters.brand) query.append("brandId", String(id));
   for (const value of filters.connectivity) query.append("connectivity", value);
@@ -230,6 +251,13 @@ export function toApiQuery(
   return `?${query}`;
 }
 
+/** Builds the query string for GET /api/products/filters. */
+export function toFiltersApiQuery(scope: CatalogScope): string {
+  const query = new URLSearchParams();
+  appendScopeToApiQuery(query, scope);
+  return query.size > 0 ? `?${query}` : "";
+}
+
 export function countActiveFilters(filters: CatalogFilters): number {
   const priceCount =
     filters.minPrice !== null || filters.maxPrice !== null ? 1 : 0;
@@ -247,7 +275,7 @@ export function getActiveFilterChips(
   filters: CatalogFilters,
   options: ActiveFilterChipOptions,
 ): ActiveFilterChip[] {
-  const { basePath, currency, brands, labels } = options;
+  const { basePath, scope, currency, brands, labels } = options;
   const brandNames = new Map(brands.map((brand) => [brand.id, brand.name]));
   const chips: ActiveFilterChip[] = [];
 
@@ -257,11 +285,14 @@ export function getActiveFilterChips(
       label: brandNames.get(id) ?? `#${id}`,
       href:
         basePath +
-        toQueryString({
-          ...filters,
-          brand: filters.brand.filter((item) => item !== id),
-          page: 1,
-        }),
+        toQueryString(
+          {
+            ...filters,
+            brand: filters.brand.filter((item) => item !== id),
+            page: 1,
+          },
+          scope,
+        ),
     });
   }
 
@@ -271,11 +302,14 @@ export function getActiveFilterChips(
       label: `${labels.connectivity}: ${value}`,
       href:
         basePath +
-        toQueryString({
-          ...filters,
-          connectivity: filters.connectivity.filter((item) => item !== value),
-          page: 1,
-        }),
+        toQueryString(
+          {
+            ...filters,
+            connectivity: filters.connectivity.filter((item) => item !== value),
+            page: 1,
+          },
+          scope,
+        ),
     });
   }
 
@@ -285,11 +319,14 @@ export function getActiveFilterChips(
       label: `${labels.paperWidth}: ${value}`,
       href:
         basePath +
-        toQueryString({
-          ...filters,
-          paperWidth: filters.paperWidth.filter((item) => item !== value),
-          page: 1,
-        }),
+        toQueryString(
+          {
+            ...filters,
+            paperWidth: filters.paperWidth.filter((item) => item !== value),
+            page: 1,
+          },
+          scope,
+        ),
     });
   }
 
@@ -299,11 +336,14 @@ export function getActiveFilterChips(
       label: `${labels.barcodeType}: ${value}`,
       href:
         basePath +
-        toQueryString({
-          ...filters,
-          barcodeType: filters.barcodeType.filter((item) => item !== value),
-          page: 1,
-        }),
+        toQueryString(
+          {
+            ...filters,
+            barcodeType: filters.barcodeType.filter((item) => item !== value),
+            page: 1,
+          },
+          scope,
+        ),
     });
   }
 
@@ -324,13 +364,16 @@ export function getActiveFilterChips(
       label: priceLabel,
       href:
         basePath +
-        toQueryString({
-          ...filters,
-          minPrice: null,
-          maxPrice: null,
-          currency: null,
-          page: 1,
-        }),
+        toQueryString(
+          {
+            ...filters,
+            minPrice: null,
+            maxPrice: null,
+            currency: null,
+            page: 1,
+          },
+          scope,
+        ),
     });
   }
 

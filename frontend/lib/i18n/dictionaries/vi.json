@@ -4,6 +4,10 @@
     "description": "Máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền cho cửa hàng của bạn.",
     "switchLanguage": "Chuyển sang tiếng Anh",
     "categoriesNav": "Danh mục sản phẩm",
+    "onSale": "Đang giảm giá",
+    "searchLabel": "Tìm kiếm sản phẩm",
+    "searchPlaceholder": "Tìm kiếm sản phẩm…",
+    "searchSubmit": "Tìm kiếm",
     "deliverTo": "Giao đến",
     "regionVn": "Việt Nam – VND",
     "regionInternational": "Quốc tế – USD"
@@ -54,5 +58,21 @@
     "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm sản phẩm trong danh mục này.",
     "emptyCategoryDescription": "Hiện chưa có sản phẩm nào trong danh mục này.",
     "clearFilters": "Xóa bộ lọc"
+  },
+  "search": {
+    "breadcrumb": "Tìm kiếm",
+    "emptyHeading": "Tìm sản phẩm",
+    "emptyHint": "Nhập tên sản phẩm, mã sản phẩm hoặc thương hiệu vào ô tìm kiếm ở trên.",
+    "resultsHeading": "Kết quả tìm kiếm cho \"{query}\"",
+    "noResultsTitle": "Không tìm thấy sản phẩm nào cho \"{query}\"",
+    "noResultsTips": "Thử tìm với ít từ hơn hoặc nhập mã sản phẩm.",
+    "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm kết quả.",
+    "browseCategories": "Xem theo danh mục"
+  },
+  "onSale": {
+    "heading": "Đang giảm giá",
+    "description": "Xem và lọc các sản phẩm đang giảm giá tại EShop.",
+    "emptyTitle": "Hiện chưa có sản phẩm giảm giá.",
+    "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm sản phẩm đang giảm giá."
   }
 }

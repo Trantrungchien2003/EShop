@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { CategoryCatalog } from "@/features/catalog/components/category-catalog";
-import { CategoryPageSkeleton } from "@/features/catalog/components/catalog-skeleton";
+import { ProductCatalog } from "@/features/catalog/components/product-catalog";
+import { CatalogPageSkeleton } from "@/features/catalog/components/catalog-skeleton";
 import {
   readCatalogFilters,
   toQueryString,
@@ -74,12 +74,17 @@ async function CategoryPageContent({
     notFound();
   }
 
+  const categoryName = category[locale].name;
+
   return (
-    <CategoryCatalog
-      category={category}
+    <ProductCatalog
+      basePath={`/${locale}/categories/${category[locale].slug}`}
+      heading={categoryName}
+      breadcrumbLabel={categoryName}
+      scope={{ categoryId: category.id }}
+      filters={filters}
       locale={locale}
       currency={currency}
-      filters={filters}
       dictionary={dictionary}
     />
   );
@@ -87,7 +92,7 @@ async function CategoryPageContent({
 
 export default function CategoryPage(props: CategoryPageProps) {
   return (
-    <Suspense fallback={<CategoryPageSkeleton />}>
+    <Suspense fallback={<CatalogPageSkeleton />}>
       <CategoryPageContent {...props} />
     </Suspense>
   );

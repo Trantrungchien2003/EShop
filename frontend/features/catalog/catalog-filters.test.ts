@@ -6,6 +6,7 @@ import {
   MAX_FILTER_VALUES,
   readCatalogFilters,
   toApiQuery,
+  toFiltersApiQuery,
   toQueryString,
   type CatalogFilters,
 } from "./catalog-filters";
@@ -195,10 +196,34 @@ describe("toQueryString", () => {
       "?brand=1&brand=3&connectivity=USB&connectivity=LAN&paperWidth=80mm&minPrice=500000&maxPrice=1500000&currency=vnd&sort=priceDesc&page=2",
     );
   });
+
+  it("includes q for search scope and omits categoryId and onSale", () => {
+    const empty: CatalogFilters = {
+      brand: [],
+      connectivity: [],
+      paperWidth: [],
+      barcodeType: [],
+      minPrice: null,
+      maxPrice: null,
+      currency: null,
+      sort: "newest",
+      page: 1,
+    };
+
+    expect(toQueryString(empty, { search: "may in" })).toBe("?q=may+in");
+    expect(
+      toQueryString(
+        { ...empty, brand: [2], sort: "priceAsc" },
+        { search: "may in" },
+      ),
+    ).toBe("?q=may+in&brand=2&sort=priceAsc");
+    expect(toQueryString(empty, { categoryId: 5 })).toBe("");
+    expect(toQueryString(empty, { onSale: true })).toBe("");
+  });
 });
 
 describe("toApiQuery", () => {
-  it("maps brand to brandId and includes required API parameters", () => {
+  it("maps brand to brandId and includes required API parameters for category scope", () => {
     const filters: CatalogFilters = {
       brand: [4, 7],
       connectivity: ["USB"],
@@ -214,12 +239,45 @@ describe("toApiQuery", () => {
     expect(
       toApiQuery(filters, {
         language: "en",
-        categoryId: 12,
+        scope: { categoryId: 12 },
         currency: "USD",
       }),
     ).toBe(
       "?language=en&categoryId=12&brandId=4&brandId=7&connectivity=USB&barcodeType=2D&minPrice=50&currency=usd&sort=priceAsc&page=2&pageSize=24",
     );
+  });
+
+  it("serializes search and onSale scopes for /api/products", () => {
+    const empty = readCatalogFilters({}, "VND");
+
+    expect(
+      toApiQuery(empty, {
+        language: "vi",
+        scope: { search: "may in" },
+        currency: "VND",
+      }),
+    ).toBe(
+      "?language=vi&search=may+in&currency=vnd&sort=newest&page=1&pageSize=24",
+    );
+
+    expect(
+      toApiQuery(empty, {
+        language: "en",
+        scope: { onSale: true },
+        currency: "USD",
+      }),
+    ).toBe(
+      "?language=en&onSale=true&currency=usd&sort=newest&page=1&pageSize=24",
+    );
+  });
+});
+
+describe("toFiltersApiQuery", () => {
+  it("serializes categoryId, search, onSale, and empty scope", () => {
+    expect(toFiltersApiQuery({ categoryId: 12 })).toBe("?categoryId=12");
+    expect(toFiltersApiQuery({ search: "may in" })).toBe("?search=may+in");
+    expect(toFiltersApiQuery({ onSale: true })).toBe("?onSale=true");
+    expect(toFiltersApiQuery({})).toBe("");
   });
 });
 
@@ -272,6 +330,35 @@ describe("getActiveFilterChips and countActiveFilters", () => {
         key: "price",
         label: "$50.00 – $120.00",
         href: "/en/categories/receipt-printers?brand=2&connectivity=USB&connectivity=Bluetooth&sort=priceAsc",
+      },
+    ]);
+  });
+
+  it("keeps q in chip hrefs for search scope", () => {
+    const filters = readCatalogFilters(
+      { brand: "2", sort: "priceDesc", page: "2" },
+      "VND",
+    );
+
+    const chips = getActiveFilterChips(filters, {
+      basePath: "/vi/search",
+      scope: { search: "may in" },
+      currency: "VND",
+      brands: [{ id: 2, name: "Xprinter" }],
+      labels: {
+        connectivity: "Cổng kết nối",
+        paperWidth: "Khổ giấy",
+        barcodeType: "Loại mã vạch",
+        priceFrom: "Từ",
+        priceTo: "Đến",
+      },
+    });
+
+    expect(chips).toEqual([
+      {
+        key: "brand-2",
+        label: "Xprinter",
+        href: "/vi/search?q=may+in&sort=priceDesc",
       },
     ]);
   });

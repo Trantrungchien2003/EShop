@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { XIcon } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -7,49 +7,63 @@ import { Pagination } from "@/components/pagination";
 import { ProductCard } from "@/components/product-card";
 import { Button } from "@/components/ui/button";
 import { getFromPublicApi } from "@/lib/api/public-api";
-import type { CatalogCategory } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
 import {
-  DEFAULT_SORT,
   getActiveFilterChips,
   toApiQuery,
+  toFiltersApiQuery,
   toQueryString,
   type CatalogFilters,
+  type CatalogScope,
 } from "../catalog-filters";
 import type { CatalogFilterFacets, CatalogProductPage } from "../types";
 import { CatalogFilterForm } from "./catalog-filter-form";
 import { CatalogResultsSkeleton } from "./catalog-skeleton";
 import { CatalogSortSelect } from "./catalog-sort-select";
 
-type CategoryCatalogProps = {
-  category: CatalogCategory;
-  locale: Locale;
-  currency: Currency;
-  filters: CatalogFilters;
-  dictionary: Dictionary;
+export type CatalogEmptyState = {
+  title: string;
+  description?: string;
+  filteredTitle?: string;
+  filteredDescription?: string;
+  extra?: ReactNode;
 };
 
-async function CategoryResults({
-  category,
+export type ProductCatalogProps = {
+  basePath: string;
+  heading: string;
+  breadcrumbLabel: string;
+  scope: CatalogScope;
+  filters: CatalogFilters;
+  locale: Locale;
+  currency: Currency;
+  dictionary: Dictionary;
+  emptyState?: CatalogEmptyState;
+};
+
+async function CatalogResults({
+  basePath,
+  scope,
+  filters,
   locale,
   currency,
-  filters,
   dictionary,
-}: CategoryCatalogProps) {
-  const basePath = `/${locale}/categories/${category[locale].slug}`;
+  emptyState,
+}: ProductCatalogProps) {
   const apiQuery = toApiQuery(filters, {
     language: locale,
-    categoryId: category.id,
+    scope,
     currency,
   });
+  const filtersApiQuery = toFiltersApiQuery(scope);
 
   const [products, facets] = await Promise.all([
     getFromPublicApi<CatalogProductPage>(`/api/products${apiQuery}`),
     getFromPublicApi<CatalogFilterFacets>(
-      `/api/products/filters?categoryId=${category.id}`,
+      `/api/products/filters${filtersApiQuery}`,
     ),
   ]);
 
@@ -62,7 +76,7 @@ async function CategoryResults({
     Math.ceil(products.totalCount / products.pageSize),
   );
   if (filters.page > lastPage) {
-    redirect(basePath + toQueryString({ ...filters, page: lastPage }));
+    redirect(basePath + toQueryString({ ...filters, page: lastPage }, scope));
   }
 
   const resolvedFacets: CatalogFilterFacets = facets ?? {
@@ -74,12 +88,25 @@ async function CategoryResults({
 
   const { catalog, pagination, product: productLabels } = dictionary;
   const clearHref =
-    filters.sort !== DEFAULT_SORT
-      ? `${basePath}?sort=${filters.sort}`
-      : basePath;
+    basePath +
+    toQueryString(
+      {
+        brand: [],
+        connectivity: [],
+        paperWidth: [],
+        barcodeType: [],
+        minPrice: null,
+        maxPrice: null,
+        currency: null,
+        sort: filters.sort,
+        page: 1,
+      },
+      scope,
+    );
 
   const chips = getActiveFilterChips(filters, {
     basePath,
+    scope,
     currency,
     brands: resolvedFacets.brands,
     labels: {
@@ -105,12 +132,27 @@ async function CategoryResults({
       ? Math.ceil(products.totalCount / products.pageSize)
       : 0;
 
+  const resolvedEmptyState: CatalogEmptyState = emptyState ?? {
+    title: catalog.emptyTitle,
+    description: catalog.emptyCategoryDescription,
+    filteredDescription: catalog.emptyFilteredDescription,
+  };
+  const hasActiveFilters = chips.length > 0;
+  const emptyTitle =
+    hasActiveFilters && resolvedEmptyState.filteredTitle
+      ? resolvedEmptyState.filteredTitle
+      : resolvedEmptyState.title;
+  const emptyDescription = hasActiveFilters
+    ? (resolvedEmptyState.filteredDescription ?? resolvedEmptyState.description)
+    : resolvedEmptyState.description;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{countText}</p>
         <CatalogSortSelect
           basePath={basePath}
+          scope={scope}
           filters={filters}
           labels={{
             label: catalog.sortLabel,
@@ -151,6 +193,7 @@ async function CategoryResults({
           <CatalogFilterForm
             basePath={basePath}
             clearHref={clearHref}
+            scope={scope}
             filters={filters}
             facets={resolvedFacets}
             currency={currency}
@@ -172,17 +215,19 @@ async function CategoryResults({
 
         <div className="min-w-0 space-y-6">
           {products.items.length === 0 ? (
-            <div className="space-y-3 rounded-xl border border-border px-6 py-12 text-center">
-              <p className="text-base font-medium text-foreground">
-                {catalog.emptyTitle}
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {chips.length > 0
-                  ? catalog.emptyFilteredDescription
-                  : catalog.emptyCategoryDescription}
-              </p>
-              {chips.length > 0 && (
-                <div className="pt-1">
+            <div className="space-y-4 rounded-xl border border-border px-6 py-12 text-center">
+              <div className="space-y-2">
+                <p className="text-base font-medium text-foreground">
+                  {emptyTitle}
+                </p>
+                {emptyDescription && (
+                  <p className="text-sm text-muted-foreground">
+                    {emptyDescription}
+                  </p>
+                )}
+              </div>
+              {hasActiveFilters && (
+                <div>
                   <Button
                     variant="outline"
                     className="min-h-10 sm:min-h-8"
@@ -193,6 +238,7 @@ async function CategoryResults({
                   </Button>
                 </div>
               )}
+              {resolvedEmptyState.extra}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -212,7 +258,7 @@ async function CategoryResults({
             page={products.page}
             pageCount={pageCount}
             getHref={(page) =>
-              `${basePath}${toQueryString({ ...filters, page })}`
+              `${basePath}${toQueryString({ ...filters, page }, scope)}`
             }
             labels={pagination}
           />
@@ -222,11 +268,18 @@ async function CategoryResults({
   );
 }
 
-export function CategoryCatalog(props: CategoryCatalogProps) {
-  const { category, locale, currency, filters, dictionary } = props;
+export function ProductCatalog(props: ProductCatalogProps) {
+  const {
+    heading,
+    breadcrumbLabel,
+    scope,
+    locale,
+    currency,
+    filters,
+    dictionary,
+  } = props;
   const { catalog } = dictionary;
-  const categoryName = category[locale].name;
-  const resultsKey = `${currency}:${toQueryString(filters)}`;
+  const resultsKey = `${currency}:${toQueryString(filters, scope)}`;
 
   return (
     <div className="space-y-6">
@@ -242,17 +295,17 @@ export function CategoryCatalog(props: CategoryCatalogProps) {
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="font-medium text-foreground">
-            {categoryName}
+            {breadcrumbLabel}
           </li>
         </ol>
       </nav>
 
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {categoryName}
+        {heading}
       </h1>
 
       <Suspense key={resultsKey} fallback={<CatalogResultsSkeleton />}>
-        <CategoryResults {...props} />
+        <CatalogResults {...props} />
       </Suspense>
     </div>
   );

@@ -12,6 +12,7 @@ import {
   DEFAULT_SORT,
   toQueryString,
   type CatalogFilters,
+  type CatalogScope,
 } from "../catalog-filters";
 import type { CatalogFilterFacets } from "../types";
 import { CatalogSubmitButton } from "./catalog-submit-button";
@@ -33,6 +34,7 @@ export type CatalogFilterFormLabels = {
 type CatalogFilterFormProps = {
   basePath: string;
   clearHref: string;
+  scope: CatalogScope;
   filters: CatalogFilters;
   facets: CatalogFilterFacets;
   currency: Currency;
@@ -94,13 +96,14 @@ function CheckboxGroup({
 export function CatalogFilterForm({
   basePath,
   clearHref,
+  scope,
   filters,
   facets,
   currency,
   labels,
 }: CatalogFilterFormProps) {
   const activeCount = countActiveFilters(filters);
-  const queryKey = `${currency}:${toQueryString(filters)}`;
+  const queryKey = `${currency}:${toQueryString(filters, scope)}`;
 
   const brandOptions: CheckboxOption[] = facets.brands.map((brand) => ({
     value: String(brand.id),
@@ -146,6 +149,9 @@ export function CatalogFilterForm({
         action={basePath}
         className="space-y-6 border-t border-border p-4 lg:border-0 lg:p-0"
       >
+        {"search" in scope && scope.search && (
+          <input type="hidden" name="q" value={scope.search} />
+        )}
         <input type="hidden" name="currency" value={currency.toLowerCase()} />
         {filters.sort !== DEFAULT_SORT && (
           <input type="hidden" name="sort" value={filters.sort} />

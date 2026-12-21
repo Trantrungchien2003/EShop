@@ -55,11 +55,39 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en");
   });
 
+  it("keeps path and query string for search and on-sale pages", () => {
+    expect(
+      getSwitchLanguageHref("/vi/search", "q=may+in&brand=2", "vi", CATEGORIES),
+    ).toBe("/en/search?q=may+in&brand=2");
+    expect(
+      getSwitchLanguageHref("/en/search", "?q=printer", "en", CATEGORIES),
+    ).toBe("/vi/search?q=printer");
+    expect(getSwitchLanguageHref("/vi/search/", "", "vi", CATEGORIES)).toBe(
+      "/en/search",
+    );
+
+    expect(
+      getSwitchLanguageHref("/vi/on-sale", "sort=priceAsc", "vi", CATEGORIES),
+    ).toBe("/en/on-sale?sort=priceAsc");
+    expect(
+      getSwitchLanguageHref("/en/on-sale/", "?page=2", "en", CATEGORIES),
+    ).toBe("/vi/on-sale?page=2");
+    expect(getSwitchLanguageHref("/vi/on-sale", "", "vi", CATEGORIES)).toBe(
+      "/en/on-sale",
+    );
+  });
+
   it("falls back to the other language home page for non-category routes", () => {
     expect(getSwitchLanguageHref("/vi", "", "vi", CATEGORIES)).toBe("/en");
     expect(
       getSwitchLanguageHref("/en/products/xprinter-q200", "", "en", CATEGORIES),
     ).toBe("/vi");
+    expect(
+      getSwitchLanguageHref("/vi/search/extra", "q=x", "vi", CATEGORIES),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/vi/on-sale/extra", "", "vi", CATEGORIES),
+    ).toBe("/en");
     expect(
       getSwitchLanguageHref(
         "/vi/categories/may-in-hoa-don/extra",

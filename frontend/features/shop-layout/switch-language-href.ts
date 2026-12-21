@@ -5,9 +5,17 @@ export type CategorySlugPair = {
   en: string;
 };
 
+const SHARED_PATHS = new Set(["/search", "/on-sale"]);
+
+function formatQuery(search: string): string {
+  if (!search) return "";
+  return search.startsWith("?") ? search : `?${search}`;
+}
+
 /**
  * Maps the current route to the other language. Category pages keep the matching
- * translated slug and query string; other pages go to the other language's home.
+ * translated slug and query string; shared customer paths (/search, /on-sale)
+ * keep their path and query string; other pages go to the other language's home.
  */
 export function getSwitchLanguageHref(
   pathname: string,
@@ -16,10 +24,19 @@ export function getSwitchLanguageHref(
   categories: readonly CategorySlugPair[],
 ): string {
   const otherLocale: Locale = currentLocale === "vi" ? "en" : "vi";
-  const prefix = `/${currentLocale}/categories/`;
+  const normalizedPath = pathname.replace(/\/+$/, "");
+  const localePrefix = `/${currentLocale}`;
 
-  if (pathname.startsWith(prefix)) {
-    const rawSlug = pathname.slice(prefix.length).replace(/\/+$/, "");
+  if (normalizedPath.startsWith(`${localePrefix}/`)) {
+    const subPath = normalizedPath.slice(localePrefix.length);
+    if (SHARED_PATHS.has(subPath)) {
+      return `/${otherLocale}${subPath}${formatQuery(search)}`;
+    }
+  }
+
+  const categoryPrefix = `/${currentLocale}/categories/`;
+  if (pathname.startsWith(categoryPrefix)) {
+    const rawSlug = pathname.slice(categoryPrefix.length).replace(/\/+$/, "");
     if (rawSlug && !rawSlug.includes("/")) {
       let decodedSlug = rawSlug;
       try {
@@ -32,12 +49,7 @@ export function getSwitchLanguageHref(
         (category) => category[currentLocale] === decodedSlug,
       );
       if (matched) {
-        const query = search
-          ? search.startsWith("?")
-            ? search
-            : `?${search}`
-          : "";
-        return `/${otherLocale}/categories/${matched[otherLocale]}${query}`;
+        return `/${otherLocale}/categories/${matched[otherLocale]}${formatQuery(search)}`;
       }
     }
   }
