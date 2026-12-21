@@ -204,7 +204,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages, Downloads | ProductId, Url, SortOrder hoặc Title | 1 |
 | Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
@@ -237,6 +237,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Đơn hàng giữ nguyên đơn giá tại lúc đặt, dù giá sản phẩm đổi sau đó.
 - Sản phẩm có giá thay đổi theo ngày được đánh dấu chỉ báo giá (`IsQuoteOnly`). Web hiện nút "Yêu cầu báo giá" thay cho giá, server từ chối đơn đặt trực tiếp, và AI tạo yêu cầu báo giá thay vì nêu giá.
 - Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
+- Sản phẩm giá cố định phải có cả giá VND và giá USD. Sản phẩm chỉ báo giá không lưu giá.
+- Server từ chối lưu sản phẩm nếu sản phẩm đã thay đổi sau khi mở ra sửa, ví dụ vì có đơn hàng vừa trừ tồn kho.
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.

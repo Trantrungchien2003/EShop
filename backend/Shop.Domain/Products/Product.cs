@@ -7,6 +7,9 @@ public class Product
 {
     public int Id { get; private set; }
 
+    /// <summary>Changes on every update, so that saving an outdated copy can be refused.</summary>
+    public byte[] Version { get; private set; } = [];
+
     public required string Sku { get; set; }
 
     public int CategoryId { get; set; }
@@ -20,7 +23,7 @@ public class Product
     public int Stock { get; set; }
 
     /// <summary>
-    /// Language-neutral values by key, for example <c>connectivity: [USB, LAN]</c>. The site translates the keys.
+    /// Language-neutral values by key, for example <c>connectivity: [USB, LAN]</c>. The keys are in <see cref="SpecKeys"/>.
     /// </summary>
     public Dictionary<string, string[]> Specs { get; set; } = [];
 

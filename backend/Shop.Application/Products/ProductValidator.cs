@@ -1,0 +1,92 @@
+using Shop.Application.Brands;
+using Shop.Application.Categories;
+using Shop.Domain.Common;
+using Shop.Domain.Products;
+
+namespace Shop.Application.Products;
+
+/// <summary>Checks the product rules that attributes on the request cannot check.</summary>
+public class ProductValidator(
+    IProductRepository products,
+    ICategoryRepository categories,
+    IBrandRepository brands,
+    TimeProvider timeProvider)
+{
+    private const int MaxSpecValues = 20;
+
+    private const int MaxSpecValueLength = 100;
+
+    /// <param name="id">Null when adding a product.</param>
+    /// <returns>The messages by request field in JSON form. Empty when the request is valid.</returns>
+    public async Task<Dictionary<string, string[]>> FindErrorsAsync(
+        SaveProductRequest request, int? id, CancellationToken cancellationToken)
+    {
+        Dictionary<string, string[]> errors = [];
+        CheckPrice("priceVnd", CurrencyCode.Vnd, request.PriceVnd);
+        CheckPrice("priceUsd", CurrencyCode.Usd, request.PriceUsd);
+        CheckSpecs(request.Specs, errors);
+
+        if (await categories.FindAsync(request.CategoryId, cancellationToken) is null)
+        {
+            errors["categoryId"] = ["The category does not exist."];
+        }
+
+        if (await brands.FindAsync(request.BrandId, cancellationToken) is null)
+        {
+            errors["brandId"] = ["The brand does not exist."];
+        }
+
+        if (id is { } productId)
+        {
+            if (request.Version is null)
+            {
+                errors["version"] = ["The version is required when editing."];
+            }
+
+            if (request.IsQuoteOnly
+                && await products.HasSaleEndingAfterAsync(productId, timeProvider.GetUtcNow(), cancellationToken))
+            {
+                errors["isQuoteOnly"] = ["The product has a running or upcoming sale. End the sale first."];
+            }
+        }
+
+        return errors;
+
+        void CheckPrice(string field, CurrencyCode currency, decimal? price)
+        {
+            if (request.IsQuoteOnly)
+            {
+                if (price is not null)
+                {
+                    errors[field] = ["A quote-only product has no price."];
+                }
+            }
+            else if (price is null)
+            {
+                errors[field] = ["A fixed-price product needs a price in both currencies."];
+            }
+            else if (!Money.IsValidPrice(currency, price.Value))
+            {
+                errors[field] = ["The price must be above zero, with no decimals in VND and at most two in USD."];
+            }
+        }
+    }
+
+    private static void CheckSpecs(Dictionary<string, string[]> specs, Dictionary<string, string[]> errors)
+    {
+        // The values can be null here, because JSON may contain null anywhere.
+        foreach (var (key, values) in specs)
+        {
+            if (!SpecKeys.All.Contains(key))
+            {
+                errors[$"specs.{key}"] = ["This spec is not supported."];
+            }
+            else if (values is not { Length: > 0 and <= MaxSpecValues }
+                || values.Any(value => string.IsNullOrWhiteSpace(value) || value.Length > MaxSpecValueLength))
+            {
+                errors[$"specs.{key}"] =
+                    [$"Enter 1 to {MaxSpecValues} values of at most {MaxSpecValueLength} characters."];
+            }
+        }
+    }
+}

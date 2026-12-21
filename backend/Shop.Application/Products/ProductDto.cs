@@ -1,0 +1,19 @@
+namespace Shop.Application.Products;
+
+/// <summary>A product as administrators edit it.</summary>
+/// <param name="Version">Send it back when saving, so that newer changes are not overwritten.</param>
+public sealed record ProductDto(
+    int Id,
+    byte[] Version,
+    string Sku,
+    int CategoryId,
+    int BrandId,
+    int Stock,
+    int WarrantyMonths,
+    bool IsQuoteOnly,
+    bool IsActive,
+    decimal? PriceVnd,
+    decimal? PriceUsd,
+    IReadOnlyDictionary<string, string[]> Specs,
+    ProductText Vi,
+    ProductText En);

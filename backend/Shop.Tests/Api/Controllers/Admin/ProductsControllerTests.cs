@@ -1,0 +1,436 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Common;
+using Shop.Application.Products;
+using Shop.Application.Users;
+using Shop.Domain.Brands;
+using Shop.Domain.Categories;
+using Shop.Domain.Common;
+using Shop.Domain.Products;
+using Shop.Infrastructure.Persistence;
+
+namespace Shop.Tests.Api.Controllers.Admin;
+
+public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IAsyncLifetime
+{
+    private static readonly Uri _path = new("/api/admin/products", UriKind.Relative);
+
+    private static int _lastNumber;
+
+    private HttpClient _client = null!;
+
+    private int _categoryId;
+
+    private int _brandId;
+
+    public async Task InitializeAsync()
+    {
+        _client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        (_categoryId, _brandId) = await AddCategoryAndBrandAsync();
+    }
+
+    public Task DisposeAsync()
+    {
+        _client.Dispose();
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task CreatedProductKeepsEveryFieldAsync()
+    {
+        var request = NewRequest() with
+        {
+            Specs = new() { ["connectivity"] = [" USB ", "LAN", "usb"], ["paperWidth"] = ["80mm"] },
+        };
+
+        using var response = await _client.PostAsJsonAsync(_path, request);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var product = await _client.GetFromJsonAsync<ProductDto>(response.Headers.Location);
+        Assert.NotNull(product);
+        Assert.Equal($"/api/admin/products/{product.Id}", response.Headers.Location?.ToString());
+        Assert.Equal(request.Sku, product.Sku);
+        Assert.Equal((_categoryId, _brandId), (product.CategoryId, product.BrandId));
+        Assert.Equal((12, 24), (product.Stock, product.WarrantyMonths));
+        Assert.Equal((false, true), (product.IsQuoteOnly, product.IsActive));
+        Assert.Equal((request.Vi, request.En), (product.Vi, product.En));
+        Assert.Equal(["USB", "LAN"], product.Specs["connectivity"]);
+        Assert.Equal(["80mm"], product.Specs["paperWidth"]);
+        Assert.NotEmpty(product.Version);
+    }
+
+    [Fact]
+    public async Task PricesAreStoredAsEnteredAndNeverConvertedAsync()
+    {
+        var created = await CreateAsync(NewRequest() with { PriceVnd = 1_290_000, PriceUsd = 77.77m });
+        Assert.Equal((1_290_000m, 77.77m), (created.PriceVnd, created.PriceUsd));
+
+        var changed = await UpdateAsync(created.Id, ToRequest(created) with { PriceVnd = 990_000 });
+
+        Assert.Equal((990_000m, 77.77m), (changed.PriceVnd, changed.PriceUsd));
+    }
+
+    [Theory]
+    [InlineData(false, null, "52", "priceVnd")]
+    [InlineData(false, "1290000", null, "priceUsd")]
+    [InlineData(false, "0", "52", "priceVnd")]
+    [InlineData(false, "1290000.5", "52", "priceVnd")]
+    [InlineData(false, "1290000", "52.999", "priceUsd")]
+    [InlineData(true, "1290000", null, "priceVnd")]
+    [InlineData(true, null, "52", "priceUsd")]
+    public async Task InvalidPricesAreRejectedAsync(bool isQuoteOnly, string? vnd, string? usd, string field)
+    {
+        var request = NewRequest() with { IsQuoteOnly = isQuoteOnly, PriceVnd = Parse(vnd), PriceUsd = Parse(usd) };
+
+        using var response = await _client.PostAsJsonAsync(_path, request);
+
+        Assert.Equal([field], await ReadErrorFieldsAsync(response));
+
+        static decimal? Parse(string? price) =>
+            price is null ? null : decimal.Parse(price, System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    [Fact]
+    public async Task SwitchingToQuoteOnlyRemovesThePricesAsync()
+    {
+        var created = await CreateAsync(NewRequest());
+
+        var changed = await UpdateAsync(
+            created.Id, ToRequest(created) with { IsQuoteOnly = true, PriceVnd = null, PriceUsd = null });
+
+        Assert.True(changed.IsQuoteOnly);
+        Assert.Equal((null, null), (changed.PriceVnd, changed.PriceUsd));
+        await using var context = CreateContext();
+        Assert.False(await context.ProductPrices.AnyAsync(price => price.ProductId == created.Id));
+    }
+
+    [Theory]
+    [InlineData(-10, -1, true)]
+    [InlineData(-1, 1, false)]
+    [InlineData(1, 2, false)]
+    public async Task AProductWithARunningOrUpcomingSaleCannotBecomeQuoteOnlyAsync(
+        int startInDays, int endInDays, bool isAllowed)
+    {
+        var created = await CreateAsync(NewRequest());
+        await using (var context = CreateContext())
+        {
+            var product = await context.Products.SingleAsync(item => item.Id == created.Id);
+            product.Discounts.Add(new ProductDiscount
+            {
+                Percent = 10,
+                StartAt = DateTimeOffset.UtcNow.AddDays(startInDays),
+                EndAt = DateTimeOffset.UtcNow.AddDays(endInDays),
+            });
+            await context.SaveChangesAsync();
+        }
+
+        using var response = await _client.PutAsJsonAsync(
+            PathOf(created.Id), ToRequest(created) with { IsQuoteOnly = true, PriceVnd = null, PriceUsd = null });
+
+        if (isAllowed)
+        {
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+        else
+        {
+            Assert.Equal(["isQuoteOnly"], await ReadErrorFieldsAsync(response));
+        }
+    }
+
+    [Fact]
+    public async Task SearchNameIsCreatedWithoutAccentsAsync()
+    {
+        var request = NewRequest();
+        var created = await CreateAsync(request with { Vi = request.Vi with { Name = "  Đầu đọc  THẺ từ " } });
+        Assert.Equal("dau doc the tu", await ReadSearchNameAsync());
+
+        await UpdateAsync(created.Id, ToRequest(created) with { Vi = created.Vi with { Name = "Ngăn kéo đựng tiền" } });
+        Assert.Equal("ngan keo dung tien", await ReadSearchNameAsync());
+
+        async Task<string> ReadSearchNameAsync()
+        {
+            await using var context = CreateContext();
+            return (await context.ProductTranslations.SingleAsync(
+                text => text.ProductId == created.Id && text.Language == Language.Vi)).SearchName;
+        }
+    }
+
+    [Fact]
+    public async Task SkuAndSlugsAreUniqueAsync()
+    {
+        var first = await CreateAsync(NewRequest());
+        var second = await CreateAsync(NewRequest());
+        var copy = ToRequest(first);
+
+        using var created = await _client.PostAsJsonAsync(_path, copy);
+        using var edited = await _client.PutAsJsonAsync(
+            PathOf(second.Id), ToRequest(second) with { Sku = first.Sku.ToLowerInvariant() });
+
+        Assert.Equal(["sku", "vi.slug", "en.slug"], await ReadTakenFieldsAsync(created));
+        Assert.Equal(["sku"], await ReadTakenFieldsAsync(edited));
+    }
+
+    [Theory]
+    [InlineData("sku", "\"A B\"", "sku")]
+    [InlineData("sku", "\"../x\"", "sku")]
+    [InlineData("stock", "-1", "stock")]
+    [InlineData("warrantyMonths", "121", "warrantyMonths")]
+    [InlineData("vi", """{"name":"Máy","slug":"Sai Slug","description":""}""", "vi.slug")]
+    [InlineData("en", """{"name":" ","slug":"a-b","description":""}""", "en.name")]
+    [InlineData("categoryId", "999999", "categoryId")]
+    [InlineData("brandId", "999999", "brandId")]
+    [InlineData("specs", """{"colour":["red"]}""", "specs.colour")]
+    [InlineData("specs", """{"connectivity":[]}""", "specs.connectivity")]
+    [InlineData("specs", """{"connectivity":null}""", "specs.connectivity")]
+    [InlineData("specs", """{"connectivity":["USB",null]}""", "specs.connectivity")]
+    public async Task InvalidFieldsAreNamedAsync(string property, string json, string field)
+    {
+        using var response = await PostWithAsync(property, JsonNode.Parse(json));
+
+        Assert.Equal([field], await ReadErrorFieldsAsync(response));
+    }
+
+    [Theory]
+    [InlineData("categoryId")]
+    [InlineData("stock")]
+    [InlineData("isActive")]
+    [InlineData("isQuoteOnly")]
+    [InlineData("specs")]
+    [InlineData("en")]
+    public async Task MissingFieldsAreRejectedAsync(string property)
+    {
+        using var response = await PostWithAsync(property, value: null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task AnOutdatedCopyDoesNotOverwriteNewerChangesAsync()
+    {
+        var opened = await CreateAsync(NewRequest());
+
+        // Only a text changes here, which is in another table than the version.
+        var newer = await UpdateAsync(opened.Id, ToRequest(opened) with { En = opened.En with { Name = "Newer" } });
+        using var response = await _client.PutAsJsonAsync(PathOf(opened.Id), ToRequest(opened) with { Stock = 99 });
+
+        Assert.Equal(HttpStatusCode.PreconditionFailed, response.StatusCode);
+        var saved = await _client.GetFromJsonAsync<ProductDto>(PathOf(opened.Id));
+        Assert.Equal(("Newer", opened.Stock), (saved!.En.Name, saved.Stock));
+        Assert.Equal(newer.Version, saved.Version);
+    }
+
+    [Fact]
+    public async Task StockTakenByAnOrderIsNotPutBackByAnOpenFormAsync()
+    {
+        var opened = await CreateAsync(NewRequest());
+        await using (var context = CreateContext())
+        {
+            await context.Products.Where(product => product.Id == opened.Id)
+                .ExecuteUpdateAsync(product => product.SetProperty(item => item.Stock, item => item.Stock - 1));
+        }
+
+        using var response = await _client.PutAsJsonAsync(PathOf(opened.Id), ToRequest(opened));
+
+        Assert.Equal(HttpStatusCode.PreconditionFailed, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task EditingNeedsAVersionAsync()
+    {
+        var created = await CreateAsync(NewRequest());
+
+        using var response = await _client.PutAsJsonAsync(
+            PathOf(created.Id), ToRequest(created) with { Version = null });
+
+        Assert.Equal(["version"], await ReadErrorFieldsAsync(response));
+    }
+
+    [Fact]
+    public async Task ListIsFilteredAndPagedWithTheNewestFirstAsync()
+    {
+        var first = await CreateAsync(NewRequest());
+        var hidden = await CreateAsync(NewRequest() with { IsActive = false });
+        var last = await CreateAsync(NewRequest() with { IsQuoteOnly = true, PriceVnd = null, PriceUsd = null });
+
+        var all = await SearchAsync($"categoryId={_categoryId}&brandId={_brandId}");
+        var secondPage = await SearchAsync($"categoryId={_categoryId}&page=2&pageSize=2");
+        var onlyHidden = await SearchAsync($"categoryId={_categoryId}&isActive=false");
+        var otherBrand = await SearchAsync($"categoryId={_categoryId}&brandId=999999");
+
+        Assert.Equal([last.Id, hidden.Id, first.Id], all.Items.Select(item => item.Id));
+        Assert.Equal((3, 2, 2), (secondPage.TotalCount, secondPage.Page, secondPage.PageSize));
+        Assert.Equal([first.Id], secondPage.Items.Select(item => item.Id));
+        Assert.Equal([hidden.Id], onlyHidden.Items.Select(item => item.Id));
+        Assert.Equal((0, 0), (otherBrand.TotalCount, otherBrand.Items.Count));
+        Assert.Equal((null, null), (all.Items[0].PriceVnd, all.Items[0].PriceUsd));
+        Assert.Equal(
+            new ProductSummaryDto(first.Id, first.Sku, first.Vi.Name, $"Danh mục {_categoryId}",
+                $"Hiệu {_categoryId}", null, 12, 1_290_000, 52.5m, false, true),
+            all.Items[2]);
+    }
+
+    [Theory]
+    [InlineData("máy IN nhiệt", true)]
+    [InlineData("nhiet may", true)]
+    [InlineData("dung TIEN", true)]
+    [InlineData("đựng", true)]
+    [InlineData("thermal drawer", true)]
+    [InlineData("may quet", false)]
+    [InlineData("100%", false)]
+    [InlineData("_", false)]
+    public async Task SearchIgnoresAccentsAndWordOrderAsync(string search, bool isFound)
+    {
+        var request = NewRequest();
+        await CreateAsync(request with
+        {
+            Vi = request.Vi with { Name = "Máy in nhiệt kèm ngăn kéo đựng tiền" },
+            En = request.En with { Name = "Thermal printer with cash drawer" },
+        });
+
+        var result = await SearchAsync($"categoryId={_categoryId}&search={Uri.EscapeDataString(search)}");
+
+        Assert.Equal(isFound ? 1 : 0, result.TotalCount);
+    }
+
+    [Fact]
+    public async Task SearchFindsPartOfASkuAsync()
+    {
+        var created = await CreateAsync(NewRequest());
+
+        var result = await SearchAsync($"search={created.Sku[2..].ToLowerInvariant()}");
+
+        Assert.Equal([created.Id], result.Items.Select(item => item.Id));
+    }
+
+    [Theory]
+    [InlineData("page=0")]
+    [InlineData("page=2147483647")]
+    [InlineData("pageSize=101")]
+    [InlineData("pageSize=0")]
+    public async Task InvalidPagesAreRejectedAsync(string query)
+    {
+        using var response = await _client.GetAsync(new Uri($"{_path}?{query}", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task UnknownProductIsNotFoundAsync()
+    {
+        using var read = await _client.GetAsync(PathOf(999_999));
+        using var edited = await _client.PutAsJsonAsync(PathOf(999_999), NewRequest());
+
+        Assert.Equal(HttpStatusCode.NotFound, read.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, edited.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(RoleNames.Sales)]
+    [InlineData(RoleNames.Warehouse)]
+    public async Task OnlyAdministratorsMayManageProductsAsync(string role)
+    {
+        using var client = await api.CreateSignedInClientAsync(role);
+
+        using var read = await client.GetAsync(_path);
+        using var created = await client.PostAsJsonAsync(_path, NewRequest());
+        using var edited = await client.PutAsJsonAsync(PathOf(1), NewRequest());
+
+        Assert.All([read, created, edited], item => Assert.Equal(HttpStatusCode.Forbidden, item.StatusCode));
+    }
+
+    private static Uri PathOf(int id) => new($"/api/admin/products/{id}", UriKind.Relative);
+
+    private static SaveProductRequest ToRequest(ProductDto product) => new(
+        product.Sku,
+        product.CategoryId,
+        product.BrandId,
+        product.Stock,
+        product.WarrantyMonths,
+        product.IsQuoteOnly,
+        product.IsActive,
+        product.PriceVnd,
+        product.PriceUsd,
+        new(product.Specs),
+        product.Vi,
+        product.En,
+        product.Version);
+
+    private static async Task<string[]> ReadErrorFieldsAsync(HttpResponseMessage response)
+    {
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        return [.. problem.GetProperty("errors").EnumerateObject().Select(error => error.Name)];
+    }
+
+    private static async Task<string[]> ReadTakenFieldsAsync(HttpResponseMessage response)
+    {
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        return [.. problem.GetProperty("fields").EnumerateArray().Select(field => field.GetString()!)];
+    }
+
+    /// <summary>A valid product with its own SKU and slugs.</summary>
+    private SaveProductRequest NewRequest()
+    {
+        var number = Interlocked.Increment(ref _lastNumber);
+        return new(
+            $"T-{number:D4}X", _categoryId, _brandId, 12, 24, false, true, 1_290_000, 52.5m, [],
+            new($"Sản phẩm {number}", $"san-pham-{number}", "Mô tả"),
+            new($"Product {number}", $"product-{number}", string.Empty));
+    }
+
+    private async Task<HttpResponseMessage> PostWithAsync(string property, JsonNode? value)
+    {
+        var body = JsonSerializer.SerializeToNode(NewRequest(), JsonSerializerOptions.Web)!.AsObject();
+        body.Remove(property);
+        if (value is not null)
+        {
+            body[property] = value;
+        }
+
+        return await _client.PostAsJsonAsync(_path, body);
+    }
+
+    private async Task<ProductDto> CreateAsync(SaveProductRequest request)
+    {
+        using var response = await _client.PostAsJsonAsync(_path, request);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
+    }
+
+    private async Task<ProductDto> UpdateAsync(int id, SaveProductRequest request)
+    {
+        using var response = await _client.PutAsJsonAsync(PathOf(id), request);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
+    }
+
+    private async Task<PagedResult<ProductSummaryDto>> SearchAsync(string query) =>
+        (await _client.GetFromJsonAsync<PagedResult<ProductSummaryDto>>(
+            new Uri($"{_path}?{query}", UriKind.Relative)))!;
+
+    private ShopDbContext CreateContext() =>
+        api.Services.CreateScope().ServiceProvider.GetRequiredService<ShopDbContext>();
+
+    private async Task<(int CategoryId, int BrandId)> AddCategoryAndBrandAsync()
+    {
+        await using var context = CreateContext();
+        var key = Guid.NewGuid().ToString("N");
+        var vietnamese = new CategoryTranslation { Language = Language.Vi, Name = key, Slug = key };
+        var category = new Category
+        {
+            Translations = { vietnamese, new CategoryTranslation { Language = Language.En, Name = key, Slug = key } },
+        };
+        var brand = new Brand { Name = key, Slug = key };
+        context.AddRange(category, brand);
+        await context.SaveChangesAsync();
+        vietnamese.Name = $"Danh mục {category.Id}";
+        brand.Name = $"Hiệu {category.Id}";
+        await context.SaveChangesAsync();
+        return (category.Id, brand.Id);
+    }
+}

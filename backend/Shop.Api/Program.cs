@@ -9,9 +9,10 @@ using Shop.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = InvalidModelResponse.Create);
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<DuplicateValueExceptionHandler>();
+builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();

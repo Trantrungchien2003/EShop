@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
+using Shop.Application.Products;
 
 namespace Shop.Application;
 
@@ -9,5 +10,7 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services) =>
         services
             .AddScoped<BrandService>()
-            .AddScoped<CategoryService>();
+            .AddScoped<CategoryService>()
+            .AddScoped<ProductService>()
+            .AddScoped<ProductValidator>();
 }

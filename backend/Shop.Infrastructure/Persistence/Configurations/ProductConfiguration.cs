@@ -14,6 +14,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             table.HasCheckConstraint("CK_Products_Stock", "[Stock] >= 0");
             table.HasCheckConstraint("CK_Products_WarrantyMonths", "[WarrantyMonths] >= 0");
         });
+        builder.Property(product => product.Version).IsRowVersion();
         builder.Property(product => product.Sku).HasMaxLength(50);
         builder.HasIndex(product => product.Sku).IsUnique();
         builder.Property(product => product.Specs)

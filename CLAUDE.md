@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories and brands. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories and brands. The product API (`/api/admin/products`) exists without a screen. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -34,11 +34,11 @@ dotnet run --project backend/Shop.Api -- staff-account <email> <Administrator|Sa
 dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
 ```
 
-- While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Add `--artifacts-path backend/artifacts` (ignored by Git) to build beside it.
+- While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Set `UseArtifactsOutput=true` and `ArtifactsPath=<absolute path of backend/artifacts>` as environment variables (folder ignored by Git) to build beside it; this also works for `dotnet ef`.
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
-- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`).
+- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in the frontend.
 - Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
 - `User` lives in `Shop.Infrastructure/Users` because it depends on Identity, so Domain entities keep only the `int` id; `UserConfiguration` adds the foreign keys.
 - The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
@@ -79,7 +79,7 @@ The backend follows Clean Architecture; the full rules and folder tree are in th
 - `Shop.Infrastructure`: implements those interfaces (EF Core, email, payments, AI); entity mapping goes in `Persistence/Configurations`
 - `Shop.Api`: controllers that call Application and return DTOs, never entities; only `Program.cs` uses Infrastructure
 
-Categories are the model for a new admin feature: `CategoriesController` → `CategoryService` → `ICategoryRepository`. A service throws `DuplicateValueException` with the JSON names of the fields (`vi.slug`) when a unique value is taken, and the API answers 409 with `fields`. Repositories save with `SaveUniqueChangesAsync`, which covers two people saving at the same moment. Slugs follow `Slug.Pattern`, repeated in `frontend/lib/slug.ts`.
+Categories are the model for a new admin feature: `CategoriesController` → `CategoryService` → `ICategoryRepository`. A service throws `DuplicateValueException` with the JSON names of the fields (`vi.slug`) when a unique value is taken, and the API answers 409 with `fields`. Repositories save with `SaveUniqueChangesAsync`, which covers two people saving at the same moment. Rules that attributes cannot check go in a validator (`ProductValidator`), and `InvalidValueException` answers 400 with `errors` by JSON field name, as attribute errors do. `Products.Version` is a row version: the form sends back the version it opened, and an outdated one answers 412, so an open form never restores stock that an order took. Slugs follow `Slug.Pattern`, repeated in `frontend/lib/slug.ts`.
 
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 
@@ -113,7 +113,7 @@ Hangfire runs background jobs. The AI assistant (phase 2) is called from .NET th
 - **Translated text** lives in `ProductTranslations` and `CategoryTranslations`, including per-language slugs.
 - **Search** uses `SearchName`: lowercase, accents removed, and `đ` mapped to `d` (Unicode normalization alone does not do this).
 - **The server calculates all prices and totals**; never accept amounts from the customer's browser (sole exception: the agreed unit price staff enter for quote-only products). `OrderItems.UnitPrice` keeps the price at purchase.
-- **Quote-only products** (`Products.IsQuoteOnly`, for prices that change daily) show no price and cannot be ordered by customers; the site and the AI create a lead instead. Staff agree the price with the customer, then create the order from the lead (`Orders.LeadId`). The server must enforce this. Fixed-price products are ordered directly.
+- **Quote-only products** (`Products.IsQuoteOnly`, for prices that change daily) store no price and cannot be ordered by customers; the site and the AI create a lead instead. Staff agree the price with the customer, then create the order from the lead (`Orders.LeadId`). The server must enforce this. Fixed-price products are ordered directly.
 - **Percentage sales** (`ProductDiscounts`) apply only to fixed-price products, at most one at a time, and are active strictly by `StartAt`/`EndAt`. The server recalculates the sale price at checkout; price filters and sorting use it. `OrderItems` stores the original price, percentage and final `UnitPrice`.
 - **Order status**: new → confirmed → shipping → completed; cancellation only before shipping. Stock is deducted on confirmation, restored on cancellation, and never negative.
 - **`/api/admin/*`** requires sign-in and the correct role.

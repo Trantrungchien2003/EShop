@@ -1,0 +1,35 @@
+using Microsoft.AspNetCore.Mvc;
+using Shop.Api.Authorization;
+using Shop.Application.Common;
+using Shop.Application.Products;
+using Shop.Application.Users;
+
+namespace Shop.Api.Controllers.Admin;
+
+[ApiController]
+[Route("api/admin/products")]
+[StaffOnly(RoleNames.Administrator)]
+public class ProductsController(ProductService products) : ControllerBase
+{
+    [HttpGet]
+    public Task<PagedResult<ProductSummaryDto>> SearchAsync(
+        [FromQuery] ProductQuery query, CancellationToken cancellationToken) =>
+        products.SearchAsync(query, cancellationToken);
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<ProductDto>> GetAsync(int id, CancellationToken cancellationToken) =>
+        await products.GetAsync(id, cancellationToken) is { } product ? product : NotFound();
+
+    [HttpPost]
+    public async Task<ActionResult<ProductDto>> CreateAsync(
+        SaveProductRequest request, CancellationToken cancellationToken)
+    {
+        var product = await products.CreateAsync(request, cancellationToken);
+        return Created($"/api/admin/products/{product.Id}", product);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ProductDto>> UpdateAsync(
+        int id, SaveProductRequest request, CancellationToken cancellationToken) =>
+        await products.UpdateAsync(id, request, cancellationToken) is { } product ? product : NotFound();
+}
