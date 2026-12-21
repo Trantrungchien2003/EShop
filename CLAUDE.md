@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products (without image upload). The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers. The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -81,11 +81,15 @@ The backend follows Clean Architecture; the full rules and folder tree are in th
 
 Categories are the model for a new admin feature: `CategoriesController` → `CategoryService` → `ICategoryRepository`. A service throws `DuplicateValueException` with the JSON names of the fields (`vi.slug`) when a unique value is taken, and the API answers 409 with `fields`. Repositories save with `SaveUniqueChangesAsync`, which covers two people saving at the same moment. Rules that attributes cannot check go in a validator (`ProductValidator`), and `InvalidValueException` answers 400 with `errors` by JSON field name, as attribute errors do. `Products.Version` is a row version: the form sends back the version it opened, and an outdated one answers 412, so an open form never restores stock that an order took. Slugs follow `Slug.Pattern`, repeated in `frontend/lib/slug.ts`.
 
+Images and drivers are changed one at a time (`ProductImageService`, `ProductDownloadService`), apart from the product form, and do not change `Products.Version`. `FileRules` recognizes files by their content and holds the limits, repeated in `frontend/features/products/file-rules.ts` (a test compares both). `IFileStorage` keeps files under random names in `FileStorage:RootPath`: `backend/uploads` in Development, required elsewhere, and it must be outside the program's folder and in the backups. `FilesController` serves them at `/api/files/*` without sign-in; drivers are always sent as attachments. Pictures of the sample products are not in this storage.
+
 What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak.
 
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 
 In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
+
+The rewrite for `/api/*` keeps request bodies in memory and cuts them off at 10 MB. Larger uploads need a route handler that streams, excluded from the rewrite, like `app/api/admin/products/[id]/downloads/route.ts`. Do not raise the limit: it applies to visitors too. A `fallback` rewrite does not work, because the customer routes match `/api/*` first.
 
 There are two root layouts, `app/(shop)/[lang]/layout.tsx` and `app/admin/layout.tsx` (Vietnamese only), and no `app/layout.tsx`. `proxy.ts` redirects customer URLs without a language using `Accept-Language`. Server Components read text through `getDictionary()` in `lib/i18n/`, without passing the language down; `vi.json` defines the keys and a key missing from `en.json` fails the type check. `cacheComponents` is on: pages are static unless they read request data, which must sit inside `<Suspense>`.
 

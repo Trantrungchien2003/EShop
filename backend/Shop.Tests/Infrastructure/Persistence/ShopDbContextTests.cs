@@ -40,7 +40,7 @@ public class ShopDbContextTests(DatabaseFixture database) : IClassFixture<Databa
         product.Prices.Add(new ProductPrice { CurrencyCode = CurrencyCode.Vnd, Price = 2_590_000m });
         product.Prices.Add(new ProductPrice { CurrencyCode = CurrencyCode.Usd, Price = 99.99m });
         product.Images.Add(new ProductImage { Url = "/images/printer.jpg", SortOrder = 1 });
-        product.Downloads.Add(new Download { Title = "Driver", Url = "/downloads/driver.zip" });
+        product.Downloads.Add(new Download { FileName = "driver.zip", SizeBytes = 1024, Title = "Driver", Url = "/downloads/driver.zip" });
         await SaveAsync(product);
 
         await using var context = database.CreateContext();

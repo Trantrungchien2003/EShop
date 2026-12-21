@@ -206,7 +206,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
-| ProductImages, Downloads | ProductId, Url, SortOrder hoặc Title | 1 |
+| ProductImages | ProductId, Url, SortOrder | 1 |
+| Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
 | OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
@@ -228,6 +229,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | POST /api/chat | Chat với AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
+| GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
 | /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền |
 
 ## 8. Quy tắc nghiệp vụ
@@ -239,6 +241,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
 - Sản phẩm giá cố định phải có cả giá VND và giá USD. Sản phẩm chỉ báo giá không lưu giá.
 - Server từ chối lưu sản phẩm nếu sản phẩm đã thay đổi sau khi mở ra sửa, ví dụ vì có đơn hàng vừa trừ tồn kho.
+- Ảnh sản phẩm: JPG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh, 20 ảnh mỗi sản phẩm; ảnh đầu tiên là ảnh chính. Driver và tài liệu: ZIP, RAR, 7Z, EXE, MSI hoặc PDF, tối đa 200 MB mỗi tệp, 20 tệp mỗi sản phẩm. Server nhận diện loại tệp bằng nội dung, không dựa vào tên.
+- Link driver vẫn dùng được khi sản phẩm bị ẩn, để khách đã mua còn cài đặt được. Xóa driver thì link ngừng hoạt động.
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.
@@ -252,7 +256,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - **Tốc độ (đề xuất):** nội dung chính hiện trong 2,5 giây trên 4G.
 - **Bảo mật:** HTTPS, mật khẩu được băm, kiểm tra dữ liệu đầu vào, chống spam và thử mật khẩu liên tục.
 - **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa.
-- **Sao lưu:** hằng ngày, có thử khôi phục.
+- **Sao lưu:** hằng ngày, có thử khôi phục. Gồm cả database và thư mục tệp tải lên.
 - **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
 - **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
 

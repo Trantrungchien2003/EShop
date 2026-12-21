@@ -144,7 +144,12 @@ public class ProductService(IProductRepository products, ProductValidator valida
             PriceIn(CurrencyCode.Usd),
             product.Specs,
             TextIn(Language.Vi),
-            TextIn(Language.En));
+            TextIn(Language.En),
+            [.. product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                .Select(image => new ProductImageDto(image.Id, image.Url))],
+            [.. product.Downloads.OrderBy(download => download.Id)
+                .Select(download => new ProductDownloadDto(
+                    download.Id, download.Title, download.FileName, download.SizeBytes, download.Url))]);
 
         decimal? PriceIn(CurrencyCode currency) =>
             product.Prices.SingleOrDefault(item => item.CurrencyCode == currency)?.Price;

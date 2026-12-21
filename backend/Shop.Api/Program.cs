@@ -16,7 +16,7 @@ builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
 
 // An endpoint without its own rule is for administrators only, so a forgotten attribute never opens it.
 builder.Services.AddAuthorizationBuilder()

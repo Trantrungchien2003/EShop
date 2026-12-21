@@ -5,10 +5,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
+using Shop.Application.Files;
 using Shop.Application.Products;
 using Shop.Application.Users;
+using Shop.Infrastructure.Files;
 using Shop.Infrastructure.Persistence;
 using Shop.Infrastructure.Persistence.Repositories;
 using Shop.Infrastructure.Persistence.Seeding;
@@ -21,17 +24,25 @@ public static class DependencyInjection
     // SQL Server 2025, needed for the json column type.
     public const int SqlServerCompatibilityLevel = 170;
 
+    /// <param name="contentRootPath">Where relative paths in the settings start.</param>
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        string contentRootPath)
     {
         var connectionString = configuration.GetConnectionString("ShopDatabase")
             ?? throw new InvalidOperationException("The connection string 'ShopDatabase' is not configured.");
+
+        var uploadsPath = configuration["FileStorage:RootPath"]
+            ?? throw new InvalidOperationException("The folder 'FileStorage:RootPath' is not configured.");
 
         services.AddDbContext<ShopDbContext>(options => options.UseSqlServer(
             connectionString,
             sqlServer => sqlServer.UseCompatibilityLevel(SqlServerCompatibilityLevel)));
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<IFileStorage>(provider => new LocalFileStorage(
+            Path.GetFullPath(uploadsPath, contentRootPath),
+            provider.GetRequiredService<ILogger<LocalFileStorage>>()));
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();

@@ -10,7 +10,8 @@ public interface IProductRepository
     Task<PagedResult<ProductSummaryDto>> SearchAsync(ProductQuery query, CancellationToken cancellationToken);
 
     /// <summary>
-    /// The product with its translations and prices. Changes to it are saved by <see cref="SaveChangesAsync"/>.
+    /// The product with its translations, prices, images and downloads. Changes to it are saved by
+    /// <see cref="SaveChangesAsync"/>.
     /// </summary>
     Task<Product?> FindAsync(int id, CancellationToken cancellationToken);
 
@@ -21,6 +22,9 @@ public interface IProductRepository
     Task<bool> IsSlugTakenAsync(Language language, string slug, int? exceptId, CancellationToken cancellationToken);
 
     Task<bool> HasSaleEndingAfterAsync(int id, DateTimeOffset time, CancellationToken cancellationToken);
+
+    /// <returns>Null when no product has a download at this address.</returns>
+    Task<string?> FindDownloadFileNameAsync(string url, CancellationToken cancellationToken);
 
     void Add(Product product);
 

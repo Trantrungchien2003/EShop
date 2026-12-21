@@ -1,18 +1,21 @@
-export type SaveResult =
-  | { status: "saved" }
+export type SaveResult<T = unknown> =
+  /** The API's answer, undefined when it is empty. */
+  | { status: "saved"; data?: T }
   /** The fields whose value is already used, for example "vi.slug". */
   | { status: "duplicate"; fields: string[] }
   /** The fields that break a rule, for example "specs.connectivity". */
   | { status: "invalid"; fields: string[] }
   | { status: SaveError };
 
-type SaveError = "signedOut" | "forbidden" | "notFound" | "outdated" | "failed";
+type SaveError =
+  "signedOut" | "forbidden" | "notFound" | "outdated" | "tooLarge" | "failed";
 
 const ERRORS_BY_STATUS: Record<number, SaveError> = {
   401: "signedOut",
   403: "forbidden",
   404: "notFound",
   412: "outdated",
+  413: "tooLarge",
 };
 
 const ERROR_MESSAGES: Record<Exclude<SaveResult["status"], "saved">, string> = {
@@ -23,22 +26,22 @@ const ERROR_MESSAGES: Record<Exclude<SaveResult["status"], "saved">, string> = {
   notFound: "Mục này không còn tồn tại.",
   outdated:
     "Mục này vừa thay đổi ở nơi khác, ví dụ có đơn hàng mới. Hãy tải lại trang rồi sửa lại.",
+  tooLarge: "Tệp quá lớn.",
   failed: "Chưa lưu được. Vui lòng thử lại sau.",
 };
 
-/** Sends a form from the browser to the API. */
-export async function saveToApi(
-  method: "POST" | "PUT",
+/** Sends a form or a change from the browser to the API: files as FormData, anything else as JSON. */
+export async function saveToApi<T = unknown>(
+  method: "POST" | "PUT" | "DELETE",
   path: string,
-  body: unknown,
-): Promise<SaveResult> {
+  body?: unknown,
+): Promise<SaveResult<T>> {
   try {
-    const response = await fetch(path, {
-      method,
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (response.ok) return { status: "saved" };
+    const response = await fetch(path, { method, ...encodeBody(body) });
+    if (response.ok) {
+      const text = await response.text();
+      return { status: "saved", data: text ? JSON.parse(text) : undefined };
+    }
     if (response.status === 409) {
       const { fields } = await response.json();
       return { status: "duplicate", fields };
@@ -51,6 +54,16 @@ export async function saveToApi(
   } catch {
     return { status: "failed" };
   }
+}
+
+function encodeBody(body: unknown): RequestInit {
+  if (body === undefined) return {};
+  // The browser sets the content type itself, because it contains the boundary between the parts.
+  if (body instanceof FormData) return { body };
+  return {
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  };
 }
 
 /** The message to show above the save button, or null when the form was saved. */

@@ -119,12 +119,20 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
     };
 
     const result = product
-      ? await saveToApi("PUT", `/api/admin/products/${product.id}`, body)
-      : await saveToApi("POST", "/api/admin/products", body);
+      ? await saveToApi<Product>(
+          "PUT",
+          `/api/admin/products/${product.id}`,
+          body,
+        )
+      : await saveToApi<Product>("POST", "/api/admin/products", body);
 
     if (result.status === "saved") {
       // Replacing keeps the saved form out of the browser's history.
-      router.replace(PRODUCTS_PATH);
+      router.replace(
+        !product && result.data
+          ? `${PRODUCTS_PATH}/${result.data.id}`
+          : PRODUCTS_PATH,
+      );
       return;
     }
 
@@ -333,6 +341,12 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
           defaultChecked={product ? product.isActive : true}
           hint="Khi ẩn, khách không thấy và không mua được sản phẩm này."
         />
+
+        {!product && (
+          <p className="text-sm text-muted-foreground">
+            Sau khi lưu, bạn sẽ thêm được ảnh và driver.
+          </p>
+        )}
 
         <SaveBar saving={saving} error={error} cancelHref={PRODUCTS_PATH} />
       </form>

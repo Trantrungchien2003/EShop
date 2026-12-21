@@ -10,10 +10,12 @@ describe("saveToApi", () => {
   it.each<[number | "networkError", SaveResult]>([
     [200, { status: "saved" }],
     [201, { status: "saved" }],
+    [204, { status: "saved" }],
     [401, { status: "signedOut" }],
     [403, { status: "forbidden" }],
     [404, { status: "notFound" }],
     [412, { status: "outdated" }],
+    [413, { status: "tooLarge" }],
     [500, { status: "failed" }],
     ["networkError", { status: "failed" }],
   ])("maps %s to %j", async (outcome, expected) => {
@@ -100,6 +102,50 @@ describe("saveToApi", () => {
     expect(init.headers).toEqual({ "content-type": "application/json" });
     expect(init.body).toBe(JSON.stringify(body));
   });
+
+  it("returns a JSON response body as data", async () => {
+    const payload = { id: 7, url: "/files/photo.jpg" };
+    const response = new Response(JSON.stringify(payload), {
+      status: 201,
+      headers: { "content-type": "application/json" },
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+
+    await expect(
+      saveToApi<typeof payload>("POST", "/api/admin/products/1/images"),
+    ).resolves.toEqual({ status: "saved", data: payload });
+  });
+
+  it("sends FormData as is without headers", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 201 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const formData = new FormData();
+    formData.append("title", "Driver");
+    await saveToApi("POST", "/api/admin/products/1/downloads", formData);
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe(formData);
+    expect(init.headers).toBeUndefined();
+  });
+
+  it("sends DELETE without body or headers", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await saveToApi("DELETE", "/api/admin/products/1/images/2");
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("/api/admin/products/1/images/2");
+    expect(init.method).toBe("DELETE");
+    expect(init.body).toBeUndefined();
+    expect(init.headers).toBeUndefined();
+  });
 });
 
 describe("getSaveErrorMessage", () => {
@@ -113,6 +159,7 @@ describe("getSaveErrorMessage", () => {
       { status: "forbidden" },
       { status: "notFound" },
       { status: "outdated" },
+      { status: "tooLarge" },
       { status: "failed" },
     ];
     for (const result of errors) {

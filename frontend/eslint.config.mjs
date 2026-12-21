@@ -53,6 +53,12 @@ export default defineConfig([
           selector: ["variable", "function"],
           format: ["strictCamelCase", "StrictPascalCase"],
         },
+        // Next.js finds route handlers by these names.
+        {
+          selector: "function",
+          filter: { regex: "^(GET|POST|PUT|PATCH|DELETE)$", match: true },
+          format: null,
+        },
         {
           selector: "variable",
           modifiers: ["const", "global"],

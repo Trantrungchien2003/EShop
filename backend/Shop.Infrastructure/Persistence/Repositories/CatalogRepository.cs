@@ -21,7 +21,8 @@ public class CatalogRepository(ShopDbContext context) : ICatalogRepository
                 product.Sku,
                 product.Translations.Single(text => text.Language == query.Language).Name,
                 product.Translations.Single(text => text.Language == query.Language).Slug,
-                product.Images.OrderBy(image => image.SortOrder).Select(image => image.Url).FirstOrDefault(),
+                product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                    .Select(image => image.Url).FirstOrDefault(),
                 product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Vnd)
                     .Select(price => (decimal?)price.Price).FirstOrDefault(),
                 product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Usd)

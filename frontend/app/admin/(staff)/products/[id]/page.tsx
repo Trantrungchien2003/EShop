@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RoleGate } from "@/features/admin-layout/components/role-gate";
+import { ProductDownloads } from "@/features/products/components/product-downloads";
 import { ProductForm } from "@/features/products/components/product-form";
+import { ProductImages } from "@/features/products/components/product-images";
 import type { Product } from "@/features/products/types";
 import { getFromApi } from "@/lib/api/server-api";
 
@@ -27,5 +29,16 @@ async function EditProduct({ params }: Pick<EditProductPageProps, "params">) {
     getOptions(),
   ]);
   if (!product) notFound();
-  return <ProductForm product={product} {...options} />;
+  return (
+    <div className="space-y-6">
+      <ProductForm product={product} {...options} />
+      <div className="max-w-3xl space-y-6">
+        <ProductImages productId={product.id} images={product.images} />
+        <ProductDownloads
+          productId={product.id}
+          downloads={product.downloads}
+        />
+      </div>
+    </div>
+  );
 }

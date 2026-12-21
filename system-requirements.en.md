@@ -208,7 +208,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
-| ProductImages, Downloads | ProductId, Url, SortOrder or Title | 1 |
+| ProductImages | ProductId, Url, SortOrder | 1 |
+| Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
 | OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
@@ -230,6 +231,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/chat | Chat with AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
+| GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
 | /api/admin/* | Administration; sign-in and correct role required |
 
 ## 8. Business rules
@@ -241,6 +243,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Fixed-price products can be ordered directly. For quote-only products: the customer requests a quote → staff discuss and agree the price → staff create the order, linked to the request through `LeadId`. Customers never create these orders themselves.
 - A fixed-price product needs both a VND and a USD price. A quote-only product stores no price.
 - Saving a product is refused when it changed after it was opened for editing, for example because an order reduced its stock.
+- Product images: JPG, PNG or WebP, at most 5 MB each and 20 for each product; the first one is the main picture. Drivers and documents: ZIP, RAR, 7Z, EXE, MSI or PDF, at most 200 MB each and 20 for each product. The server recognizes the type by the content, not by the name.
+- Driver links keep working when the product is hidden, so that people who bought it can still install it. Deleting a driver ends its link.
 - Percentage sales apply only to fixed-price products, with the same percentage for VND and USD. They start and end automatically, and a product has at most one sale at a time.
 - Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.
 - Price filters and sorting use the sale price.
@@ -254,7 +258,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - **Speed (proposed):** main content visible within 2.5 seconds on 4G.
 - **Security:** HTTPS, hashed passwords, input validation, protection against spam and password guessing.
 - **Personal data:** ask for consent before saving, state the purpose, allow deletion requests.
-- **Backup:** daily, with tested restores.
+- **Backup:** daily, with tested restores. Covers both the database and the folder of uploaded files.
 - **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
 - **Legal:** check promotion rules (including the maximum discount), the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
 

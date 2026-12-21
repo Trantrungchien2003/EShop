@@ -23,7 +23,8 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
                 product.Translations.Single(text => text.Language == Language.Vi).Name,
                 product.Category!.Translations.Single(text => text.Language == Language.Vi).Name,
                 product.Brand!.Name,
-                product.Images.OrderBy(image => image.SortOrder).Select(image => image.Url).FirstOrDefault(),
+                product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                    .Select(image => image.Url).FirstOrDefault(),
                 product.Stock,
                 product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Vnd)
                     .Select(price => (decimal?)price.Price).FirstOrDefault(),
@@ -39,6 +40,8 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
         context.Products
             .Include(product => product.Translations)
             .Include(product => product.Prices)
+            .Include(product => product.Images)
+            .Include(product => product.Downloads)
             .AsSplitQuery()
             .SingleOrDefaultAsync(product => product.Id == id, cancellationToken);
 
@@ -56,6 +59,11 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
     public Task<bool> HasSaleEndingAfterAsync(int id, DateTimeOffset time, CancellationToken cancellationToken) =>
         context.ProductDiscounts.AnyAsync(
             discount => discount.ProductId == id && discount.EndAt > time, cancellationToken);
+
+    public Task<string?> FindDownloadFileNameAsync(string url, CancellationToken cancellationToken) =>
+        context.Downloads.Where(download => download.Url == url)
+            .Select(download => download.FileName)
+            .FirstOrDefaultAsync(cancellationToken);
 
     public void Add(Product product) => context.Products.Add(product);
 

@@ -15,7 +15,13 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
+    return [
+      {
+        // Everything except driver uploads, which a route handler in app/api passes on.
+        source: "/api/:path((?!admin/products/\\d+/downloads$).*)",
+        destination: `${API_URL}/api/:path`,
+      },
+    ];
   },
 };
 

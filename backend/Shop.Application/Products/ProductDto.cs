@@ -16,4 +16,6 @@ public sealed record ProductDto(
     decimal? PriceUsd,
     IReadOnlyDictionary<string, string[]> Specs,
     ProductText Vi,
-    ProductText En);
+    ProductText En,
+    IReadOnlyList<ProductImageDto> Images,
+    IReadOnlyList<ProductDownloadDto> Downloads);

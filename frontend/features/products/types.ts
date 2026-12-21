@@ -21,6 +21,24 @@ export type Product = {
   specs: Record<string, string[]>;
   vi: ProductText;
   en: ProductText;
+  /** In the order customers see them. The first one is the main picture. */
+  images: ProductImage[];
+  downloads: ProductDownload[];
+};
+
+export type ProductImage = {
+  id: number;
+  url: string;
+};
+
+/** A driver or document that customers can download. */
+export type ProductDownload = {
+  id: number;
+  title: string;
+  /** The name the file gets on the customer's computer. */
+  fileName: string;
+  sizeBytes: number;
+  url: string;
 };
 
 export type ProductSummary = {
