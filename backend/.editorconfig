@@ -62,3 +62,8 @@ dotnet_naming_symbols.types_and_members.applicable_kinds = namespace, class, str
 dotnet_naming_rule.types_and_members.symbols = types_and_members
 dotnet_naming_rule.types_and_members.style = pascal_case
 dotnet_naming_rule.types_and_members.severity = warning
+
+# EF Core writes these files.
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.IDE0161.severity = none

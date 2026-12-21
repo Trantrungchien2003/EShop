@@ -202,7 +202,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | Bảng | Trường chính | Đợt |
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
-| Categories, Brands | Name, Slug | 1 |
+| Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages, Downloads | ProductId, Url, SortOrder hoặc Title | 1 |

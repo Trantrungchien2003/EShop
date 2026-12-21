@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells) but have no features, database or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), and the product catalog tables exist. There are no features or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -23,6 +23,19 @@ The API serves `/health`, and `/openapi/v1.json` in Development.
 - Warnings fail the build. `backend/.editorconfig` enforces the naming conventions through IDE1006, including the `Async` suffix on test methods.
 - Shared build settings are in `backend/Directory.Build.props`. Package versions go in `backend/Directory.Packages.props`, never in a `.csproj`.
 - `Shop.Tests/Architecture/CleanArchitectureTests.cs` fails when a project breaks the layering or a file is not named after its only top-level type. Fix the code, not the test.
+
+Database commands (EF Core, local SQL Server 2025 with Windows sign-in, database `EShop`):
+
+```bash
+dotnet tool restore
+dotnet ef database update --project backend/Shop.Infrastructure --startup-project backend/Shop.Api
+dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
+```
+
+- `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
+- A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
+- `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
+- `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`).
 
 Run the frontend commands from `frontend/` (Node.js 26, npm):
 

@@ -1,0 +1,43 @@
+using Shop.Domain.Brands;
+using Shop.Domain.Categories;
+
+namespace Shop.Domain.Products;
+
+public class Product
+{
+    public int Id { get; private set; }
+
+    public required string Sku { get; set; }
+
+    public int CategoryId { get; set; }
+
+    public Category? Category { get; set; }
+
+    public int BrandId { get; set; }
+
+    public Brand? Brand { get; set; }
+
+    public int Stock { get; set; }
+
+    /// <summary>
+    /// Language-neutral values by key, for example <c>connectivity: [USB, LAN]</c>. The site translates the keys.
+    /// </summary>
+    public Dictionary<string, string[]> Specs { get; set; } = [];
+
+    public int WarrantyMonths { get; set; }
+
+    /// <summary>
+    /// The price changes daily: show no price and accept quote requests instead of orders.
+    /// </summary>
+    public bool IsQuoteOnly { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    public ICollection<ProductTranslation> Translations { get; } = [];
+
+    public ICollection<ProductPrice> Prices { get; } = [];
+
+    public ICollection<ProductImage> Images { get; } = [];
+
+    public ICollection<Download> Downloads { get; } = [];
+}

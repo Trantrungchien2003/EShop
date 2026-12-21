@@ -204,7 +204,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Table | Main fields | Phase |
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
-| Categories, Brands | Name, Slug | 1 |
+| Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages, Downloads | ProductId, Url, SortOrder or Title | 1 |

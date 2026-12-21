@@ -1,0 +1,48 @@
+using Microsoft.EntityFrameworkCore;
+using Shop.Domain.Brands;
+using Shop.Domain.Categories;
+using Shop.Domain.Common;
+using Shop.Domain.Products;
+using Shop.Infrastructure.Persistence.Converters;
+
+namespace Shop.Infrastructure.Persistence;
+
+public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+{
+    // Do not use a Vietnamese collation: it treats "th" or "nh" as one letter,
+    // so LIKE '%may in t%' would not find "may in thermal".
+    private const string Collation = "Latin1_General_100_CI_AS";
+
+    public DbSet<Brand> Brands => Set<Brand>();
+
+    public DbSet<Category> Categories => Set<Category>();
+
+    public DbSet<CategoryTranslation> CategoryTranslations => Set<CategoryTranslation>();
+
+    public DbSet<Download> Downloads => Set<Download>();
+
+    public DbSet<Product> Products => Set<Product>();
+
+    public DbSet<ProductImage> ProductImages => Set<ProductImage>();
+
+    public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
+
+    public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.UseCollation(Collation);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ShopDbContext).Assembly);
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // Set on every column too, because a hosting provider may create the database with its own collation.
+        configurationBuilder.Properties<string>().UseCollation(Collation);
+        configurationBuilder.Properties<decimal>().HavePrecision(18, 2);
+        configurationBuilder.Properties<Language>()
+            .HaveConversion<LanguageConverter>().HaveMaxLength(2).AreFixedLength().AreUnicode(false);
+        configurationBuilder.Properties<CurrencyCode>()
+            .HaveConversion<CurrencyCodeConverter>().HaveMaxLength(3).AreFixedLength().AreUnicode(false);
+    }
+}
