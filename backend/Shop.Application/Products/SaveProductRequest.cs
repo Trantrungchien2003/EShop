@@ -8,6 +8,7 @@ namespace Shop.Application.Products;
 /// <param name="PriceUsd">Both prices are required for a fixed price, and neither is allowed when quote-only.</param>
 /// <param name="Specs">Values by key; see <see cref="Domain.Products.SpecKeys"/>.</param>
 /// <param name="Version">The version that was opened for editing. Not used when adding.</param>
+/// <param name="VideoUrl">Optional YouTube video URL; blank removes the video.</param>
 public sealed record SaveProductRequest(
     [Required, MaxLength(50), RegularExpression("^[A-Za-z0-9]+([._-][A-Za-z0-9]+)*$")] string Sku,
     [property: JsonRequired] int CategoryId,
@@ -21,4 +22,5 @@ public sealed record SaveProductRequest(
     [Required] Dictionary<string, string[]> Specs,
     [Required] ProductText Vi,
     [Required] ProductText En,
-    byte[]? Version = null);
+    byte[]? Version = null,
+    [MaxLength(200)] string? VideoUrl = null);

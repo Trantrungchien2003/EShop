@@ -14,6 +14,7 @@ public static class DependencyInjection
             .AddScoped<BrandService>()
             .AddScoped<CategoryService>()
             .AddScoped<DiscountService>()
+            .AddScoped<ProductAccessoryService>()
             .AddScoped<ProductDownloadService>()
             .AddScoped<ProductImageService>()
             .AddScoped<ProductImportService>()

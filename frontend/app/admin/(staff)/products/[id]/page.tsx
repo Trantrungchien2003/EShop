@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RoleGate } from "@/features/admin-layout/components/role-gate";
+import { ProductAccessories } from "@/features/products/components/product-accessories";
 import { ProductDownloads } from "@/features/products/components/product-downloads";
 import { ProductForm } from "@/features/products/components/product-form";
 import { ProductImages } from "@/features/products/components/product-images";
@@ -37,6 +38,10 @@ async function EditProduct({ params }: Pick<EditProductPageProps, "params">) {
         <ProductDownloads
           productId={product.id}
           downloads={product.downloads}
+        />
+        <ProductAccessories
+          productId={product.id}
+          accessories={product.accessories}
         />
       </div>
     </div>

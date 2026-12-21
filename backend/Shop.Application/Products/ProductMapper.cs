@@ -15,6 +15,9 @@ internal static class ProductMapper
         product.WarrantyMonths = request.WarrantyMonths;
         product.IsQuoteOnly = request.IsQuoteOnly;
         product.IsActive = request.IsActive;
+        product.YouTubeVideoId = string.IsNullOrWhiteSpace(request.VideoUrl)
+            ? null
+            : YouTubeVideo.FindId(request.VideoUrl);
         product.Specs = request.Specs.ToDictionary(
             spec => spec.Key,
             spec => spec.Value.Select(value => value.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray());
@@ -36,6 +39,7 @@ internal static class ProductMapper
             translation.Name = name;
             translation.Slug = text.Slug;
             translation.Description = text.Description.Trim();
+            translation.Compatibility = text.Compatibility.Trim();
         }
 
         void ApplyPrice(CurrencyCode currency, decimal? amount)
@@ -75,7 +79,8 @@ internal static class ProductMapper
             new(product.Specs),
             TextIn(Language.Vi),
             TextIn(Language.En),
-            product.Version);
+            product.Version,
+            product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null);
 
         decimal? PriceIn(CurrencyCode currency) =>
             product.Prices.SingleOrDefault(item => item.CurrencyCode == currency)?.Price;
@@ -83,7 +88,7 @@ internal static class ProductMapper
         ProductText TextIn(Language language)
         {
             var translation = product.Translations.Single(item => item.Language == language);
-            return new(translation.Name, translation.Slug, translation.Description);
+            return new(translation.Name, translation.Slug, translation.Description, translation.Compatibility);
         }
     }
 }

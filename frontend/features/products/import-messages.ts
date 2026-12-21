@@ -19,6 +19,7 @@ export const ROW_ERROR_MESSAGES: Record<ImportErrorCode, string> = {
   invalidSku: "chỉ gồm chữ không dấu, số và các dấu . _ -",
   invalidSlug: "chỉ gồm chữ thường không dấu, số và dấu gạch ngang",
   invalidSpec: "tối đa 20 giá trị, mỗi giá trị tối đa 100 ký tự",
+  invalidVideoUrl: "chỉ chấp nhận link YouTube hợp lệ",
   outOfRange: "số nằm ngoài khoảng cho phép",
   tooLong: "quá dài",
   unreadableCell: "ô bị lỗi công thức",

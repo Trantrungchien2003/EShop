@@ -17,6 +17,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(product => product.Version).IsRowVersion();
         builder.Property(product => product.Sku).HasMaxLength(50);
         builder.HasIndex(product => product.Sku).IsUnique();
+        builder.Property(product => product.YouTubeVideoId).HasMaxLength(11).IsUnicode(false);
         builder.Property(product => product.Specs)
             .HasColumnType("json")
             .HasConversion<SpecsConverter, SpecsComparer>();

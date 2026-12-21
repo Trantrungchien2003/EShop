@@ -64,6 +64,44 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task VideoUrlAndCompatibilityRoundTripAndCanBeRemovedAsync()
+    {
+        var baseRequest = NewRequest();
+        var request = baseRequest with
+        {
+            VideoUrl = " https://youtu.be/dQw4w9WgXcQ?t=15 ",
+            Vi = baseRequest.Vi with { Compatibility = "  Windows 10 / 11\nKiotViet  " },
+            En = baseRequest.En with { Compatibility = "  Windows 10 / 11\nAndroid POS  " },
+        };
+
+        var created = await CreateAsync(request);
+        Assert.Equal("https://www.youtube.com/watch?v=dQw4w9WgXcQ", created.VideoUrl);
+        Assert.Equal("Windows 10 / 11\nKiotViet", created.Vi.Compatibility);
+        Assert.Equal("Windows 10 / 11\nAndroid POS", created.En.Compatibility);
+
+        using var badVideo = await _client.PostAsJsonAsync(
+            _path, NewRequest() with { VideoUrl = "https://vimeo.com/123456" });
+        Assert.Equal(["videoUrl"], await ReadErrorFieldsAsync(badVideo));
+
+        using var tooLongVideo = await _client.PostAsJsonAsync(
+            _path, NewRequest() with { VideoUrl = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&x=" + new string('a', 170) });
+        Assert.Equal(["videoUrl"], await ReadErrorFieldsAsync(tooLongVideo));
+
+        var longCompatibilityBase = NewRequest();
+        using var tooLongCompatibility = await _client.PostAsJsonAsync(
+            _path,
+            longCompatibilityBase with
+            {
+                Vi = longCompatibilityBase.Vi with { Compatibility = new string('a', 5_001) },
+            });
+        Assert.Equal(["vi.compatibility"], await ReadErrorFieldsAsync(tooLongCompatibility));
+
+        var cleared = await UpdateAsync(created.Id, ToRequest(created) with { VideoUrl = "   " });
+        Assert.Null(cleared.VideoUrl);
+        Assert.Equal("Windows 10 / 11\nKiotViet", cleared.Vi.Compatibility);
+    }
+
+    [Fact]
     public async Task PricesAreStoredAsEnteredAndNeverConvertedAsync()
     {
         var created = await CreateAsync(NewRequest() with { PriceVnd = 1_290_000, PriceUsd = 77.77m });
@@ -357,7 +395,8 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         new(product.Specs),
         product.Vi,
         product.En,
-        product.Version);
+        product.Version,
+        product.VideoUrl);
 
     private static async Task<string[]> ReadErrorFieldsAsync(HttpResponseMessage response)
     {

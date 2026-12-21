@@ -77,6 +77,14 @@ export function stepQuantity(current: number, delta: number): number {
   return clampCartQuantity(current + delta);
 }
 
+/** Splits plain-text compatibility notes into trimmed, non-empty lines. */
+export function parseCompatibilityLines(compatibility: string): string[] {
+  return compatibility
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+
 /** Replaces {key} placeholders without interpreting special $ replacement tokens. */
 export function formatTemplate(
   template: string,

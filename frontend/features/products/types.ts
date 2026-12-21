@@ -2,6 +2,7 @@ export type ProductText = {
   name: string;
   slug: string;
   description: string;
+  compatibility: string;
 };
 
 export type Product = {
@@ -18,12 +19,22 @@ export type Product = {
   /** Both prices are null when quote-only. */
   priceVnd: number | null;
   priceUsd: number | null;
+  videoUrl: string | null;
   specs: Record<string, string[]>;
   vi: ProductText;
   en: ProductText;
   /** In the order customers see them. The first one is the main picture. */
   images: ProductImage[];
   downloads: ProductDownload[];
+  accessories: ProductAccessory[];
+};
+
+export type ProductAccessory = {
+  id: number;
+  sku: string;
+  name: string;
+  imageUrl: string | null;
+  isActive: boolean;
 };
 
 export type ProductImage = {

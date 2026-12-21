@@ -12,6 +12,10 @@ public class ProductTranslationConfiguration : IEntityTypeConfiguration<ProductT
         builder.Property(translation => translation.Name).HasMaxLength(200);
         builder.Property(translation => translation.SearchName).HasMaxLength(200);
         builder.Property(translation => translation.Slug).HasMaxLength(220);
+        builder.Property(translation => translation.Compatibility)
+            .IsRequired()
+            .HasMaxLength(5000)
+            .HasDefaultValue(string.Empty);
         builder.HasIndex(translation => new { translation.Language, translation.Slug }).IsUnique();
     }
 }

@@ -206,10 +206,11 @@ All money columns are `decimal(18,2)` in VND or USD.
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
+| ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
 | OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
@@ -227,6 +228,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products/filters | Brands and specs to filter by, with the number of products |
 | GET /api/categories | Visible categories |
 | GET /api/products/{slug} | Product details |
+| GET /api/products/{id}/accessories | Visible accessories of a product |
 | POST /api/orders | Create an order |
 | GET /api/orders/lookup | Track an order |
 | POST /api/leads | Send a quote request |
@@ -247,6 +249,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Saving a product is refused when it changed after it was opened for editing, for example because an order reduced its stock.
 - Product images: JPG, PNG or WebP, at most 5 MB each and 20 for each product; the first one is the main picture. Drivers and documents: ZIP, RAR, 7Z, EXE, MSI or PDF, at most 200 MB each and 20 for each product. The server recognizes the type by the content, not by the name.
 - Driver links keep working when the product is hidden, so that people who bought it can still install it. Deleting a driver ends its link.
+- A product has at most one video, given as a YouTube link. The page loads nothing from YouTube until the customer plays it. Compatible devices are text with one item per line in each language. Administrators choose up to 20 accessories in order; choosing B for A does not choose A for B.
 - Bulk import: an .xlsx or UTF-8 CSV file, at most 5 MB and 1,000 rows, with SKU as the required column. An existing SKU is updated and a new one is added. When updating, blank cells and missing columns keep the current values. Staff see every change and every error before importing; invalid rows are skipped and the others are saved together.
 - Percentage sales apply only to fixed-price products, with the same percentage for VND and USD. They start and end automatically, and a product has at most one sale at a time.
 - Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.

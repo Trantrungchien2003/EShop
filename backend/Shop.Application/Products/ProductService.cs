@@ -89,6 +89,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
             product.IsActive,
             PriceIn(CurrencyCode.Vnd),
             PriceIn(CurrencyCode.Usd),
+            product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null,
             product.Specs,
             TextIn(Language.Vi),
             TextIn(Language.En),
@@ -96,7 +97,15 @@ public class ProductService(IProductRepository products, ProductValidator valida
                 .Select(image => new ProductImageDto(image.Id, image.Url))],
             [.. product.Downloads.OrderBy(download => download.Id)
                 .Select(download => new ProductDownloadDto(
-                    download.Id, download.Title, download.FileName, download.SizeBytes, download.Url))]);
+                    download.Id, download.Title, download.FileName, download.SizeBytes, download.Url))],
+            [.. product.Accessories.OrderBy(item => item.SortOrder).ThenBy(item => item.AccessoryId)
+                .Select(item => new ProductAccessoryDto(
+                    item.AccessoryId,
+                    item.Accessory!.Sku,
+                    item.Accessory.Translations.Single(text => text.Language == Language.Vi).Name,
+                    item.Accessory.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                        .Select(image => image.Url).FirstOrDefault(),
+                    item.Accessory.IsActive))]);
 
         decimal? PriceIn(CurrencyCode currency) =>
             product.Prices.SingleOrDefault(item => item.CurrencyCode == currency)?.Price;
@@ -104,7 +113,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
         ProductText TextIn(Language language)
         {
             var translation = product.Translations.Single(item => item.Language == language);
-            return new(translation.Name, translation.Slug, translation.Description);
+            return new(translation.Name, translation.Slug, translation.Description, translation.Compatibility);
         }
     }
 }

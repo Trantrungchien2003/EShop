@@ -148,6 +148,56 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
     }
 
     [Fact]
+    public async Task ImportHandlesVideoAndCompatibilityAndPreservesThemWhenOmittedOrBlankAsync()
+    {
+        var sku = $"IMP{_id}-VID";
+        var createCsv = $"""
+            {NewHeader},Video YouTube,Thiết bị tương thích tiếng Việt,Thiết bị tương thích tiếng Anh
+            {sku},Máy Video {_id},Video Printer {_id},{Category},{Brand},1000000,40,https://youtu.be/dQw4w9WgXcQ,"Windows 10
+            KiotViet","Windows 10
+            POS App"
+            """;
+
+        var createdResult = await ImportAsync(createCsv);
+        Assert.Equal((1, 0, 0, 0), CountsOf(createdResult));
+        var created = (await FindAsync(sku))!;
+        Assert.Equal("https://www.youtube.com/watch?v=dQw4w9WgXcQ", created.VideoUrl);
+        Assert.Equal("Windows 10\nKiotViet", created.Vi.Compatibility);
+        Assert.Equal("Windows 10\nPOS App", created.En.Compatibility);
+
+        // Existing file without the new columns must keep the stored values.
+        var withoutNewColumns = await ImportAsync($"SKU,Giá VND\n{sku},1100000");
+        Assert.Equal((0, 1, 0, 0), CountsOf(withoutNewColumns));
+        var afterPriceOnly = (await FindAsync(sku))!;
+        Assert.Equal("https://www.youtube.com/watch?v=dQw4w9WgXcQ", afterPriceOnly.VideoUrl);
+        Assert.Equal("Windows 10\nKiotViet", afterPriceOnly.Vi.Compatibility);
+        Assert.Equal("Windows 10\nPOS App", afterPriceOnly.En.Compatibility);
+
+        // Blank cells in the new columns also keep the stored values.
+        var blankCells = await ImportAsync(
+            $"SKU,Video YouTube,Thiết bị tương thích tiếng Việt,Thiết bị tương thích tiếng Anh\n{sku},,,");
+        Assert.Equal((0, 0, 1, 0), CountsOf(blankCells));
+
+        // Same video in another YouTube URL format is unchanged.
+        var sameVideo = await ImportAsync($"SKU,Video YouTube\n{sku},https://www.youtube.com/shorts/dQw4w9WgXcQ");
+        Assert.Equal((0, 0, 1, 0), CountsOf(sameVideo));
+
+        // Invalid video URL is rejected with InvalidVideoUrl.
+        var badVideo = await ImportAsync($"SKU,Video YouTube\n{sku},https://vimeo.com/123456");
+        Assert.Equal((0, 0, 0, 1), CountsOf(badVideo));
+        Assert.Equal(ProductImportErrorCode.InvalidVideoUrl, Assert.Single(Assert.Single(badVideo.Rows).Errors).Code);
+
+        // Updating video and compatibility changes the stored values.
+        var updatedResult = await ImportAsync(
+            $"SKU,Video YouTube,Thiết bị tương thích tiếng Việt\n{sku},https://www.youtube.com/watch?v=a_B-1234567,iOS");
+        Assert.Equal((0, 1, 0, 0), CountsOf(updatedResult));
+        var updated = (await FindAsync(sku))!;
+        Assert.Equal("https://www.youtube.com/watch?v=a_B-1234567", updated.VideoUrl);
+        Assert.Equal("iOS", updated.Vi.Compatibility);
+        Assert.Equal("Windows 10\nPOS App", updated.En.Compatibility);
+    }
+
+    [Fact]
     public async Task InvalidRowsAreReportedAndTheOthersAreSavedAsync()
     {
         var csv = $"""

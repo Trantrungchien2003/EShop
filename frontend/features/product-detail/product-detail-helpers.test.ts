@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatTemplate,
   getVisibleSpecEntries,
+  parseCompatibilityLines,
   parseQuantityInput,
   stepQuantity,
   truncateMetaDescription,
@@ -96,6 +97,21 @@ describe("quantity helpers", () => {
     expect(stepQuantity(2, -1)).toBe(1);
     expect(stepQuantity(5, 1)).toBe(6);
     expect(stepQuantity(99, 1)).toBe(99);
+  });
+});
+
+describe("parseCompatibilityLines", () => {
+  it("returns an empty list for empty or whitespace-only text", () => {
+    expect(parseCompatibilityLines("")).toEqual([]);
+    expect(parseCompatibilityLines("   \n\r\n\t  ")).toEqual([]);
+  });
+
+  it("splits LF and CRLF lines, trims whitespace, and skips blank lines", () => {
+    expect(
+      parseCompatibilityLines(
+        "  Windows 10 / 11 \r\n\r\n  KiotViet\n  \nAndroid POS  ",
+      ),
+    ).toEqual(["Windows 10 / 11", "KiotViet", "Android POS"]);
   });
 });
 

@@ -57,6 +57,7 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       : "";
 
   const isQuoteOnlyInvalid = invalidFields.includes("isQuoteOnly");
+  const isVideoUrlInvalid = invalidFields.includes("videoUrl");
   const invalidSpecKeys = invalidFields
     .filter((field) => field.startsWith("specs."))
     .map((field) => field.slice("specs.".length));
@@ -64,6 +65,14 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
   function handleSkuChange() {
     if (duplicateFields.includes("sku")) {
       setDuplicateFields((fields) => fields.filter((field) => field !== "sku"));
+    }
+  }
+
+  function handleVideoUrlChange() {
+    if (isVideoUrlInvalid) {
+      setInvalidFields((fields) =>
+        fields.filter((field) => field !== "videoUrl"),
+      );
     }
   }
 
@@ -104,16 +113,19 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       isActive: formData.has("isActive"),
       priceVnd: quoteOnly ? null : Number(formData.get("priceVnd")),
       priceUsd: quoteOnly ? null : Number(formData.get("priceUsd")),
+      videoUrl: String(formData.get("videoUrl") ?? "").trim() || null,
       specs: toSpecs(specRows),
       vi: {
         name: String(formData.get("vi.name") ?? ""),
         slug: String(formData.get("vi.slug") ?? ""),
         description: String(formData.get("vi.description") ?? ""),
+        compatibility: String(formData.get("vi.compatibility") ?? ""),
       },
       en: {
         name: String(formData.get("en.name") ?? ""),
         slug: String(formData.get("en.slug") ?? ""),
         description: String(formData.get("en.description") ?? ""),
+        compatibility: String(formData.get("en.compatibility") ?? ""),
       },
       version: product?.version ?? null,
     };
@@ -221,6 +233,19 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
               required
             />
           </div>
+          <TextField
+            label="Video YouTube"
+            name="videoUrl"
+            defaultValue={product?.videoUrl ?? ""}
+            maxLength={200}
+            hint="Dán link YouTube, ví dụ https://www.youtube.com/watch?v=…"
+            error={
+              isVideoUrlInvalid
+                ? "Link YouTube không hợp lệ. Chỉ chấp nhận link từ youtube.com hoặc youtu.be."
+                : null
+            }
+            onChange={handleVideoUrlChange}
+          />
         </fieldset>
 
         <fieldset className="space-y-4 rounded-lg border border-border p-4">
@@ -305,6 +330,14 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
             className="min-h-32"
             maxLength={20000}
           />
+          <TextareaField
+            label="Thiết bị tương thích"
+            name="vi.compatibility"
+            defaultValue={product?.vi.compatibility}
+            hint="Mỗi dòng một mục"
+            className="min-h-24"
+            maxLength={5000}
+          />
         </fieldset>
 
         <fieldset className="space-y-4 rounded-lg border border-border p-4">
@@ -323,6 +356,14 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
             defaultValue={product?.en.description}
             className="min-h-32"
             maxLength={20000}
+          />
+          <TextareaField
+            label="Thiết bị tương thích"
+            name="en.compatibility"
+            defaultValue={product?.en.compatibility}
+            hint="Mỗi dòng một mục"
+            className="min-h-24"
+            maxLength={5000}
           />
         </fieldset>
 
@@ -344,7 +385,7 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
 
         {!product && (
           <p className="text-sm text-muted-foreground">
-            Sau khi lưu, bạn sẽ thêm được ảnh và driver.
+            Sau khi lưu, bạn sẽ thêm được ảnh, driver và phụ kiện.
           </p>
         )}
 

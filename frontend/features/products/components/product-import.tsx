@@ -157,7 +157,7 @@ export function ProductImportScreen() {
             Khi cập nhật, ô để trống và cột không có trong tệp sẽ giữ nguyên giá
             trị cũ.
           </li>
-          <li>Ảnh và driver được thêm sau ở trang sửa sản phẩm.</li>
+          <li>Ảnh, driver và phụ kiện được thêm sau ở trang sửa sản phẩm.</li>
         </ul>
       </section>
 

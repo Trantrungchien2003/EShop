@@ -42,8 +42,33 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
             .Include(product => product.Prices)
             .Include(product => product.Images)
             .Include(product => product.Downloads)
+            .Include(product => product.Accessories)
+                .ThenInclude(item => item.Accessory!)
+                    .ThenInclude(accessory => accessory.Translations)
+            .Include(product => product.Accessories)
+                .ThenInclude(item => item.Accessory!)
+                    .ThenInclude(accessory => accessory.Images)
             .AsSplitQuery()
             .SingleOrDefaultAsync(product => product.Id == id, cancellationToken);
+
+    public Task<Product?> FindWithAccessoriesAsync(int id, CancellationToken cancellationToken) =>
+        context.Products
+            .Include(product => product.Accessories)
+            .SingleOrDefaultAsync(product => product.Id == id, cancellationToken);
+
+    public Task<Dictionary<int, ProductAccessoryDto>> FindAccessoryDtosAsync(
+        IReadOnlyCollection<int> ids, CancellationToken cancellationToken) =>
+        context.Products
+            .AsNoTracking()
+            .Where(product => ids.Contains(product.Id))
+            .Select(product => new ProductAccessoryDto(
+                product.Id,
+                product.Sku,
+                product.Translations.Single(text => text.Language == Language.Vi).Name,
+                product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                    .Select(image => image.Url).FirstOrDefault(),
+                product.IsActive))
+            .ToDictionaryAsync(item => item.Id, cancellationToken);
 
     public async Task<IReadOnlyList<Product>> FindBySkusAsync(
         IReadOnlyCollection<string> skus, CancellationToken cancellationToken) =>
@@ -100,6 +125,18 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
         catch (DbUpdateConcurrencyException exception)
         {
             throw new OutdatedVersionException("The product was changed after it was opened.", exception);
+        }
+    }
+
+    public async Task SaveAccessoryChangesAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await context.SaveUniqueChangesAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is DbUpdateConcurrencyException or DuplicateValueException)
+        {
+            throw new OutdatedVersionException("The accessories were changed after they were opened.", exception);
         }
     }
 

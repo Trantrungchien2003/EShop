@@ -36,6 +36,9 @@ public class Product
 
     public bool IsActive { get; set; } = true;
 
+    /// <summary>11-character YouTube video ID, or null when the product has no video.</summary>
+    public string? YouTubeVideoId { get; set; }
+
     public ICollection<ProductTranslation> Translations { get; } = [];
 
     public ICollection<ProductPrice> Prices { get; } = [];
@@ -45,4 +48,6 @@ public class Product
     public ICollection<ProductImage> Images { get; } = [];
 
     public ICollection<Download> Downloads { get; } = [];
+
+    public ICollection<ProductAccessory> Accessories { get; } = [];
 }

@@ -37,6 +37,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
 
     public DbSet<Product> Products => Set<Product>();
 
+    public DbSet<ProductAccessory> ProductAccessories => Set<ProductAccessory>();
+
     public DbSet<ProductDiscount> ProductDiscounts => Set<ProductDiscount>();
 
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();

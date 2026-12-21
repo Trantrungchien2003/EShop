@@ -23,6 +23,11 @@ public class ProductValidator(
     {
         var errors = FindPriceAndSpecErrors(request);
 
+        if (!IsValidVideoUrl(request.VideoUrl))
+        {
+            errors["videoUrl"] = ["Enter a valid YouTube link."];
+        }
+
         if (await categories.FindAsync(request.CategoryId, cancellationToken) is null)
         {
             errors["categoryId"] = ["The category does not exist."];
@@ -49,6 +54,10 @@ public class ProductValidator(
 
         return errors;
     }
+
+    /// <summary>Blank removes the video; any other value must be a recognized YouTube link.</summary>
+    public static bool IsValidVideoUrl(string? videoUrl) =>
+        string.IsNullOrWhiteSpace(videoUrl) || YouTubeVideo.FindId(videoUrl) is not null;
 
     /// <summary>The rules that need nothing but the request.</summary>
     /// <returns>The messages by request field in JSON form.</returns>

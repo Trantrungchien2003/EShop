@@ -10,10 +10,17 @@ public interface IProductRepository
     Task<PagedResult<ProductSummaryDto>> SearchAsync(ProductQuery query, CancellationToken cancellationToken);
 
     /// <summary>
-    /// The product with its translations, prices, images and downloads. Changes to it are saved by
+    /// The product with its translations, prices, images, downloads and accessories. Changes to it are saved by
     /// <see cref="SaveChangesAsync"/>.
     /// </summary>
     Task<Product?> FindAsync(int id, CancellationToken cancellationToken);
+
+    /// <summary>The product with its accessories, for updating accessories without changing the product version.</summary>
+    Task<Product?> FindWithAccessoriesAsync(int id, CancellationToken cancellationToken);
+
+    /// <summary>Summaries of existing products for the given IDs, keyed by product ID.</summary>
+    Task<Dictionary<int, ProductAccessoryDto>> FindAccessoryDtosAsync(
+        IReadOnlyCollection<int> ids, CancellationToken cancellationToken);
 
     /// <summary>
     /// The products with these SKUs, with their translations and prices. Changes to them are saved by
@@ -47,4 +54,8 @@ public interface IProductRepository
     /// <exception cref="DuplicateValueException">Someone else saved the same value at the same moment.</exception>
     /// <exception cref="OutdatedVersionException">The product changed after it was opened.</exception>
     Task SaveChangesAsync(CancellationToken cancellationToken);
+
+    /// <summary>Saves accessory changes, turning concurrent save conflicts into <see cref="OutdatedVersionException"/>.</summary>
+    /// <exception cref="OutdatedVersionException">Someone else changed the accessories at the same moment.</exception>
+    Task SaveAccessoryChangesAsync(CancellationToken cancellationToken);
 }

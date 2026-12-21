@@ -1,21 +1,34 @@
 import { Suspense } from "react";
-import { CircleCheckIcon, CircleXIcon, ShieldCheckIcon } from "lucide-react";
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  DownloadIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { formatFileSize } from "@/lib/format-file-size";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
+import { cn } from "cn";
 import { formatVietnamTimeForLocale } from "@/lib/vietnam-time";
 
 import {
   formatTemplate,
   getVisibleSpecEntries,
+  parseCompatibilityLines,
 } from "../product-detail-helpers";
 import type { ProductDetail } from "../types";
 import { AddToCartControls } from "./add-to-cart-controls";
+import {
+  ProductAccessories,
+  ProductAccessoriesSkeleton,
+} from "./product-accessories";
 import { ProductGallery } from "./product-gallery";
+import { ProductVideo } from "./product-video";
 import { RelatedProducts, RelatedProductsSkeleton } from "./related-products";
 
 type ProductDetailViewProps = {
@@ -42,6 +55,9 @@ export function ProductDetailView({
   const text = product[locale];
   const description = text.description.trim();
   const specRows = getVisibleSpecEntries(product.specs, specLabels, specValues);
+  const compatibilityItems = parseCompatibilityLines(text.compatibility);
+  const hasSpecs = specRows.length > 0;
+  const hasCompatibility = compatibilityItems.length > 0;
 
   const originalPrice =
     currency === "VND" ? product.priceVnd : product.priceUsd;
@@ -256,35 +272,139 @@ export function ProductDetailView({
         </div>
       </div>
 
-      {specRows.length > 0 && (
-        <section className="space-y-4 border-t border-border pt-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            {detail.specsHeading}
-          </h2>
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full table-fixed border-collapse text-sm sm:table-auto">
-              <tbody>
-                {specRows.map((row) => (
-                  <tr
-                    key={row.key}
-                    className="border-b border-border last:border-b-0 odd:bg-muted/35"
+      {(hasSpecs || hasCompatibility) && (
+        <div
+          className={cn(
+            "grid gap-8 border-t border-border pt-8",
+            hasSpecs && hasCompatibility && "lg:grid-cols-2 lg:items-start",
+          )}
+        >
+          {hasSpecs && (
+            <section className="min-w-0 space-y-4">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                {detail.specsHeading}
+              </h2>
+              <div className="overflow-hidden rounded-xl border border-border">
+                <table className="w-full table-fixed border-collapse text-sm sm:table-auto">
+                  <tbody>
+                    {specRows.map((row) => (
+                      <tr
+                        key={row.key}
+                        className="border-b border-border last:border-b-0 odd:bg-muted/35"
+                      >
+                        <th
+                          scope="row"
+                          className={cn(
+                            "w-2/5 px-3 py-3 text-left align-top font-medium break-words text-muted-foreground sm:px-4",
+                            !hasCompatibility && "sm:w-64",
+                          )}
+                        >
+                          {row.label}
+                        </th>
+                        <td className="px-3 py-3 align-top break-words text-foreground sm:px-4">
+                          {row.value}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {hasCompatibility && (
+            <section className="min-w-0 space-y-4">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                {detail.compatibilityHeading}
+              </h2>
+              <ul className="space-y-2 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-foreground sm:p-5 sm:text-base">
+                {compatibilityItems.map((item, index) => (
+                  <li
+                    key={index}
+                    className="flex items-start gap-2.5 break-words"
                   >
-                    <th
-                      scope="row"
-                      className="w-2/5 px-3 py-3 text-left align-top font-medium break-words text-muted-foreground sm:w-64 sm:px-4"
-                    >
-                      {row.label}
-                    </th>
-                    <td className="px-3 py-3 align-top break-words text-foreground sm:px-4">
-                      {row.value}
-                    </td>
-                  </tr>
+                    <span
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">{item}</span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
+
+      {product.youTubeVideoId && (
+        <ProductVideo
+          key={product.id}
+          videoId={product.youTubeVideoId}
+          posterUrl={product.imageUrls[0] ?? null}
+          productName={text.name}
+          labels={{
+            heading: detail.videoHeading,
+            playVideo: detail.playVideo,
+            videoNote: detail.videoNote,
+            videoTitle: detail.videoTitle,
+          }}
+        />
+      )}
+
+      {product.downloads.length > 0 && (
+        <section className="space-y-4 border-t border-border pt-8">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            {detail.driversHeading}
+          </h2>
+          <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+            {product.downloads.map((download) => (
+              <li
+                key={download.id}
+                className="flex flex-wrap items-center justify-between gap-3 p-4"
+              >
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <p className="font-medium break-words text-foreground">
+                    {download.title}
+                  </p>
+                  <p className="text-sm break-all text-muted-foreground sm:break-words">
+                    {download.fileName} ·{" "}
+                    {formatFileSize(download.sizeBytes, locale)}
+                  </p>
+                </div>
+                <a
+                  href={download.url}
+                  download
+                  aria-label={formatTemplate(detail.downloadLabel, {
+                    title: download.title,
+                  })}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "h-auto min-h-10 shrink-0 px-3.5 py-2",
+                  )}
+                >
+                  <DownloadIcon className="size-4" aria-hidden="true" />
+                  <span>{detail.download}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
+
+      <Suspense
+        key={`accessories:${product.id}:${currency}`}
+        fallback={
+          <ProductAccessoriesSkeleton heading={detail.accessoriesHeading} />
+        }
+      >
+        <ProductAccessories
+          productId={product.id}
+          locale={locale}
+          currency={currency}
+          heading={detail.accessoriesHeading}
+          productLabels={productLabels}
+        />
+      </Suspense>
 
       {product.category && (
         <Suspense

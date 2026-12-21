@@ -24,6 +24,8 @@ type ProductRowGridProps = {
   currency: Currency;
   labels: ProductCardLabels;
   headingLevel?: "h2" | "h3";
+  /** When true, renders every product in a multi-row grid instead of hiding overflow cards in one row. */
+  showAll?: boolean;
 };
 
 export function ProductRowGrid({
@@ -32,13 +34,19 @@ export function ProductRowGrid({
   currency,
   labels,
   headingLevel = "h3",
+  showAll = false,
 }: ProductRowGridProps) {
-  const visibleProducts = products.slice(0, PRODUCT_ROW_SIZE);
+  const visibleProducts = showAll
+    ? products
+    : products.slice(0, PRODUCT_ROW_SIZE);
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
       {visibleProducts.map((product, index) => (
-        <div key={product.id} className={getCategoryRowItemVisibility(index)}>
+        <div
+          key={product.id}
+          className={showAll ? "grid" : getCategoryRowItemVisibility(index)}
+        >
           <ProductCard
             product={product}
             locale={locale}

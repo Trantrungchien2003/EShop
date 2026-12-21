@@ -14,8 +14,10 @@ public sealed record ProductDto(
     bool IsActive,
     decimal? PriceVnd,
     decimal? PriceUsd,
+    string? VideoUrl,
     IReadOnlyDictionary<string, string[]> Specs,
     ProductText Vi,
     ProductText En,
     IReadOnlyList<ProductImageDto> Images,
-    IReadOnlyList<ProductDownloadDto> Downloads);
+    IReadOnlyList<ProductDownloadDto> Downloads,
+    IReadOnlyList<ProductAccessoryDto> Accessories);

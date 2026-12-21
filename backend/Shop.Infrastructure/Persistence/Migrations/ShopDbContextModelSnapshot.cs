@@ -598,6 +598,12 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Property<int>("WarrantyMonths")
                         .HasColumnType("int");
 
+                    b.Property<string>("YouTubeVideoId")
+                        .HasMaxLength(11)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(11)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BrandId");
@@ -612,6 +618,27 @@ namespace Shop.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("CK_Products_Stock", "[Stock] >= 0");
 
                             t.HasCheckConstraint("CK_Products_WarrantyMonths", "[WarrantyMonths] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Shop.Domain.Products.ProductAccessory", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AccessoryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductId", "AccessoryId");
+
+                    b.HasIndex("AccessoryId");
+
+                    b.ToTable("ProductAccessories", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ProductAccessories_NotSelf", "[ProductId] <> [AccessoryId]");
                         });
                 });
 
@@ -708,6 +735,14 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .IsUnicode(false)
                         .HasColumnType("char(2)")
                         .IsFixedLength();
+
+                    b.Property<string>("Compatibility")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(5000)
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("")
+                        .UseCollation("Latin1_General_100_CI_AS");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -967,6 +1002,23 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Shop.Domain.Products.ProductAccessory", b =>
+                {
+                    b.HasOne("Shop.Domain.Products.Product", "Accessory")
+                        .WithMany()
+                        .HasForeignKey("AccessoryId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Shop.Domain.Products.Product", null)
+                        .WithMany("Accessories")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Accessory");
+                });
+
             modelBuilder.Entity("Shop.Domain.Products.ProductDiscount", b =>
                 {
                     b.HasOne("Shop.Domain.Products.Product", null)
@@ -1017,6 +1069,8 @@ namespace Shop.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Shop.Domain.Products.Product", b =>
                 {
+                    b.Navigation("Accessories");
+
                     b.Navigation("Discounts");
 
                     b.Navigation("Downloads");

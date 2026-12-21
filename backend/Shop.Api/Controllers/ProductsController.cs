@@ -30,4 +30,13 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
         await catalog.GetBySlugAsync(slug, language, cancellationToken) is { } product
             ? product
             : NotFound();
+
+    [HttpGet("{id:int}/accessories")]
+    public async Task<ActionResult<IReadOnlyList<ProductCardDto>>> GetAccessoriesAsync(
+        int id,
+        [FromQuery, EnumDataType(typeof(Language))] Language language = Language.Vi,
+        CancellationToken cancellationToken = default) =>
+        await catalog.GetAccessoriesAsync(id, language, cancellationToken) is { } items
+            ? Ok(items)
+            : NotFound();
 }

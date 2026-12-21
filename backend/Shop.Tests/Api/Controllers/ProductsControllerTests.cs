@@ -629,6 +629,97 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.NotNull(filters);
     }
 
+    [Fact]
+    public async Task ProductDetailReturnsVideoCompatibilityAndDownloadsOrderedByIdAsync()
+    {
+        var key = $"ext{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Ext {key}", $"Ext {key}");
+        var brandId = await AddBrandAsync($"ExtBrand {key}");
+        var slug = $"ext-product-{key}";
+
+        var created = await CreateProductAsync(
+            categoryId,
+            brandId,
+            viSlug: slug,
+            viCompatibility: "Windows 10\nKiotViet",
+            enCompatibility: "Windows 10\nPOS Software",
+            videoUrl: "https://youtu.be/dQw4w9WgXcQ");
+
+        await AddDownloadsAsync(
+            created.Id,
+            ("Driver Windows", "driver-win.zip", 2_500_000, "/api/files/downloads/win.zip"),
+            ("Hướng dẫn sử dụng", "manual.pdf", 850_000, "/api/files/downloads/manual.pdf"));
+
+        var detail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{slug}", UriKind.Relative)))!;
+
+        Assert.Equal("dQw4w9WgXcQ", detail.YouTubeVideoId);
+        Assert.Equal("Windows 10\nKiotViet", detail.Vi.Compatibility);
+        Assert.Equal("Windows 10\nPOS Software", detail.En.Compatibility);
+        Assert.Equal(["Driver Windows", "Hướng dẫn sử dụng"], detail.Downloads.Select(item => item.Title));
+        Assert.True(detail.Downloads[0].Id < detail.Downloads[1].Id);
+        Assert.Equal(
+            ("driver-win.zip", 2_500_000L, "/api/files/downloads/win.zip"),
+            (detail.Downloads[0].FileName, detail.Downloads[0].SizeBytes, detail.Downloads[0].Url));
+    }
+
+    [Fact]
+    public async Task PublicAccessoriesReturnActiveAccessoriesInOrderAndHideMissingOrInactiveProductsAsync()
+    {
+        var key = $"pacc{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Acc {key}", $"Acc {key}");
+        var brandId = await AddBrandAsync($"AccBrand {key}");
+        var now = DateTimeOffset.UtcNow;
+
+        var main = await CreateProductAsync(categoryId, brandId);
+        var hiddenMain = await CreateProductAsync(categoryId, brandId, isActive: false);
+        var activeFirst = await CreateProductAsync(
+            categoryId, brandId, viName: $"Giấy in {key}", enName: $"Paper {key}", priceVnd: 200_000m, priceUsd: 8m);
+        var hiddenAccessory = await CreateProductAsync(categoryId, brandId, isActive: false);
+        var activeSecond = await CreateProductAsync(
+            categoryId, brandId, viName: $"Chân đế {key}", enName: $"Stand {key}", isQuoteOnly: true);
+
+        await InsertDiscountAsync(activeFirst.Id, 10, now.AddHours(-1), now.AddDays(1));
+
+        using var setMain = await _administrator.PutAsJsonAsync(
+            $"/api/admin/products/{main.Id}/accessories",
+            new SetAccessoriesRequest([activeSecond.Id, hiddenAccessory.Id, activeFirst.Id]));
+        setMain.EnsureSuccessStatusCode();
+
+        using var setHiddenMain = await _administrator.PutAsJsonAsync(
+            $"/api/admin/products/{hiddenMain.Id}/accessories",
+            new SetAccessoriesRequest([activeFirst.Id]));
+        setHiddenMain.EnsureSuccessStatusCode();
+
+        var viList = (await _customer.GetFromJsonAsync<List<ProductCardDto>>(
+            new Uri($"/api/products/{main.Id}/accessories?language=vi", UriKind.Relative)))!;
+        Assert.Equal([activeSecond.Id, activeFirst.Id], viList.Select(item => item.Id));
+        Assert.Equal([$"Chân đế {key}", $"Giấy in {key}"], viList.Select(item => item.Name));
+        Assert.True(viList[0].IsQuoteOnly);
+        Assert.Null(viList[0].PriceVnd);
+        Assert.NotNull(viList[1].Sale);
+        Assert.Equal(10, viList[1].Sale!.Percent);
+
+        var enList = (await _customer.GetFromJsonAsync<List<ProductCardDto>>(
+            new Uri($"/api/products/{main.Id}/accessories?language=en", UriKind.Relative)))!;
+        Assert.Equal([$"Stand {key}", $"Paper {key}"], enList.Select(item => item.Name));
+
+        var emptyList = (await _customer.GetFromJsonAsync<List<ProductCardDto>>(
+            new Uri($"/api/products/{activeFirst.Id}/accessories?language=vi", UriKind.Relative)))!;
+        Assert.Empty(emptyList);
+
+        using var hiddenResponse = await _customer.GetAsync(
+            new Uri($"/api/products/{hiddenMain.Id}/accessories?language=vi", UriKind.Relative));
+        using var missingResponse = await _customer.GetAsync(
+            new Uri("/api/products/999999/accessories?language=vi", UriKind.Relative));
+        using var invalidLanguage = await _customer.GetAsync(
+            new Uri($"/api/products/{main.Id}/accessories?language=fr", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.NotFound, hiddenResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, missingResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, invalidLanguage.StatusCode);
+    }
+
     private static int NextNumber() => Interlocked.Increment(ref _lastNumber);
 
     private async Task<PagedResult<ProductCardDto>> ListAsync(string language) =>
@@ -661,7 +752,10 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         string? viSlug = null,
         string? enSlug = null,
         string viDescription = "",
-        string enDescription = "")
+        string enDescription = "",
+        string viCompatibility = "",
+        string enCompatibility = "",
+        string? videoUrl = null)
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
@@ -675,8 +769,9 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
             isQuoteOnly ? null : priceVnd,
             isQuoteOnly ? null : priceUsd,
             specs ?? [],
-            new(viName ?? $"Sản phẩm {number}", viSlug ?? $"san-pham-cat-{number}", viDescription),
-            new(enName ?? $"Product {number}", enSlug ?? $"product-cat-{number}", enDescription));
+            new(viName ?? $"Sản phẩm {number}", viSlug ?? $"san-pham-cat-{number}", viDescription, viCompatibility),
+            new(enName ?? $"Product {number}", enSlug ?? $"product-cat-{number}", enDescription, enCompatibility),
+            VideoUrl: videoUrl);
         using var response = await _administrator.PostAsJsonAsync("/api/admin/products", request);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
@@ -709,6 +804,25 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         foreach (var (url, sortOrder) in images)
         {
             product.Images.Add(new ProductImage { Url = url, SortOrder = sortOrder });
+            await context.SaveChangesAsync();
+        }
+    }
+
+    private async Task AddDownloadsAsync(
+        int productId, params (string Title, string FileName, long SizeBytes, string Url)[] downloads)
+    {
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var product = await context.Products.SingleAsync(item => item.Id == productId);
+        foreach (var (title, fileName, sizeBytes, url) in downloads)
+        {
+            product.Downloads.Add(new Download
+            {
+                Title = title,
+                FileName = fileName,
+                SizeBytes = sizeBytes,
+                Url = url,
+            });
             await context.SaveChangesAsync();
         }
     }

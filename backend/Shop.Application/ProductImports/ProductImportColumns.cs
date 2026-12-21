@@ -1,6 +1,7 @@
 using System.Globalization;
 using Shop.Application.Products;
 using Shop.Domain.Common;
+using Shop.Domain.Products;
 
 namespace Shop.Application.ProductImports;
 
@@ -20,6 +21,8 @@ public static class ProductImportColumns
     public const string QuoteOnlyField = "isQuoteOnly";
 
     public const string ActiveField = "isActive";
+
+    public const string VideoUrlField = "videoUrl";
 
     public const string Yes = "Có";
 
@@ -79,6 +82,20 @@ public static class ProductImportColumns
         Text("en.description", "Mô tả tiếng Anh", "Có thể xuống dòng bằng Alt+Enter.", string.Empty,
             (request, text) => request with { En = request.En with { Description = text } },
             request => request.En.Description),
+        Text("vi.compatibility", "Thiết bị tương thích tiếng Việt",
+            "Mỗi dòng một mục, xuống dòng bằng Alt+Enter. Tối đa 5.000 ký tự.", string.Empty,
+            (request, text) => request with { Vi = request.Vi with { Compatibility = text } },
+            request => request.Vi.Compatibility),
+        Text("en.compatibility", "Thiết bị tương thích tiếng Anh",
+            "Mỗi dòng một mục, xuống dòng bằng Alt+Enter. Tối đa 5.000 ký tự.", string.Empty,
+            (request, text) => request with { En = request.En with { Compatibility = text } },
+            request => request.En.Compatibility),
+        Text(VideoUrlField, "Video YouTube",
+            "Link YouTube, ví dụ https://www.youtube.com/watch?v=dQw4w9WgXcQ", string.Empty,
+            (request, text) => request with { VideoUrl = text },
+            request => request.VideoUrl is { Length: > 0 } url
+                ? YouTubeVideo.FindId(url) is { } id ? YouTubeVideo.ToUrl(id) : url
+                : string.Empty),
         Text("vi.slug", "Đường dẫn tiếng Việt",
             "Sản phẩm mới bỏ trống: tự tạo từ tên. Đổi đường dẫn sẽ làm link cũ không mở được.",
             "may-in-hoa-don-ocom-ocpp-80a",

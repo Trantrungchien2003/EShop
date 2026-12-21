@@ -4,6 +4,15 @@ export type ProductText = {
   name: string;
   slug: string;
   description: string;
+  compatibility: string;
+};
+
+export type ProductDownload = {
+  id: number;
+  title: string;
+  fileName: string;
+  sizeBytes: number;
+  url: string;
 };
 
 export type ProductDetail = {
@@ -21,4 +30,6 @@ export type ProductDetail = {
   priceVnd: number | null;
   priceUsd: number | null;
   sale: ProductSale | null;
+  youTubeVideoId: string | null;
+  downloads: ProductDownload[];
 };

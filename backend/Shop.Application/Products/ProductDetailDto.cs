@@ -6,6 +6,7 @@ namespace Shop.Application.Products;
 /// <param name="Category">Null when the product's category is hidden.</param>
 /// <param name="PriceVnd">Null, like <paramref name="PriceUsd"/>, when the product is quote-only.</param>
 /// <param name="Sale">Null when no sale is running or when the product is quote-only.</param>
+/// <param name="YouTubeVideoId">11-character YouTube video ID, or null when the product has no video.</param>
 public sealed record ProductDetailDto(
     int Id,
     string Sku,
@@ -20,4 +21,6 @@ public sealed record ProductDetailDto(
     bool IsQuoteOnly,
     decimal? PriceVnd,
     decimal? PriceUsd,
-    ProductSaleDto? Sale);
+    ProductSaleDto? Sale,
+    string? YouTubeVideoId,
+    IReadOnlyList<ProductDownloadDto> Downloads);

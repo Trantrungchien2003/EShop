@@ -52,6 +52,7 @@ export type ImportErrorCode =
   | "invalidSku"
   | "invalidSlug"
   | "invalidSpec"
+  | "invalidVideoUrl"
   | "outOfRange"
   | "tooLong"
   | "unreadableCell"

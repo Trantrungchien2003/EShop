@@ -25,6 +25,30 @@ export const getProductBySlug = cache(
 );
 
 /**
+ * Loads active accessories of a visible product in display order. Returns an
+ * empty list when the API fails so the rest of the product page still renders.
+ */
+export const getProductAccessories = cache(
+  async (productId: number, language: Locale): Promise<CatalogProduct[]> => {
+    const query = new URLSearchParams({ language });
+
+    try {
+      const items = await getFromPublicApi<CatalogProduct[]>(
+        `/api/products/${productId}/accessories?${query}`,
+      );
+      return items ?? [];
+    } catch (error) {
+      unstable_rethrow(error);
+      console.error(
+        `The accessories for product ${productId} could not be loaded.`,
+        error,
+      );
+      return [];
+    }
+  },
+);
+
+/**
  * Loads up to 5 other products from the same category. Returns an empty list
  * when the API fails so the rest of the product page still renders.
  */

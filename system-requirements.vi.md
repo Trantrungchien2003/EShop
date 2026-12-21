@@ -204,10 +204,11 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
+| ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
 | OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
@@ -225,6 +226,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/products/filters | Thương hiệu và thông số dùng để lọc, kèm số sản phẩm |
 | GET /api/categories | Các danh mục đang hiển thị |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
+| GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
 | POST /api/orders | Tạo đơn |
 | GET /api/orders/lookup | Tra cứu đơn |
 | POST /api/leads | Gửi yêu cầu báo giá |
@@ -245,6 +247,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Server từ chối lưu sản phẩm nếu sản phẩm đã thay đổi sau khi mở ra sửa, ví dụ vì có đơn hàng vừa trừ tồn kho.
 - Ảnh sản phẩm: JPG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh, 20 ảnh mỗi sản phẩm; ảnh đầu tiên là ảnh chính. Driver và tài liệu: ZIP, RAR, 7Z, EXE, MSI hoặc PDF, tối đa 200 MB mỗi tệp, 20 tệp mỗi sản phẩm. Server nhận diện loại tệp bằng nội dung, không dựa vào tên.
 - Link driver vẫn dùng được khi sản phẩm bị ẩn, để khách đã mua còn cài đặt được. Xóa driver thì link ngừng hoạt động.
+- Mỗi sản phẩm có tối đa một video, nhập bằng link YouTube. Trang không tải gì từ YouTube cho đến khi khách bấm xem. Thiết bị tương thích là văn bản theo từng ngôn ngữ, mỗi dòng một mục. Quản trị viên chọn tối đa 20 phụ kiện theo thứ tự; chọn B cho A không có nghĩa là chọn A cho B.
 - Nhập hàng loạt: tệp .xlsx hoặc CSV UTF-8, tối đa 5 MB và 1.000 dòng, SKU là cột bắt buộc. SKU đã có thì cập nhật, SKU mới thì thêm. Khi cập nhật, ô trống và cột không có trong tệp giữ nguyên giá trị cũ. Nhân viên xem trước từng thay đổi và từng lỗi rồi mới nhập; dòng lỗi bị bỏ qua, các dòng còn lại được lưu cùng lúc.
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.

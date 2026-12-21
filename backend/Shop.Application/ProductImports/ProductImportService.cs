@@ -272,6 +272,11 @@ public class ProductImportService(
             errors.TryAdd(ProductImportColumns.BrandField, ProductImportErrorCode.Required);
         }
 
+        if (!ProductValidator.IsValidVideoUrl(request.VideoUrl))
+        {
+            errors.TryAdd(ProductImportColumns.VideoUrlField, ProductImportErrorCode.InvalidVideoUrl);
+        }
+
         // The prices cannot be judged when this cell is unclear.
         if (!errors.ContainsKey(ProductImportColumns.QuoteOnlyField))
         {

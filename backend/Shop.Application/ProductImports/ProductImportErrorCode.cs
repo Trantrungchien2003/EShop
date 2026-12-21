@@ -10,6 +10,7 @@ public enum ProductImportErrorCode
     InvalidSku,
     InvalidSlug,
     InvalidSpec,
+    InvalidVideoUrl,
     OutOfRange,
     TooLong,
     UnreadableCell,
