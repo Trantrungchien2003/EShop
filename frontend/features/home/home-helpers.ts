@@ -47,13 +47,3 @@ export function buildIndustrySearchHref(locale: Locale, query: string): string {
   const params = new URLSearchParams({ q: query });
   return `/${locale}/search?${params}`;
 }
-
-/**
- * Hides trailing cards in a 5-card category row so each breakpoint fills complete rows:
- * 4 on phones (2x2), 3 at sm, 4 at lg, and 5 at xl.
- */
-export function getCategoryRowItemVisibility(index: number): string {
-  if (index === 3) return "grid sm:hidden lg:grid";
-  if (index >= 4) return "hidden xl:grid";
-  return "grid";
-}

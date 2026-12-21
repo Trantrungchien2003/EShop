@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatVietnamTime,
+  formatVietnamTimeForLocale,
   fromVietnamInput,
   toVietnamInput,
 } from "./vietnam-time";
@@ -21,6 +22,47 @@ describe("formatVietnamTime", () => {
     expect(formatVietnamTime("2026-06-05T09:08:00+07:00")).toBe(
       "09:08 05/06/2026",
     );
+  });
+});
+
+describe("formatVietnamTimeForLocale", () => {
+  it("formats Vietnamese and English timestamps in Vietnam time", () => {
+    expect(formatVietnamTimeForLocale("2027-03-21T09:00:00Z", "vi")).toBe(
+      "16:00 21/03/2027",
+    );
+    expect(formatVietnamTimeForLocale("2027-03-21T09:00:00Z", "en")).toBe(
+      "16:00, 21 Mar 2027",
+    );
+  });
+
+  it("handles day rollover and fixed English month names", () => {
+    expect(formatVietnamTimeForLocale("2026-12-31T18:30:00Z", "en")).toBe(
+      "01:30, 1 Jan 2027",
+    );
+    expect(formatVietnamTimeForLocale("2026-12-31T18:30:00Z", "vi")).toBe(
+      "01:30 01/01/2027",
+    );
+
+    const expectedMonths = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    for (const [index, monthName] of expectedMonths.entries()) {
+      const month = String(index + 1).padStart(2, "0");
+      expect(
+        formatVietnamTimeForLocale(`2027-${month}-15T05:00:00+07:00`, "en"),
+      ).toBe(`05:00, 15 ${monthName} 2027`);
+    }
   });
 });
 

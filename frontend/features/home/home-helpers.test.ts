@@ -4,7 +4,6 @@ import {
   buildHomeProductsQuery,
   buildIndustrySearchHref,
   formatProductCount,
-  getCategoryRowItemVisibility,
   HOME_CATEGORY_PAGE_SIZE,
   HOME_ON_SALE_PAGE_SIZE,
 } from "./home-helpers";
@@ -64,18 +63,5 @@ describe("buildIndustrySearchHref", () => {
     expect(buildIndustrySearchHref("vi", "máy in hóa đơn")).toBe(
       "/vi/search?q=m%C3%A1y+in+h%C3%B3a+%C4%91%C6%A1n",
     );
-  });
-});
-
-describe("getCategoryRowItemVisibility", () => {
-  it("keeps the first three cards visible at all breakpoints", () => {
-    expect(getCategoryRowItemVisibility(0)).toBe("grid");
-    expect(getCategoryRowItemVisibility(1)).toBe("grid");
-    expect(getCategoryRowItemVisibility(2)).toBe("grid");
-  });
-
-  it("hides the fourth card only at sm and shows the fifth only from xl", () => {
-    expect(getCategoryRowItemVisibility(3)).toBe("grid sm:hidden lg:grid");
-    expect(getCategoryRowItemVisibility(4)).toBe("hidden xl:grid");
   });
 });

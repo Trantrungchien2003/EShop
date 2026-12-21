@@ -96,31 +96,107 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
                 Sale = product.Discounts
                     .Where(discount => discount.StartAt <= now && discount.EndAt > now)
                     .OrderBy(discount => discount.Id)
-                    .Select(discount => new { discount.Percent, discount.EndAt })
+                    .Select(discount => new ActiveSale(discount.Percent, discount.EndAt))
                     .FirstOrDefault(),
             })
             .ToListAsync(cancellationToken);
 
         List<ProductCardDto> items =
         [
-            .. rows.Select(row => new ProductCardDto(
-                row.Id,
-                row.Sku,
-                row.Name,
-                row.Slug,
-                row.ImageUrl,
-                row.PriceVnd,
-                row.PriceUsd,
-                row.IsQuoteOnly,
-                !row.IsQuoteOnly && row.Sale is not null && row.PriceVnd is { } vnd && row.PriceUsd is { } usd
-                    ? new ProductSaleDto(
-                        row.Sale.Percent,
-                        row.Sale.EndAt,
-                        SalePrice.Calculate(CurrencyCode.Vnd, vnd, row.Sale.Percent),
-                        SalePrice.Calculate(CurrencyCode.Usd, usd, row.Sale.Percent))
-                    : null)),
+            .. rows.Select(row =>
+            {
+                var priceVnd = row.IsQuoteOnly ? null : row.PriceVnd;
+                var priceUsd = row.IsQuoteOnly ? null : row.PriceUsd;
+                return new ProductCardDto(
+                    row.Id,
+                    row.Sku,
+                    row.Name,
+                    row.Slug,
+                    row.ImageUrl,
+                    priceVnd,
+                    priceUsd,
+                    row.IsQuoteOnly,
+                    ToSaleDto(row.IsQuoteOnly, priceVnd, priceUsd, row.Sale));
+            }),
         ];
         return new(items, totalCount, query.Page, query.PageSize);
+    }
+
+    public async Task<ProductDetailDto?> GetBySlugAsync(
+        string slug, Language preferredLanguage, CancellationToken cancellationToken)
+    {
+        var productId = await context.ProductTranslations.AsNoTracking()
+            .Where(translation => translation.Slug == slug)
+            .Join(
+                context.Products.AsNoTracking().Where(product => product.IsActive),
+                translation => translation.ProductId,
+                product => product.Id,
+                (translation, product) => new { product.Id, translation.Language })
+            .OrderBy(match => match.Language == preferredLanguage ? 0 : 1)
+            .ThenBy(match => match.Id)
+            .Select(match => (int?)match.Id)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (productId is null)
+        {
+            return null;
+        }
+
+        var now = timeProvider.GetUtcNow();
+        var product = await context.Products.AsNoTracking()
+            .Include(item => item.Brand)
+            .Include(item => item.Category!)
+                .ThenInclude(category => category.Translations)
+            .Include(item => item.Translations)
+            .Include(item => item.Images)
+            .Include(item => item.Prices)
+            .Include(item => item.Discounts.Where(discount => discount.StartAt <= now && discount.EndAt > now))
+            .AsSplitQuery()
+            .SingleOrDefaultAsync(item => item.Id == productId.Value, cancellationToken);
+
+        if (product is null)
+        {
+            return null;
+        }
+
+        var category = product.Category is { IsActive: true } activeCategory
+            ? ToCategoryDto(activeCategory)
+            : null;
+        var priceVnd = product.IsQuoteOnly
+            ? null
+            : product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Vnd)
+                .Select(price => (decimal?)price.Price)
+                .FirstOrDefault();
+        var priceUsd = product.IsQuoteOnly
+            ? null
+            : product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Usd)
+                .Select(price => (decimal?)price.Price)
+                .FirstOrDefault();
+        var activeSale = product.Discounts
+            .OrderBy(discount => discount.Id)
+            .Select(discount => new ActiveSale(discount.Percent, discount.EndAt))
+            .FirstOrDefault();
+
+        return new ProductDetailDto(
+            product.Id,
+            product.Sku,
+            ProductTextIn(product, Language.Vi),
+            ProductTextIn(product, Language.En),
+            product.Brand!.Name,
+            category,
+            [
+                .. product.Images
+                    .OrderBy(image => image.SortOrder)
+                    .ThenBy(image => image.Id)
+                    .Select(image => image.Url),
+            ],
+            product.Specs,
+            product.WarrantyMonths,
+            product.Stock > 0,
+            product.IsQuoteOnly,
+            priceVnd,
+            priceUsd,
+            ToSaleDto(product.IsQuoteOnly, priceVnd, priceUsd, activeSale));
     }
 
     public async Task<CatalogFiltersDto> GetFiltersAsync(
@@ -156,20 +232,35 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             .ThenBy(category => category.Id)
             .ToListAsync(cancellationToken);
 
-        return
-        [
-            .. categories.Select(category => new CatalogCategoryDto(
-                category.Id,
-                TextIn(category, Language.Vi),
-                TextIn(category, Language.En))),
-        ];
+        return [.. categories.Select(ToCategoryDto)];
+    }
 
-        static CategoryText TextIn(Category category, Language language)
+    private static CatalogCategoryDto ToCategoryDto(Category category)
+    {
+        return new(category.Id, CategoryTextIn(category, Language.Vi), CategoryTextIn(category, Language.En));
+
+        static CategoryText CategoryTextIn(Category item, Language language)
         {
-            var translation = category.Translations.Single(item => item.Language == language);
+            var translation = item.Translations.Single(text => text.Language == language);
             return new(translation.Name, translation.Slug);
         }
     }
+
+    private static ProductText ProductTextIn(Product product, Language language)
+    {
+        var translation = product.Translations.Single(text => text.Language == language);
+        return new(translation.Name, translation.Slug, translation.Description);
+    }
+
+    private static ProductSaleDto? ToSaleDto(
+        bool isQuoteOnly, decimal? priceVnd, decimal? priceUsd, ActiveSale? sale) =>
+        !isQuoteOnly && sale is not null && priceVnd is { } vnd && priceUsd is { } usd
+            ? new ProductSaleDto(
+                sale.Percent,
+                sale.EndAt,
+                SalePrice.Calculate(CurrencyCode.Vnd, vnd, sale.Percent),
+                SalePrice.Calculate(CurrencyCode.Usd, usd, sale.Percent))
+            : null;
 
     private async Task<IQueryable<Product>> FilterBaseAsync(
         int? categoryId,
@@ -280,6 +371,8 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
 
         return [.. rows.Select(row => new SpecFilterOptionDto(row.Value, row.Count))];
     }
+
+    private sealed record ActiveSale(int Percent, DateTimeOffset EndAt);
 
     private sealed class SpecPair
     {

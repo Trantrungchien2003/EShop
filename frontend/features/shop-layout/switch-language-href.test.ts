@@ -55,7 +55,7 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en");
   });
 
-  it("keeps path and query string for search and on-sale pages", () => {
+  it("keeps path and query string for search, on-sale, and quote-request pages", () => {
     expect(
       getSwitchLanguageHref("/vi/search", "q=may+in&brand=2", "vi", CATEGORIES),
     ).toBe("/en/search?q=may+in&brand=2");
@@ -75,18 +75,71 @@ describe("getSwitchLanguageHref", () => {
     expect(getSwitchLanguageHref("/vi/on-sale", "", "vi", CATEGORIES)).toBe(
       "/en/on-sale",
     );
+
+    expect(
+      getSwitchLanguageHref(
+        "/vi/quote-request",
+        "product=12",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/quote-request?product=12");
+    expect(
+      getSwitchLanguageHref(
+        "/en/quote-request/",
+        "?product=5",
+        "en",
+        CATEGORIES,
+      ),
+    ).toBe("/vi/quote-request?product=5");
+    expect(
+      getSwitchLanguageHref("/vi/quote-request", "", "vi", CATEGORIES),
+    ).toBe("/en/quote-request");
+  });
+
+  it("maps product pages to the other language with the same slug and drops the query", () => {
+    expect(
+      getSwitchLanguageHref(
+        "/vi/products/may-quet-ma-vach-ocbs-2087",
+        "utm_source=home",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/products/may-quet-ma-vach-ocbs-2087");
+    expect(
+      getSwitchLanguageHref(
+        "/en/products/xprinter-q200/",
+        "?ref=sale",
+        "en",
+        CATEGORIES,
+      ),
+    ).toBe("/vi/products/xprinter-q200");
+    expect(
+      getSwitchLanguageHref("/en/products/xprinter-q200", "", "en", CATEGORIES),
+    ).toBe("/vi/products/xprinter-q200");
   });
 
   it("falls back to the other language home page for non-category routes", () => {
     expect(getSwitchLanguageHref("/vi", "", "vi", CATEGORIES)).toBe("/en");
+    expect(getSwitchLanguageHref("/vi/products/", "", "vi", CATEGORIES)).toBe(
+      "/en",
+    );
     expect(
-      getSwitchLanguageHref("/en/products/xprinter-q200", "", "en", CATEGORIES),
+      getSwitchLanguageHref(
+        "/en/products/xprinter-q200/extra",
+        "",
+        "en",
+        CATEGORIES,
+      ),
     ).toBe("/vi");
     expect(
       getSwitchLanguageHref("/vi/search/extra", "q=x", "vi", CATEGORIES),
     ).toBe("/en");
     expect(
       getSwitchLanguageHref("/vi/on-sale/extra", "", "vi", CATEGORIES),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/vi/quote-request/extra", "", "vi", CATEGORIES),
     ).toBe("/en");
     expect(
       getSwitchLanguageHref(

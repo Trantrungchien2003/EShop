@@ -1,7 +1,9 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Common;
 using Shop.Application.Products;
+using Shop.Domain.Common;
 
 namespace Shop.Api.Controllers;
 
@@ -19,4 +21,13 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
     public Task<CatalogFiltersDto> GetFiltersAsync(
         [FromQuery] CatalogFiltersQuery query, CancellationToken cancellationToken) =>
         catalog.GetFiltersAsync(query, cancellationToken);
+
+    [HttpGet("{slug}")]
+    public async Task<ActionResult<ProductDetailDto>> GetBySlugAsync(
+        string slug,
+        [FromQuery, EnumDataType(typeof(Language))] Language language = Language.Vi,
+        CancellationToken cancellationToken = default) =>
+        await catalog.GetBySlugAsync(slug, language, cancellationToken) is { } product
+            ? product
+            : NotFound();
 }

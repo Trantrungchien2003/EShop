@@ -1,5 +1,6 @@
 using Shop.Application.Categories;
 using Shop.Application.Common;
+using Shop.Domain.Common;
 
 namespace Shop.Application.Products;
 
@@ -7,6 +8,9 @@ namespace Shop.Application.Products;
 public interface ICatalogRepository
 {
     Task<PagedResult<ProductCardDto>> SearchAsync(CatalogQuery query, CancellationToken cancellationToken);
+
+    Task<ProductDetailDto?> GetBySlugAsync(
+        string slug, Language preferredLanguage, CancellationToken cancellationToken);
 
     Task<CatalogFiltersDto> GetFiltersAsync(CatalogFiltersQuery query, CancellationToken cancellationToken);
 

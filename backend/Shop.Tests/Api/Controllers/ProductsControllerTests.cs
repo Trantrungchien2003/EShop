@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Categories;
@@ -409,6 +410,225 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.Equal(HttpStatusCode.BadRequest, tooLongFilterSearch.StatusCode);
     }
 
+    [Fact]
+    public async Task ProductDetailReturnsVisibleFixedPriceProductWithAllFieldsAndNoStockNumberAsync()
+    {
+        var key = $"det{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Danh mục {key}", $"Category {key}");
+        var brandId = await AddBrandAsync($"Brand {key}");
+        var viSlug = $"may-chi-tiet-{key}";
+        var enSlug = $"detail-machine-{key}";
+
+        var created = await CreateProductAsync(
+            categoryId,
+            brandId,
+            sku: $"DET-{key}",
+            stock: 7,
+            warrantyMonths: 24,
+            priceVnd: 2_450_000m,
+            priceUsd: 98.5m,
+            specs: new()
+            {
+                ["connectivity"] = ["USB", "LAN"],
+                ["paperWidth"] = ["80mm"],
+            },
+            viName: $"Máy chi tiết {key}",
+            enName: $"Detail machine {key}",
+            viSlug: viSlug,
+            enSlug: enSlug,
+            viDescription: "Mô tả tiếng Việt.\nDòng hai.",
+            enDescription: "English description.\nSecond line.");
+
+        await AddImagesAsync(
+            created.Id,
+            ("/images/last.webp", 2),
+            ("/images/first-a.webp", 0),
+            ("/images/middle.webp", 1),
+            ("/images/first-b.webp", 0));
+
+        using var viResponse = await _customer.GetAsync(new Uri($"/api/products/{viSlug}", UriKind.Relative));
+        viResponse.EnsureSuccessStatusCode();
+        var rawJson = await viResponse.Content.ReadAsStringAsync();
+
+        using (var document = JsonDocument.Parse(rawJson))
+        {
+            Assert.False(document.RootElement.TryGetProperty("stock", out _));
+            Assert.DoesNotContain(
+                document.RootElement.EnumerateObject(),
+                property => string.Equals(property.Name, "stock", StringComparison.OrdinalIgnoreCase));
+            Assert.Equal(JsonValueKind.True, document.RootElement.GetProperty("inStock").ValueKind);
+        }
+
+        var detail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{viSlug}", UriKind.Relative)))!;
+
+        Assert.Equal(created.Id, detail.Id);
+        Assert.Equal($"DET-{key}", detail.Sku);
+        Assert.Equal(new ProductText($"Máy chi tiết {key}", viSlug, "Mô tả tiếng Việt.\nDòng hai."), detail.Vi);
+        Assert.Equal(new ProductText($"Detail machine {key}", enSlug, "English description.\nSecond line."), detail.En);
+        Assert.Equal($"Brand {key}", detail.Brand);
+        Assert.NotNull(detail.Category);
+        Assert.Equal(categoryId, detail.Category.Id);
+        Assert.Equal($"Danh mục {key}", detail.Category.Vi.Name);
+        Assert.Equal($"Category {key}", detail.Category.En.Name);
+        Assert.Equal<string>(
+            ["/images/first-a.webp", "/images/first-b.webp", "/images/middle.webp", "/images/last.webp"],
+            detail.ImageUrls);
+        Assert.Equal<string>(["USB", "LAN"], detail.Specs["connectivity"]);
+        Assert.Equal<string>(["80mm"], detail.Specs["paperWidth"]);
+        Assert.Equal(24, detail.WarrantyMonths);
+        Assert.True(detail.InStock);
+        Assert.False(detail.IsQuoteOnly);
+        Assert.Equal(2_450_000m, detail.PriceVnd);
+        Assert.Equal(98.5m, detail.PriceUsd);
+        Assert.Null(detail.Sale);
+
+        var byEnglishSlug = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{enSlug}", UriKind.Relative)))!;
+        Assert.Equal(created.Id, byEnglishSlug.Id);
+    }
+
+    [Fact]
+    public async Task ProductDetailPrefersRequestedLanguageWhenSameSlugExistsInBothLanguagesAsync()
+    {
+        var key = $"same{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Same {key}", $"Same {key}");
+        var brandId = await AddBrandAsync($"SameBrand {key}");
+        var sharedSlug = $"shared-slug-{key}";
+
+        var viOwner = await CreateProductAsync(
+            categoryId, brandId, viSlug: sharedSlug, enSlug: $"en-other-{key}");
+        var enOwner = await CreateProductAsync(
+            categoryId, brandId, viSlug: $"vi-other-{key}", enSlug: sharedSlug);
+
+        var defaultResult = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{sharedSlug}", UriKind.Relative)))!;
+        var viResult = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{sharedSlug}?language=vi", UriKind.Relative)))!;
+        var enResult = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{sharedSlug}?language=en", UriKind.Relative)))!;
+
+        Assert.Equal(viOwner.Id, defaultResult.Id);
+        Assert.Equal(viOwner.Id, viResult.Id);
+        Assert.Equal(enOwner.Id, enResult.Id);
+
+        using var invalidLang = await _customer.GetAsync(
+            new Uri($"/api/products/{sharedSlug}?language=fr", UriKind.Relative));
+        using var invalidEnumNumber = await _customer.GetAsync(
+            new Uri($"/api/products/{sharedSlug}?language=9", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.BadRequest, invalidLang.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, invalidEnumNumber.StatusCode);
+    }
+
+    [Fact]
+    public async Task ProductDetailIncludesOnlyRunningSaleAsync()
+    {
+        var key = $"detsale{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"DetailSale {key}", $"DetailSale {key}");
+        var brandId = await AddBrandAsync($"DetailSaleBrand {key}");
+        var now = DateTimeOffset.UtcNow;
+
+        var running = await CreateProductAsync(
+            categoryId, brandId, priceVnd: 1_290_000m, priceUsd: 52m, viSlug: $"sale-run-{key}");
+        var upcoming = await CreateProductAsync(
+            categoryId, brandId, priceVnd: 1_290_000m, priceUsd: 52m, viSlug: $"sale-up-{key}");
+        var ended = await CreateProductAsync(
+            categoryId, brandId, priceVnd: 1_290_000m, priceUsd: 52m, viSlug: $"sale-end-{key}");
+
+        var future = now.AddDays(3);
+        var runningEnd = new DateTimeOffset(future.Ticks - (future.Ticks % TimeSpan.TicksPerSecond), TimeSpan.Zero);
+        await InsertDiscountAsync(running.Id, 20, now.AddHours(-1), runningEnd);
+        await InsertDiscountAsync(upcoming.Id, 25, now.AddDays(1), now.AddDays(2));
+        await InsertDiscountAsync(ended.Id, 15, now.AddDays(-2), now.AddHours(-1));
+
+        var runningDetail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/sale-run-{key}", UriKind.Relative)))!;
+        var upcomingDetail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/sale-up-{key}", UriKind.Relative)))!;
+        var endedDetail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/sale-end-{key}", UriKind.Relative)))!;
+
+        Assert.NotNull(runningDetail.Sale);
+        Assert.Equal(20, runningDetail.Sale.Percent);
+        Assert.Equal(runningEnd, runningDetail.Sale.EndAt);
+        Assert.Equal(SalePrice.Calculate(CurrencyCode.Vnd, 1_290_000m, 20), runningDetail.Sale.PriceVnd);
+        Assert.Equal(SalePrice.Calculate(CurrencyCode.Usd, 52m, 20), runningDetail.Sale.PriceUsd);
+        Assert.Null(upcomingDetail.Sale);
+        Assert.Null(endedDetail.Sale);
+    }
+
+    [Fact]
+    public async Task ProductDetailQuoteOnlyNeverSendsPriceOrSaleAsync()
+    {
+        var key = $"detq{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Quote {key}", $"Quote {key}");
+        var brandId = await AddBrandAsync($"QuoteBrand {key}");
+        var slug = $"quote-only-{key}";
+        var now = DateTimeOffset.UtcNow;
+
+        var product = await CreateProductAsync(categoryId, brandId, isQuoteOnly: true, viSlug: slug);
+
+        // Even if price or sale rows exist in the database, a quote-only product must not expose them.
+        await using (var scope = api.Services.CreateAsyncScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+            var entity = await context.Products.SingleAsync(item => item.Id == product.Id);
+            entity.Prices.Add(new ProductPrice { CurrencyCode = CurrencyCode.Vnd, Price = 5_000_000m });
+            entity.Prices.Add(new ProductPrice { CurrencyCode = CurrencyCode.Usd, Price = 200m });
+            entity.Discounts.Add(new ProductDiscount
+            {
+                Percent = 10,
+                StartAt = now.AddHours(-1),
+                EndAt = now.AddDays(1),
+            });
+            await context.SaveChangesAsync();
+        }
+
+        var detail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{slug}", UriKind.Relative)))!;
+
+        Assert.True(detail.IsQuoteOnly);
+        Assert.Null(detail.PriceVnd);
+        Assert.Null(detail.PriceUsd);
+        Assert.Null(detail.Sale);
+    }
+
+    [Fact]
+    public async Task ProductDetailHandlesHiddenUnknownHiddenCategoryOutOfStockAndFiltersRouteAsync()
+    {
+        var key = $"edge{NextNumber()}";
+        var visibleCategoryId = await AddCategoryAsync($"Visible {key}", $"Visible {key}");
+        var hiddenCategoryId = await AddCategoryAsync($"HiddenCat {key}", $"HiddenCat {key}", isActive: false);
+        var brandId = await AddBrandAsync($"EdgeBrand {key}");
+
+        _ = await CreateProductAsync(
+            visibleCategoryId, brandId, isActive: false, viSlug: $"hidden-product-{key}");
+        var inHiddenCategory = await CreateProductAsync(
+            hiddenCategoryId, brandId, stock: 0, viSlug: $"hidden-cat-product-{key}");
+
+        using var hiddenResponse = await _customer.GetAsync(
+            new Uri($"/api/products/hidden-product-{key}", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.NotFound, hiddenResponse.StatusCode);
+        Assert.Equal("application/problem+json", hiddenResponse.Content.Headers.ContentType?.MediaType);
+
+        using var unknownResponse = await _customer.GetAsync(
+            new Uri($"/api/products/does-not-exist-{key}", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.NotFound, unknownResponse.StatusCode);
+        Assert.Equal("application/problem+json", unknownResponse.Content.Headers.ContentType?.MediaType);
+
+        var detail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/hidden-cat-product-{key}", UriKind.Relative)))!;
+        Assert.Equal(inHiddenCategory.Id, detail.Id);
+        Assert.Null(detail.Category);
+        Assert.False(detail.InStock);
+
+        using var filtersResponse = await _customer.GetAsync(
+            new Uri("/api/products/filters", UriKind.Relative));
+        filtersResponse.EnsureSuccessStatusCode();
+        var filters = await filtersResponse.Content.ReadFromJsonAsync<CatalogFiltersDto>();
+        Assert.NotNull(filters);
+    }
+
     private static int NextNumber() => Interlocked.Increment(ref _lastNumber);
 
     private async Task<PagedResult<ProductCardDto>> ListAsync(string language) =>
@@ -429,40 +649,47 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         int categoryId,
         int brandId,
         string? sku = null,
+        int stock = 10,
+        int warrantyMonths = 12,
         bool isQuoteOnly = false,
         bool isActive = true,
         decimal priceVnd = 1_290_000m,
         decimal priceUsd = 52m,
         Dictionary<string, string[]>? specs = null,
         string? viName = null,
-        string? enName = null)
+        string? enName = null,
+        string? viSlug = null,
+        string? enSlug = null,
+        string viDescription = "",
+        string enDescription = "")
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
             sku ?? $"CAT-{number:D4}",
             categoryId,
             brandId,
-            10,
-            12,
+            stock,
+            warrantyMonths,
             isQuoteOnly,
             isActive,
             isQuoteOnly ? null : priceVnd,
             isQuoteOnly ? null : priceUsd,
             specs ?? [],
-            new(viName ?? $"Sản phẩm {number}", $"san-pham-cat-{number}", string.Empty),
-            new(enName ?? $"Product {number}", $"product-cat-{number}", string.Empty));
+            new(viName ?? $"Sản phẩm {number}", viSlug ?? $"san-pham-cat-{number}", viDescription),
+            new(enName ?? $"Product {number}", enSlug ?? $"product-cat-{number}", enDescription));
         using var response = await _administrator.PostAsJsonAsync("/api/admin/products", request);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
     }
 
-    private async Task<int> AddCategoryAsync(string viName, string enName)
+    private async Task<int> AddCategoryAsync(string viName, string enName, bool isActive = true)
     {
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
         var slug = $"cat-{Guid.NewGuid():N}";
         var category = new Category
         {
+            IsActive = isActive,
             Translations =
             {
                 new CategoryTranslation { Language = Language.Vi, Name = viName, Slug = slug },
@@ -472,6 +699,18 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         context.Categories.Add(category);
         await context.SaveChangesAsync();
         return category.Id;
+    }
+
+    private async Task AddImagesAsync(int productId, params (string Url, int SortOrder)[] images)
+    {
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var product = await context.Products.SingleAsync(item => item.Id == productId);
+        foreach (var (url, sortOrder) in images)
+        {
+            product.Images.Add(new ProductImage { Url = url, SortOrder = sortOrder });
+            await context.SaveChangesAsync();
+        }
     }
 
     private async Task<int> AddBrandAsync(string name)

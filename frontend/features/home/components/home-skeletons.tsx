@@ -1,23 +1,11 @@
 import { cn } from "cn";
 
 import {
-  getCategoryRowItemVisibility,
-  HOME_CATEGORY_PAGE_SIZE,
-  HOME_ON_SALE_PAGE_SIZE,
-} from "../home-helpers";
+  ProductCardSkeleton,
+  ProductRowSkeleton,
+} from "@/components/product-row";
 
-function ProductCardSkeleton() {
-  return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
-      <div className="aspect-square w-full animate-pulse bg-muted motion-reduce:animate-none" />
-      <div className="space-y-2 p-3 sm:p-4">
-        <div className="h-4 w-4/5 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-        <div className="h-4 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-        <div className="h-5 w-1/2 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-      </div>
-    </div>
-  );
-}
+import { HOME_ON_SALE_PAGE_SIZE } from "../home-helpers";
 
 export function HomeCategoriesSkeleton() {
   return (
@@ -92,16 +80,7 @@ export function HomeCategoryRowsSkeleton() {
             <div className="h-5 w-24 animate-pulse rounded bg-muted motion-reduce:animate-none" />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {Array.from({ length: HOME_CATEGORY_PAGE_SIZE }, (_, itemIndex) => (
-              <div
-                key={itemIndex}
-                className={getCategoryRowItemVisibility(itemIndex)}
-              >
-                <ProductCardSkeleton />
-              </div>
-            ))}
-          </div>
+          <ProductRowSkeleton />
         </section>
       ))}
     </div>
