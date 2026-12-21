@@ -1,30 +1,17 @@
 import "server-only";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
-import { API_URL } from "@/lib/api-url";
+import { fetchWithSession } from "@/lib/api/server-api";
 
 import type { CurrentUser } from "./roles";
-import { SESSION_COOKIE } from "./session-cookie";
 import { SIGN_IN_PATH } from "./sign-in-url";
 
 /** Asks the API who is signed in, once per request. Null when nobody is. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const sessionCookies = (await cookies())
-    .getAll()
-    .filter(({ name }) => name.startsWith(SESSION_COOKIE));
-  if (sessionCookies.length === 0) return null;
-
-  const response = await fetch(`${API_URL}/api/auth/me`, {
-    headers: {
-      cookie: sessionCookies
-        .map(({ name, value }) => `${name}=${value}`)
-        .join("; "),
-    },
-  });
-  if (response.status === 401) return null;
+  const response = await fetchWithSession("/api/auth/me");
+  if (!response || response.status === 401) return null;
   if (!response.ok) {
     throw new Error(`The API answered ${response.status} to /api/auth/me.`);
   }

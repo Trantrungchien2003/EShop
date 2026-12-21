@@ -167,6 +167,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi | 4 |
 | QT-12 | AI viết nháp mô tả sản phẩm, người duyệt trước khi đăng | 4 |
 | QT-13 | Đặt % giảm kèm thời gian bắt đầu và kết thúc cho một hoặc nhiều sản phẩm; xem chương trình sắp chạy, đang chạy, đã kết thúc | 1 |
+| QT-14 | Quản lý tài khoản nhân viên: thêm, đổi vai trò, khóa, đặt lại mật khẩu; nhân viên tự đổi mật khẩu của mình | 1 |
 
 ## 5. Trợ lý AI bán hàng (đợt 2)
 
@@ -239,6 +240,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.
+- Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
 - Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
 - Bảo hành tính từ ngày giao hàng.
 

@@ -167,6 +167,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | AD-11 | Reports: revenue, best sellers, conversion rate | 4 |
 | AD-12 | AI drafts product descriptions, approved by a person before publishing | 4 |
 | AD-13 | Set a percentage sale with start and end times for one or many products; view upcoming, running and ended sales | 1 |
+| AD-14 | Manage staff accounts: add, change role, lock, reset password; staff change their own password | 1 |
 
 ## 5. AI sales assistant (phase 2)
 
@@ -241,6 +242,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Percentage sales apply only to fixed-price products, with the same percentage for VND and USD. They start and end automatically, and a product has at most one sale at a time.
 - Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.
 - Price filters and sorting use the sale price.
+- Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
 - Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
 - Warranty starts on the delivery date.
 

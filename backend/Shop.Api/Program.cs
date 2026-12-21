@@ -2,6 +2,8 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Shop.Api.Controllers;
+using Shop.Api.Errors;
+using Shop.Application;
 using Shop.Application.Users;
 using Shop.Infrastructure;
 
@@ -9,8 +11,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<DuplicateValueExceptionHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 // An endpoint without its own rule is for administrators only, so a forgotten attribute never opens it.

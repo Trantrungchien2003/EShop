@@ -5,8 +5,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Brands;
+using Shop.Application.Categories;
 using Shop.Application.Users;
 using Shop.Infrastructure.Persistence;
+using Shop.Infrastructure.Persistence.Repositories;
 using Shop.Infrastructure.Persistence.Seeding;
 using Shop.Infrastructure.Users;
 
@@ -28,6 +31,8 @@ public static class DependencyInjection
             connectionString,
             sqlServer => sqlServer.UseCompatibilityLevel(SqlServerCompatibilityLevel)));
         services.AddSingleton(TimeProvider.System);
+        services.AddScoped<IBrandRepository, BrandRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<SampleDataSeeder>();
         return services.AddUsers();
     }

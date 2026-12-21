@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories and brands. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -34,6 +34,7 @@ dotnet run --project backend/Shop.Api -- staff-account <email> <Administrator|Sa
 dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
 ```
 
+- While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Add `--artifacts-path backend/artifacts` (ignored by Git) to build beside it.
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
@@ -78,6 +79,8 @@ The backend follows Clean Architecture; the full rules and folder tree are in th
 - `Shop.Infrastructure`: implements those interfaces (EF Core, email, payments, AI); entity mapping goes in `Persistence/Configurations`
 - `Shop.Api`: controllers that call Application and return DTOs, never entities; only `Program.cs` uses Infrastructure
 
+Categories are the model for a new admin feature: `CategoriesController` → `CategoryService` → `ICategoryRepository`. A service throws `DuplicateValueException` with the JSON names of the fields (`vi.slug`) when a unique value is taken, and the API answers 409 with `fields`. Repositories save with `SaveUniqueChangesAsync`, which covers two people saving at the same moment. Slugs follow `Slug.Pattern`, repeated in `frontend/lib/slug.ts`.
+
 In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
 
 In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
@@ -88,9 +91,11 @@ Browsers call the API as `/api/*` on the frontend's own site, which `next.config
 
 Admin pages go in `app/admin/(staff)/<name>/`:
 
-- Every page calls `requireStaff()` and checks the role itself, because Next.js does not run a layout again when moving between its pages. `proxy.ts` only checks that a session cookie exists.
+- Every page wraps its content in `<RoleGate allowed={[...]}>` (administrators only without `allowed`) and loads data in a component inside it. The layout is not enough, because Next.js does not run it again when moving between its pages. `proxy.ts` only checks that a session cookie exists.
 - `features/admin-layout/menu-items.ts` lists the menu and the roles for each item. An item without a folder is served by the placeholder in `[section]`; adding the folder replaces it.
 - Each page folder needs its own `loading.tsx`, or `npm run dev` reports a blocked navigation. The build does not report it.
+- Read data with `getFromApi()` in Server Components. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `name-slug-fields`, `visible-field`, `save-bar`).
+- Next.js keeps pages hidden instead of removing them, state included. `RoleGate` resets them on every link; customer pages with forms need the same care.
 - After signing in or out, load the full page (`window.location.assign`) so nothing from the previous user stays in memory.
 
 Authentication is ASP.NET Core Identity with an HttpOnly, Secure, SameSite=Lax cookie:
