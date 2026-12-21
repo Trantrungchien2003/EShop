@@ -4,21 +4,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The repository contains only the requirements; no code has been scaffolded. There are no build, lint or test commands yet. Add them here (including how to run a single test) when `backend/` and `frontend/` are created.
+The backend is scaffolded (projects, conventions, health check) but has no features, database or authentication yet. `frontend/` does not exist yet; add its commands here when it is created. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+
+## Commands
+
+Run from the repository root. `global.json` pins the .NET 10 SDK, because newer SDKs may also be installed.
+
+```bash
+dotnet build backend/Shop.slnx
+dotnet test backend/Shop.slnx
+dotnet test backend/Shop.slnx --filter "FullyQualifiedName~HealthReturnsOkAsync"   # single test
+dotnet format backend/Shop.slnx --verify-no-changes                                # lint; omit the flag to fix
+dotnet run --project backend/Shop.Api --launch-profile https                       # https://localhost:7287
+```
+
+The API serves `/health`, and `/openapi/v1.json` in Development.
+
+- Warnings fail the build. `backend/.editorconfig` enforces the naming conventions through IDE1006, including the `Async` suffix on test methods.
+- Shared build settings are in `backend/Directory.Build.props`. Package versions go in `backend/Directory.Packages.props`, never in a `.csproj`.
+- `Shop.Tests/Architecture/CleanArchitectureTests.cs` fails when a project breaks the layering or a file is not named after its only top-level type. Fix the code, not the test.
+
+## Specification
 
 `system-requirements.en.md` and `system-requirements.vi.md` are the same spec in two languages: update both together. Requirement IDs differ by language: `CU-xx` = `KH-xx` (customer), `AD-xx` = `QT-xx` (admin); `AI-xx` is shared. Each requirement has a phase (1-4); check it before building a feature. Section 11 lists undecided questions: ask, do not assume.
 
-## Planned architecture
+## Architecture
 
 Online store for POS equipment serving Vietnam and international customers from one codebase and one database.
 
 Browser → Next.js 16 (`frontend/`) → ASP.NET Core Web API on .NET 10 (`backend/`) → SQL Server 2025 through EF Core 10 code-first migrations. The frontend never accesses the database.
 
-- `Shop.Api`: controllers, authentication, configuration
-- `Shop.Application`: use cases, DTOs
-- `Shop.Domain`: entities, rules
-- `Shop.Infrastructure`: EF Core, email, payments, AI
-- `frontend/app/(shop)`: customer pages; `frontend/app/admin`: admin pages
+The backend follows Clean Architecture; the full rules and folder tree are in the spec under "Technology and architecture". Dependencies point inward (Api → Infrastructure → Application → Domain):
+
+- `Shop.Domain`: entities and business rules; no packages, no other projects
+- `Shop.Application`: use cases, DTOs, and interfaces such as `IOrderRepository`; no EF Core or ASP.NET Core
+- `Shop.Infrastructure`: implements those interfaces (EF Core, email, payments, AI); entity mapping goes in `Persistence/Configurations`
+- `Shop.Api`: controllers that call Application and return DTOs, never entities; only `Program.cs` uses Infrastructure
+
+In every project, code is grouped by feature in plural folders (`Products`, `Orders`), and `Shop.Tests` mirrors the project under test.
+
+In `frontend/`, `app/` holds routes only (`(shop)` for customers, `admin` for staff) and `features/<name>/` holds the feature code. A feature never imports another feature; shared code goes in `components/` or `lib/`.
 
 Authentication is ASP.NET Core Identity with an HttpOnly cookie. Hangfire runs background jobs. The AI assistant (phase 2) is called from .NET through Microsoft.Extensions.AI with function calling.
 
@@ -37,4 +62,4 @@ Authentication is ASP.NET Core Identity with an HttpOnly cookie. Hangfire runs b
 
 ## Naming
 
-The full table is in the spec under "Naming conventions". Points that are easy to miss: acronyms are ordinary words (`userId`, `HttpClient`, `ApiUrl`), private C# fields are `_camelCase`, async C# methods end in `Async`, TypeScript global constants are `UPPER_SNAKE_CASE`, SQL tables and columns are PascalCase, API JSON is camelCase, and URLs are lowercase with hyphens.
+The full tables are in the spec under "File and folder names" and "Naming conventions". Points that are easy to miss: acronyms are ordinary words (`userId`, `HttpClient`, `ApiUrl`), private C# fields are `_camelCase`, async C# methods end in `Async`, TypeScript global constants are `UPPER_SNAKE_CASE`, SQL tables and columns are PascalCase, API JSON is camelCase, and URLs are lowercase with hyphens. C# files and folders are PascalCase with the namespace matching the path; frontend files and folders are kebab-case (`product-card.tsx`).
