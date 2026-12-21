@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
+using Shop.Application.Discounts;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 
@@ -12,6 +13,7 @@ public static class DependencyInjection
         services
             .AddScoped<BrandService>()
             .AddScoped<CategoryService>()
+            .AddScoped<DiscountService>()
             .AddScoped<ProductDownloadService>()
             .AddScoped<ProductImageService>()
             .AddScoped<ProductImportService>()

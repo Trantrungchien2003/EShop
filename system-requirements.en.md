@@ -248,6 +248,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Bulk import: an .xlsx or UTF-8 CSV file, at most 5 MB and 1,000 rows, with SKU as the required column. An existing SKU is updated and a new one is added. When updating, blank cells and missing columns keep the current values. Staff see every change and every error before importing; invalid rows are skipped and the others are saved together.
 - Percentage sales apply only to fixed-price products, with the same percentage for VND and USD. They start and end automatically, and a product has at most one sale at a time.
 - Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.
+- A sale cannot start in the past. An upcoming sale can be changed or deleted; a running sale can only change its end time or be ended early; an ended sale stays as history. Creating one sale for many products saves all of them or none.
 - Price filters and sorting use the sale price.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
 - Stock is deducted when an order is confirmed, restored on cancellation, and never negative.

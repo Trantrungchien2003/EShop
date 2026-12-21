@@ -246,6 +246,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Nhập hàng loạt: tệp .xlsx hoặc CSV UTF-8, tối đa 5 MB và 1.000 dòng, SKU là cột bắt buộc. SKU đã có thì cập nhật, SKU mới thì thêm. Khi cập nhật, ô trống và cột không có trong tệp giữ nguyên giá trị cũ. Nhân viên xem trước từng thay đổi và từng lỗi rồi mới nhập; dòng lỗi bị bỏ qua, các dòng còn lại được lưu cùng lúc.
 - Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
+- Đợt giảm giá không được bắt đầu trong quá khứ. Đợt sắp diễn ra được sửa hoặc xóa; đợt đang chạy chỉ được đổi giờ kết thúc hoặc kết thúc sớm; đợt đã kết thúc được giữ làm lịch sử. Tạo một đợt cho nhiều sản phẩm thì lưu tất cả hoặc không lưu sản phẩm nào.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.
 - Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
 - Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.

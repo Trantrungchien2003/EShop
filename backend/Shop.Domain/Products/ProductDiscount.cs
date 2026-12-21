@@ -15,4 +15,9 @@ public class ProductDiscount
     public required DateTimeOffset StartAt { get; set; }
 
     public required DateTimeOffset EndAt { get; set; }
+
+    public DiscountStatus StatusAt(DateTimeOffset time) =>
+        time < StartAt ? DiscountStatus.Upcoming
+        : time < EndAt ? DiscountStatus.Running
+        : DiscountStatus.Ended;
 }

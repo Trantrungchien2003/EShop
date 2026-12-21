@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
+using Shop.Application.Discounts;
 using Shop.Application.Files;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
@@ -48,6 +49,7 @@ public static class DependencyInjection
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<IDiscountRepository, DiscountRepository>();
         services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<SampleDataSeeder>();

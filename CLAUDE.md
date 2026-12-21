@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, and import products from Excel or CSV. The public `GET /api/products` only pages through visible products; search, filters and sale prices come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, and import products from Excel or CSV. The discount API exists (`/api/admin/discounts`), but not its screens. The public `GET /api/products` pages through visible products with their running sale; search and filters come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -41,7 +41,7 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 - `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`). The API accepts only the keys in `SpecKeys`; a new key also needs a label in `frontend/features/products/spec-labels.ts` and `SpecHeaders` (tests compare them).
 - Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
 - `User` lives in `Shop.Infrastructure/Users` because it depends on Identity, so Domain entities keep only the `int` id; `UserConfiguration` adds the foreign keys.
-- The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
+- The database does not stop overlapping sales or sales on quote-only products; `DiscountService` checks both. Whatever changes a sale loads the product first and calls `TouchProduct`, so `Products.Version` refuses two changes at the same moment (412) and outdated product forms.
 - Sample products are in `Shop.Infrastructure/Persistence/Seeding/SampleCatalog.json`, with pictures in `frontend/public/images/products/<sku>/`. The products are real; prices, stock and warranty are invented.
 
 Run the frontend commands from `frontend/` (Node.js 26, npm):
@@ -84,6 +84,8 @@ Categories are the model for a new admin feature: `CategoriesController` → `Ca
 Images and drivers are changed one at a time (`ProductImageService`, `ProductDownloadService`), apart from the product form, and do not change `Products.Version`. `FileRules` recognizes files by their content and holds the limits, repeated in `frontend/features/products/file-rules.ts` (a test compares both). `IFileStorage` keeps files under random names in `FileStorage:RootPath`: `backend/uploads` in Development, required elsewhere, and it must be outside the program's folder and in the backups. `FilesController` serves them at `/api/files/*` without sign-in; drivers are always sent as attachments. Pictures of the sample products are not in this storage.
 
 `ProductImportService` plans every row of an import file and either returns the plan (preview) or saves it, so both always agree. `ProductImportColumns` lists the columns; each reads a cell into a `SaveProductRequest` and shows the value again to compare old and new. The rules come from the request's attributes and `ProductValidator`, so a new product field or rule needs a column but no second check. The API answers with codes (`ProductImportErrorCode`), whose messages are in `frontend/features/products/import-messages.ts`. Enums in JSON are camelCase text.
+
+`SalePrice.Calculate` (Domain) is the only place that calculates a sale price, and `ProductDiscount.StatusAt` decides whether a sale runs. When rounding would make a product free or not cheaper, the original price stays. `POST /api/admin/discounts` saves all products or none and answers 400 with a `DiscountErrorCode` under `products.{id}` for each refused product. A running sale can only change its end or be ended; only an upcoming one can be deleted.
 
 What customers may see is read through `ICatalogRepository`, separate from the administrators' `IProductRepository`, so hidden products and internal fields cannot leak.
 

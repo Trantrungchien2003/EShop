@@ -40,7 +40,7 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         var product = (await created.Content.ReadFromJsonAsync<ProductDto>())!;
 
         Assert.Equal(
-            new ProductCardDto(product.Id, "NEW-1", "Máy mới", "may-moi", null, 1_500_000, 60.5m, false),
+            new ProductCardDto(product.Id, "NEW-1", "Máy mới", "may-moi", null, 1_500_000, 60.5m, false, null),
             (await ListAsync("vi")).Items[0]);
         Assert.Equal(("New machine", "new-machine"), NameAndSlug((await ListAsync("en")).Items[0]));
 
