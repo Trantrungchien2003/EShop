@@ -16,6 +16,10 @@ public class DiscountsController(DiscountService discounts) : ControllerBase
         [FromQuery] DiscountQuery query, CancellationToken cancellationToken) =>
         discounts.SearchAsync(query, cancellationToken);
 
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<DiscountDto>> GetAsync(int id, CancellationToken cancellationToken) =>
+        await discounts.GetAsync(id, cancellationToken) is { } discount ? discount : NotFound();
+
     [HttpPost]
     public async Task<ActionResult<int[]>> CreateAsync(
         CreateDiscountsRequest request, CancellationToken cancellationToken)

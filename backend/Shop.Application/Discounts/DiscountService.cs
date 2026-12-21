@@ -10,6 +10,9 @@ public class DiscountService(IDiscountRepository discounts, TimeProvider timePro
     public Task<PagedResult<DiscountDto>> SearchAsync(DiscountQuery query, CancellationToken cancellationToken) =>
         discounts.SearchAsync(query, timeProvider.GetUtcNow(), cancellationToken);
 
+    public Task<DiscountDto?> GetAsync(int id, CancellationToken cancellationToken) =>
+        discounts.GetAsync(id, timeProvider.GetUtcNow(), cancellationToken);
+
     /// <returns>The created discount ids, in the order of the distinct product ids.</returns>
     /// <exception cref="InvalidValueException">The dates or one or more products break a sale rule.</exception>
     /// <exception cref="OutdatedVersionException">A product changed while the sale was being saved.</exception>

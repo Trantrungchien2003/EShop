@@ -50,6 +50,10 @@ describe("saveToApi", () => {
     ).resolves.toEqual({
       status: "invalid",
       fields: ["priceVnd", "specs.connectivity"],
+      errors: {
+        priceVnd: ["Invalid"],
+        "specs.connectivity": ["Too many values"],
+      },
     });
   });
 
@@ -65,6 +69,7 @@ describe("saveToApi", () => {
     ).resolves.toEqual({
       status: "invalid",
       fields: [],
+      errors: {},
     });
   });
 
@@ -154,7 +159,7 @@ describe("getSaveErrorMessage", () => {
 
     const errors: SaveResult[] = [
       { status: "duplicate", fields: ["slug"] },
-      { status: "invalid", fields: ["sku"] },
+      { status: "invalid", fields: ["sku"], errors: { sku: ["Invalid"] } },
       { status: "signedOut" },
       { status: "forbidden" },
       { status: "notFound" },

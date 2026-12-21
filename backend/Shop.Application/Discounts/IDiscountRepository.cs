@@ -8,6 +8,8 @@ public interface IDiscountRepository
     Task<PagedResult<DiscountDto>> SearchAsync(
         DiscountQuery query, DateTimeOffset now, CancellationToken cancellationToken);
 
+    Task<DiscountDto?> GetAsync(int id, DateTimeOffset now, CancellationToken cancellationToken);
+
     /// <summary>
     /// The products with their prices, tracked so saving checks and renews their versions.
     /// </summary>

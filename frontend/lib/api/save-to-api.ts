@@ -4,7 +4,7 @@ export type SaveResult<T = unknown> =
   /** The fields whose value is already used, for example "vi.slug". */
   | { status: "duplicate"; fields: string[] }
   /** The fields that break a rule, for example "specs.connectivity". */
-  | { status: "invalid"; fields: string[] }
+  | { status: "invalid"; fields: string[]; errors: Record<string, string[]> }
   | { status: SaveError };
 
 type SaveError =
@@ -47,8 +47,11 @@ export async function saveToApi<T = unknown>(
       return { status: "duplicate", fields };
     }
     if (response.status === 400) {
-      const { errors } = await response.json();
-      return { status: "invalid", fields: Object.keys(errors ?? {}) };
+      const payload = (await response.json()) as {
+        errors?: Record<string, string[]>;
+      };
+      const errors = payload.errors ?? {};
+      return { status: "invalid", fields: Object.keys(errors), errors };
     }
     return { status: ERRORS_BY_STATUS[response.status] ?? "failed" };
   } catch {

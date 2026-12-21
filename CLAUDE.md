@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, and import products from Excel or CSV. The discount API exists (`/api/admin/discounts`), but not its screens. The public `GET /api/products` pages through visible products with their running sale; search and filters come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public `GET /api/products` pages through visible products with their running sale; search and filters come later. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -107,6 +107,7 @@ Admin pages go in `app/admin/(staff)/<name>/`:
 - Lists keep their filters in the address bar. Read them with a function that ignores bad values (`readProductFilters`), because the API answers 400 to them.
 - Read data with `getFromApi()` in Server Components. A link that looks like a button needs `cn(buttonVariants(...))`, or it loses its border. Forms save from the browser with `saveToApi()`, then `router.replace()` to the list. The shared form fields are in `components/` (`text-field`, `select-field`, `textarea-field`, `name-slug-fields`, `visible-field`, `save-bar`).
 - Next.js keeps pages hidden instead of removing them, state included. `RoleGate` resets them on every link; customer pages with forms need the same care.
+- Staff enter and read times in Vietnam time whatever their computer says: use `lib/vietnam-time.ts`. When a form does not change a time, send back the original value, because the input drops the seconds.
 - After signing in or out, load the full page (`window.location.assign`) so nothing from the previous user stays in memory.
 
 Authentication is ASP.NET Core Identity with an HttpOnly, Secure, SameSite=Lax cookie:

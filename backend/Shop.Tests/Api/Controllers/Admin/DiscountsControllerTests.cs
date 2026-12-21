@@ -70,6 +70,31 @@ public class DiscountsControllerTests(ApiFixture api) : IClassFixture<ApiFixture
     }
 
     [Fact]
+    public async Task GetReturnsDiscountOrNotFoundAsync()
+    {
+        var product = await CreateProductAsync();
+        var startAt = DateTimeOffset.UtcNow.AddDays(1);
+        var endAt = startAt.AddDays(3);
+        var id = (await CreateDiscountsAsync([product.Id], 15, startAt, endAt))[0];
+
+        using var found = await _client.GetAsync(PathOf(id));
+        using var missing = await _client.GetAsync(PathOf(999_999));
+
+        Assert.Equal(HttpStatusCode.OK, found.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+
+        var discount = await found.Content.ReadFromJsonAsync<DiscountDto>(_jsonOptions);
+        Assert.NotNull(discount);
+        Assert.Equal(id, discount.Id);
+        Assert.Equal(product.Id, discount.ProductId);
+        Assert.Equal(product.Sku, discount.Sku);
+        Assert.Equal(15, discount.Percent);
+        Assert.Equal(DiscountStatus.Upcoming, discount.Status);
+        Assert.Equal((1_290_000m, 52m), (discount.PriceVnd, discount.PriceUsd));
+        Assert.Equal((1_097_000m, 44.20m), (discount.SalePriceVnd, discount.SalePriceUsd));
+    }
+
+    [Fact]
     public async Task InvalidProductsAreReportedTogetherAndNothingIsSavedAsync()
     {
         var valid = await CreateProductAsync();

@@ -11,10 +11,7 @@ public class DiscountRepository(ShopDbContext context) : IDiscountRepository
     public async Task<PagedResult<DiscountDto>> SearchAsync(
         DiscountQuery query, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var matches =
-            from discount in context.ProductDiscounts.AsNoTracking()
-            join product in context.Products.AsNoTracking() on discount.ProductId equals product.Id
-            select new { Discount = discount, Product = product };
+        var matches = QueryDiscounts();
 
         matches = query.Status switch
         {
@@ -41,41 +38,18 @@ public class DiscountRepository(ShopDbContext context) : IDiscountRepository
             _ => matches.OrderByDescending(item => item.Discount.StartAt).ThenBy(item => item.Discount.Id),
         };
 
-        var rows = await ordered
-            .Skip((query.Page - 1) * query.PageSize)
-            .Take(query.PageSize)
-            .Select(item => new
-            {
-                item.Discount,
-                item.Product.Sku,
-                ProductName = item.Product.Translations.Single(text => text.Language == Language.Vi).Name,
-                ImageUrl = item.Product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
-                    .Select(image => image.Url).FirstOrDefault(),
-                PriceVnd = item.Product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Vnd)
-                    .Select(price => (decimal?)price.Price).FirstOrDefault(),
-                PriceUsd = item.Product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Usd)
-                    .Select(price => (decimal?)price.Price).FirstOrDefault(),
-            })
+        var rows = await ProjectRows(ordered.Skip((query.Page - 1) * query.PageSize).Take(query.PageSize))
             .ToListAsync(cancellationToken);
 
-        List<DiscountDto> items =
-        [
-            .. rows.Select(row => new DiscountDto(
-                row.Discount.Id,
-                row.Discount.ProductId,
-                row.Sku,
-                row.ProductName,
-                row.ImageUrl,
-                row.Discount.Percent,
-                row.Discount.StartAt,
-                row.Discount.EndAt,
-                row.Discount.StatusAt(now),
-                row.PriceVnd,
-                row.PriceUsd,
-                row.PriceVnd is { } vnd ? SalePrice.Calculate(CurrencyCode.Vnd, vnd, row.Discount.Percent) : null,
-                row.PriceUsd is { } usd ? SalePrice.Calculate(CurrencyCode.Usd, usd, row.Discount.Percent) : null)),
-        ];
+        List<DiscountDto> items = [.. rows.Select(row => ToDto(row, now))];
         return new(items, totalCount, query.Page, query.PageSize);
+    }
+
+    public async Task<DiscountDto?> GetAsync(int id, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var row = await ProjectRows(QueryDiscounts().Where(item => item.Discount.Id == id))
+            .SingleOrDefaultAsync(cancellationToken);
+        return row is null ? null : ToDto(row, now);
     }
 
     public async Task<IReadOnlyList<Product>> FindProductsAsync(
@@ -141,5 +115,62 @@ public class DiscountRepository(ShopDbContext context) : IDiscountRepository
         {
             throw new OutdatedVersionException("The product was changed after it was opened.", exception);
         }
+    }
+
+    private IQueryable<DiscountJoin> QueryDiscounts() =>
+        from discount in context.ProductDiscounts.AsNoTracking()
+        join product in context.Products.AsNoTracking() on discount.ProductId equals product.Id
+        select new DiscountJoin { Discount = discount, Product = product };
+
+    private static IQueryable<DiscountRow> ProjectRows(IQueryable<DiscountJoin> query) =>
+        query.Select(item => new DiscountRow
+        {
+            Discount = item.Discount,
+            Sku = item.Product.Sku,
+            ProductName = item.Product.Translations.Single(text => text.Language == Language.Vi).Name,
+            ImageUrl = item.Product.Images.OrderBy(image => image.SortOrder).ThenBy(image => image.Id)
+                .Select(image => image.Url).FirstOrDefault(),
+            PriceVnd = item.Product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Vnd)
+                .Select(price => (decimal?)price.Price).FirstOrDefault(),
+            PriceUsd = item.Product.Prices.Where(price => price.CurrencyCode == CurrencyCode.Usd)
+                .Select(price => (decimal?)price.Price).FirstOrDefault(),
+        });
+
+    private static DiscountDto ToDto(DiscountRow row, DateTimeOffset now) =>
+        new(
+            row.Discount.Id,
+            row.Discount.ProductId,
+            row.Sku,
+            row.ProductName,
+            row.ImageUrl,
+            row.Discount.Percent,
+            row.Discount.StartAt,
+            row.Discount.EndAt,
+            row.Discount.StatusAt(now),
+            row.PriceVnd,
+            row.PriceUsd,
+            row.PriceVnd is { } vnd ? SalePrice.Calculate(CurrencyCode.Vnd, vnd, row.Discount.Percent) : null,
+            row.PriceUsd is { } usd ? SalePrice.Calculate(CurrencyCode.Usd, usd, row.Discount.Percent) : null);
+
+    private sealed class DiscountJoin
+    {
+        public required ProductDiscount Discount { get; init; }
+
+        public required Product Product { get; init; }
+    }
+
+    private sealed class DiscountRow
+    {
+        public required ProductDiscount Discount { get; init; }
+
+        public required string Sku { get; init; }
+
+        public required string ProductName { get; init; }
+
+        public string? ImageUrl { get; init; }
+
+        public decimal? PriceVnd { get; init; }
+
+        public decimal? PriceUsd { get; init; }
     }
 }
