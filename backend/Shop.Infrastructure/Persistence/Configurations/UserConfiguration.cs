@@ -1,0 +1,24 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain.Leads;
+using Shop.Domain.Orders;
+using Shop.Infrastructure.Users;
+
+namespace Shop.Infrastructure.Persistence.Configurations;
+
+public class UserConfiguration : IEntityTypeConfiguration<User>
+{
+    public void Configure(EntityTypeBuilder<User> builder)
+    {
+        builder.ToTable("Users");
+        builder.Property(user => user.PhoneNumber).HasMaxLength(20).IsUnicode(false);
+
+        // Here because the Domain entities cannot refer to User.
+        builder.HasMany<Order>().WithOne()
+            .HasForeignKey(order => order.UserId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany<OrderLog>().WithOne()
+            .HasForeignKey(log => log.UserId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany<Lead>().WithOne()
+            .HasForeignKey(lead => lead.AssignedToId).OnDelete(DeleteBehavior.Restrict);
+    }
+}

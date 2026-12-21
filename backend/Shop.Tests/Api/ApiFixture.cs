@@ -1,0 +1,64 @@
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Users;
+using Shop.Infrastructure;
+using Shop.Tests.Infrastructure.Persistence;
+
+namespace Shop.Tests.Api;
+
+/// <summary>Runs the API on a temporary database, with one account for each role.</summary>
+public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private readonly DatabaseFixture _database = new();
+
+    private readonly Dictionary<string, string> _passwords = [];
+
+    /// <summary>High by default, because every test client shares one address.</summary>
+    protected virtual int SignInsPerMinute => 10_000;
+
+    public static string EmailFor(string role) => $"{role.ToLowerInvariant()}@example.com";
+
+    public string PasswordFor(string role) => _passwords[role];
+
+    /// <summary>A client that uses HTTPS, because the session cookie requires it.</summary>
+    public HttpClient CreateHttpsClient() => CreateClient(new WebApplicationFactoryClientOptions
+    {
+        BaseAddress = new Uri("https://localhost"),
+        AllowAutoRedirect = false,
+    });
+
+    public async Task<HttpClient> CreateSignedInClientAsync(string role)
+    {
+        var client = CreateHttpsClient();
+        using var response = await client.PostAsJsonAsync(
+            "/api/auth/sign-in", new SignInRequest(EmailFor(role), PasswordFor(role)));
+        response.EnsureSuccessStatusCode();
+        return client;
+    }
+
+    public async Task InitializeAsync()
+    {
+        await _database.InitializeAsync();
+        foreach (var role in RoleNames.All)
+        {
+            _passwords[role] = await Services.SetUpStaffAccountAsync(EmailFor(role), role);
+        }
+    }
+
+    async Task IAsyncLifetime.DisposeAsync()
+    {
+        await DisposeAsync();
+        await _database.DisposeAsync();
+    }
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("ConnectionStrings:ShopDatabase", _database.ConnectionString);
+        builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
+        builder.ConfigureTestServices(services =>
+            services.AddControllers().AddApplicationPart(typeof(ApiFixture).Assembly));
+    }
+}

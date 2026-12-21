@@ -227,6 +227,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/orders/lookup | Track an order |
 | POST /api/leads | Send a quote request |
 | POST /api/chat | Chat with AI |
+| POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
+| GET /api/auth/me | Current user and roles |
 | /api/admin/* | Administration; sign-in and correct role required |
 
 ## 8. Business rules

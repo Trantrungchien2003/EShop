@@ -225,6 +225,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/orders/lookup | Tra cứu đơn |
 | POST /api/leads | Gửi yêu cầu báo giá |
 | POST /api/chat | Chat với AI |
+| POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
+| GET /api/auth/me | Người dùng hiện tại và vai trò |
 | /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền |
 
 ## 8. Quy tắc nghiệp vụ

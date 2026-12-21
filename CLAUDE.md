@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), and the phase 1 tables exist (catalog, discounts, orders, leads) with sample products for development. There are no features or authentication yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in through the API. There are no other features yet, and the frontend does not call the API yet. Phase 1 work is tracked as GitHub issues `[01]`-`[30]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -30,6 +30,7 @@ Database commands (EF Core, local SQL Server 2025 with Windows sign-in, database
 dotnet tool restore
 dotnet ef database update --project backend/Shop.Infrastructure --startup-project backend/Shop.Api
 dotnet run --project backend/Shop.Api -- seed                                       # sample products, only into an empty catalog
+dotnet run --project backend/Shop.Api -- staff-account <email> <Administrator|Sales|Warehouse>   # creates or resets the account and prints a new password
 dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
 ```
 
@@ -38,7 +39,7 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
 - `Products.Specs` is a native `json` column holding language-neutral values by key (`{"connectivity": ["USB", "LAN"]}`).
 - Other enums are stored as their name (`New`, `CashOnDelivery`), so renaming a member needs a data migration.
-- `UserId` and `AssignedToId` are plain `int` columns: add their foreign keys together with the Identity tables (`IdentityUser<int>`).
+- `User` lives in `Shop.Infrastructure/Users` because it depends on Identity, so Domain entities keep only the `int` id; `UserConfiguration` adds the foreign keys.
 - The database does not stop overlapping sales or sales on quote-only products; the discount feature must check both.
 - Sample products are in `Shop.Infrastructure/Persistence/Seeding/SampleCatalog.json`, with pictures in `frontend/public/images/products/<sku>/`. The products are real; prices, stock and warranty are invented.
 
@@ -82,7 +83,14 @@ In `frontend/`, `app/` holds routes only (`(shop)/[lang]` for customers, `admin`
 
 There are two root layouts, `app/(shop)/[lang]/layout.tsx` and `app/admin/layout.tsx` (Vietnamese only), and no `app/layout.tsx`. `proxy.ts` redirects customer URLs without a language using `Accept-Language`. Server Components read text through `getDictionary()` in `lib/i18n/`, without passing the language down; `vi.json` defines the keys and a key missing from `en.json` fails the type check. `cacheComponents` is on: pages are static unless they read request data, which must sit inside `<Suspense>`.
 
-Authentication is ASP.NET Core Identity with an HttpOnly cookie. Hangfire runs background jobs. The AI assistant (phase 2) is called from .NET through Microsoft.Extensions.AI with function calling.
+Authentication is ASP.NET Core Identity with an HttpOnly, Secure, SameSite=Lax cookie:
+
+- Put `[StaffOnly]` or `[StaffOnly(RoleNames.Sales)]` on admin controllers; administrators are always allowed. An endpoint without a rule is for administrators only, so public endpoints need `[AllowAnonymous]`.
+- SameSite=Lax is the CSRF protection: a GET must never change data, and the browser must reach the API on the same site as the frontend.
+- Sign-in (`/api/auth/sign-in`) never says why it failed. An account locks for 15 minutes after 5 wrong passwords, and each address gets 10 attempts per minute (`SignIn:AttemptsPerMinute`).
+- API tests use `ApiFixture`, which has one account for each role on a temporary database.
+
+Hangfire runs background jobs. The AI assistant (phase 2) is called from .NET through Microsoft.Extensions.AI with function calling.
 
 ## Rules that span the system
 

@@ -5,6 +5,7 @@ using Shop.Domain.Common;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Products;
+using Shop.Infrastructure.Users;
 
 namespace Shop.Tests.Infrastructure.Persistence;
 
@@ -16,12 +17,15 @@ public class OrderPersistenceTests(DatabaseFixture database) : IClassFixture<Dat
     public async Task OrderFromALeadIsSavedWithItemsAndHistoryAsync()
     {
         var product = CreateProduct();
+        var staff = new User { UserName = "staff@example.com" };
+        await SaveAsync(staff);
         var lead = CreateLead();
+        lead.AssignedToId = staff.Id;
         lead.Product = product;
         var order = CreateOrder();
         order.Lead = lead;
         order.Items.Add(CreateItem(product));
-        order.Logs.Add(new OrderLog { Status = OrderStatus.New, UserId = 7, Note = "Đã chốt giá", CreatedAt = _now });
+        order.Logs.Add(new OrderLog { Status = OrderStatus.New, UserId = staff.Id, Note = "Đã chốt giá", CreatedAt = _now });
         await SaveAsync(order);
 
         await using var context = database.CreateContext();

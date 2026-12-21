@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
@@ -6,10 +8,12 @@ using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Products;
 using Shop.Infrastructure.Persistence.Converters;
+using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure.Persistence;
 
-public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
+public class ShopDbContext(DbContextOptions<ShopDbContext> options)
+    : IdentityDbContext<User, IdentityRole<int>, int>(options)
 {
     // Do not use a Vietnamese collation: it treats "th" or "nh" as one letter,
     // so LIKE '%may in t%' would not find "may in thermal".
@@ -41,10 +45,16 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(
 
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder builder)
     {
-        modelBuilder.UseCollation(Collation);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ShopDbContext).Assembly);
+        base.OnModelCreating(builder);
+        builder.UseCollation(Collation);
+        builder.Entity<IdentityUserRole<int>>().ToTable("UserRoles");
+        builder.Entity<IdentityUserClaim<int>>().ToTable("UserClaims");
+        builder.Entity<IdentityUserLogin<int>>().ToTable("UserLogins");
+        builder.Entity<IdentityUserToken<int>>().ToTable("UserTokens");
+        builder.Entity<IdentityRoleClaim<int>>().ToTable("RoleClaims");
+        builder.ApplyConfigurationsFromAssembly(typeof(ShopDbContext).Assembly);
     }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)

@@ -10,7 +10,7 @@ namespace Shop.Tests.Infrastructure.Persistence;
 /// </summary>
 public sealed class DatabaseFixture : IAsyncLifetime
 {
-    private readonly string _connectionString = new SqlConnectionStringBuilder(
+    public string ConnectionString { get; } = new SqlConnectionStringBuilder(
         Environment.GetEnvironmentVariable("SHOP_TEST_SERVER")
             ?? "Server=localhost;Trusted_Connection=True;TrustServerCertificate=True")
     {
@@ -20,7 +20,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
     public ShopDbContext CreateContext() => new(
         new DbContextOptionsBuilder<ShopDbContext>()
             .UseSqlServer(
-                _connectionString,
+                ConnectionString,
                 options => options.UseCompatibilityLevel(DependencyInjection.SqlServerCompatibilityLevel))
             .Options);
 

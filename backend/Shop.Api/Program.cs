@@ -1,35 +1,64 @@
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
+using Shop.Api.Controllers;
+using Shop.Application.Users;
 using Shop.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 
+// An endpoint without its own rule is for administrators only, so a forgotten attribute never opens it.
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireRole(RoleNames.Administrator).Build());
+
+// Slows down guessing across many accounts. Each account also locks after repeated failures.
+var signInsPerMinute = builder.Configuration.GetValue("SignIn:AttemptsPerMinute", 10);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy(AuthController.SignInRateLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = signInsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+});
+
+// Next.js forwards the requests, so the visitor's address is in a header. Only a proxy on this machine is trusted.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
+
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+switch (args)
 {
-    app.MapOpenApi();
-}
-
-if (args.Contains("seed"))
-{
-    if (!app.Environment.IsDevelopment())
-    {
+    case ["seed", ..] when !app.Environment.IsDevelopment():
         throw new InvalidOperationException("Sample data is only for the Development environment.");
-    }
-
-    var added = await app.Services.SeedSampleDataAsync();
-    Console.WriteLine($"Sample products added: {added}");
-    return;
+    case ["seed", ..]:
+        Console.WriteLine($"Sample products added: {await app.Services.SeedSampleDataAsync()}");
+        return;
+    case ["staff-account", var email, var role, ..]:
+        Console.WriteLine($"Password for {email}: {await app.Services.SetUpStaffAccountAsync(email, role)}");
+        return;
 }
 
+app.UseForwardedHeaders();
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 app.UseHttpsRedirection();
+app.UseRouting();
+app.UseRateLimiter();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-app.MapHealthChecks("/health");
+app.MapHealthChecks("/health").AllowAnonymous();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi().AllowAnonymous();
+}
 
 await app.RunAsync();

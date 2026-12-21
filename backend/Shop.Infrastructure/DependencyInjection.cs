@@ -1,8 +1,14 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Users;
 using Shop.Infrastructure.Persistence;
 using Shop.Infrastructure.Persistence.Seeding;
+using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure;
 
@@ -23,7 +29,7 @@ public static class DependencyInjection
             sqlServer => sqlServer.UseCompatibilityLevel(SqlServerCompatibilityLevel)));
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<SampleDataSeeder>();
-        return services;
+        return services.AddUsers();
     }
 
     /// <summary>Adds the sample products when the catalog is empty. For development only.</summary>
@@ -32,5 +38,72 @@ public static class DependencyInjection
     {
         await using var scope = services.CreateAsyncScope();
         return await scope.ServiceProvider.GetRequiredService<SampleDataSeeder>().SeedAsync();
+    }
+
+    /// <summary>Creates a staff account, or resets an existing one.</summary>
+    /// <returns>The new password.</returns>
+    public static async Task<string> SetUpStaffAccountAsync(this IServiceProvider services, string email, string role)
+    {
+        await using var scope = services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<StaffAccountManager>().SetUpAsync(email, role);
+    }
+
+    private static IServiceCollection AddUsers(this IServiceCollection services)
+    {
+        // Also registers the two-factor cookies: Identity clears them when it ends a session.
+        services.AddAuthentication(IdentityConstants.ApplicationScheme)
+            .AddIdentityCookies(cookies => cookies.ApplicationCookie!.Configure(ConfigureCookie));
+        services.AddIdentityCore<User>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+
+                // Length protects better than required symbols, which lead to predictable passwords.
+                options.Password.RequiredLength = 12;
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+            })
+            .AddRoles<IdentityRole<int>>()
+            .AddEntityFrameworkStores<ShopDbContext>()
+            .AddSignInManager()
+            .AddDefaultTokenProviders();
+
+        // How long a changed password or role can keep an old session alive.
+        services.Configure<SecurityStampValidatorOptions>(
+            options => options.ValidationInterval = TimeSpan.FromMinutes(1));
+
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<StaffAccountManager>();
+        return services;
+    }
+
+    private static void ConfigureCookie(CookieAuthenticationOptions options)
+    {
+        options.Cookie.Name = "EShop.Session";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+
+        // Lax stops other sites from sending the cookie with a POST, PUT or DELETE, so GET must never change data.
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnValidatePrincipal = SecurityStampValidator.ValidatePrincipalAsync,
+
+            // The API has no pages to redirect to.
+            OnRedirectToLogin = context => SetStatus(context, StatusCodes.Status401Unauthorized),
+            OnRedirectToAccessDenied = context => SetStatus(context, StatusCodes.Status403Forbidden),
+        };
+    }
+
+    private static Task SetStatus(RedirectContext<CookieAuthenticationOptions> context, int statusCode)
+    {
+        context.Response.StatusCode = statusCode;
+        return Task.CompletedTask;
     }
 }
