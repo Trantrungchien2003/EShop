@@ -1,11 +1,4 @@
-import type { CatalogProduct } from "@/lib/catalog/types";
-
-export type CatalogProductPage = {
-  items: CatalogProduct[];
-  totalCount: number;
-  page: number;
-  pageSize: number;
-};
+export type { CatalogProductPage } from "@/lib/catalog/types";
 
 export type BrandFacet = {
   id: number;

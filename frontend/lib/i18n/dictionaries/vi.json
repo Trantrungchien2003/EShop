@@ -14,7 +14,59 @@
   },
   "home": {
     "title": "Thiết bị bán hàng cho cửa hàng của bạn",
-    "categoriesHeading": "Danh mục sản phẩm"
+    "heroDescription": "Máy POS, máy in nhiệt, máy quét mã vạch và ngăn kéo đựng tiền cho quầy thu ngân và kho hàng.",
+    "shopProducts": "Xem sản phẩm",
+    "categoriesHeading": "Danh mục sản phẩm",
+    "onSaleDescription": "Các sản phẩm hiện đang giảm giá tại cửa hàng.",
+    "seeAll": "Xem tất cả",
+    "seeAllCategory": "Xem tất cả {name}",
+    "industriesHeading": "Chọn thiết bị theo mô hình kinh doanh",
+    "industriesDescription": "Tìm nhanh các dòng máy phù hợp với quy trình bán hàng tại quầy và kho của bạn.",
+    "industries": {
+      "restaurant": {
+        "title": "Nhà hàng & quán cà phê",
+        "description": "Thiết bị cho quầy thu ngân, phục vụ tại bàn và khu tự đặt món.",
+        "links": [
+          { "label": "Máy POS cảm ứng", "query": "POS cảm ứng" },
+          { "label": "Máy in hóa đơn", "query": "máy in hóa đơn" },
+          { "label": "Kiosk tự đặt món", "query": "kiosk" }
+        ]
+      },
+      "supermarket": {
+        "title": "Siêu thị & tạp hóa",
+        "description": "Thiết bị quét mã, kiểm tra giá và đựng tiền cho quầy thanh toán.",
+        "links": [
+          { "label": "Máy quét mã vạch để bàn", "query": "quét để bàn" },
+          { "label": "Máy kiểm tra giá", "query": "kiểm tra giá" },
+          { "label": "Ngăn kéo đựng tiền", "query": "ngăn kéo" }
+        ]
+      },
+      "fashion": {
+        "title": "Thời trang & bán lẻ",
+        "description": "Thiết bị gọn gàng cho quầy bán hàng, in tem nhãn và quét mã sản phẩm.",
+        "links": [
+          { "label": "Máy POS để bàn", "query": "POS để bàn" },
+          { "label": "Máy quét mã vạch có dây", "query": "quét có dây" },
+          { "label": "Máy in tem nhãn", "query": "tem nhãn" }
+        ]
+      },
+      "warehouse": {
+        "title": "Kho vận & giao hàng",
+        "description": "Thiết bị di động và không dây cho kiểm kho, đóng gói và giao nhận.",
+        "links": [
+          { "label": "Máy PDA kiểm kho", "query": "PDA" },
+          { "label": "Máy quét không dây", "query": "quét không dây" },
+          { "label": "Máy in hóa đơn di động", "query": "in di động" }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "categoriesHeading": "Danh mục sản phẩm",
+    "linksHeading": "Liên kết",
+    "home": "Trang chủ",
+    "search": "Tìm kiếm",
+    "copyright": "© EShop"
   },
   "notFound": {
     "title": "Không tìm thấy trang",

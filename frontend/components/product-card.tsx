@@ -12,11 +12,16 @@ export type ProductCardLabels = {
   originalPrice: string;
 };
 
+const DEFAULT_IMAGE_SIZES =
+  "(min-width: 1280px) 270px, (min-width: 1024px) 25vw, 50vw";
+
 type ProductCardProps = {
   product: CatalogProduct;
   locale: Locale;
   currency: Currency;
   labels: ProductCardLabels;
+  headingLevel?: "h2" | "h3";
+  imageSizes?: string;
 };
 
 export function ProductCard({
@@ -24,7 +29,10 @@ export function ProductCard({
   locale,
   currency,
   labels,
+  headingLevel = "h2",
+  imageSizes = DEFAULT_IMAGE_SIZES,
 }: ProductCardProps) {
+  const Heading = headingLevel;
   const originalPrice =
     currency === "VND" ? product.priceVnd : product.priceUsd;
   const salePrice = product.sale
@@ -40,15 +48,15 @@ export function ProductCard({
     salePrice < originalPrice;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring hover:shadow-md motion-reduce:transition-none">
       <div className="relative aspect-square w-full overflow-hidden border-b border-border bg-white">
         {product.imageUrl ? (
           <Image
             src={product.imageUrl}
             alt=""
             fill
-            sizes="(min-width: 1024px) 280px, 50vw"
-            className="object-contain p-3 transition-transform duration-200 group-hover:scale-[1.02]"
+            sizes={imageSizes}
+            className="object-contain p-3 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
           />
         ) : (
           <div
@@ -67,14 +75,14 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-2 p-3 sm:p-4">
-        <h2 className="line-clamp-3 text-sm leading-snug font-medium text-card-foreground sm:text-base">
+        <Heading className="line-clamp-3 text-sm leading-snug font-medium text-card-foreground sm:text-base">
           <Link
             href={`/${locale}/products/${product.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
           >
             {product.name}
           </Link>
-        </h2>
+        </Heading>
 
         <div className="mt-auto pt-1">
           {product.isQuoteOnly || originalPrice === null ? (

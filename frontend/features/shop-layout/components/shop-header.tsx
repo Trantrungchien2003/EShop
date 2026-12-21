@@ -106,10 +106,10 @@ export async function ShopHeader() {
 
   return (
     <header className="border-b border-border bg-background">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2 sm:h-14 sm:flex-nowrap sm:gap-4 sm:py-0">
+      <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 sm:h-14 sm:flex-nowrap sm:gap-4 sm:py-0">
         <Link
           href={`/${locale}`}
-          className="order-1 inline-flex min-h-10 shrink-0 items-center text-lg font-semibold focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+          className="order-1 inline-flex min-h-10 shrink-0 items-center text-lg font-bold text-primary focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
         >
           {site.name}
         </Link>
@@ -166,7 +166,7 @@ export async function ShopHeader() {
       </div>
 
       <div className="border-t border-border/60">
-        <div className="mx-auto w-full max-w-6xl px-4">
+        <div className="page-width">
           <Suspense
             fallback={
               <CategoryNavSkeleton

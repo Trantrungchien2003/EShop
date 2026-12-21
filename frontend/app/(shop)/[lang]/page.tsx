@@ -1,105 +1,67 @@
 import { Suspense } from "react";
-import Link from "next/link";
 
-import { getMenuCategories } from "@/lib/catalog/get-categories";
+import { HomeCategories } from "@/features/home/components/home-categories";
+import { HomeCategoryRows } from "@/features/home/components/home-category-rows";
+import { HomeHero } from "@/features/home/components/home-hero";
+import { HomeIndustries } from "@/features/home/components/home-industries";
+import { HomeOnSale } from "@/features/home/components/home-on-sale";
+import {
+  HomeCategoriesSkeleton,
+  HomeCategoryRowsSkeleton,
+  HomeOnSaleSkeleton,
+} from "@/features/home/components/home-skeletons";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
-import type { Locale } from "@/lib/i18n/locales";
-
-async function HomeCategories({
-  locale,
-  heading,
-  onSaleLabel,
-}: {
-  locale: Locale;
-  heading: string;
-  onSaleLabel: string;
-}) {
-  const categories = await getMenuCategories();
-
-  return (
-    <nav aria-label={heading} className="pt-2">
-      <ul className="flex flex-wrap gap-2">
-        <li>
-          <Link
-            href={`/${locale}/on-sale`}
-            className="inline-flex min-h-10 items-center rounded-lg border border-destructive/30 px-4 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            {onSaleLabel}
-          </Link>
-        </li>
-        {categories.map((category) => (
-          <li key={category.id}>
-            <Link
-              href={`/${locale}/categories/${category[locale].slug}`}
-              className="inline-flex min-h-10 items-center rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              {category[locale].name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-function HomeCategoriesSkeleton({
-  locale,
-  heading,
-  onSaleLabel,
-}: {
-  locale: Locale;
-  heading: string;
-  onSaleLabel: string;
-}) {
-  return (
-    <nav aria-label={heading} className="pt-2">
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href={`/${locale}/on-sale`}
-          className="inline-flex min-h-10 items-center rounded-lg border border-destructive/30 px-4 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          {onSaleLabel}
-        </Link>
-        <div
-          className="h-10 w-32 animate-pulse rounded-lg bg-muted"
-          aria-hidden="true"
-        />
-        <div
-          className="h-10 w-36 animate-pulse rounded-lg bg-muted"
-          aria-hidden="true"
-        />
-        <div
-          className="h-10 w-28 animate-pulse rounded-lg bg-muted"
-          aria-hidden="true"
-        />
-      </div>
-    </nav>
-  );
-}
 
 export default async function HomePage() {
-  const locale = await getLocale();
-  const { home, site } = await getDictionary();
+  const [locale, { catalog, home, product, site }] = await Promise.all([
+    getLocale(),
+    getDictionary(),
+  ]);
 
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold tracking-tight">{home.title}</h1>
-      <p className="text-muted-foreground">{site.description}</p>
-      <Suspense
-        fallback={
-          <HomeCategoriesSkeleton
-            locale={locale}
-            heading={home.categoriesHeading}
-            onSaleLabel={site.onSale}
-          />
-        }
-      >
+    <>
+      <HomeHero
+        locale={locale}
+        title={home.title}
+        description={home.heroDescription}
+        shopProductsLabel={home.shopProducts}
+        onSaleLabel={site.onSale}
+      />
+
+      <Suspense fallback={<HomeCategoriesSkeleton />}>
         <HomeCategories
           locale={locale}
           heading={home.categoriesHeading}
-          onSaleLabel={site.onSale}
+          countSingular={catalog.productCountSingular}
+          countPlural={catalog.productCountPlural}
         />
       </Suspense>
-    </section>
+
+      <Suspense fallback={<HomeOnSaleSkeleton />}>
+        <HomeOnSale
+          locale={locale}
+          heading={site.onSale}
+          description={home.onSaleDescription}
+          seeAllLabel={home.seeAll}
+          productLabels={product}
+        />
+      </Suspense>
+
+      <Suspense fallback={<HomeCategoryRowsSkeleton />}>
+        <HomeCategoryRows
+          locale={locale}
+          seeAllLabel={home.seeAll}
+          seeAllCategoryTemplate={home.seeAllCategory}
+          productLabels={product}
+        />
+      </Suspense>
+
+      <HomeIndustries
+        locale={locale}
+        heading={home.industriesHeading}
+        description={home.industriesDescription}
+        industries={home.industries}
+      />
+    </>
   );
 }

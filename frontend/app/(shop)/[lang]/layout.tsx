@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
+import { ShopFooter } from "@/features/shop-layout/components/shop-footer";
 import { ShopHeader } from "@/features/shop-layout/components/shop-header";
 import { inter } from "@/lib/fonts";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
@@ -26,9 +27,8 @@ export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <ShopHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-          {children}
-        </main>
+        <main className="shop-main w-full flex-1 py-8">{children}</main>
+        <ShopFooter />
       </body>
     </html>
   );

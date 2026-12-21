@@ -14,7 +14,59 @@
   },
   "home": {
     "title": "Point-of-sale equipment for your store",
-    "categoriesHeading": "Categories"
+    "heroDescription": "POS machines, thermal printers, barcode scanners, and cash drawers for checkout counters and warehouses.",
+    "shopProducts": "Shop products",
+    "categoriesHeading": "Shop by category",
+    "onSaleDescription": "Equipment currently on sale in the store.",
+    "seeAll": "See all",
+    "seeAllCategory": "See all {name}",
+    "industriesHeading": "Shop by industry",
+    "industriesDescription": "Find hardware suited to your counter, floor, and warehouse workflows.",
+    "industries": {
+      "restaurant": {
+        "title": "Restaurants & cafes",
+        "description": "Hardware for checkout counters, tableside service, and self-service stations.",
+        "links": [
+          { "label": "Touch POS machines", "query": "touch POS" },
+          { "label": "Receipt printers", "query": "receipt printer" },
+          { "label": "Ordering kiosks", "query": "kiosk" }
+        ]
+      },
+      "supermarket": {
+        "title": "Supermarkets & grocery",
+        "description": "Barcode scanning, price checking, and cash drawers for busy checkout lanes.",
+        "links": [
+          { "label": "Desktop barcode scanners", "query": "desktop barcode" },
+          { "label": "Price checkers", "query": "price checker" },
+          { "label": "Cash drawers", "query": "cash drawer" }
+        ]
+      },
+      "fashion": {
+        "title": "Fashion & retail",
+        "description": "Compact setups for sales counters, product labels, and barcode scanning.",
+        "links": [
+          { "label": "Tabletop POS", "query": "tabletop POS" },
+          { "label": "Corded barcode scanners", "query": "corded barcode" },
+          { "label": "Label printers", "query": "label printer" }
+        ]
+      },
+      "warehouse": {
+        "title": "Warehouse & delivery",
+        "description": "Mobile and wireless devices for stocktaking, packing, and dispatch.",
+        "links": [
+          { "label": "Rugged PDAs", "query": "PDA" },
+          { "label": "Wireless barcode scanners", "query": "wireless barcode" },
+          { "label": "Portable receipt printers", "query": "portable receipt" }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "categoriesHeading": "Categories",
+    "linksHeading": "Quick links",
+    "home": "Home",
+    "search": "Search",
+    "copyright": "© EShop"
   },
   "notFound": {
     "title": "Page not found",

@@ -27,3 +27,10 @@ export type CatalogProduct = {
   isQuoteOnly: boolean;
   sale: ProductSale | null;
 };
+
+export type CatalogProductPage = {
+  items: CatalogProduct[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+};

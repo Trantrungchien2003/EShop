@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public API can search, filter and sort visible products (`GET /api/products`), offer the filter values (`/filters`) and list categories. Customers have a header with a search box, categories, delivery country and language, and can browse categories, search results and products on sale, all with filters. The other admin pages are placeholders, and customers cannot open a product or order yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public API can search, filter and sort visible products (`GET /api/products`), offer the filter values (`/filters`) and list categories. Customers have a home page (its best sellers wait for orders, its consultation form for the leads API), a header with a search box, categories, delivery country and language, and can browse categories, search results and products on sale, all with filters. The other admin pages are placeholders, and customers cannot open a product or order yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -104,6 +104,8 @@ Customer pages:
 - Read data with `getFromPublicApi()`, which never runs while building, so `npm run build` works without the API. Menus use `getMenuCategories()`, which is empty when the API does not answer, so the rest of the page still works.
 - The currency comes from `getRegion()` (cookie `region`, "Deliver to" in the header, Vietnam by default), never from the language.
 - Category, search and on-sale pages share `ProductCatalog`; its `scope` says which products it lists and must go into every link it builds, or the search text is lost.
+- Direct children of `<main>` get the page width from CSS; `data-full-bleed` lets one span the whole screen, with `page-width` on its content.
+- The links by industry on the home page are search words in the dictionaries. They are written for the sample products, so check them when the products change.
 - Filters live in the address bar (`features/catalog/catalog-filters.ts`). A price range counts only with the same `currency` in the address.
 - Show products with `components/product-card.tsx`. Every new customer page must be added to `getSwitchLanguageHref`, or the language link leads to the home page.
 
