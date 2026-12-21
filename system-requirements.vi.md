@@ -112,6 +112,7 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 | KH-14 | So sánh, yêu thích, đánh giá, hỏi đáp | 4 |
 | KH-15 | Mã giảm giá, giá theo số lượng và giá đại lý | 4 |
 | KH-16 | Blog, bài hướng dẫn, kết nối Zalo OA | 4 |
+| KH-17 | Giảm giá theo % cho sản phẩm giá cố định: giá đã giảm, giá gốc gạch ngang, nhãn "-X%", ngày kết thúc; danh sách "Đang giảm giá"; giỏ hàng hiện số tiền tiết kiệm | 1 |
 
 ## 4. Chức năng quản trị
 
@@ -121,7 +122,7 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 | QT-02 | Thêm, sửa, ẩn sản phẩm, danh mục, hãng; tải ảnh và driver | 1 |
 | QT-03 | Nhập sản phẩm hàng loạt từ Excel/CSV | 1 |
 | QT-04 | Xử lý đơn, ghi chú, lịch sử đổi trạng thái | 1 |
-| QT-05 | Danh sách yêu cầu báo giá, gán nhân viên phụ trách | 1 |
+| QT-05 | Danh sách yêu cầu báo giá, gán nhân viên phụ trách; nhân viên tạo đơn từ yêu cầu sau khi thống nhất giá với khách | 1 |
 | QT-06 | Xem hội thoại AI, tiếp nhận khách được chuyển | 2 |
 | QT-07 | Kho: nhập, xuất, serial, cảnh báo sắp hết | 3 |
 | QT-08 | Phiếu bảo hành, sửa chữa; hóa đơn điện tử | 3 |
@@ -129,6 +130,7 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 | QT-10 | Hồ sơ khách hàng, lịch chăm sóc | 4 |
 | QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi | 4 |
 | QT-12 | AI viết nháp mô tả sản phẩm, người duyệt trước khi đăng | 4 |
+| QT-13 | Đặt % giảm kèm thời gian bắt đầu và kết thúc cho một hoặc nhiều sản phẩm; xem chương trình sắp chạy, đang chạy, đã kết thúc | 1 |
 
 ## 5. Trợ lý AI bán hàng (đợt 2)
 
@@ -165,10 +167,11 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
 | Categories, Brands | Name, Slug | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsActive | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive | 1 |
+| ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages, Downloads | ProductId, Url, SortOrder hoặc Title | 1 |
-| Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode | 1 |
-| OrderItems | OrderId, ProductId, Quantity, UnitPrice | 1 |
+| Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
+| OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
 | Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
@@ -191,8 +194,13 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 ## 8. Quy tắc nghiệp vụ
 
 - Trạng thái đơn: mới → đã xác nhận → đang giao → hoàn tất. Được hủy trước khi giao.
-- Server tự tính giá và tổng tiền, không nhận số tiền từ trình duyệt.
+- Server tự tính giá và tổng tiền, không nhận số tiền từ trình duyệt của khách. Ngoại lệ duy nhất là đơn giá đã thống nhất do nhân viên đã đăng nhập nhập cho sản phẩm chỉ báo giá; tổng tiền vẫn do server tính.
 - Đơn hàng giữ nguyên đơn giá tại lúc đặt, dù giá sản phẩm đổi sau đó.
+- Sản phẩm có giá thay đổi theo ngày được đánh dấu chỉ báo giá (`IsQuoteOnly`). Web hiện nút "Yêu cầu báo giá" thay cho giá, server từ chối đơn đặt trực tiếp, và AI tạo yêu cầu báo giá thay vì nêu giá.
+- Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
+- Giảm giá theo % chỉ áp dụng cho sản phẩm giá cố định, dùng cùng một mức % cho VND và USD. Chương trình tự bắt đầu và tự kết thúc; mỗi sản phẩm chỉ có tối đa một chương trình tại một thời điểm.
+- Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
+- Lọc và sắp xếp theo giá dùng giá đã giảm.
 - Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
 - Bảo hành tính từ ngày giao hàng.
 
@@ -204,7 +212,7 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 - **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa.
 - **Sao lưu:** hằng ngày, có thử khôi phục.
 - **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
-- **Pháp lý:** đối chiếu Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
+- **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
 
 ## 10. Tiêu chí nghiệm thu
 
@@ -226,7 +234,6 @@ Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, E
 
 ## 11. Cần chốt thêm
 
-- Hiển thị giá công khai hay một số sản phẩm chỉ báo giá?
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
 - Dùng nhà cung cấp mô hình AI nào, ngân sách mỗi tháng?
 - Có cần đồng bộ kho với phần mềm đang dùng không?

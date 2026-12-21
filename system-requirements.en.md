@@ -112,6 +112,7 @@ Enforced by `.editorconfig` and .NET analyzers (backend), ESLint and Prettier (f
 | CU-14 | Compare, wishlist, reviews, questions and answers | 4 |
 | CU-15 | Discount codes, volume pricing, reseller pricing | 4 |
 | CU-16 | Blog, guides, Zalo OA integration | 4 |
+| CU-17 | Percentage sales on fixed-price products: sale price, struck-through original price, "-X%" badge, end date; "On sale" list; savings shown in the cart | 1 |
 
 ## 4. Admin features
 
@@ -121,7 +122,7 @@ Enforced by `.editorconfig` and .NET analyzers (backend), ESLint and Prettier (f
 | AD-02 | Add, edit and hide products, categories and brands; upload images and drivers | 1 |
 | AD-03 | Bulk product import from Excel or CSV | 1 |
 | AD-04 | Order processing, notes, status history | 1 |
-| AD-05 | Quote request list with assigned staff | 1 |
+| AD-05 | Quote request list with assigned staff; staff create an order from a request after agreeing the price with the customer | 1 |
 | AD-06 | Review AI conversations, take over handed-off customers | 2 |
 | AD-07 | Inventory: stock in and out, serial numbers, low-stock alerts | 3 |
 | AD-08 | Warranty and repair tickets; e-invoices | 3 |
@@ -129,6 +130,7 @@ Enforced by `.editorconfig` and .NET analyzers (backend), ESLint and Prettier (f
 | AD-10 | Customer profiles and follow-up schedule | 4 |
 | AD-11 | Reports: revenue, best sellers, conversion rate | 4 |
 | AD-12 | AI drafts product descriptions, approved by a person before publishing | 4 |
+| AD-13 | Set a percentage sale with start and end times for one or many products; view upcoming, running and ended sales | 1 |
 
 ## 5. AI sales assistant (phase 2)
 
@@ -167,10 +169,11 @@ All money columns are `decimal(18,2)` in VND or USD.
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
 | Categories, Brands | Name, Slug | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsActive | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive | 1 |
+| ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages, Downloads | ProductId, Url, SortOrder or Title | 1 |
-| Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode | 1 |
-| OrderItems | OrderId, ProductId, Quantity, UnitPrice | 1 |
+| Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
+| OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
 | Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
@@ -193,8 +196,13 @@ All money columns are `decimal(18,2)` in VND or USD.
 ## 8. Business rules
 
 - Order status: new → confirmed → shipping → completed. Cancellation is allowed before shipping.
-- The server calculates prices and totals; it never accepts amounts from the browser.
+- The server calculates prices and totals; it never accepts amounts from the customer's browser. The only exception is the agreed unit price that signed-in staff enter for a quote-only product; the server still calculates the total.
 - An order keeps the unit price at the time of purchase.
+- Products whose price changes daily are marked quote-only (`IsQuoteOnly`). The site shows "Request a quote" instead of a price, the server rejects direct orders for them, and the AI creates a quote request instead of stating a price.
+- Fixed-price products can be ordered directly. For quote-only products: the customer requests a quote → staff discuss and agree the price → staff create the order, linked to the request through `LeadId`. Customers never create these orders themselves.
+- Percentage sales apply only to fixed-price products, with the same percentage for VND and USD. They start and end automatically, and a product has at most one sale at a time.
+- Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.
+- Price filters and sorting use the sale price.
 - Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
 - Warranty starts on the delivery date.
 
@@ -206,7 +214,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - **Personal data:** ask for consent before saving, state the purpose, allow deletion requests.
 - **Backup:** daily, with tested restores.
 - **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
-- **Legal:** check the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
+- **Legal:** check promotion rules (including the maximum discount), the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
 
 ## 10. Acceptance criteria
 
@@ -229,7 +237,6 @@ All money columns are `decimal(18,2)` in VND or USD.
 ## 11. Open questions
 
 - Which countries will international orders ship to?
-- Are all prices public, or are some products quote-only?
 - How many products at launch, and are photos and specs ready?
 - Which AI model provider, and what monthly budget?
 - Must inventory sync with software already in use?

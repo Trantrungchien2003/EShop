@@ -27,7 +27,9 @@ Authentication is ASP.NET Core Identity with an HttpOnly cookie. Hangfire runs b
 - **Currency follows the delivery country, not the UI language** (`/vi`, `/en`). VND and USD prices are entered separately in `ProductPrices`: never convert between them or add them together in reports. Money is `decimal(18,2)`.
 - **Translated text** lives in `ProductTranslations` and `CategoryTranslations`, including per-language slugs.
 - **Search** uses `SearchName`: lowercase, accents removed, and `đ` mapped to `d` (Unicode normalization alone does not do this).
-- **The server calculates all prices and totals**; never accept amounts from the browser. `OrderItems.UnitPrice` keeps the price at purchase.
+- **The server calculates all prices and totals**; never accept amounts from the customer's browser (sole exception: the agreed unit price staff enter for quote-only products). `OrderItems.UnitPrice` keeps the price at purchase.
+- **Quote-only products** (`Products.IsQuoteOnly`, for prices that change daily) show no price and cannot be ordered by customers; the site and the AI create a lead instead. Staff agree the price with the customer, then create the order from the lead (`Orders.LeadId`). The server must enforce this. Fixed-price products are ordered directly.
+- **Percentage sales** (`ProductDiscounts`) apply only to fixed-price products, at most one at a time, and are active strictly by `StartAt`/`EndAt`. The server recalculates the sale price at checkout; price filters and sorting use it. `OrderItems` stores the original price, percentage and final `UnitPrice`.
 - **Order status**: new → confirmed → shipping → completed; cancellation only before shipping. Stock is deducted on confirmation, restored on cancellation, and never negative.
 - **`/api/admin/*`** requires sign-in and the correct role.
 - **AI assistant**: prices, stock and promotions come only from the database through its functions. It never promises discounts or reveals cost prices or other customers' data. If the AI service fails, show the contact form and Zalo button.
