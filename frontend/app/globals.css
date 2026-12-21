@@ -127,3 +127,17 @@
     @apply font-sans;
   }
 }
+
+/* Large screens always show the filters. Browsers that cannot do this keep the button that opens them. */
+@supports selector(::details-content) {
+  @media (min-width: 64rem) {
+    .catalog-filter-details > summary {
+      display: none;
+    }
+
+    .catalog-filter-details:not([open])::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+  }
+}

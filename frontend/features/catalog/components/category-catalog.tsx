@@ -1,0 +1,259 @@
+import { Suspense } from "react";
+import { XIcon } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+
+import { Pagination } from "@/components/pagination";
+import { ProductCard } from "@/components/product-card";
+import { Button } from "@/components/ui/button";
+import { getFromPublicApi } from "@/lib/api/public-api";
+import type { CatalogCategory } from "@/lib/catalog/types";
+import type { Currency } from "@/lib/format-price";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/i18n/locales";
+
+import {
+  DEFAULT_SORT,
+  getActiveFilterChips,
+  toApiQuery,
+  toQueryString,
+  type CatalogFilters,
+} from "../catalog-filters";
+import type { CatalogFilterFacets, CatalogProductPage } from "../types";
+import { CatalogFilterForm } from "./catalog-filter-form";
+import { CatalogResultsSkeleton } from "./catalog-skeleton";
+import { CatalogSortSelect } from "./catalog-sort-select";
+
+type CategoryCatalogProps = {
+  category: CatalogCategory;
+  locale: Locale;
+  currency: Currency;
+  filters: CatalogFilters;
+  dictionary: Dictionary;
+};
+
+async function CategoryResults({
+  category,
+  locale,
+  currency,
+  filters,
+  dictionary,
+}: CategoryCatalogProps) {
+  const basePath = `/${locale}/categories/${category[locale].slug}`;
+  const apiQuery = toApiQuery(filters, {
+    language: locale,
+    categoryId: category.id,
+    currency,
+  });
+
+  const [products, facets] = await Promise.all([
+    getFromPublicApi<CatalogProductPage>(`/api/products${apiQuery}`),
+    getFromPublicApi<CatalogFilterFacets>(
+      `/api/products/filters?categoryId=${category.id}`,
+    ),
+  ]);
+
+  if (!products) {
+    throw new Error("The product list is missing in the API.");
+  }
+
+  const lastPage = Math.max(
+    1,
+    Math.ceil(products.totalCount / products.pageSize),
+  );
+  if (filters.page > lastPage) {
+    redirect(basePath + toQueryString({ ...filters, page: lastPage }));
+  }
+
+  const resolvedFacets: CatalogFilterFacets = facets ?? {
+    brands: [],
+    connectivity: [],
+    paperWidth: [],
+    barcodeType: [],
+  };
+
+  const { catalog, pagination, product: productLabels } = dictionary;
+  const clearHref =
+    filters.sort !== DEFAULT_SORT
+      ? `${basePath}?sort=${filters.sort}`
+      : basePath;
+
+  const chips = getActiveFilterChips(filters, {
+    basePath,
+    currency,
+    brands: resolvedFacets.brands,
+    labels: {
+      connectivity: catalog.connectivity,
+      paperWidth: catalog.paperWidth,
+      barcodeType: catalog.barcodeType,
+      priceFrom: catalog.priceFrom,
+      priceTo: catalog.priceTo,
+    },
+  });
+
+  const countTemplate =
+    products.totalCount === 1
+      ? catalog.productCountSingular
+      : catalog.productCountPlural;
+  const countText = countTemplate.replace(
+    "{count}",
+    String(products.totalCount),
+  );
+
+  const pageCount =
+    products.pageSize > 0
+      ? Math.ceil(products.totalCount / products.pageSize)
+      : 0;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted-foreground">{countText}</p>
+        <CatalogSortSelect
+          basePath={basePath}
+          filters={filters}
+          labels={{
+            label: catalog.sortLabel,
+            newest: catalog.sortNewest,
+            priceAsc: catalog.sortPriceAsc,
+            priceDesc: catalog.sortPriceDesc,
+          }}
+        />
+      </div>
+
+      {chips.length > 0 && (
+        <div
+          aria-label={catalog.activeFilters}
+          className="flex flex-wrap items-center gap-2"
+        >
+          {chips.map((chip) => (
+            <Link
+              key={chip.key}
+              href={chip.href}
+              aria-label={`${catalog.removeFilter}: ${chip.label}`}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-secondary px-3 text-xs font-medium text-secondary-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+            >
+              <span>{chip.label}</span>
+              <XIcon className="size-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+          ))}
+          <Link
+            href={clearHref}
+            className="inline-flex min-h-10 items-center rounded-md px-2 text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+          >
+            {catalog.clearAll}
+          </Link>
+        </div>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
+        <aside aria-label={catalog.filters} className="min-w-0">
+          <CatalogFilterForm
+            basePath={basePath}
+            clearHref={clearHref}
+            filters={filters}
+            facets={resolvedFacets}
+            currency={currency}
+            labels={{
+              filters: catalog.filters,
+              brand: catalog.brand,
+              connectivity: catalog.connectivity,
+              paperWidth: catalog.paperWidth,
+              barcodeType: catalog.barcodeType,
+              priceRange: catalog.priceRange,
+              priceFrom: catalog.priceFrom,
+              priceTo: catalog.priceTo,
+              applyFilters: catalog.applyFilters,
+              applyingFilters: catalog.applyingFilters,
+              clearAll: catalog.clearAll,
+            }}
+          />
+        </aside>
+
+        <div className="min-w-0 space-y-6">
+          {products.items.length === 0 ? (
+            <div className="space-y-3 rounded-xl border border-border px-6 py-12 text-center">
+              <p className="text-base font-medium text-foreground">
+                {catalog.emptyTitle}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {chips.length > 0
+                  ? catalog.emptyFilteredDescription
+                  : catalog.emptyCategoryDescription}
+              </p>
+              {chips.length > 0 && (
+                <div className="pt-1">
+                  <Button
+                    variant="outline"
+                    className="min-h-10 sm:min-h-8"
+                    nativeButton={false}
+                    render={<Link href={clearHref} />}
+                  >
+                    {catalog.clearFilters}
+                  </Button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              {products.items.map((item) => (
+                <ProductCard
+                  key={item.id}
+                  product={item}
+                  locale={locale}
+                  currency={currency}
+                  labels={productLabels}
+                />
+              ))}
+            </div>
+          )}
+
+          <Pagination
+            page={products.page}
+            pageCount={pageCount}
+            getHref={(page) =>
+              `${basePath}${toQueryString({ ...filters, page })}`
+            }
+            labels={pagination}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CategoryCatalog(props: CategoryCatalogProps) {
+  const { category, locale, currency, filters, dictionary } = props;
+  const { catalog } = dictionary;
+  const categoryName = category[locale].name;
+  const resultsKey = `${currency}:${toQueryString(filters)}`;
+
+  return (
+    <div className="space-y-6">
+      <nav aria-label={catalog.breadcrumb}>
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          <li>
+            <Link
+              href={`/${locale}`}
+              className="inline-flex min-h-10 items-center hover:text-foreground focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+            >
+              {catalog.home}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="font-medium text-foreground">
+            {categoryName}
+          </li>
+        </ol>
+      </nav>
+
+      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        {categoryName}
+      </h1>
+
+      <Suspense key={resultsKey} fallback={<CatalogResultsSkeleton />}>
+        <CategoryResults {...props} />
+      </Suspense>
+    </div>
+  );
+}

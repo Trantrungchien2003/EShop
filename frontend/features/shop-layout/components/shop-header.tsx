@@ -1,0 +1,132 @@
+import { Suspense } from "react";
+import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
+import { getMenuCategories } from "@/lib/catalog/get-categories";
+import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/i18n/locales";
+import { getRegion } from "@/lib/region/get-region";
+
+import { CategoryNav } from "./category-nav";
+import { LanguageSwitcher } from "./language-switcher";
+import { RegionSelect, type RegionSelectLabels } from "./region-select";
+
+async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
+  const region = await getRegion();
+  return <RegionSelect region={region} labels={labels} />;
+}
+
+function RegionSelectSkeleton() {
+  return (
+    <div
+      className="h-10 w-36 animate-pulse rounded-lg bg-muted sm:h-8 sm:w-40"
+      aria-hidden="true"
+    />
+  );
+}
+
+async function LanguageSwitcherServer({
+  locale,
+  label,
+}: {
+  locale: Locale;
+  label: string;
+}) {
+  const categories = await getMenuCategories();
+  const slugPairs = categories.map((category) => ({
+    vi: category.vi.slug,
+    en: category.en.slug,
+  }));
+  return (
+    <LanguageSwitcher locale={locale} label={label} categories={slugPairs} />
+  );
+}
+
+async function CategoryNavServer({
+  locale,
+  navLabel,
+}: {
+  locale: Locale;
+  navLabel: string;
+}) {
+  const categories = await getMenuCategories();
+  const items = categories.map((category) => ({
+    id: category.id,
+    name: category[locale].name,
+    slug: category[locale].slug,
+  }));
+  return <CategoryNav categories={items} locale={locale} navLabel={navLabel} />;
+}
+
+function CategoryNavSkeleton() {
+  return (
+    <div className="flex items-center gap-2 py-2" aria-hidden="true">
+      <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />
+      <div className="h-7 w-28 animate-pulse rounded-md bg-muted" />
+      <div className="h-7 w-20 animate-pulse rounded-md bg-muted" />
+    </div>
+  );
+}
+
+export async function ShopHeader() {
+  const locale = await getLocale();
+  const { site } = await getDictionary();
+  const otherLocale: Locale = locale === "vi" ? "en" : "vi";
+
+  return (
+    <header className="border-b border-border bg-background">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4">
+        <Link
+          href={`/${locale}`}
+          className="inline-flex min-h-10 shrink-0 items-center text-lg font-semibold focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+        >
+          {site.name}
+        </Link>
+
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+          <Suspense fallback={<RegionSelectSkeleton />}>
+            <RegionSelectServer
+              labels={{
+                deliverTo: site.deliverTo,
+                vn: site.regionVn,
+                international: site.regionInternational,
+              }}
+            />
+          </Suspense>
+
+          <Suspense
+            fallback={
+              <Button
+                variant="ghost"
+                className="min-h-10 min-w-10 sm:min-h-8 sm:min-w-8"
+                nativeButton={false}
+                render={
+                  <Link
+                    href={`/${otherLocale}`}
+                    hrefLang={otherLocale}
+                    aria-label={site.switchLanguage}
+                  />
+                }
+              >
+                {otherLocale.toUpperCase()}
+              </Button>
+            }
+          >
+            <LanguageSwitcherServer
+              locale={locale}
+              label={site.switchLanguage}
+            />
+          </Suspense>
+        </div>
+      </div>
+
+      <div className="border-t border-border/60">
+        <div className="mx-auto w-full max-w-6xl px-4">
+          <Suspense fallback={<CategoryNavSkeleton />}>
+            <CategoryNavServer locale={locale} navLabel={site.categoriesNav} />
+          </Suspense>
+        </div>
+      </div>
+    </header>
+  );
+}

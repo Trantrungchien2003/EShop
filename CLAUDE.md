@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public API can search, filter and sort visible products (`GET /api/products`), offer the filter values (`/filters`) and list categories; its pages come next. The other admin pages are placeholders, and there are no customer features yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
+The backend and frontend are scaffolded (projects, conventions, health check, `/vi` and `/en` shells), the phase 1 tables exist (catalog, discounts, orders, leads, users) with sample products for development, and staff can sign in at `/admin/sign-in` and see a menu that matches their role. Administrators can manage categories, brands and products, with their images and drivers, import products from Excel or CSV, and run percentage sales. The public API can search, filter and sort visible products (`GET /api/products`), offer the filter values (`/filters`) and list categories. Customers have a header with categories, delivery country and language, and category pages with filters. The other admin pages are placeholders, and customers cannot open a product, search or order yet. Phase 1 work is tracked as GitHub issues `[01]`-`[31]`, where the issue number equals the task number.
 
 ## Commands
 
@@ -98,6 +98,13 @@ The rewrite for `/api/*` keeps request bodies in memory and cuts them off at 10 
 There are two root layouts, `app/(shop)/[lang]/layout.tsx` and `app/admin/layout.tsx` (Vietnamese only), and no `app/layout.tsx`. `proxy.ts` redirects customer URLs without a language using `Accept-Language`. Server Components read text through `getDictionary()` in `lib/i18n/`, without passing the language down; `vi.json` defines the keys and a key missing from `en.json` fails the type check. `cacheComponents` is on: pages are static unless they read request data, which must sit inside `<Suspense>`.
 
 Browsers call the API as `/api/*` on the frontend's own site, which `next.config.ts` forwards; Server Components call `API_URL` directly and pass the session cookie on (`lib/auth/current-user.ts`). Next.js forwards the visitor's `X-Forwarded-*` headers unchanged, so production needs a web server in front that sets `X-Forwarded-For` and `X-Forwarded-Proto` and redirects to HTTPS. Without it, all visitors share one sign-in limit or can fake their address.
+
+Customer pages:
+
+- Read data with `getFromPublicApi()`, which never runs while building, so `npm run build` works without the API. Menus use `getMenuCategories()`, which is empty when the API does not answer, so the rest of the page still works.
+- The currency comes from `getRegion()` (cookie `region`, "Deliver to" in the header, Vietnam by default), never from the language.
+- Filters live in the address bar (`features/catalog/catalog-filters.ts`). A price range counts only with the same `currency` in the address.
+- Show products with `components/product-card.tsx`. A page with a slug per language must be added to `getSwitchLanguageHref`, or the language link leads to the home page.
 
 Admin pages go in `app/admin/(staff)/<name>/`:
 

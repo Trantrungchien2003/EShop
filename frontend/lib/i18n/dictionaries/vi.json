@@ -2,14 +2,57 @@
   "site": {
     "name": "EShop",
     "description": "Máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền cho cửa hàng của bạn.",
-    "switchLanguage": "Chuyển sang tiếng Anh"
+    "switchLanguage": "Chuyển sang tiếng Anh",
+    "categoriesNav": "Danh mục sản phẩm",
+    "deliverTo": "Giao đến",
+    "regionVn": "Việt Nam – VND",
+    "regionInternational": "Quốc tế – USD"
   },
   "home": {
-    "title": "Thiết bị bán hàng cho cửa hàng của bạn"
+    "title": "Thiết bị bán hàng cho cửa hàng của bạn",
+    "categoriesHeading": "Danh mục sản phẩm"
   },
   "notFound": {
     "title": "Không tìm thấy trang",
     "description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     "backHome": "Về trang chủ"
+  },
+  "pagination": {
+    "navigation": "Phân trang",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "page": "Trang"
+  },
+  "product": {
+    "quoteOnly": "Liên hệ báo giá",
+    "originalPrice": "Giá gốc"
+  },
+  "catalog": {
+    "home": "Trang chủ",
+    "breadcrumb": "Đường dẫn",
+    "categoryDescription": "Xem và lọc các sản phẩm {name} tại EShop.",
+    "productCountSingular": "{count} sản phẩm",
+    "productCountPlural": "{count} sản phẩm",
+    "sortLabel": "Sắp xếp",
+    "sortNewest": "Mới nhất",
+    "sortPriceAsc": "Giá tăng dần",
+    "sortPriceDesc": "Giá giảm dần",
+    "filters": "Bộ lọc",
+    "brand": "Thương hiệu",
+    "connectivity": "Cổng kết nối",
+    "paperWidth": "Khổ giấy",
+    "barcodeType": "Loại mã vạch",
+    "priceRange": "Khoảng giá",
+    "priceFrom": "Từ",
+    "priceTo": "Đến",
+    "applyFilters": "Xem kết quả",
+    "applyingFilters": "Đang lọc…",
+    "clearAll": "Xóa tất cả",
+    "removeFilter": "Xóa bộ lọc",
+    "activeFilters": "Bộ lọc đang chọn",
+    "emptyTitle": "Không tìm thấy sản phẩm phù hợp",
+    "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm sản phẩm trong danh mục này.",
+    "emptyCategoryDescription": "Hiện chưa có sản phẩm nào trong danh mục này.",
+    "clearFilters": "Xóa bộ lọc"
   }
 }

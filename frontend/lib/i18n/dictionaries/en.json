@@ -2,14 +2,57 @@
   "site": {
     "name": "EShop",
     "description": "POS machines, barcode scanners, thermal printers and cash drawers for your store.",
-    "switchLanguage": "Switch to Vietnamese"
+    "switchLanguage": "Switch to Vietnamese",
+    "categoriesNav": "Product categories",
+    "deliverTo": "Deliver to",
+    "regionVn": "Vietnam – VND",
+    "regionInternational": "International – USD"
   },
   "home": {
-    "title": "Point-of-sale equipment for your store"
+    "title": "Point-of-sale equipment for your store",
+    "categoriesHeading": "Categories"
   },
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "backHome": "Back to home"
+  },
+  "pagination": {
+    "navigation": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page"
+  },
+  "product": {
+    "quoteOnly": "Request a quote",
+    "originalPrice": "Original price"
+  },
+  "catalog": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "categoryDescription": "Browse and filter {name} at EShop.",
+    "productCountSingular": "{count} product",
+    "productCountPlural": "{count} products",
+    "sortLabel": "Sort by",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "brand": "Brand",
+    "connectivity": "Connectivity",
+    "paperWidth": "Paper width",
+    "barcodeType": "Barcode type",
+    "priceRange": "Price range",
+    "priceFrom": "From",
+    "priceTo": "To",
+    "applyFilters": "Show results",
+    "applyingFilters": "Filtering…",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove filter",
+    "activeFilters": "Active filters",
+    "emptyTitle": "No matching products found",
+    "emptyFilteredDescription": "Try removing some filters to see more products in this category.",
+    "emptyCategoryDescription": "There are currently no products in this category.",
+    "clearFilters": "Clear filters"
   }
 }
