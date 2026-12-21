@@ -52,14 +52,50 @@ Luồng xử lý: trình duyệt → Next.js → ASP.NET Core API → SQL Server
 
 ```
 backend/
-  Shop.Api             controller, xác thực, cấu hình
-  Shop.Application     nghiệp vụ, DTO
-  Shop.Domain          entity, quy tắc
-  Shop.Infrastructure  EF Core, email, thanh toán, AI
+  Shop.Domain/            entity và quy tắc, không phụ thuộc gì
+    Common/
+    Products/             Product.cs, ProductPrice.cs
+    Orders/               Order.cs, OrderItem.cs, OrderStatus.cs
+  Shop.Application/       nghiệp vụ, DTO, interface cho dữ liệu và dịch vụ ngoài
+    Common/
+    Products/             ProductService.cs, ProductDto.cs, IProductRepository.cs
+    Orders/               OrderService.cs, CreateOrderRequest.cs, IOrderRepository.cs
+  Shop.Infrastructure/    cài đặt các interface của Application
+    Persistence/          ShopDbContext.cs, Configurations/, Repositories/, Migrations/
+    Email/  Payments/  Ai/
+  Shop.Api/               HTTP, xác thực, cấu hình, đăng ký dịch vụ
+    Controllers/          ProductsController.cs, Admin/
+  Shop.Tests/             thư mục theo đúng project được test
 frontend/
-  app/(shop)           trang khách
-  app/admin            trang quản trị
+  app/                    chỉ chứa route: (shop)/ trang khách, admin/ trang quản trị
+  features/               mỗi chức năng một thư mục: products/, cart/, orders/
+    products/             components/, api/, types.ts
+  components/             component dùng chung; ui/ chứa shadcn/ui
+  lib/                    gọi API, định dạng, cấu hình
 ```
+
+### Quy tắc Clean Architecture
+
+Phụ thuộc luôn hướng vào trong: Api → Infrastructure → Application → Domain.
+
+- **Domain** không tham chiếu project nào khác và không dùng gói NuGet. Quy tắc nghiệp vụ nằm ở đây.
+- **Application** chỉ tham chiếu Domain. Không dùng EF Core hay ASP.NET Core; chỉ khai báo interface như `IOrderRepository`.
+- **Infrastructure** cài đặt các interface đó. Ánh xạ EF Core đặt trong `Configurations/`, không đặt trong entity.
+- **Api:** controller chỉ gọi Application và trả về DTO, không trả entity. Chỉ `Program.cs` dùng Infrastructure, để đăng ký dịch vụ.
+- **Frontend:** `app` dùng `features`, cả hai được dùng `components` và `lib`. Một feature không import feature khác.
+
+### Tên file và thư mục
+
+| Phạm vi | Quy ước | Ví dụ |
+|---|---|---|
+| C#: file | Trùng tên kiểu bên trong, mỗi file một kiểu cấp cao nhất | `OrderService.cs`, `IOrderRepository.cs` |
+| C#: thư mục | PascalCase, namespace trùng đường dẫn | `Shop.Domain/Orders` → `Shop.Domain.Orders` |
+| C#: thư mục chức năng | Danh từ số nhiều | `Products`, `Orders`, `Leads` |
+| C#: hậu tố theo vai trò | Service, Repository, Controller, Configuration, Dto, Request, Tests | `ProductConfiguration.cs`, `OrderServiceTests.cs` |
+| Frontend: file và thư mục | kebab-case | `product-card.tsx`, `use-cart.ts` |
+| Frontend: file của Next.js | Theo tên Next.js bắt buộc | `page.tsx`, `layout.tsx`, `[slug]` |
+| Frontend: test | Cùng tên, thêm `.test` | `product-card.test.tsx` |
+| Tài liệu, ảnh | kebab-case | `system-requirements.en.md` |
 
 ### Quy ước đặt tên
 
@@ -80,7 +116,7 @@ Mọi mã nguồn của dự án phải theo bảng này.
 | URL | chữ thường, nối bằng gạch ngang | `/san-pham/may-in-nhiet` |
 | Từ viết tắt | viết như một từ thường | `userId`, `HttpClient`, `ApiUrl` |
 
-Kiểm tra tự động bằng `.editorconfig` và .NET analyzers cho backend, ESLint và Prettier cho frontend.
+Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến trúc cho backend, ESLint và Prettier cho frontend.
 
 ## 2. Vai trò và quyền
 

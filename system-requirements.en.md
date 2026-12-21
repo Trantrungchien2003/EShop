@@ -52,14 +52,50 @@ Request flow: browser → Next.js → ASP.NET Core API → SQL Server. The front
 
 ```
 backend/
-  Shop.Api             controllers, authentication, configuration
-  Shop.Application     use cases, DTOs
-  Shop.Domain          entities, rules
-  Shop.Infrastructure  EF Core, email, payments, AI
+  Shop.Domain/            entities and rules, no dependencies
+    Common/
+    Products/             Product.cs, ProductPrice.cs
+    Orders/               Order.cs, OrderItem.cs, OrderStatus.cs
+  Shop.Application/       use cases, DTOs, interfaces for data and outside services
+    Common/
+    Products/             ProductService.cs, ProductDto.cs, IProductRepository.cs
+    Orders/               OrderService.cs, CreateOrderRequest.cs, IOrderRepository.cs
+  Shop.Infrastructure/    implements the Application interfaces
+    Persistence/          ShopDbContext.cs, Configurations/, Repositories/, Migrations/
+    Email/  Payments/  Ai/
+  Shop.Api/               HTTP, authentication, configuration, dependency wiring
+    Controllers/          ProductsController.cs, Admin/
+  Shop.Tests/             folders mirror the project under test
 frontend/
-  app/(shop)           customer pages
-  app/admin            admin pages
+  app/                    routes only: (shop)/ customer pages, admin/ admin pages
+  features/               one folder per feature: products/, cart/, orders/
+    products/             components/, api/, types.ts
+  components/             shared components; ui/ holds shadcn/ui
+  lib/                    API client, formatting, configuration
 ```
+
+### Clean Architecture rules
+
+Dependencies point inward: Api → Infrastructure → Application → Domain.
+
+- **Domain** references no other project and no NuGet package. Business rules live here.
+- **Application** references only Domain. It never uses EF Core or ASP.NET Core; it declares interfaces such as `IOrderRepository`.
+- **Infrastructure** implements those interfaces. EF Core mapping goes in `Configurations/`, not in entities.
+- **Api** controllers only call Application and return DTOs, never entities. Only `Program.cs` uses Infrastructure, to register services.
+- **Frontend:** `app` uses `features`, and both may use `components` and `lib`. A feature does not import another feature.
+
+### File and folder names
+
+| Scope | Convention | Example |
+|---|---|---|
+| C#: file | Same name as its type, one top-level type per file | `OrderService.cs`, `IOrderRepository.cs` |
+| C#: folder | PascalCase, namespace matches the path | `Shop.Domain/Orders` → `Shop.Domain.Orders` |
+| C#: feature folder | Plural noun | `Products`, `Orders`, `Leads` |
+| C#: suffix by role | Service, Repository, Controller, Configuration, Dto, Request, Tests | `ProductConfiguration.cs`, `OrderServiceTests.cs` |
+| Frontend: file and folder | kebab-case | `product-card.tsx`, `use-cart.ts` |
+| Frontend: Next.js files | Names required by Next.js | `page.tsx`, `layout.tsx`, `[slug]` |
+| Frontend: test | Same name with `.test` | `product-card.test.tsx` |
+| Documents, images | kebab-case | `system-requirements.en.md` |
 
 ### Naming conventions
 
@@ -80,7 +116,7 @@ All source code in this project follows this table.
 | URL | lowercase with hyphens | `/products/thermal-printer` |
 | Acronyms | treated as ordinary words | `userId`, `HttpClient`, `ApiUrl` |
 
-Enforced by `.editorconfig` and .NET analyzers (backend), ESLint and Prettier (frontend).
+Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ESLint and Prettier (frontend).
 
 ## 2. Roles and permissions
 
