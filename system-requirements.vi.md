@@ -209,8 +209,9 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
-| Orders | Code, UserId (có thể trống), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
-| OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
+| StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (một dòng) | 1 |
+| Orders | Code, RequestId, UserId (có thể trống), CustomerName, Phone, Email (có thể trống), Province, Address, Note, Language, ConsentAt, ShippingFee (trống đến khi nhân viên xác nhận), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
 | Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
@@ -229,7 +230,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
 | POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng |
 | POST /api/orders | Tạo đơn |
-| GET /api/orders/lookup | Tra cứu đơn |
+| POST /api/orders/lookup | Tra cứu đơn bằng mã đơn và số điện thoại (dùng POST để số điện thoại không nằm trong địa chỉ và nhật ký) |
+| GET /api/store | Thông tin liên hệ của cửa hàng |
 | POST /api/leads | Gửi yêu cầu báo giá |
 | POST /api/chat | Chat với AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
@@ -241,7 +243,9 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 - Trạng thái đơn: mới → đã xác nhận → đang giao → hoàn tất. Được hủy trước khi giao.
 - Server tự tính giá và tổng tiền, không nhận số tiền từ trình duyệt của khách. Ngoại lệ duy nhất là đơn giá đã thống nhất do nhân viên đã đăng nhập nhập cho sản phẩm chỉ báo giá; tổng tiền vẫn do server tính.
-- Đơn hàng giữ nguyên đơn giá tại lúc đặt, dù giá sản phẩm đổi sau đó.
+- Đơn hàng giữ nguyên đơn giá, mã và tên sản phẩm tại lúc đặt, dù sản phẩm đổi sau đó.
+- Khách chỉ đặt hàng trực tuyến khi giao tại Việt Nam; nước khác thì gửi yêu cầu báo giá. Lúc đặt chưa có phí vận chuyển: nhân viên nhập phí khi xác nhận đơn.
+- Chuyển khoản: mã QR chứa số tiền còn phải trả và mã đơn. Nhân viên xác nhận đã nhận tiền thủ công.
 - Sản phẩm có giá thay đổi theo ngày được đánh dấu chỉ báo giá (`IsQuoteOnly`). Web hiện nút "Yêu cầu báo giá" thay cho giá, server từ chối đơn đặt trực tiếp, và AI tạo yêu cầu báo giá thay vì nêu giá.
 - Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
 - Sản phẩm giá cố định phải có cả giá VND và giá USD. Sản phẩm chỉ báo giá không lưu giá.

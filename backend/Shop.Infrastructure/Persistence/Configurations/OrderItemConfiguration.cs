@@ -14,6 +14,8 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
             table.HasCheckConstraint("CK_OrderItems_DiscountPercent", "[DiscountPercent] BETWEEN 0 AND 99");
             table.HasCheckConstraint("CK_OrderItems_Prices", "[OriginalUnitPrice] >= 0 AND [UnitPrice] >= 0");
         });
+        builder.Property(item => item.Sku).HasMaxLength(50);
+        builder.Property(item => item.ProductName).HasMaxLength(200);
         builder.HasOne(item => item.Product).WithMany()
             .HasForeignKey(item => item.ProductId).OnDelete(DeleteBehavior.Restrict);
     }

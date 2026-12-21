@@ -1,10 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
-using Shop.Api.Controllers;
 using Shop.Api.Errors;
+using Shop.Api.RateLimiting;
 using Shop.Application;
 using Shop.Application.Users;
 using Shop.Infrastructure;
@@ -28,15 +27,7 @@ builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.Co
 builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireRole(RoleNames.Administrator).Build());
 
-// Slows down guessing across many accounts. Each account also locks after repeated failures.
-var signInsPerMinute = builder.Configuration.GetValue("SignIn:AttemptsPerMinute", 10);
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy(AuthController.SignInRateLimit, context => RateLimitPartition.GetFixedWindowLimiter(
-        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions { PermitLimit = signInsPerMinute, Window = TimeSpan.FromMinutes(1) }));
-});
+builder.Services.AddShopRateLimiting(builder.Configuration);
 
 // Browsers reach the API through Next.js, so the visitor's address and HTTPS are only known from headers.
 // Only a proxy on this machine is trusted. There is no redirect to HTTPS here: the public web server does that.

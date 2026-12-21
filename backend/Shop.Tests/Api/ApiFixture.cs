@@ -21,6 +21,10 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     /// <summary>High by default, because every test client shares one address.</summary>
     protected virtual int SignInsPerMinute => 10_000;
 
+    protected virtual int OrdersPerMinute => 10_000;
+
+    protected virtual int LookupsPerMinute => 10_000;
+
     /// <summary>The names of the files in the upload folder.</summary>
     public IEnumerable<string> UploadedFileNames =>
         _uploads.EnumerateFiles("*", SearchOption.AllDirectories).Select(file => file.Name);
@@ -66,6 +70,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("ConnectionStrings:ShopDatabase", _database.ConnectionString);
         builder.UseSetting("FileStorage:RootPath", _uploads.FullName);
         builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
+        builder.UseSetting("RateLimits:OrdersPerMinute", $"{OrdersPerMinute}");
+        builder.UseSetting("RateLimits:LookupsPerMinute", $"{LookupsPerMinute}");
         builder.ConfigureTestServices(services =>
             services.AddControllers().AddApplicationPart(typeof(ApiFixture).Assembly));
     }

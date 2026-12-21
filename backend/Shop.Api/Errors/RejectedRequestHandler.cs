@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Common;
+using Shop.Application.Orders;
 
 namespace Shop.Api.Errors;
 
@@ -24,6 +25,15 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                 Status = StatusCodes.Status409Conflict,
                 Extensions = { ["fields"] = duplicate.Fields },
             },
+            OrderRejectedException rejected => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions =
+                {
+                    ["reason"] = FormatRejectionReason(rejected.Reason),
+                    ["cart"] = rejected.Cart,
+                },
+            },
             OutdatedVersionException => new() { Status = StatusCodes.Status412PreconditionFailed },
             _ => null,
         };
@@ -37,4 +47,11 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
         return await problemDetails.TryWriteAsync(
             new ProblemDetailsContext { HttpContext = httpContext, ProblemDetails = problem });
     }
+
+    private static string FormatRejectionReason(OrderRejectionReason reason) => reason switch
+    {
+        OrderRejectionReason.ItemsUnavailable => "itemsUnavailable",
+        OrderRejectionReason.PriceChanged => "priceChanged",
+        _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, null),
+    };
 }

@@ -10,8 +10,10 @@ using Shop.Application.Brands;
 using Shop.Application.Categories;
 using Shop.Application.Discounts;
 using Shop.Application.Files;
+using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
+using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Infrastructure.Files;
 using Shop.Infrastructure.Persistence;
@@ -50,8 +52,10 @@ public static class DependencyInjection
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IDiscountRepository, DiscountRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<SampleDataSeeder>();
         return services.AddUsers();
     }

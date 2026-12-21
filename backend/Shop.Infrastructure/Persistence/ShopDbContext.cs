@@ -7,6 +7,7 @@ using Shop.Domain.Common;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Products;
+using Shop.Domain.Stores;
 using Shop.Infrastructure.Persistence.Converters;
 using Shop.Infrastructure.Users;
 
@@ -46,6 +47,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
 
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
+
+    public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

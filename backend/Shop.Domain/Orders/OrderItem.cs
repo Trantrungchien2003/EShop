@@ -2,7 +2,7 @@ using Shop.Domain.Products;
 
 namespace Shop.Domain.Orders;
 
-/// <summary>Keeps the prices at the time of purchase, in the currency of the order.</summary>
+/// <summary>Keeps the prices and product details at the time of purchase, in the currency of the order.</summary>
 public class OrderItem
 {
     public int Id { get; private set; }
@@ -13,6 +13,11 @@ public class OrderItem
 
     public Product? Product { get; set; }
 
+    public required string Sku { get; set; }
+
+    /// <summary>The product name when ordered, in the order's language.</summary>
+    public required string ProductName { get; set; }
+
     public required int Quantity { get; set; }
 
     /// <summary>The price before the sale, or the agreed price for a quote-only product.</summary>
@@ -22,4 +27,6 @@ public class OrderItem
     public int DiscountPercent { get; set; }
 
     public required decimal UnitPrice { get; set; }
+
+    public decimal LineTotal => UnitPrice * Quantity;
 }

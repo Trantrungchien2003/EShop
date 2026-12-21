@@ -211,8 +211,9 @@ All money columns are `decimal(18,2)` in VND or USD.
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
-| Orders | Code, UserId (optional), CustomerName, Phone, Address, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
-| OrderItems | OrderId, ProductId, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
+| StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (one row) | 1 |
+| Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
 | Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
@@ -231,7 +232,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products/{id}/accessories | Visible accessories of a product |
 | POST /api/cart/summary | Current prices, totals and availability for the products in a cart |
 | POST /api/orders | Create an order |
-| GET /api/orders/lookup | Track an order |
+| POST /api/orders/lookup | Track an order by code and phone number (POST keeps the phone number out of addresses and logs) |
+| GET /api/store | Contact details of the store |
 | POST /api/leads | Send a quote request |
 | POST /api/chat | Chat with AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
@@ -243,7 +245,9 @@ All money columns are `decimal(18,2)` in VND or USD.
 
 - Order status: new → confirmed → shipping → completed. Cancellation is allowed before shipping.
 - The server calculates prices and totals; it never accepts amounts from the customer's browser. The only exception is the agreed unit price that signed-in staff enter for a quote-only product; the server still calculates the total.
-- An order keeps the unit price at the time of purchase.
+- An order keeps the unit price, SKU and product name at the time of purchase.
+- Customers order online only for delivery in Vietnam; for other countries they request a quote. The shipping fee is not known when ordering: staff enter it when they confirm the order.
+- Bank transfer: the QR code contains the amount still to pay and the order code. Staff confirm the payment manually.
 - Products whose price changes daily are marked quote-only (`IsQuoteOnly`). The site shows "Request a quote" instead of a price, the server rejects direct orders for them, and the AI creates a quote request instead of stating a price.
 - Fixed-price products can be ordered directly. For quote-only products: the customer requests a quote → staff discuss and agree the price → staff create the order, linked to the request through `LeadId`. Customers never create these orders themselves.
 - A fixed-price product needs both a VND and a USD price. A quote-only product stores no price.

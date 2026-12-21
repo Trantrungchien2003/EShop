@@ -83,12 +83,12 @@ public class OrderPersistenceTests(DatabaseFixture database) : IClassFixture<Dat
     }
 
     [Fact]
-    public async Task NegativeOrderTotalIsRejectedAsync()
+    public async Task NegativeShippingFeeIsRejectedAsync()
     {
         var order = CreateOrder();
-        order.Total = -1;
+        order.ShippingFee = -1;
 
-        await AssertSaveAsync(order, false, "CK_Orders_Total");
+        await AssertSaveAsync(order, false, "CK_Orders_ShippingFee");
     }
 
     [Theory]
@@ -165,6 +165,10 @@ public class OrderPersistenceTests(DatabaseFixture database) : IClassFixture<Dat
 
     private static Order CreateOrder() => new()
     {
+        RequestId = Guid.NewGuid(),
+        Language = Language.Vi,
+        Province = "TP. Hồ Chí Minh",
+        ConsentAt = _now,
         Code = Guid.NewGuid().ToString("N")[..20],
         CustomerName = "Nguyễn Văn A",
         Phone = "0900000000",
@@ -172,13 +176,14 @@ public class OrderPersistenceTests(DatabaseFixture database) : IClassFixture<Dat
         CountryCode = "VN",
         CurrencyCode = CurrencyCode.Vnd,
         PaymentMethod = PaymentMethod.CashOnDelivery,
-        Total = 2_700_000m,
         CreatedAt = _now,
     };
 
     private static OrderItem CreateItem(Product product) => new()
     {
         Product = product,
+        Sku = "SKU",
+        ProductName = "Máy in",
         Quantity = 2,
         OriginalUnitPrice = 1_500_000m,
         DiscountPercent = 10,
