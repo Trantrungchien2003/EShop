@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { requireStaff } from "@/lib/auth/current-user";
 import { hasAnyRole, type Role } from "@/lib/auth/roles";
 
-import { FreshContent } from "./fresh-content";
+import { FreshContent } from "@/components/fresh-content";
 import { NoAccess } from "./no-access";
 
 type RoleGateProps = {

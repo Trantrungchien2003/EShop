@@ -1,8 +1,14 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { FreshContent } from "@/components/fresh-content";
+import { CheckoutPageSkeleton } from "@/features/checkout/components/checkout-skeleton";
+import { CheckoutView } from "@/features/checkout/components/checkout-view";
+import { InternationalCheckoutNotice } from "@/features/checkout/components/international-checkout-notice";
+import type { CheckoutLabels } from "@/features/checkout/types";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
+import { getRegion } from "@/lib/region/get-region";
+import { getPublicStore } from "@/lib/store/get-public-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { checkout } = await getDictionary();
@@ -16,29 +22,45 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function CheckoutPage() {
-  const [locale, { checkout }] = await Promise.all([
+async function CheckoutPageContent() {
+  const [locale, dictionary, region] = await Promise.all([
     getLocale(),
     getDictionary(),
+    getRegion(),
   ]);
 
+  const labels: CheckoutLabels = {
+    ...dictionary.checkout,
+    home: dictionary.catalog.home,
+    cart: dictionary.cart.breadcrumb,
+    breadcrumbNav: dictionary.catalog.breadcrumb,
+    originalPrice: dictionary.product.originalPrice,
+    deliverTo: dictionary.site.deliverTo,
+    regionVn: dictionary.site.regionVn,
+  };
+
+  if (region === "international") {
+    return <InternationalCheckoutNotice locale={locale} labels={labels} />;
+  }
+
+  const store = await getPublicStore();
+  const acceptsBankTransfer = store?.acceptsBankTransfer ?? false;
+
   return (
-    <section className="space-y-4 py-12 text-center">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {checkout.title}
-      </h1>
-      <p className="mx-auto max-w-md text-muted-foreground">
-        {checkout.comingSoon}
-      </p>
-      <div className="pt-2">
-        <Button
-          className="min-h-10 sm:min-h-9"
-          nativeButton={false}
-          render={<Link href={`/${locale}/cart`} />}
-        >
-          {checkout.backToCart}
-        </Button>
-      </div>
-    </section>
+    <FreshContent>
+      <CheckoutView
+        locale={locale}
+        acceptsBankTransfer={acceptsBankTransfer}
+        labels={labels}
+      />
+    </FreshContent>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<CheckoutPageSkeleton />}>
+      <CheckoutPageContent />
+    </Suspense>
   );
 }

@@ -11,6 +11,8 @@ const SHARED_PATHS = new Set([
   "/quote-request",
   "/cart",
   "/checkout",
+  "/checkout/complete",
+  "/order-tracking",
 ]);
 
 function formatQuery(search: string): string {
@@ -22,8 +24,9 @@ function formatQuery(search: string): string {
  * Maps the current route to the other language. Category pages keep the matching
  * translated slug and query string; product pages keep the slug and drop the query
  * so the destination page can redirect to the translated slug; shared customer paths
- * (/search, /on-sale, /quote-request, /cart, /checkout) keep their path and query
- * string; other pages go to the other language's home.
+ * (/search, /on-sale, /quote-request, /cart, /checkout, /checkout/complete,
+ * /order-tracking) keep their path and query string; other pages go to the
+ * other language's home.
  */
 export function getSwitchLanguageHref(
   pathname: string,

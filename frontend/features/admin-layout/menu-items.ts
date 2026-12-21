@@ -5,6 +5,7 @@ import {
   Package,
   Percent,
   ShoppingCart,
+  Store,
   Tag,
   type LucideIcon,
 } from "lucide-react";
@@ -47,6 +48,12 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   { href: "/admin/brands", label: "Thương hiệu", icon: Tag, allowed: [] },
   { href: "/admin/discounts", label: "Khuyến mãi", icon: Percent, allowed: [] },
+  {
+    href: "/admin/store",
+    label: "Thông tin cửa hàng",
+    icon: Store,
+    allowed: [],
+  },
 ];
 
 export function canOpen(item: MenuItem, roles: Role[]): boolean {

@@ -1,28 +1,8 @@
-import type { CatalogProduct } from "@/lib/catalog/types";
-
-export type CartItemStatus =
-  "available" | "notEnoughStock" | "outOfStock" | "quoteOnly" | "unavailable";
-
-export type CartSummaryItem = {
-  productId: number;
-  product: CatalogProduct | null;
-  quantity: number;
-  status: CartItemStatus;
-  maxQuantity: number | null;
-  unitPrice: number | null;
-  originalUnitPrice: number | null;
-  lineTotal: number | null;
-  lineSavings: number | null;
-};
-
-export type CartSummary = {
-  currency: "vnd" | "usd";
-  items: CartSummaryItem[];
-  subtotal: number;
-  savings: number;
-  total: number;
-  canCheckOut: boolean;
-};
+export type {
+  CartItemStatus,
+  CartSummary,
+  CartSummaryItem,
+} from "@/lib/cart/cart-summary";
 
 export type CartLabels = {
   home: string;

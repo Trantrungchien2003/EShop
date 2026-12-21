@@ -365,3 +365,54 @@ export function removeFromCart(
 
   return { ok: true, items: nextItems };
 }
+
+/**
+ * Removes a set of ordered products from the cart while leaving any other items intact.
+ * Never throws on private mode or quota errors.
+ */
+export function removeCartItems(
+  productIds: readonly number[],
+  storage?: StorageLike | null,
+): CartWriteResult {
+  const target = resolveStorage(storage);
+  if (!target) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  let raw: string | null;
+  try {
+    raw = target.getItem(CART_STORAGE_KEY);
+  } catch {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  const removeSet = new Set(
+    productIds.filter((id) => Number.isInteger(id) && id > 0),
+  );
+  const items = parseCartJson(raw);
+  const nextItems = items
+    .filter((item) => !removeSet.has(item.productId))
+    .map((item) => ({ productId: item.productId, quantity: item.quantity }));
+
+  if (!saveCartItems(target, nextItems, storage === undefined)) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  return { ok: true, items: nextItems };
+}
+
+/**
+ * Clears all items from the cart. Never throws on private mode or quota errors.
+ */
+export function clearCart(storage?: StorageLike | null): CartWriteResult {
+  const target = resolveStorage(storage);
+  if (!target) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  if (!saveCartItems(target, [], storage === undefined)) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  return { ok: true, items: [] };
+}

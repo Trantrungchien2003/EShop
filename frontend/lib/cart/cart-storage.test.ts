@@ -4,6 +4,7 @@ import {
   addToCart,
   CART_STORAGE_KEY,
   clampCartQuantity,
+  clearCart,
   getCartItemCount,
   getCartServerSnapshot,
   getCartSnapshot,
@@ -11,6 +12,7 @@ import {
   MAX_CART_QUANTITY,
   parseQuantityInput,
   readCart,
+  removeCartItems,
   removeFromCart,
   setCartQuantity,
   stepQuantity,
@@ -380,6 +382,85 @@ describe("removeFromCart", () => {
       ok: false,
       error: "storageUnavailable",
     });
+  });
+});
+
+describe("removeCartItems and clearCart", () => {
+  it("removes only the specified ordered products and keeps other items", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 2, quantity: 3 },
+        { productId: 3, quantity: 1 },
+      ]),
+    });
+
+    expect(removeCartItems([1, 3], storage)).toEqual({
+      ok: true,
+      items: [{ productId: 2, quantity: 3 }],
+    });
+    expect(readCart(storage)).toEqual([{ productId: 2, quantity: 3 }]);
+  });
+
+  it("clears the cart and tolerates missing or failing storage", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 2, quantity: 1 },
+      ]),
+    });
+
+    expect(clearCart(storage)).toEqual({ ok: true, items: [] });
+    expect(readCart(storage)).toEqual([]);
+
+    expect(removeCartItems([1], null)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+    expect(clearCart(null)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+
+    const failingSet: StorageLike = {
+      getItem() {
+        return JSON.stringify([{ productId: 1, quantity: 1 }]);
+      },
+      setItem() {
+        throw new Error("QuotaExceededError");
+      },
+    };
+    expect(removeCartItems([1], failingSet)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+    expect(clearCart(failingSet)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+  });
+
+  it("notifies subscribers when removeCartItems or clearCart writes to default storage", () => {
+    const { fakeWindow } = createFakeWindow({
+      [CART_STORAGE_KEY]: JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 2, quantity: 3 },
+      ]),
+    });
+    vi.stubGlobal("window", fakeWindow);
+
+    const listener = vi.fn();
+    const unsubscribe = subscribeCart(listener);
+
+    removeCartItems([1]);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(getCartSnapshot()).toEqual([{ productId: 2, quantity: 3 }]);
+
+    clearCart();
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(getCartSnapshot()).toEqual([]);
+
+    unsubscribe();
   });
 });
 

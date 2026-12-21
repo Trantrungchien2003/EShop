@@ -10,13 +10,13 @@ import {
   setCartQuantity,
   type CartItem,
 } from "@/lib/cart/cart-storage";
+import { fetchCartSummary, type CartSummary } from "@/lib/cart/cart-summary";
 import { useCart } from "@/lib/cart/use-cart";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
 
-import { fetchCartSummary } from "../fetch-cart-summary";
-import type { CartLabels, CartSummary } from "../types";
+import type { CartLabels } from "../types";
 import { CartLineItem } from "./cart-line-item";
 import { CartPageSkeleton } from "./cart-skeleton";
 import { CartSummaryCard } from "./cart-summary-card";

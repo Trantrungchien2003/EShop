@@ -1,10 +1,33 @@
 import type { CartItem } from "@/lib/cart/cart-storage";
+import type { CatalogProduct } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
-import type { CartSummary } from "./types";
+export type CartItemStatus =
+  "available" | "notEnoughStock" | "outOfStock" | "quoteOnly" | "unavailable";
 
-type FetchCartSummaryParams = {
+export type CartSummaryItem = {
+  productId: number;
+  product: CatalogProduct | null;
+  quantity: number;
+  status: CartItemStatus;
+  maxQuantity: number | null;
+  unitPrice: number | null;
+  originalUnitPrice: number | null;
+  lineTotal: number | null;
+  lineSavings: number | null;
+};
+
+export type CartSummary = {
+  currency: "vnd" | "usd";
+  items: CartSummaryItem[];
+  subtotal: number;
+  savings: number;
+  total: number;
+  canCheckOut: boolean;
+};
+
+export type FetchCartSummaryParams = {
   language: Locale;
   currency: Currency;
   items: readonly CartItem[];

@@ -109,6 +109,20 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/en/checkout/", "?step=1", "en", CATEGORIES),
     ).toBe("/vi/checkout?step=1");
+
+    expect(
+      getSwitchLanguageHref("/vi/checkout/complete", "", "vi", CATEGORIES),
+    ).toBe("/en/checkout/complete");
+    expect(
+      getSwitchLanguageHref("/en/checkout/complete/", "", "en", CATEGORIES),
+    ).toBe("/vi/checkout/complete");
+
+    expect(
+      getSwitchLanguageHref("/vi/order-tracking", "", "vi", CATEGORIES),
+    ).toBe("/en/order-tracking");
+    expect(
+      getSwitchLanguageHref("/en/order-tracking/", "", "en", CATEGORIES),
+    ).toBe("/vi/order-tracking");
   });
 
   it("maps product pages to the other language with the same slug and drops the query", () => {
@@ -160,6 +174,17 @@ describe("getSwitchLanguageHref", () => {
     );
     expect(
       getSwitchLanguageHref("/en/checkout/extra", "", "en", CATEGORIES),
+    ).toBe("/vi");
+    expect(
+      getSwitchLanguageHref(
+        "/vi/checkout/complete/extra",
+        "",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/en/order-tracking/extra", "", "en", CATEGORIES),
     ).toBe("/vi");
     expect(
       getSwitchLanguageHref(
