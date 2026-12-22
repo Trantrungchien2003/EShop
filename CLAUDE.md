@@ -35,7 +35,7 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 ```
 
 - Secrets (`Ai:ApiKey`, `VnPay:HashSecret`, `Email:Password`) go in user secrets, which the API reads in Development: `dotnet user-secrets set "Ai:ApiKey" "<key>" --project backend/Shop.Api`. Elsewhere use environment variables (`Ai__ApiKey`).
-- While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Set `UseArtifactsOutput=true` and `ArtifactsPath=<absolute path of backend/artifacts>` as environment variables (folder ignored by Git) to build beside it; this also works for `dotnet ef`.
+- While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Set `UseArtifactsOutput=true` and `ArtifactsPath=<absolute path of backend/artifacts>` as environment variables (folder ignored by Git) to build beside it; this also works for `dotnet ef`. When an API already runs from that folder, use a subfolder such as `backend/artifacts/b`, never a folder outside the repository: the architecture and seeding tests look for `Shop.slnx` and `global.json` above their output.
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
 - `ShopDbContext` sets decimal precision, enum storage (`vi`, `VND`) and collation for every column. Do not switch to a Vietnamese collation: it breaks partial searches.
