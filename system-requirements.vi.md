@@ -185,7 +185,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 
 | Hàm | Đầu vào | Kết quả |
 |---|---|---|
-| search_products | từ khóa, danh mục, giá cao nhất, chỉ hàng đang giảm | Tối đa 8 sản phẩm đang hiện: giá (sản phẩm chỉ báo giá thì không có), giảm giá, còn hàng hay hết |
+| search_products | từ khóa, danh mục, giá cao nhất, chỉ hàng đang giảm, cổng kết nối, khổ giấy, loại mã vạch | Tối đa 8 sản phẩm đang hiện: giá (sản phẩm chỉ báo giá thì không có), giảm giá, còn hàng hay hết, thông số |
 | get_product | slug sản phẩm | Giá, giảm giá, thông số, thiết bị tương thích, bảo hành, tài liệu, còn hàng hay hết |
 | list_categories | không có | Các danh mục đang hiện |
 | get_store_contact | không có | Tên cửa hàng, điện thoại, Zalo, email và địa chỉ |

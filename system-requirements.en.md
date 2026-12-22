@@ -185,7 +185,7 @@ AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver d
 
 | Function | Input | Result |
 |---|---|---|
-| search_products | keyword, category, highest price, on sale only | Up to 8 visible products: price (none for quote-only products), sale, in stock or not |
+| search_products | keyword, category, highest price, on sale only, connection, paper width, barcode type | Up to 8 visible products: price (none for quote-only products), sale, in stock or not, specs |
 | get_product | product slug | Price, sale, specs, compatible devices, warranty, documents, in stock or not |
 | list_categories | none | Visible categories |
 | get_store_contact | none | Store name, phone, Zalo, email and address |
