@@ -179,7 +179,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - **AI-04:** tạo yêu cầu báo giá khi khách đồng ý để lại thông tin.
 - **AI-05:** chuyển cho nhân viên khi khách yêu cầu, khiếu nại, xin giảm giá, hoặc AI không có dữ liệu.
 
-AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài liệu driver mà AI đọc được. Trợ lý chạy bằng Claude (Anthropic) hoặc Gemini (Google) theo lựa chọn trong phần cài đặt và mặc định tắt cho đến khi cửa hàng bật lên. Với AI-04, trợ lý điền sẵn form báo giá bằng phần tóm tắt cuộc trò chuyện, và khách tự gửi.
+AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài liệu driver mà AI đọc được. Trợ lý chạy bằng Claude (Anthropic) hoặc Gemini (Google) theo lựa chọn trong phần cài đặt và mặc định tắt cho đến khi cửa hàng bật lên. Ngày 22/12/2026, cửa hàng chọn gói miễn phí của Gemini cho đến khi có khách thật. Với AI-04, trợ lý điền sẵn form báo giá bằng phần tóm tắt cuộc trò chuyện, và khách tự gửi.
 
 ### Hàm AI được gọi
 
@@ -303,7 +303,8 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa; khách tự xóa tài khoản trong trang tài khoản.
 - **Sao lưu:** hằng ngày, có thử khôi phục. Gồm cả database và thư mục tệp tải lên.
 - **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
-- **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
+- **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP, quy định bảo vệ dữ liệu cá nhân và quy định về ngoại tệ trước khi chạy chính thức.
+- **Trợ lý AI trên gói miễn phí của Gemini:** điều khoản của Google chỉ cho dùng trong ứng dụng không phục vụ người dùng ở Khu vực Kinh tế châu Âu (EEA), Thụy Sĩ hay Vương quốc Anh và không có khả năng được người dưới 18 tuổi sử dụng, đồng thời yêu cầu không gửi dữ liệu cá nhân. Google được dùng nội dung chat để cải thiện sản phẩm, và người của Google có thể đọc nội dung đó. Trước khi có khách thật, chấp nhận các giới hạn này hoặc chuyển sang gói trả phí, gói này không dùng nội dung chat.
 
 ## 10. Tiêu chí nghiệm thu
 
@@ -352,6 +353,7 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 
 ## 11. Cần chốt thêm
 
+- Đơn quốc tế giao tới những nước nào?
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
-- Trợ lý AI dùng mô hình Claude nào (mặc định Opus 5.5; Haiku 5.5 rẻ hơn khoảng 40 lần), ngân sách mỗi tháng bao nhiêu?
+- Khi có khách thật, trợ lý AI giữ gói miễn phí của Gemini hay chuyển sang gói trả phí (xem phần 9)?
 - Có cần đồng bộ kho với phần mềm đang dùng không?

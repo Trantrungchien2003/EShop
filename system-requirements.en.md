@@ -179,7 +179,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 - **AI-04:** creates a quote request when the customer agrees to leave contact details.
 - **AI-05:** hands over to staff on request, for complaints or discounts, or when it has no data.
 
-AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver documents the AI can read. The assistant runs on Claude (Anthropic) or Gemini (Google), as chosen in the settings, and stays off until the shop turns it on. For AI-04 it fills the quote form with a summary of the conversation, and the customer sends it.
+AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver documents the AI can read. The assistant runs on Claude (Anthropic) or Gemini (Google), as chosen in the settings, and stays off until the shop turns it on. On 2026-12-22 the shop chose Gemini's free tier until real customers arrive. For AI-04 it fills the quote form with a summary of the conversation, and the customer sends it.
 
 ### Functions the AI can call
 
@@ -306,6 +306,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - **Backup:** daily, with tested restores. Covers both the database and the folder of uploaded files.
 - **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
 - **Legal:** check promotion rules (including the maximum discount), the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
+- **AI assistant on Gemini's free tier:** Google's terms allow it only in an app that is not offered to users in the EEA, Switzerland or the UK and is not likely to be used by people under 18, and ask that no personal data be sent. Google may use the chats to improve its products, and people may read them. Before real customers arrive, accept these limits or move to the paid tier, which does not use the chats.
 
 ## 10. Acceptance criteria
 
@@ -356,5 +357,5 @@ Checked in a browser and with API tests on 2026-12-22.
 
 - Which countries will international orders ship to?
 - How many products at launch, and are photos and specs ready?
-- Which Claude model for the AI assistant (Opus 5.5 by default; Haiku 5.5 costs about 40 times less), and what monthly budget?
+- Once real customers arrive, does the AI assistant stay on Gemini's free tier or move to the paid tier (see section 9)?
 - Must inventory sync with software already in use?

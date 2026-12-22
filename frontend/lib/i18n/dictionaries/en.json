@@ -688,7 +688,7 @@
     "rateLimited": "You are sending messages too quickly. Please try again in a minute.",
     "unavailable": "The assistant is busy right now. You can send a request or contact our staff directly.",
     "invalidMessage": "Message must be between 1 and 1,000 characters.",
-    "privacyNotice": "Do not share passwords or card numbers.",
+    "privacyNotice": "Do not type your phone number, address, passwords or card numbers in the chat.",
     "privacyPolicy": "Privacy policy",
     "contactZalo": "Zalo",
     "contactCall": "Call",

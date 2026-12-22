@@ -688,7 +688,7 @@
     "rateLimited": "Bạn gửi hơi nhanh, thử lại sau một phút.",
     "unavailable": "Trợ lý đang bận. Bạn có thể gửi yêu cầu hoặc nhắn Zalo cho nhân viên.",
     "invalidMessage": "Tin nhắn cần từ 1 đến 1.000 ký tự.",
-    "privacyNotice": "Đừng gửi mật khẩu hay số thẻ.",
+    "privacyNotice": "Đừng nhập số điện thoại, địa chỉ, mật khẩu hay số thẻ vào khung chat.",
     "privacyPolicy": "Chính sách bảo mật",
     "contactZalo": "Zalo",
     "contactCall": "Gọi",

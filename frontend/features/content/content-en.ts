@@ -155,7 +155,7 @@ export const CONTENT_EN: SiteContentBundle = {
         "How EShop collects, uses, stores, and protects personal data, and how you can exercise your data rights under Vietnamese personal data protection rules.",
       breadcrumb: "Privacy policy",
       intro:
-        "This policy explains what personal data we collect when you create an account, place an order or submit a quote or consultation request, how we use and store it, and how you can exercise your rights.",
+        "This policy explains what personal data we collect when you create an account, place an order, submit a quote or consultation request or chat with the AI assistant, how we use and store it, and how you can exercise your rights.",
       sections: [
         {
           heading: "Personal data we collect",
@@ -193,6 +193,16 @@ export const CONTENT_EN: SiteContentBundle = {
           paragraphs: [
             "Your information is accessed only by store staff who handle orders, quotes, and customer support.",
             "Delivery carriers receive only the details needed to deliver your shipment (such as recipient name, phone number, and delivery address).",
+            "What you type to the AI assistant is sent to Google to produce answers, as described under AI assistant on this website below.",
+          ],
+        },
+        {
+          heading: "AI assistant on this website",
+          paragraphs: [
+            "The AI assistant answers questions about products, prices and policies from the store's own data. To produce an answer, what you type in the chat is sent to Google's Gemini service.",
+            "We currently use the free tier of this service. Under Google's terms, Google may use chat content to improve its products, and Google's human reviewers may read it. Please do not type your name, phone number, address, passwords, card numbers or other personal information in the chat. When you want staff to contact you, press the request button and fill in the form.",
+            "We keep conversations so staff can review them and improve our advice. A conversation with no new message for 90 days is deleted.",
+            "The assistant's answers may be inaccurate. Prices, availability and sales are recalculated when you order; quotes, discounts and large orders are confirmed by staff.",
           ],
         },
         {
@@ -200,6 +210,7 @@ export const CONTENT_EN: SiteContentBundle = {
           paragraphs: [
             "We retain personal data for as long as needed to complete your order, fulfill warranty obligations, and meet accounting requirements.",
             "Account details are kept until you delete your account.",
+            "AI assistant conversations are deleted after 90 days without a new message.",
           ],
         },
         {
@@ -211,6 +222,7 @@ export const CONTENT_EN: SiteContentBundle = {
             "Remembering your language and delivery region choice (Vietnam or International).",
             "Storing your shopping cart locally in your browser.",
             "Maintaining secure sign-in sessions for customers with an account and for store staff.",
+            "Keeping your AI assistant conversation in the open browser tab until you close it.",
           ],
         },
         {

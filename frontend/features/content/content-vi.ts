@@ -155,7 +155,7 @@ export const CONTENT_VI: SiteContentBundle = {
         "Thông tin về việc thu thập, sử dụng, lưu trữ, bảo vệ dữ liệu cá nhân và quyền của khách hàng theo quy định bảo vệ dữ liệu cá nhân tại Việt Nam.",
       breadcrumb: "Chính sách bảo mật",
       intro:
-        "Chính sách này giải thích cách cửa hàng thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của khách hàng khi tạo tài khoản, đặt hàng hoặc gửi yêu cầu tư vấn, báo giá trên website.",
+        "Chính sách này giải thích cách cửa hàng thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của khách hàng khi tạo tài khoản, đặt hàng, gửi yêu cầu tư vấn, báo giá hoặc trò chuyện với Trợ lý AI trên website.",
       sections: [
         {
           heading: "Dữ liệu cá nhân được thu thập",
@@ -193,6 +193,16 @@ export const CONTENT_VI: SiteContentBundle = {
           paragraphs: [
             "Dữ liệu cá nhân của quý khách chỉ được tiếp cận bởi nhân viên cửa hàng có trách nhiệm xử lý đơn hàng, báo giá và hỗ trợ khách hàng.",
             "Khi giao hàng, đơn vị vận chuyển chỉ nhận những thông tin cần thiết để thực hiện việc giao nhận (như tên người nhận, số điện thoại và địa chỉ giao hàng).",
+            "Nội dung trò chuyện với Trợ lý AI được gửi tới Google để tạo câu trả lời, như nêu ở mục Trợ lý AI trên website bên dưới.",
+          ],
+        },
+        {
+          heading: "Trợ lý AI trên website",
+          paragraphs: [
+            "Trợ lý AI trả lời câu hỏi về sản phẩm, giá và chính sách dựa trên dữ liệu của cửa hàng. Để tạo câu trả lời, nội dung quý khách nhập vào khung chat được gửi tới dịch vụ Gemini của Google.",
+            "Cửa hàng đang dùng gói miễn phí của dịch vụ này. Theo điều khoản của Google, Google được dùng nội dung trò chuyện để cải thiện các sản phẩm của Google, và người đánh giá của Google có thể đọc nội dung đó. Vì vậy, quý khách vui lòng không nhập họ tên, số điện thoại, địa chỉ, mật khẩu, số thẻ hay thông tin cá nhân khác vào khung chat. Khi cần nhân viên liên hệ, quý khách bấm nút gửi yêu cầu và điền thông tin vào biểu mẫu.",
+            "Cửa hàng lưu các cuộc trò chuyện để nhân viên xem lại và cải thiện cách tư vấn. Cuộc trò chuyện không có tin nhắn mới trong 90 ngày sẽ được xóa.",
+            "Câu trả lời của trợ lý có thể chưa chính xác. Giá, tình trạng hàng và khuyến mãi được tính lại khi quý khách đặt hàng; báo giá, chiết khấu và đơn số lượng lớn do nhân viên xác nhận.",
           ],
         },
         {
@@ -200,6 +210,7 @@ export const CONTENT_VI: SiteContentBundle = {
           paragraphs: [
             "Thông tin đơn hàng và yêu cầu của khách hàng được lưu trữ trong thời gian cần thiết để hoàn tất đơn hàng, phục vụ nghĩa vụ bảo hành và đáp ứng yêu cầu lưu trữ chứng từ kế toán theo quy định pháp luật.",
             "Thông tin tài khoản được lưu cho đến khi quý khách xóa tài khoản.",
+            "Cuộc trò chuyện với Trợ lý AI được xóa khi không có tin nhắn mới trong 90 ngày.",
           ],
         },
         {
@@ -211,6 +222,7 @@ export const CONTENT_VI: SiteContentBundle = {
             "Ghi nhớ lựa chọn ngôn ngữ hiển thị và khu vực giao hàng (Việt Nam hoặc Quốc tế).",
             "Lưu giỏ hàng ngay trên trình duyệt của khách hàng.",
             "Duy trì phiên đăng nhập an toàn cho khách hàng có tài khoản và cho nhân viên quản trị hệ thống.",
+            "Giữ cuộc trò chuyện với Trợ lý AI trong thẻ trình duyệt đang mở cho đến khi quý khách đóng thẻ.",
           ],
         },
         {
