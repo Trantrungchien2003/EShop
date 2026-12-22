@@ -4,10 +4,6 @@ import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 
 import { getFromPublicApi } from "@/lib/api/public-api";
-import {
-  CATEGORY_ROW_FETCH_SIZE,
-  getCategoryProducts,
-} from "@/lib/catalog/get-catalog-data";
 import type { CatalogProduct, CatalogProductPage } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
@@ -45,40 +41,6 @@ async function fetchHomeProducts(
     return emptyProductPage(pageSize);
   }
 }
-
-/** Loads products for a category (cached & shared with header mega menu). */
-export const getHomeCategoryProducts = cache(
-  async (
-    language: Locale,
-    categoryId: number,
-    currency: Currency,
-  ): Promise<CatalogProductPage> =>
-    getCategoryProducts(
-      language,
-      categoryId,
-      currency,
-      "newest",
-      CATEGORY_ROW_FETCH_SIZE,
-    ),
-);
-
-/** Loads the lowest-priced product in a category (quote-only items sort last in the API). */
-export const getHomeCategoryLowestPriceProduct = cache(
-  async (
-    language: Locale,
-    categoryId: number,
-    currency: Currency,
-  ): Promise<CatalogProduct | null> => {
-    const page = await getCategoryProducts(
-      language,
-      categoryId,
-      currency,
-      "priceAsc",
-      1,
-    );
-    return page.items[0] ?? null;
-  },
-);
 
 /** Loads running on-sale products, deduplicated across hero slide, sale strip and featured tabs. */
 export const getHomeOnSaleProducts = cache(

@@ -54,6 +54,14 @@ export type CatalogFilterFacets = {
   barcodeType: SpecFacet[];
 };
 
+export type CategoryMenuEntry = {
+  categoryId: number;
+  productCount: number;
+  filters: CatalogFilterFacets;
+  newestProducts: CatalogProduct[];
+  cheapestProduct: CatalogProduct | null;
+};
+
 export type QuickFilterParam = "connectivity" | "paperWidth" | "barcodeType";
 
 export type QuickFilterChip = {
@@ -80,4 +88,5 @@ export type MegaMenuCategory = {
   quickFilters: QuickFilterChip[];
   brands: MegaMenuBrandChip[];
   featuredProducts: CatalogProduct[];
+  cheapestProduct: CatalogProduct | null;
 };

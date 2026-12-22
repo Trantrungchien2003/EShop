@@ -22,6 +22,7 @@ public static class DependencyInjection
             .AddScoped<AdminOrderService>()
             .AddScoped<BrandService>()
             .AddScoped<CartService>()
+            .AddScoped<CategoryMenuService>()
             .AddScoped<CategoryService>()
             .AddScoped<ChatService>()
             .AddScoped<DiscountService>()

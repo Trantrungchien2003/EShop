@@ -8,9 +8,14 @@ namespace Shop.Api.Controllers;
 [ApiController]
 [Route("api/categories")]
 [AllowAnonymous]
-public class CategoriesController(ICatalogRepository catalog) : ControllerBase
+public class CategoriesController(ICatalogRepository catalog, CategoryMenuService menu) : ControllerBase
 {
     [HttpGet]
     public Task<IReadOnlyList<CatalogCategoryDto>> GetAllAsync(CancellationToken cancellationToken) =>
         catalog.GetCategoriesAsync(cancellationToken);
+
+    [HttpGet("menu")]
+    public Task<IReadOnlyList<CategoryMenuDto>> GetMenuAsync(
+        [FromQuery] CategoryMenuQuery query, CancellationToken cancellationToken) =>
+        menu.GetMenuAsync(query, cancellationToken);
 }

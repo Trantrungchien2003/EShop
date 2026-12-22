@@ -25,7 +25,7 @@ type CategoryProductInput = {
   products: readonly CatalogProduct[];
 };
 
-/** Maps each product id to its category id from the per-category fetches. */
+/** Maps each newest product to its category in the menu. */
 export function buildProductCategoryMap(
   categories: readonly CategoryProductInput[],
 ): Map<number, number> {

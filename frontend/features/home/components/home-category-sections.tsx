@@ -7,14 +7,12 @@ import type { ProductCardLabels } from "@/components/product-card";
 import { ProductCarousel } from "@/components/product-carousel";
 import { getCategoryCutout } from "@/lib/catalog/category-visuals";
 import { buildQuickFilterChips } from "@/lib/catalog/filter-links";
-import { getMenuCategories } from "@/lib/catalog/get-categories";
-import { getCatalogFilters } from "@/lib/catalog/get-catalog-data";
+import { getCategoryRows } from "@/lib/catalog/get-catalog-data";
 import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
 
-import { getHomeCategoryProducts } from "../get-home-products";
 import { formatProductCount } from "../home-helpers";
 
 type HomeCategorySectionsProps = {
@@ -41,31 +39,10 @@ export async function HomeCategorySections({
   productLabels,
   labels,
 }: HomeCategorySectionsProps) {
-  const [categories, region] = await Promise.all([
-    getMenuCategories(),
-    getRegion(),
-  ]);
-
-  if (categories.length === 0) return null;
-
+  const region = await getRegion();
   const currency = getCurrency(region);
-
-  const [productPages, filterFacets] = await Promise.all([
-    Promise.all(
-      categories.map((category) =>
-        getHomeCategoryProducts(locale, category.id, currency),
-      ),
-    ),
-    Promise.all(categories.map((category) => getCatalogFilters(category.id))),
-  ]);
-
-  const sections = categories
-    .map((category, index) => ({
-      category,
-      page: productPages[index],
-      facets: filterFacets[index],
-    }))
-    .filter((entry) => (entry.page?.items.length ?? 0) > 0);
+  const rows = await getCategoryRows(locale, currency);
+  const sections = rows.filter(({ page }) => page.items.length > 0);
 
   if (sections.length === 0) return null;
 
@@ -75,16 +52,13 @@ export async function HomeCategorySections({
         const categoryName = category[locale].name;
         const categorySlug = category[locale].slug;
         const categoryHref = `/${locale}/categories/${categorySlug}`;
-        const items = page?.items ?? [];
-        const totalCount = page?.totalCount ?? items.length;
+        const { items, totalCount } = page;
         const countText = formatProductCount(
           totalCount,
           labels.countSingular,
           labels.countPlural,
         );
-        const quickFilters = facets
-          ? buildQuickFilterChips(facets, categoryHref, 8)
-          : [];
+        const quickFilters = buildQuickFilterChips(facets, categoryHref, 8);
         const cutout = getCategoryCutout([
           category.en.slug,
           category.vi.slug,

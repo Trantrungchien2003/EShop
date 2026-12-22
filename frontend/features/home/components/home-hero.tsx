@@ -23,10 +23,7 @@ import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
 import { getPublicStore } from "@/lib/store/get-public-store";
 
-import {
-  getHomeCategoryLowestPriceProduct,
-  getHomeOnSaleProducts,
-} from "../get-home-products";
+import { getHomeOnSaleProducts } from "../get-home-products";
 import { buildHeroSlides } from "../hero-slides";
 import { HomeHeroBanner } from "./home-hero-banner";
 import { HomeWelcomeCard } from "./home-welcome-card";
@@ -66,23 +63,15 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
     getPublicStore(),
   ]);
 
-  const lowestPriceProducts = await Promise.all(
-    categories.map((category) =>
-      category.totalCount > 0
-        ? getHomeCategoryLowestPriceProduct(locale, category.id, currency)
-        : Promise.resolve(null),
-    ),
-  );
-
   const slides = buildHeroSlides({
     locale,
     currency,
     onSaleProducts: onSalePage.items,
     onSaleTotalCount: onSalePage.totalCount,
-    categories: categories.map((category, index) => ({
+    categories: categories.map((category) => ({
       category,
       newestProduct: category.featuredProducts[0] ?? null,
-      lowestPriceProduct: lowestPriceProducts[index] ?? null,
+      lowestPriceProduct: category.cheapestProduct,
     })),
     labels: {
       saleTitle: home.heroSaleTitle,
