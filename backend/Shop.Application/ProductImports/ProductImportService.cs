@@ -312,6 +312,10 @@ public class ProductImportService(
                 // The slug is made from the name, so the message about the name is enough.
                 errors.Remove(field);
             }
+            else if (ProductSlugs.Reserved.Contains(text.Slug))
+            {
+                errors[field] = ProductImportErrorCode.SlugReserved;
+            }
             else if (slugOwners.TryGetValue((language, text.Slug), out var owner) && owner != id)
             {
                 errors.TryAdd(field, ProductImportErrorCode.SlugTaken);

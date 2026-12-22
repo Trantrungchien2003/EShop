@@ -6,6 +6,7 @@ using Shop.Application.Leads;
 using Shop.Application.Orders;
 using Shop.Application.Payments;
 using Shop.Application.Users;
+using Shop.Application.Wishlists;
 
 namespace Shop.Api.Errors;
 
@@ -78,6 +79,11 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                 {
                     ["reason"] = "notPayable",
                 },
+            },
+            WishlistFullException => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = "wishlistFull" },
             },
             OutdatedVersionException => new() { Status = StatusCodes.Status412PreconditionFailed },
             _ => null,

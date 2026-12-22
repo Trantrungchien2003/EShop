@@ -12,6 +12,10 @@ export function getAccountHref(locale: Locale): string {
   return `/${locale}/account`;
 }
 
+export function getWishlistHref(locale: Locale): string {
+  return `/${locale}/account/wishlist`;
+}
+
 export function getAccountOrderHref(locale: Locale, code: string): string {
   return `/${locale}/account/orders/${encodeURIComponent(code)}`;
 }

@@ -145,7 +145,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | KH-11 | Ghép combo thiết bị, xuất báo giá PDF (đã làm ngày 22/12/2026) | 2 |
 | KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng (đưa từ đợt 3 lên ngày 22/12/2026) | 1 |
 | KH-13 | Tra cứu bảo hành theo serial, gửi yêu cầu sửa chữa | 3 |
-| KH-14 | So sánh, yêu thích, đánh giá, hỏi đáp | 4 |
+| KH-14 | So sánh, yêu thích (hai phần này làm sớm ngày 22/12/2026), đánh giá, hỏi đáp | 4 |
 | KH-15 | Mã giảm giá, giá theo số lượng và giá đại lý | 4 |
 | KH-16 | Blog, bài hướng dẫn, kết nối Zalo OA | 4 |
 | KH-17 | Giảm giá theo % cho sản phẩm giá cố định: giá đã giảm, giá gốc gạch ngang, nhãn "-X%", ngày kết thúc; danh sách "Đang giảm giá"; giỏ hàng hiện số tiền tiết kiệm | 1 |
@@ -218,6 +218,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 | Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
 | ChatSessions, ChatMessages | Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; mỗi tin nhắn: SessionId, Role, Content, CreatedAt | 2 |
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
+| WishlistItems | UserId, ProductId (không trùng cặp), CreatedAt | 4 |
 | StockMovements, Serials | ProductId, Quantity hoặc SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
 | Coupons, Reviews, Posts | theo chức năng | 4 |
@@ -228,6 +229,8 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 |---|---|
 | GET /api/products | Danh sách, lọc, tìm kiếm |
 | GET /api/products/filters | Thương hiệu và thông số dùng để lọc, kèm số sản phẩm |
+| GET /api/categories/menu | Mọi danh mục đang hiện kèm bộ lọc, sản phẩm mới nhất và sản phẩm rẻ nhất, cho menu và trang chủ |
+| GET /api/products/compare | Tối đa 4 sản phẩm đang hiện đặt cạnh nhau: giá, giảm giá, còn hàng hay không, thương hiệu, danh mục, bảo hành và thông số |
 | GET /api/categories | Các danh mục đang hiển thị |
 | GET /api/products/best-sellers | Sản phẩm bán chạy đang hiển thị, cho trang chủ |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
@@ -253,6 +256,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 | POST /api/account/forgot-password, /api/account/reset-password | Gửi email link đặt mật khẩu mới; đặt mật khẩu mới |
 | POST /api/account/delete | Tự xóa tài khoản sau khi nhập mật khẩu |
 | GET /api/account/orders, /api/account/orders/{code} | Đơn hàng của chính khách đang đăng nhập |
+| GET /api/account/wishlist, GET .../ids, PUT và DELETE .../{productId} | Danh sách yêu thích của khách đang đăng nhập |
 | GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
 | GET /api/admin/reports/sales | Báo cáo bán hàng theo khoảng thời gian, chỉ quản trị viên: doanh thu theo từng loại tiền, đơn theo trạng thái, yêu cầu báo giá và số đã thành đơn, số đơn theo ngày, sản phẩm bán chạy |
@@ -282,6 +286,8 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
 - Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
 - Bảo hành tính từ ngày giao hàng.
+- So sánh: tối đa 4 sản phẩm một lần, lưu trong trình duyệt và trong địa chỉ trang để gửi cho người khác; chỉ cho biết còn hàng hay không, không bao giờ cho biết số lượng.
+- Yêu thích: chỉ cho khách đã đăng nhập, tối đa 100 sản phẩm, lưu theo tài khoản và bị xoá cùng tài khoản. Sản phẩm bị ẩn vẫn được lưu nhưng không hiện cho đến khi hiện lại.
 - Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Khách vẫn đặt hàng được mà không cần tài khoản. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
 - Quên mật khẩu: link đặt lại được gửi qua email và dùng được trong 60 phút; đặt mật khẩu mới thì tài khoản bị đăng xuất ở mọi nơi. Form trả lời giống nhau dù email có tài khoản hay không.
 - Xóa tài khoản sẽ xóa họ tên, email, số điện thoại và mật khẩu của khách. Đơn hàng vẫn được giữ cho sổ sách và bảo hành của cửa hàng, không còn gắn với tài khoản nào; đơn vẫn chứa thông tin giao hàng khách đã nhập lúc đặt.
@@ -328,6 +334,13 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
 
 VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNPay ký; chạy thử trên sandbox VNPay cần tài khoản merchant của cửa hàng.
+
+**So sánh và yêu thích (KH-14, làm sớm từ đợt 4)**
+
+- [x] Khách thêm được tối đa 4 sản phẩm để so sánh từ thẻ sản phẩm hoặc trang sản phẩm, mở bảng so sánh, gửi được địa chỉ bảng cho người khác, lọc chỉ điểm khác nhau và thêm sản phẩm vào giỏ từ bảng.
+- [x] Khách đã đăng nhập lưu được sản phẩm bằng nút trái tim trên thẻ hoặc trang sản phẩm và xem lại trong tài khoản; khách chưa đăng nhập được đưa đến trang đăng nhập rồi quay lại. Mỗi khách chỉ thấy danh sách của mình.
+
+Đã kiểm tra trên trình duyệt và bằng test API ngày 22/12/2026.
 
 **Báo cáo (QT-11, làm sớm từ đợt 4)**
 

@@ -410,6 +410,72 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.Equal(HttpStatusCode.BadRequest, tooLongFilterSearch.StatusCode);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("id=1&id=2&id=3&id=4&id=5")]
+    [InlineData("id=1&id=1")]
+    [InlineData("id=0")]
+    [InlineData("id=-1")]
+    public async Task CompareRequiresOneToFourDistinctPositiveIdsAsync(string query)
+    {
+        using var response = await _customer.GetAsync(new Uri($"/api/products/compare?{query}", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.NotEmpty(document.RootElement.GetProperty("errors").GetProperty("id").EnumerateArray());
+    }
+
+    [Fact]
+    public async Task CompareReturnsOnlyVisibleProductsInRequestOrderAsync()
+    {
+        var key = $"compare{NextNumber()}";
+        var categoryId = await AddCategoryAsync($"Nhóm {key}", $"Category {key}");
+        var hiddenCategoryId = await AddCategoryAsync($"Ẩn {key}", $"Hidden {key}", isActive: false);
+        var brandId = await AddBrandAsync($"Brand {key}");
+        var first = await CreateProductAsync(hiddenCategoryId, brandId, isQuoteOnly: true, stock: 0);
+        var hidden = await CreateProductAsync(categoryId, brandId, isActive: false);
+        var last = await CreateProductAsync(
+            categoryId, brandId, warrantyMonths: 24, specs: new() { ["connectivity"] = ["USB", "LAN"] });
+        await AddImagesAsync(last.Id, ("/second.webp", 2), ("/first.webp", 1));
+        var now = DateTimeOffset.UtcNow;
+        await InsertDiscountAsync(last.Id, 20, now.AddHours(-1), now.AddDays(1));
+
+        var path = $"/api/products/compare?language=en&id={last.Id}&id={hidden.Id}&id={int.MaxValue}&id={first.Id}";
+        var json = await _customer.GetStringAsync(new Uri(path, UriKind.Relative));
+        Assert.DoesNotContain("\"stock\":", json, StringComparison.OrdinalIgnoreCase);
+        var items = JsonSerializer.Deserialize<ProductCompareDto[]>(json, JsonSerializerOptions.Web)!;
+        Assert.Equal([last.Id, first.Id], items.Select(item => item.Id));
+        var sale = items[0];
+        Assert.Equal((last.En.Name, last.En.Slug), (sale.Name, sale.Slug));
+        Assert.Equal($"Brand {key}", sale.Brand);
+        Assert.Equal(categoryId, sale.CategoryId);
+        Assert.Equal($"Category {key}", sale.CategoryName);
+        Assert.Equal("/first.webp", sale.ImageUrl);
+        Assert.Equal(24, sale.WarrantyMonths);
+        Assert.Equal(["USB", "LAN"], sale.Specs["connectivity"]);
+        Assert.True(sale.InStock);
+        var detail = (await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{last.Vi.Slug}", UriKind.Relative)))!;
+        Assert.NotNull(detail.Sale);
+        Assert.Equal(detail.Sale, sale.Sale);
+        Assert.Equal((detail.PriceVnd, detail.PriceUsd), (sale.PriceVnd, sale.PriceUsd));
+
+        var quote = items[1];
+        Assert.Null(quote.CategoryId);
+        Assert.Null(quote.CategoryName);
+        Assert.False(quote.InStock);
+        Assert.True(quote.IsQuoteOnly);
+        Assert.Null(quote.PriceVnd);
+        Assert.Null(quote.PriceUsd);
+        Assert.Null(quote.Sale);
+
+        var vietnamese = (await _customer.GetFromJsonAsync<ProductCompareDto[]>(
+            new Uri($"/api/products/compare?id={first.Id}&id={last.Id}", UriKind.Relative)))!;
+        Assert.Equal([first.Id, last.Id], vietnamese.Select(item => item.Id));
+        Assert.Equal((last.Vi.Name, last.Vi.Slug), (vietnamese[1].Name, vietnamese[1].Slug));
+        Assert.Equal($"Nhóm {key}", vietnamese[1].CategoryName);
+    }
+
     [Fact]
     public async Task ProductDetailReturnsVisibleFixedPriceProductWithAllFieldsAndNoStockNumberAsync()
     {

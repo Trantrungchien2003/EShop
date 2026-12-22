@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { getSafeReturnUrl, getSignInHref } from "./account-paths";
+import {
+  getSafeReturnUrl,
+  getSignInHref,
+  getWishlistHref,
+} from "./account-paths";
+
+describe("getWishlistHref", () => {
+  it("builds the locale-specific wishlist path", () => {
+    expect(getWishlistHref("vi")).toBe("/vi/account/wishlist");
+    expect(getWishlistHref("en")).toBe("/en/account/wishlist");
+  });
+});
 
 describe("getSafeReturnUrl", () => {
   it.each([

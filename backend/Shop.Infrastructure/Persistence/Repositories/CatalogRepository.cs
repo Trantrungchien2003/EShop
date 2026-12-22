@@ -189,6 +189,43 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             ]);
     }
 
+    public async Task<IReadOnlyList<ProductCompareDto>> GetForCompareAsync(
+        IReadOnlyList<int> productIds, Language language, CancellationToken cancellationToken)
+    {
+        var ids = productIds.ToArray();
+        var products = context.Products.AsNoTracking()
+            .Where(product => product.IsActive && ids.Contains(product.Id));
+        var rows = await ProductsWithCards(products, language, timeProvider.GetUtcNow())
+            .Select(row => new
+            {
+                row.Card,
+                Brand = row.Product.Brand!.Name,
+                CategoryId = row.Product.Category!.IsActive ? (int?)row.Product.CategoryId : null,
+                CategoryName = row.Product.Category.IsActive
+                    ? row.Product.Category.Translations.Single(text => text.Language == language).Name
+                    : null,
+                row.Product.WarrantyMonths,
+                row.Product.Specs,
+            })
+            .ToListAsync(cancellationToken);
+
+        var byId = rows.ToDictionary(row => row.Card.Id);
+        List<ProductCompareDto> result = new(rows.Count);
+        foreach (var id in ids)
+        {
+            if (byId.TryGetValue(id, out var row))
+            {
+                var card = ToCardDto(row.Card);
+                result.Add(new ProductCompareDto(
+                    card.Id, card.Sku, card.Name, card.Slug, card.ImageUrl, row.Brand, row.CategoryId, row.CategoryName,
+                    card.PriceVnd, card.PriceUsd, card.IsQuoteOnly, card.Sale, row.Card.Stock > 0,
+                    row.WarrantyMonths, row.Specs));
+            }
+        }
+
+        return result;
+    }
+
     public async Task<CatalogFiltersDto> GetFiltersAsync(
         CatalogFiltersQuery query, CancellationToken cancellationToken)
     {
@@ -362,8 +399,14 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
 
     private static Task<List<ProductCardRow>> ProjectCardRowsAsync(
         IQueryable<Product> products, Language language, DateTimeOffset now, CancellationToken cancellationToken) =>
-        products
-            .Select(product => new ProductCardRow
+        ProductsWithCards(products, language, now).Select(row => row.Card).ToListAsync(cancellationToken);
+
+    private static IQueryable<ProductWithCard> ProductsWithCards(
+        IQueryable<Product> products, Language language, DateTimeOffset now) =>
+        products.Select(product => new ProductWithCard
+        {
+            Product = product,
+            Card = new ProductCardRow
             {
                 Id = product.Id,
                 Sku = product.Sku,
@@ -382,8 +425,8 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
                     .OrderBy(discount => discount.Id)
                     .Select(discount => new ActiveSale(discount.Percent, discount.EndAt))
                     .FirstOrDefault(),
-            })
-            .ToListAsync(cancellationToken);
+            },
+        });
 
     private static ProductCardDto ToCardDto(ProductCardRow row)
     {
@@ -545,6 +588,13 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
     }
 
     private sealed record ActiveSale(int Percent, DateTimeOffset EndAt);
+
+    private sealed class ProductWithCard
+    {
+        public required Product Product { get; init; }
+
+        public required ProductCardRow Card { get; init; }
+    }
 
     private sealed class ProductCardRow
     {

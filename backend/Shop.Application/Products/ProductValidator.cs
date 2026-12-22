@@ -16,12 +16,24 @@ public class ProductValidator(
 
     private const int MaxSpecValueLength = 100;
 
+    private const string ReservedSlugMessage = "This address is reserved for the shop. Choose another one.";
+
     /// <param name="id">Null when adding a product.</param>
     /// <returns>The messages by request field in JSON form. Empty when the request is valid.</returns>
     public async Task<Dictionary<string, string[]>> FindErrorsAsync(
         SaveProductRequest request, int? id, CancellationToken cancellationToken)
     {
         var errors = FindPriceAndSpecErrors(request);
+
+        if (ProductSlugs.Reserved.Contains(request.Vi.Slug))
+        {
+            errors["vi.slug"] = [ReservedSlugMessage];
+        }
+
+        if (ProductSlugs.Reserved.Contains(request.En.Slug))
+        {
+            errors["en.slug"] = [ReservedSlugMessage];
+        }
 
         if (!IsValidVideoUrl(request.VideoUrl))
         {

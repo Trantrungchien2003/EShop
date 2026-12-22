@@ -29,6 +29,11 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
         CancellationToken cancellationToken = default) =>
         catalog.GetBestSellersAsync(language, count, cancellationToken);
 
+    [HttpGet("compare")]
+    public Task<IReadOnlyList<ProductCompareDto>> CompareAsync(
+        [FromQuery] ProductCompareQuery query, CancellationToken cancellationToken) =>
+        catalog.GetForCompareAsync(query.Id, query.Language, cancellationToken);
+
     [HttpGet("{slug}")]
     public async Task<ActionResult<ProductDetailDto>> GetBySlugAsync(
         string slug,

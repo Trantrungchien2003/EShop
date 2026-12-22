@@ -99,7 +99,7 @@ function LogoMark() {
 
 export async function ShopHeader() {
   const locale = await getLocale();
-  const { site, footer, product } = await getDictionary();
+  const { account, site, footer, product } = await getDictionary();
   const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const searchLabels: SearchBoxLabels = {
     label: site.searchLabel,
@@ -211,6 +211,10 @@ export async function ShopHeader() {
                 signIn: site.signIn,
                 register: site.register,
                 account: site.account,
+                accountMenu: site.accountMenu,
+                wishlist: site.wishlist,
+                signOut: account.signOut,
+                signingOut: account.signingOut,
                 signInOrRegister: site.signInOrRegister,
               }}
             />

@@ -12,6 +12,9 @@ public interface ICatalogRepository
     Task<ProductDetailDto?> GetBySlugAsync(
         string slug, Language preferredLanguage, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<ProductCompareDto>> GetForCompareAsync(
+        IReadOnlyList<int> productIds, Language language, CancellationToken cancellationToken);
+
     /// <returns>Active accessories in display order, or null when the product is missing or hidden.</returns>
     Task<IReadOnlyList<ProductCardDto>?> GetAccessoriesAsync(
         int productId, Language language, CancellationToken cancellationToken);

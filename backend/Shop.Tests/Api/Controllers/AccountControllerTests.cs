@@ -8,26 +8,18 @@ using Shop.Application.Carts;
 using Shop.Application.Customers;
 using Shop.Application.Notifications;
 using Shop.Application.Orders;
-using Shop.Application.Products;
 using Shop.Application.Users;
-using Shop.Domain.Brands;
-using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Orders;
 using Shop.Infrastructure.Notifications;
 using Shop.Infrastructure.Persistence;
+using static Shop.Tests.Api.CustomerApiFixture;
 
 namespace Shop.Tests.Api.Controllers;
 
-public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
+public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<CustomerApiFixture>
 {
-    private const string Password = "correct horse battery";
-
     private const string NewPassword = "a brand new passphrase";
-
-    private const decimal Price = 1_000_000m;
-
-    private static readonly Uri _register = new("/api/account/register", UriKind.Relative);
 
     private static readonly Uri _signIn = new("/api/account/sign-in", UriKind.Relative);
 
@@ -51,8 +43,6 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     {
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
     };
-
-    private static int _lastNumber;
 
     [Fact]
     public async Task RegisteringSignsInWithTheCustomerCookieAsync()
@@ -97,10 +87,10 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         using var client = api.CreateHttpsClient();
 
         using var invalid = await client.PostAsJsonAsync(
-            _register,
+            RegisterPath,
             new RegisterCustomerRequest(" ", "not-an-email", "12", Password, HasConsented: false, RememberMe: false));
         using var shortPassword = await client.PostAsJsonAsync(
-            _register,
+            RegisterPath,
             new RegisterCustomerRequest("Trần B", NewEmail(), null, "too short", HasConsented: true, RememberMe: false));
 
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
@@ -167,7 +157,7 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     [Fact]
     public async Task TheTwoSessionsNeverStandInForEachOtherAsync()
     {
-        using var customer = await CreateSignedInCustomerAsync();
+        using var customer = await api.CreateSignedInCustomerAsync();
         using var staff = await api.CreateSignedInClientAsync(RoleNames.Administrator);
 
         using var customerAsStaff = await customer.GetAsync(new Uri("/api/auth/me", UriKind.Relative));
@@ -184,7 +174,7 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     [Fact]
     public async Task SigningOutEndsTheSessionAsync()
     {
-        using var client = await CreateSignedInCustomerAsync();
+        using var client = await api.CreateSignedInCustomerAsync();
 
         using var response = await client.PostAsync(_signOut, null);
 
@@ -311,9 +301,9 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     [Fact]
     public async Task OrdersPlacedWhileSignedInStayInThatAccountOnlyAsync()
     {
-        var productId = await CreateProductAsync();
-        using var customer = await CreateSignedInCustomerAsync();
-        using var other = await CreateSignedInCustomerAsync();
+        var productId = await api.CreateProductAsync();
+        using var customer = await api.CreateSignedInCustomerAsync();
+        using var other = await api.CreateSignedInCustomerAsync();
         using var guest = api.CreateHttpsClient();
 
         var code = await PlaceOrderAsync(customer, productId);
@@ -339,7 +329,7 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     [Fact]
     public async Task DeletingTheAccountKeepsItsOrdersAsync()
     {
-        var productId = await CreateProductAsync();
+        var productId = await api.CreateProductAsync();
         var email = NewEmail();
         using var client = api.CreateHttpsClient();
         (await RegisterAsync(client, email)).Dispose();
@@ -358,15 +348,7 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.Null((await context.Orders.SingleAsync(order => order.Code == code)).UserId);
     }
 
-    private static string NewEmail() => $"customer{Interlocked.Increment(ref _lastNumber)}-{Guid.NewGuid():N}@example.com";
-
     private static Uri OrderPath(string code) => new($"/api/account/orders/{code}", UriKind.Relative);
-
-    private static Task<HttpResponseMessage> RegisterAsync(
-        HttpClient client, string email, string? phone = null, bool rememberMe = false) =>
-        client.PostAsJsonAsync(
-            _register,
-            new RegisterCustomerRequest("Nguyễn Văn A", email, phone, Password, HasConsented: true, rememberMe));
 
     private static Task<HttpResponseMessage> SignInAsync(HttpClient client, string email, string password) =>
         client.PostAsJsonAsync(_signIn, new CustomerSignInRequest(email, password, RememberMe: false));
@@ -422,14 +404,6 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         return email;
     }
 
-    private async Task<HttpClient> CreateSignedInCustomerAsync()
-    {
-        var client = api.CreateHttpsClient();
-        using var response = await RegisterAsync(client, NewEmail());
-        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
-        return client;
-    }
-
     private async Task<HttpClient> SignInClientAsync(string email)
     {
         var client = api.CreateHttpsClient();
@@ -456,49 +430,5 @@ public class AccountControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
             .ToDictionary(pair => pair[0], pair => Uri.UnescapeDataString(pair[1]));
         Assert.Contains($"href=\"{WebUtility.HtmlEncode(line)}\"", message.HtmlBody, StringComparison.Ordinal);
         return (message, (values["email"], values["token"]));
-    }
-
-    private async Task<int> CreateProductAsync()
-    {
-        var number = Interlocked.Increment(ref _lastNumber);
-        int categoryId;
-        int brandId;
-        await using (var scope = api.Services.CreateAsyncScope())
-        {
-            var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
-            var slug = $"account-{Guid.NewGuid():N}";
-            var category = new Category
-            {
-                IsActive = true,
-                Translations =
-                {
-                    new CategoryTranslation { Language = Language.Vi, Name = slug, Slug = slug },
-                    new CategoryTranslation { Language = Language.En, Name = slug, Slug = slug },
-                },
-            };
-            var brand = new Brand { Name = slug, Slug = slug };
-            context.AddRange(category, brand);
-            await context.SaveChangesAsync();
-            categoryId = category.Id;
-            brandId = brand.Id;
-        }
-
-        using var administrator = await api.CreateSignedInClientAsync(RoleNames.Administrator);
-        var request = new SaveProductRequest(
-            $"ACC-{number:D4}",
-            categoryId,
-            brandId,
-            10,
-            12,
-            false,
-            true,
-            Price,
-            40m,
-            [],
-            new($"Sản phẩm tài khoản {number}", $"san-pham-tai-khoan-{number}", string.Empty),
-            new($"Account product {number}", $"account-product-{number}", string.Empty));
-        using var response = await administrator.PostAsJsonAsync(new Uri("/api/admin/products", UriKind.Relative), request);
-        response.EnsureSuccessStatusCode();
-        return (await response.Content.ReadFromJsonAsync<ProductDto>())!.Id;
     }
 }

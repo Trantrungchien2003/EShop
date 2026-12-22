@@ -9,6 +9,7 @@ const SHARED_PATHS = new Set([
   "/search",
   "/on-sale",
   "/bundle-builder",
+  "/compare",
   "/quote-request",
   "/cart",
   "/checkout",
@@ -26,6 +27,7 @@ const SHARED_PATHS = new Set([
   "/forgot-password",
   "/reset-password",
   "/account",
+  "/account/wishlist",
 ]);
 
 function formatQuery(search: string): string {

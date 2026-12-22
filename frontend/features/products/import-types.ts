@@ -60,5 +60,6 @@ export type ImportErrorCode =
   | "unknownBrand"
   | "repeatedSku"
   | "slugTaken"
+  | "slugReserved"
   | "priceNotAllowed"
   | "onSale";

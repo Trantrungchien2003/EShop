@@ -145,7 +145,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | CU-11 | Bundle builder and PDF quotes (built 2026-12-22) | 2 |
 | CU-12 | Customer account, order history and status (brought forward from phase 3 on 2026-12-22) | 1 |
 | CU-13 | Warranty lookup by serial number, repair requests | 3 |
-| CU-14 | Compare, wishlist, reviews, questions and answers | 4 |
+| CU-14 | Compare, wishlist (both brought forward 2026-12-22), reviews, questions and answers | 4 |
 | CU-15 | Discount codes, volume pricing, reseller pricing | 4 |
 | CU-16 | Blog, guides, Zalo OA integration | 4 |
 | CU-17 | Percentage sales on fixed-price products: sale price, struck-through original price, "-X%" badge, end date; "On sale" list; savings shown in the cart | 1 |
@@ -220,6 +220,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
 | ChatSessions, ChatMessages | Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
+| WishlistItems | UserId, ProductId (unique together), CreatedAt | 4 |
 | StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
 | Coupons, Reviews, Posts | per feature | 4 |
@@ -231,7 +232,9 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products | List, filter, search |
 | GET /api/products/filters | Brands and specs to filter by, with the number of products |
 | GET /api/categories | Visible categories |
+| GET /api/categories/menu | Every visible category with its filters, newest products and cheapest product, for the menu and the home page |
 | GET /api/products/best-sellers | Best-selling visible products, for the home page |
+| GET /api/products/compare | Up to 4 visible products side by side: price, sale, in stock or not, brand, category, warranty and specs |
 | GET /api/products/{slug} | Product details |
 | GET /api/products/{id}/accessories | Visible accessories of a product |
 | POST /api/cart/summary | Current prices, totals and availability for the products in a cart |
@@ -255,6 +258,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/account/forgot-password, /api/account/reset-password | Email a link to set a new password; set it |
 | POST /api/account/delete | Delete one's own account after entering the password |
 | GET /api/account/orders, /api/account/orders/{code} | The signed-in customer's own orders |
+| GET /api/account/wishlist, GET .../ids, PUT and DELETE .../{productId} | The signed-in customer's wishlist |
 | GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
 | GET /api/admin/reports/sales | Sales report for a period, administrators only: sales by currency, orders by status, quote requests and how many became orders, orders by day, best sellers |
@@ -284,6 +288,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
 - Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
 - Warranty starts on the delivery date.
+- Compare: up to 4 products at once, kept in the browser and in the page address so a comparison can be shared; it shows whether a product is in stock, never how many.
+- Wishlist: for signed-in customers only, at most 100 products, kept with the account and deleted with it. A hidden product stays saved but is not shown until it is visible again.
 - Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Guests can still order without an account. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
 - Forgotten password: the reset link is sent by email and works for 60 minutes; setting a new password signs the account out everywhere. The form answers the same whether or not the email has an account.
 - Deleting an account removes the customer's name, email, phone and password. Orders stay for the shop's records and warranty, no longer linked to any account; they still hold the delivery details given when ordering.
@@ -330,6 +336,13 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 - [ ] Successful and failed test payments both update the order correctly.
 
 VNPay is checked with API tests that sign answers the way VNPay does; a run against the VNPay sandbox needs the shop's merchant account.
+
+**Compare and wishlist (CU-14, brought forward from phase 4)**
+
+- [x] A customer can add up to 4 products to compare from a product card or page, open the comparison, share its address, show only the differences and add a product to the cart from it.
+- [x] A signed-in customer can save products with the heart on a card or product page and find them under the account; a guest is sent to sign in and back. Each customer sees only their own list.
+
+Checked in a browser and with API tests on 2026-12-22.
 
 **Reports (AD-11, brought forward from phase 4)**
 

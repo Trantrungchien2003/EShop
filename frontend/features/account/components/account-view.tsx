@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { ChevronRightIcon, HeartIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/account/account-api";
-import { getAccountHref, getSignInHref } from "@/lib/account/account-paths";
+import {
+  getAccountHref,
+  getSignInHref,
+  getWishlistHref,
+} from "@/lib/account/account-paths";
 import { loadFullPage } from "@/lib/account/load-full-page";
 import { useCustomerSession } from "@/lib/account/use-customer-session";
 import { formatTemplate } from "@/lib/format-template";
@@ -89,7 +94,35 @@ export function AccountView({ locale, labels, orders }: AccountViewProps) {
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0">{orders}</div>
+        <div className="min-w-0 space-y-6">
+          <Link
+            href={getWishlistHref(locale)}
+            className="group flex items-center justify-between gap-3 tile-3d p-4 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <span
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary"
+                aria-hidden="true"
+              >
+                <HeartIcon className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold text-foreground group-hover:text-primary">
+                  {labels.wishlistHeading}
+                </span>
+                <span className="block text-sm text-muted-foreground">
+                  {labels.wishlistHint}
+                </span>
+              </span>
+            </span>
+            <ChevronRightIcon
+              className="size-5 shrink-0 text-muted-foreground transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </Link>
+
+          {orders}
+        </div>
 
         <div className="min-w-0 space-y-6">
           <section className="space-y-4 rounded-xl border border-border bg-card p-5">

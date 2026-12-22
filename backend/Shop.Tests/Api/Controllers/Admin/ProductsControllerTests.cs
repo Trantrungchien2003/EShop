@@ -213,6 +213,22 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Theory]
+    [InlineData("vi", "compare")]
+    [InlineData("en", "best-sellers")]
+    public async Task ReservedSlugsAreRejectedOnCreationAsync(string language, string slug)
+    {
+        var text = new ProductText("Printer", slug, string.Empty);
+
+        using var response = await PostWithAsync(language, JsonSerializer.SerializeToNode(text, JsonSerializerOptions.Web));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+        var error = Assert.Single(problem.GetProperty("errors").EnumerateObject());
+        Assert.Equal($"{language}.slug", error.Name);
+        Assert.Equal("This address is reserved for the shop. Choose another one.", error.Value[0].GetString());
+    }
+
+    [Theory]
     [InlineData("sku", "\"A B\"", "sku")]
     [InlineData("sku", "\"../x\"", "sku")]
     [InlineData("stock", "-1", "stock")]

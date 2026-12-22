@@ -10,6 +10,7 @@ using Shop.Domain.Orders;
 using Shop.Domain.Payments;
 using Shop.Domain.Products;
 using Shop.Domain.Stores;
+using Shop.Domain.Wishlists;
 using Shop.Infrastructure.Persistence.Converters;
 using Shop.Infrastructure.Users;
 
@@ -57,6 +58,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
 
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
+
+    public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

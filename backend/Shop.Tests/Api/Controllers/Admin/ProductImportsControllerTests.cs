@@ -241,6 +241,29 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
     }
 
     [Fact]
+    public async Task ReservedSlugsAreRejectedInEitherLanguageAsync()
+    {
+        var csv = $"""
+            {NewHeader},Đường dẫn tiếng Việt,Đường dẫn tiếng Anh
+            IMP{_id}-VI,Máy A {_id},Printer A {_id},{Category},{Brand},1000000,40,compare,
+            IMP{_id}-EN,Máy B {_id},Printer B {_id},{Category},{Brand},1000000,40,,best-sellers
+            IMP{_id}-CASE,Máy C {_id},Printer C {_id},{Category},{Brand},1000000,40,,Filters
+            """;
+
+        var result = await ImportAsync(csv);
+
+        Assert.Equal((0, 0, 0, 3), CountsOf(result));
+        Assert.Equal(
+            ["Đường dẫn tiếng Việt", "Đường dẫn tiếng Anh", "Đường dẫn tiếng Anh"],
+            result.Rows.Select(row => Assert.Single(row.Errors).Column));
+        foreach (var row in result.Rows)
+        {
+            Assert.Equal(ProductImportErrorCode.SlugReserved, row.Errors[0].Code);
+            Assert.Null(await FindAsync(row.Sku));
+        }
+    }
+
+    [Fact]
     public async Task EqualNamesGetDifferentSlugsAsync()
     {
         string RowFor(string sku, string slug) =>

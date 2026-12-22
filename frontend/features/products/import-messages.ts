@@ -27,6 +27,7 @@ export const ROW_ERROR_MESSAGES: Record<ImportErrorCode, string> = {
   unknownBrand: "không có thương hiệu này",
   repeatedSku: "SKU bị lặp trong tệp",
   slugTaken: "đường dẫn đã được dùng",
+  slugReserved: "đường dẫn này dành riêng cho hệ thống",
   priceNotAllowed: "sản phẩm chỉ báo giá thì không nhập giá",
   onSale:
     "sản phẩm đang hoặc sắp khuyến mãi, không chuyển sang chỉ báo giá được",

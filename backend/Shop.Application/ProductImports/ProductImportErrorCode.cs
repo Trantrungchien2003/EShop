@@ -18,6 +18,7 @@ public enum ProductImportErrorCode
     UnknownBrand,
     RepeatedSku,
     SlugTaken,
+    SlugReserved,
     PriceNotAllowed,
     OnSale,
 }

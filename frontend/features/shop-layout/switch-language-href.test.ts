@@ -97,6 +97,16 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en/bundle-builder");
 
     expect(
+      getSwitchLanguageHref("/vi/compare", "ids=12.15.3", "vi", CATEGORIES),
+    ).toBe("/en/compare?ids=12.15.3");
+    expect(
+      getSwitchLanguageHref("/en/compare/", "?ids=4.7", "en", CATEGORIES),
+    ).toBe("/vi/compare?ids=4.7");
+    expect(getSwitchLanguageHref("/vi/compare", "", "vi", CATEGORIES)).toBe(
+      "/en/compare",
+    );
+
+    expect(
       getSwitchLanguageHref(
         "/vi/quote-request",
         "product=12",
@@ -179,6 +189,7 @@ describe("getSwitchLanguageHref", () => {
       "forgot-password",
       "reset-password",
       "account",
+      "account/wishlist",
     ]) {
       expect(getSwitchLanguageHref(`/en/${page}`, "", "en", CATEGORIES)).toBe(
         `/vi/${page}`,
@@ -265,6 +276,12 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/vi/bundle-builder/extra", "", "vi", CATEGORIES),
     ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/vi/compare/extra", "ids=1.2", "vi", CATEGORIES),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/en/account/wishlist/extra", "", "en", CATEGORIES),
+    ).toBe("/vi");
     expect(
       getSwitchLanguageHref("/vi/quote-request/extra", "", "vi", CATEGORIES),
     ).toBe("/en");

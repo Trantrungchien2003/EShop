@@ -7,8 +7,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { CompareButton } from "@/components/compare-button";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { WishlistButton } from "@/components/wishlist-button";
 import { formatFileSize } from "@/lib/format-file-size";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -220,7 +222,7 @@ export function ProductDetailView({
             )}
           </div>
 
-          <div className="pt-1">
+          <div className="space-y-3 pt-1">
             {isQuoteOnly ? (
               <Link
                 href={`/${locale}/quote-request?product=${product.id}`}
@@ -256,6 +258,23 @@ export function ProductDetailView({
                 {detail.outOfStock}
               </Button>
             )}
+
+            <div className="flex flex-wrap items-start gap-2.5">
+              <WishlistButton
+                productId={product.id}
+                productName={text.name}
+                locale={locale}
+                returnUrl={`/${locale}/products/${text.slug}`}
+                variant="detail"
+                labels={productLabels}
+              />
+              <CompareButton
+                productId={product.id}
+                productName={text.name}
+                variant="detail"
+                labels={productLabels}
+              />
+            </div>
           </div>
 
           {description.length > 0 && (

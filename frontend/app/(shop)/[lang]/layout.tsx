@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
+import { CompareTray } from "@/components/compare-tray";
 import { ChatWidgetLoader } from "@/features/chat/components/chat-widget-loader";
 import { BackToTopButton } from "@/features/shop-layout/components/back-to-top-button";
 import { FloatingContactButtons } from "@/features/shop-layout/components/floating-contact-buttons";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
-  const [locale, { contact }] = await Promise.all([
+  const [locale, { compare, contact }] = await Promise.all([
     getLocale(),
     getDictionary(),
   ]);
@@ -42,6 +43,9 @@ export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
         <ShopHeader />
         <main className="shop-main w-full flex-1 py-6 sm:py-8">{children}</main>
         <ShopFooter />
+        <Suspense fallback={null}>
+          <CompareTray locale={locale} labels={compare.tray} />
+        </Suspense>
         <aside
           aria-label={contact.regionLabel}
           className="pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6"

@@ -24,6 +24,7 @@ using Shop.Application.Quotes;
 using Shop.Application.Reports;
 using Shop.Application.Stores;
 using Shop.Application.Users;
+using Shop.Application.Wishlists;
 using Shop.Infrastructure.Chats;
 using Shop.Infrastructure.Files;
 using Shop.Infrastructure.Notifications;
@@ -81,6 +82,7 @@ public static class DependencyInjection
         services.AddSingleton<IQuotePdfRenderer, MigraDocQuotePdfRenderer>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<IUserLookupRepository, UserLookupRepository>();
+        services.AddScoped<IWishlistRepository, WishlistRepository>();
         services.AddScoped<SampleDataSeeder>();
 
         services.AddNotifications(configuration, connectionString, enableBackgroundJobs);
