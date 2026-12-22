@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Common;
+using Shop.Application.Leads;
 using Shop.Application.Orders;
 
 namespace Shop.Api.Errors;
@@ -32,6 +33,23 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                 {
                     ["reason"] = FormatRejectionReason(rejected.Reason),
                     ["cart"] = rejected.Cart,
+                },
+            },
+            InsufficientStockException insufficientStock => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions =
+                {
+                    ["reason"] = "notEnoughStock",
+                    ["items"] = insufficientStock.Items,
+                },
+            },
+            LeadAlreadyConvertedException => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions =
+                {
+                    ["reason"] = "alreadyConverted",
                 },
             },
             OutdatedVersionException => new() { Status = StatusCodes.Status412PreconditionFailed },

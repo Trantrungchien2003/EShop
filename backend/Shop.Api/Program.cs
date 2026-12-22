@@ -21,7 +21,9 @@ builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
+var isCommandLineAction = args is ["seed", ..] or ["staff-account", ..];
+builder.Services.AddInfrastructure(
+    builder.Configuration, builder.Environment.ContentRootPath, enableBackgroundJobs: !isCommandLineAction);
 
 // An endpoint without its own rule is for administrators only, so a forgotten attribute never opens it.
 builder.Services.AddAuthorizationBuilder()

@@ -39,6 +39,36 @@ public static class CartCalculator
         return new(currency, lines, subtotal, savings, total, canCheckOut);
     }
 
+    /// <summary>
+    /// Computes the original price, effective unit price and sale percentage for a fixed-price product card
+    /// in the requested currency, regardless of stock. Returns null when the product is quote-only or unpriced.
+    /// </summary>
+    public static (decimal OriginalUnitPrice, decimal UnitPrice, int DiscountPercent)? PriceFixedProduct(
+        CurrencyCode currency, ProductCardDto card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+
+        if (card.IsQuoteOnly)
+        {
+            return null;
+        }
+
+        var originalPrice = currency == CurrencyCode.Vnd ? card.PriceVnd : card.PriceUsd;
+        if (originalPrice is not { } originalUnitPrice)
+        {
+            return null;
+        }
+
+        var salePrice = card.Sale is null
+            ? (decimal?)null
+            : currency == CurrencyCode.Vnd ? card.Sale.PriceVnd : card.Sale.PriceUsd;
+        var hasDiscount = salePrice is { } discounted && discounted < originalUnitPrice;
+        var unitPrice = hasDiscount ? salePrice!.Value : originalUnitPrice;
+        var discountPercent = hasDiscount && card.Sale is { } sale ? sale.Percent : 0;
+
+        return (originalUnitPrice, unitPrice, discountPercent);
+    }
+
     private static CartSummaryItemDto CalculateLine(
         CurrencyCode currency,
         CartItemRequest item,
@@ -73,8 +103,7 @@ public static class CartCalculator
                 LineSavings: null);
         }
 
-        var originalPrice = currency == CurrencyCode.Vnd ? card.PriceVnd : card.PriceUsd;
-        if (originalPrice is not { } originalUnitPrice)
+        if (PriceFixedProduct(currency, card) is not var (originalUnitPrice, unitPrice, _))
         {
             return new(
                 item.ProductId,
@@ -102,12 +131,6 @@ public static class CartCalculator
                 LineSavings: null);
         }
 
-        var salePrice = card.Sale is null
-            ? (decimal?)null
-            : currency == CurrencyCode.Vnd ? card.Sale.PriceVnd : card.Sale.PriceUsd;
-        var unitPrice = salePrice is { } discounted && discounted < originalUnitPrice
-            ? discounted
-            : originalUnitPrice;
         var lineTotal = unitPrice * item.Quantity;
         var lineSavings = (originalUnitPrice - unitPrice) * item.Quantity;
 

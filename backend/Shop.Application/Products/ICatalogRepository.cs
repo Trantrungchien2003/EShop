@@ -23,4 +23,12 @@ public interface ICatalogRepository
     /// <summary>Reads visible products and their stock for the given ids in one query.</summary>
     Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
         IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken);
+
+    /// <summary>Visible products ordered by total pieces sold in non-cancelled orders over the last 90 days.</summary>
+    Task<IReadOnlyList<ProductCardDto>> GetBestSellersAsync(
+        Language language, int count, CancellationToken cancellationToken);
+
+    /// <summary>At most 20 visible products matching the search term, with current prices, sales and stock.</summary>
+    Task<IReadOnlyList<OrderProductOptionDto>> SearchOrderProductsAsync(
+        string? search, Language language, CancellationToken cancellationToken);
 }

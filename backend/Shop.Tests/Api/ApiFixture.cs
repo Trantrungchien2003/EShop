@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Shop.Application.Notifications;
 using Shop.Application.Users;
 using Shop.Infrastructure;
 using Shop.Tests.Infrastructure.Persistence;
@@ -24,6 +26,12 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     protected virtual int OrdersPerMinute => 10_000;
 
     protected virtual int LookupsPerMinute => 10_000;
+
+    protected virtual int LeadsPerMinute => 10_000;
+
+    public FakeNotificationScheduler Notifications { get; } = new();
+
+    public FakeEmailSender SentEmails { get; } = new();
 
     /// <summary>The names of the files in the upload folder.</summary>
     public IEnumerable<string> UploadedFileNames =>
@@ -72,7 +80,16 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
         builder.UseSetting("RateLimits:OrdersPerMinute", $"{OrdersPerMinute}");
         builder.UseSetting("RateLimits:LookupsPerMinute", $"{LookupsPerMinute}");
+        builder.UseSetting("RateLimits:LeadsPerMinute", $"{LeadsPerMinute}");
+        builder.UseSetting("BackgroundJobs:Enabled", "false");
+        builder.UseSetting("Site:BaseUrl", "https://shop.example");
         builder.ConfigureTestServices(services =>
-            services.AddControllers().AddApplicationPart(typeof(ApiFixture).Assembly));
+        {
+            services.RemoveAll<INotificationScheduler>();
+            services.AddSingleton<INotificationScheduler>(Notifications);
+            services.RemoveAll<IEmailSender>();
+            services.AddSingleton<IEmailSender>(SentEmails);
+            services.AddControllers().AddApplicationPart(typeof(ApiFixture).Assembly);
+        });
     }
 }

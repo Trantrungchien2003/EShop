@@ -3,6 +3,7 @@ using Shop.Application.Brands;
 using Shop.Application.Carts;
 using Shop.Application.Categories;
 using Shop.Application.Discounts;
+using Shop.Application.Leads;
 using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
@@ -14,10 +15,12 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services) =>
         services
+            .AddScoped<AdminOrderService>()
             .AddScoped<BrandService>()
             .AddScoped<CartService>()
             .AddScoped<CategoryService>()
             .AddScoped<DiscountService>()
+            .AddScoped<LeadService>()
             .AddScoped<OrderService>()
             .AddScoped<ProductAccessoryService>()
             .AddScoped<ProductDownloadService>()

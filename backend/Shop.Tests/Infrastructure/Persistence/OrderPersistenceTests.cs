@@ -156,6 +156,9 @@ public class OrderPersistenceTests(DatabaseFixture database) : IClassFixture<Dat
 
     private static Lead CreateLead() => new()
     {
+        RequestId = Guid.NewGuid(),
+        Language = Language.Vi,
+        CountryCode = "VN",
         Name = "Nguyễn Văn A",
         Phone = "0900000000",
         Source = LeadSource.QuoteForm,

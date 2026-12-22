@@ -5,6 +5,7 @@ using Shop.Application.Common;
 using Shop.Application.Products;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
+using Shop.Domain.Orders;
 using Shop.Domain.Products;
 
 namespace Shop.Infrastructure.Persistence.Repositories;
@@ -240,6 +241,79 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return rows.ToDictionary(row => row.Id, row => new ProductCardWithStockDto(ToCardDto(row), row.Stock));
     }
 
+    public async Task<IReadOnlyList<ProductCardDto>> GetBestSellersAsync(
+        Language language, int count, CancellationToken cancellationToken)
+    {
+        var now = timeProvider.GetUtcNow();
+        var since = now.AddDays(-90);
+
+        var topIds = await context.OrderItems
+            .AsNoTracking()
+            .Join(
+                context.Orders.AsNoTracking()
+                    .Where(order => order.Status != OrderStatus.Cancelled && order.CreatedAt >= since),
+                item => item.OrderId,
+                order => order.Id,
+                (item, _) => item)
+            .Where(item => item.Product!.IsActive)
+            .GroupBy(item => item.ProductId)
+            .Select(group => new { ProductId = group.Key, Sold = group.Sum(item => item.Quantity) })
+            .OrderByDescending(row => row.Sold)
+            .ThenByDescending(row => row.ProductId)
+            .Take(count)
+            .Select(row => row.ProductId)
+            .ToListAsync(cancellationToken);
+
+        if (topIds.Count == 0)
+        {
+            return [];
+        }
+
+        var products = context.Products.AsNoTracking()
+            .Where(product => product.IsActive && topIds.Contains(product.Id));
+        var rows = await ProjectCardRowsAsync(products, language, now, cancellationToken);
+        var cardsById = rows.ToDictionary(row => row.Id, ToCardDto);
+
+        List<ProductCardDto> result = new(topIds.Count);
+        foreach (var id in topIds)
+        {
+            if (cardsById.TryGetValue(id, out var card))
+            {
+                result.Add(card);
+            }
+        }
+
+        return result;
+    }
+
+    public async Task<IReadOnlyList<OrderProductOptionDto>> SearchOrderProductsAsync(
+        string? search, Language language, CancellationToken cancellationToken)
+    {
+        var now = timeProvider.GetUtcNow();
+        var products = context.Products.AsNoTracking().Where(product => product.IsActive);
+
+        foreach (var word in SearchText.Normalize(search ?? string.Empty)
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Distinct(StringComparer.Ordinal)
+            .Take(MaxSearchWords))
+        {
+            var compactWord = word.Replace("-", string.Empty, StringComparison.Ordinal);
+            var useCompactWord = compactWord.Length > 0;
+            products = products.Where(product =>
+                product.Sku.Contains(word)
+                || (useCompactWord && product.Sku.Replace("-", string.Empty).Contains(compactWord))
+                || product.Translations.Any(text => text.SearchName.Contains(word)));
+        }
+
+        var rows = await ProjectCardRowsAsync(
+            products.OrderByDescending(product => product.Id).Take(20),
+            language,
+            now,
+            cancellationToken);
+
+        return [.. rows.Select(ToOrderProductOptionDto)];
+    }
+
     private static CatalogCategoryDto ToCategoryDto(Category category)
     {
         return new(category.Id, CategoryTextIn(category, Language.Vi), CategoryTextIn(category, Language.En));
@@ -297,6 +371,23 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             priceUsd,
             row.IsQuoteOnly,
             ToSaleDto(row.IsQuoteOnly, priceVnd, priceUsd, row.Sale));
+    }
+
+    private static OrderProductOptionDto ToOrderProductOptionDto(ProductCardRow row)
+    {
+        var priceVnd = row.IsQuoteOnly ? null : row.PriceVnd;
+        var priceUsd = row.IsQuoteOnly ? null : row.PriceUsd;
+        var sale = ToSaleDto(row.IsQuoteOnly, priceVnd, priceUsd, row.Sale);
+        return new OrderProductOptionDto(
+            row.Id,
+            row.Sku,
+            row.Name,
+            row.IsQuoteOnly,
+            priceVnd,
+            priceUsd,
+            sale is not null && priceVnd is { } vnd && sale.PriceVnd < vnd ? sale.PriceVnd : null,
+            sale is not null && priceUsd is { } usd && sale.PriceUsd < usd ? sale.PriceUsd : null,
+            row.Stock);
     }
 
     private static ProductText ProductTextIn(Product product, Language language)

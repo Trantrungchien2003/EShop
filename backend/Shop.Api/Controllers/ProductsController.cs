@@ -22,6 +22,13 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
         [FromQuery] CatalogFiltersQuery query, CancellationToken cancellationToken) =>
         catalog.GetFiltersAsync(query, cancellationToken);
 
+    [HttpGet("best-sellers")]
+    public Task<IReadOnlyList<ProductCardDto>> GetBestSellersAsync(
+        [FromQuery, EnumDataType(typeof(Language))] Language language = Language.Vi,
+        [FromQuery, Range(1, 12)] int count = 8,
+        CancellationToken cancellationToken = default) =>
+        catalog.GetBestSellersAsync(language, count, cancellationToken);
+
     [HttpGet("{slug}")]
     public async Task<ActionResult<ProductDetailDto>> GetBySlugAsync(
         string slug,

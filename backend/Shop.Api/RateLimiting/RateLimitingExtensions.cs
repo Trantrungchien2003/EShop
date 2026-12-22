@@ -14,6 +14,7 @@ public static class RateLimitingExtensions
         var signInsPerMinute = configuration.GetValue("SignIn:AttemptsPerMinute", 10);
         var ordersPerMinute = configuration.GetValue("RateLimits:OrdersPerMinute", 10);
         var lookupsPerMinute = configuration.GetValue("RateLimits:LookupsPerMinute", 10);
+        var leadsPerMinute = configuration.GetValue("RateLimits:LeadsPerMinute", 5);
 
         return services.AddRateLimiter(options =>
         {
@@ -21,6 +22,7 @@ public static class RateLimitingExtensions
             AddPerAddressLimit(options, AuthController.SignInRateLimit, signInsPerMinute);
             AddPerAddressLimit(options, OrdersController.PlaceOrderRateLimit, ordersPerMinute);
             AddPerAddressLimit(options, OrdersController.LookUpOrderRateLimit, lookupsPerMinute);
+            AddPerAddressLimit(options, LeadsController.SubmitLeadRateLimit, leadsPerMinute);
         });
     }
 

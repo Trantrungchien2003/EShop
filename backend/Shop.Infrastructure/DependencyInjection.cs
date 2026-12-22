@@ -1,3 +1,5 @@
+using Hangfire;
+using Hangfire.SqlServer;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Http;
@@ -10,12 +12,15 @@ using Shop.Application.Brands;
 using Shop.Application.Categories;
 using Shop.Application.Discounts;
 using Shop.Application.Files;
+using Shop.Application.Leads;
+using Shop.Application.Notifications;
 using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Infrastructure.Files;
+using Shop.Infrastructure.Notifications;
 using Shop.Infrastructure.Persistence;
 using Shop.Infrastructure.Persistence.Repositories;
 using Shop.Infrastructure.Persistence.Seeding;
@@ -30,10 +35,12 @@ public static class DependencyInjection
     public const int SqlServerCompatibilityLevel = 170;
 
     /// <param name="contentRootPath">Where relative paths in the settings start.</param>
+    /// <param name="enableBackgroundJobs">False for CLI actions so Hangfire never starts outside the web API.</param>
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration,
-        string contentRootPath)
+        string contentRootPath,
+        bool enableBackgroundJobs = true)
     {
         var connectionString = configuration.GetConnectionString("ShopDatabase")
             ?? throw new InvalidOperationException("The connection string 'ShopDatabase' is not configured.");
@@ -52,11 +59,15 @@ public static class DependencyInjection
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IDiscountRepository, DiscountRepository>();
+        services.AddScoped<ILeadRepository, LeadRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
+        services.AddScoped<IUserLookupRepository, UserLookupRepository>();
         services.AddScoped<SampleDataSeeder>();
+
+        services.AddNotifications(configuration, connectionString, enableBackgroundJobs);
         return services.AddUsers();
     }
 
@@ -74,6 +85,43 @@ public static class DependencyInjection
     {
         await using var scope = services.CreateAsyncScope();
         return await scope.ServiceProvider.GetRequiredService<StaffAccountManager>().SetUpAsync(email, role);
+    }
+
+    private static void AddNotifications(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        string connectionString,
+        bool enableBackgroundJobs)
+    {
+        services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
+        services.Configure<SiteOptions>(configuration.GetSection(SiteOptions.SectionName));
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddScoped<INotificationLogger, NotificationLogger>();
+        services.AddScoped<NotificationJobs>();
+
+        var startBackgroundJobs = enableBackgroundJobs
+            && !EF.IsDesignTime
+            && configuration.GetValue("BackgroundJobs:Enabled", true);
+        if (startBackgroundJobs)
+        {
+            services.AddHangfire(hangfire => hangfire
+                .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
+                .UseSimpleAssemblyNameTypeSerializer()
+                .UseRecommendedSerializerSettings()
+                .UseSqlServerStorage(
+                    connectionString,
+                    new SqlServerStorageOptions
+                    {
+                        SchemaName = "Hangfire",
+                        PrepareSchemaIfNecessary = true,
+                    }));
+            services.AddHangfireServer();
+            services.AddScoped<INotificationScheduler, HangfireNotificationScheduler>();
+        }
+        else
+        {
+            services.AddSingleton<INotificationScheduler, NullNotificationScheduler>();
+        }
     }
 
     private static IServiceCollection AddUsers(this IServiceCollection services)

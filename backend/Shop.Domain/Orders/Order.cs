@@ -5,6 +5,17 @@ namespace Shop.Domain.Orders;
 
 public class Order
 {
+    public const int MaxNoteLength = 1000;
+
+    private static readonly Dictionary<OrderStatus, OrderStatus[]> _allowedTransitions = new()
+    {
+        [OrderStatus.New] = [OrderStatus.Confirmed, OrderStatus.Cancelled],
+        [OrderStatus.Confirmed] = [OrderStatus.Shipping, OrderStatus.Cancelled],
+        [OrderStatus.Shipping] = [OrderStatus.Completed],
+        [OrderStatus.Completed] = [],
+        [OrderStatus.Cancelled] = [],
+    };
+
     public int Id { get; private set; }
 
     /// <summary>Changes on every update, so that saving an outdated copy can be refused.</summary>
@@ -71,5 +82,152 @@ public class Order
 
     public decimal AmountDue => Status == OrderStatus.Cancelled ? 0m : Math.Max(0m, Total - PaidAmount);
 
+    public IReadOnlyList<OrderStatus> AllowedStatuses => GetAllowedNextStatuses(Status);
+
+    public static IReadOnlyList<OrderStatus> GetAllowedNextStatuses(OrderStatus status) =>
+        _allowedTransitions.TryGetValue(status, out var allowed) ? allowed : [];
+
+    public bool CanChangeTo(OrderStatus next) => GetAllowedNextStatuses(Status).Contains(next);
+
     public void RecalculateTotal() => Total = ItemsTotal + (ShippingFee ?? 0m);
+
+    public void ChangeStatus(
+        OrderStatus next, decimal? shippingFee, string? note, int userId, DateTimeOffset at)
+    {
+        if (!CanChangeTo(next))
+        {
+            throw new InvalidOperationException($"Cannot change order status from {Status} to {next}.");
+        }
+
+        var trimmedNote = TrimToNull(note);
+        if (trimmedNote is not null && trimmedNote.Length > MaxNoteLength)
+        {
+            throw new ArgumentException($"Note must be at most {MaxNoteLength} characters.", nameof(note));
+        }
+
+        decimal? logAmount = null;
+        if (next == OrderStatus.Confirmed)
+        {
+            if (shippingFee is not { } fee || !Money.IsValidAmount(CurrencyCode, fee))
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(shippingFee),
+                    "Confirming an order requires a shipping fee of zero or more with valid currency precision.");
+            }
+
+            ShippingFee = fee;
+            RecalculateTotal();
+            SyncPaymentStatusWithTotal();
+            logAmount = fee;
+        }
+        else if (next == OrderStatus.Cancelled && trimmedNote is null)
+        {
+            throw new ArgumentException("Cancelling an order requires a reason.", nameof(note));
+        }
+
+        Status = next;
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.Status,
+            Status = Status,
+            UserId = userId,
+            Note = trimmedNote,
+            Amount = logAmount,
+            CreatedAt = at,
+        });
+    }
+
+    public void SetShippingFee(decimal shippingFee, int userId, DateTimeOffset at)
+    {
+        if (Status != OrderStatus.Confirmed)
+        {
+            throw new InvalidOperationException("Shipping fee can only be changed while the order is confirmed.");
+        }
+
+        if (!Money.IsValidAmount(CurrencyCode, shippingFee))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(shippingFee),
+                "Shipping fee must be zero or more with valid currency precision.");
+        }
+
+        ShippingFee = shippingFee;
+        RecalculateTotal();
+        SyncPaymentStatusWithTotal();
+
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.ShippingFee,
+            Status = Status,
+            UserId = userId,
+            Amount = shippingFee,
+            CreatedAt = at,
+        });
+    }
+
+    public void MarkPaid(int userId, DateTimeOffset at)
+    {
+        if (Status == OrderStatus.Cancelled)
+        {
+            throw new InvalidOperationException("A cancelled order cannot be marked as paid.");
+        }
+
+        PaidAmount = Total;
+        PaymentStatus = PaymentStatus.Paid;
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.Payment,
+            Status = Status,
+            UserId = userId,
+            Amount = PaidAmount,
+            CreatedAt = at,
+        });
+    }
+
+    public void MarkUnpaid(int userId, DateTimeOffset at)
+    {
+        PaidAmount = 0m;
+        PaymentStatus = PaymentStatus.Unpaid;
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.Payment,
+            Status = Status,
+            UserId = userId,
+            Amount = 0m,
+            CreatedAt = at,
+        });
+    }
+
+    public void AddNote(string note, int userId, DateTimeOffset at)
+    {
+        var trimmed = TrimToNull(note);
+        if (trimmed is null || trimmed.Length > MaxNoteLength)
+        {
+            throw new ArgumentException($"Note must be between 1 and {MaxNoteLength} characters.", nameof(note));
+        }
+
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.Note,
+            Status = Status,
+            UserId = userId,
+            Note = trimmed,
+            CreatedAt = at,
+        });
+    }
+
+    private void SyncPaymentStatusWithTotal()
+    {
+        if (PaymentStatus == PaymentStatus.Paid && PaidAmount < Total)
+        {
+            PaymentStatus = PaymentStatus.Unpaid;
+        }
+        else if (PaymentStatus == PaymentStatus.Unpaid && PaidAmount >= Total && PaidAmount > 0m)
+        {
+            PaymentStatus = PaymentStatus.Paid;
+        }
+    }
+
+    private static string? TrimToNull(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

@@ -50,4 +50,21 @@ public class Product
     public ICollection<Download> Downloads { get; } = [];
 
     public ICollection<ProductAccessory> Accessories { get; } = [];
+
+    public void DeductStock(int quantity)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        if (Stock < quantity)
+        {
+            throw new InvalidOperationException("Not enough stock.");
+        }
+
+        Stock -= quantity;
+    }
+
+    public void RestoreStock(int quantity)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        Stock += quantity;
+    }
 }
