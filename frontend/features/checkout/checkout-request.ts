@@ -39,6 +39,7 @@ export type CheckoutValidationErrorCode =
   | "provinceRequired"
   | "addressRequired"
   | "paymentMethodInvalid"
+  | "paymentMethodUnavailable"
   | "consentRequired";
 
 export type CheckoutFieldErrorCodes = Partial<
@@ -120,14 +121,33 @@ export function resolveRequestId(
   return resolveSharedRequestId(previous, payloadKey, createId);
 }
 
+export function isAllowedPaymentMethod(
+  method: PaymentMethod,
+  acceptsBankTransfer: boolean,
+  acceptsVnPay = false,
+): boolean {
+  if (method === "cashOnDelivery") return true;
+  if (method === "bankTransfer") return acceptsBankTransfer;
+  if (method === "vnPay") return acceptsVnPay;
+  return false;
+}
+
 export function buildOrderSubmitPayload(
   values: CheckoutFormValues,
   locale: Locale,
   summary: CartSummary,
   acceptsBankTransfer: boolean,
+  acceptsVnPay = false,
 ): OrderSubmitPayloadWithoutRequestId {
   const email = values.email.trim();
   const note = values.note.trim();
+  const paymentMethod: PaymentMethod = isAllowedPaymentMethod(
+    values.paymentMethod,
+    acceptsBankTransfer,
+    acceptsVnPay,
+  )
+    ? values.paymentMethod
+    : "cashOnDelivery";
 
   return {
     language: locale,
@@ -138,9 +158,7 @@ export function buildOrderSubmitPayload(
     province: values.province.trim(),
     address: values.address.trim(),
     note: note.length > 0 ? note : null,
-    paymentMethod: acceptsBankTransfer
-      ? values.paymentMethod
-      : "cashOnDelivery",
+    paymentMethod,
     hasConsented: true,
     items: summary.items.map(({ productId, quantity }) => ({
       productId,
@@ -154,6 +172,7 @@ export function buildOrderSubmitPayload(
 export function validateCheckoutForm(
   values: CheckoutFormValues,
   acceptsBankTransfer: boolean,
+  acceptsVnPay = false,
 ): CheckoutFieldErrorCodes {
   const errors: CheckoutFieldErrorCodes = {};
 
@@ -182,8 +201,11 @@ export function validateCheckoutForm(
   }
 
   if (
-    values.paymentMethod !== "cashOnDelivery" &&
-    (!acceptsBankTransfer || values.paymentMethod !== "bankTransfer")
+    !isAllowedPaymentMethod(
+      values.paymentMethod,
+      acceptsBankTransfer,
+      acceptsVnPay,
+    )
   ) {
     errors.paymentMethod = "paymentMethodInvalid";
   }
@@ -217,8 +239,18 @@ export function mapServerCheckoutErrors(
   rawErrors: Record<string, string[]>,
 ): CheckoutFieldErrorCodes {
   const errors: CheckoutFieldErrorCodes = {};
-  for (const rawKey of Object.keys(rawErrors)) {
+  for (const [rawKey, messages] of Object.entries(rawErrors)) {
     const field = normalizeFieldKey(rawKey) as CheckoutFieldName;
+    if (field === "paymentMethod") {
+      const list = Array.isArray(messages) ? messages : [];
+      const isUnavailable = list.some(
+        (message) => message.toLowerCase() === "unavailable",
+      );
+      errors.paymentMethod = isUnavailable
+        ? "paymentMethodUnavailable"
+        : "paymentMethodInvalid";
+      continue;
+    }
     const code = SERVER_ERROR_CODES[field];
     if (code) errors[field] = code;
   }

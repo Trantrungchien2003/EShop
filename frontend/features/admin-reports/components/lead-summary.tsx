@@ -14,6 +14,7 @@ const PERCENT_FORMATTER = new Intl.NumberFormat("vi-VN", {
 const SOURCE_LABELS: Record<string, string> = {
   quoteForm: "Form báo giá",
   consultationForm: "Form tư vấn",
+  chat: "Trợ lý AI",
 };
 
 const DEFAULT_SOURCES: readonly string[] = ["quoteForm", "consultationForm"];

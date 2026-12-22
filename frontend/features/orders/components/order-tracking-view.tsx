@@ -16,6 +16,7 @@ import type { OrderTrackingLabels } from "../types";
 import { BankTransferCard } from "./bank-transfer-card";
 import { OrderDetailsCard } from "./order-details-card";
 import { OrderStatusSteps } from "./order-status-steps";
+import { VnPayPaymentCard } from "./vn-pay-payment-card";
 
 type OrderTrackingViewProps = {
   locale: Locale;
@@ -24,7 +25,7 @@ type OrderTrackingViewProps = {
 
 type LookupState =
   | { kind: "idle" }
-  | { kind: "found"; order: OrderTracking; seq: number }
+  | { kind: "found"; order: OrderTracking; phone: string; seq: number }
   | { kind: "error"; message: string; seq: number };
 
 export function OrderTrackingView({ locale, labels }: OrderTrackingViewProps) {
@@ -81,7 +82,12 @@ export function OrderTrackingView({ locale, labels }: OrderTrackingViewProps) {
     const seq = lookupSeqRef.current;
 
     if (result.status === "found") {
-      setLookupState({ kind: "found", order: result.order, seq });
+      setLookupState({
+        kind: "found",
+        order: result.order,
+        phone: trimmedPhone,
+        seq,
+      });
       return;
     }
 
@@ -96,6 +102,23 @@ export function OrderTrackingView({ locale, labels }: OrderTrackingViewProps) {
     }
 
     setLookupState({ kind: "error", message: labels.lookupError, seq });
+  }
+
+  async function handleReloadFoundOrder() {
+    if (lookupState.kind !== "found") return;
+    const { order, phone: matchedPhone, seq } = lookupState;
+    const result = await lookupOrder({
+      code: order.code,
+      phone: matchedPhone,
+    });
+    if (result.status === "found") {
+      setLookupState({
+        kind: "found",
+        order: result.order,
+        phone: matchedPhone,
+        seq,
+      });
+    }
   }
 
   return (
@@ -232,6 +255,14 @@ export function OrderTrackingView({ locale, labels }: OrderTrackingViewProps) {
             />
 
             <BankTransferCard order={lookupState.order} labels={labels} />
+
+            <VnPayPaymentCard
+              order={lookupState.order}
+              phone={lookupState.phone}
+              locale={locale}
+              labels={labels}
+              onReloadOrder={() => void handleReloadFoundOrder()}
+            />
 
             <OrderDetailsCard
               order={lookupState.order}

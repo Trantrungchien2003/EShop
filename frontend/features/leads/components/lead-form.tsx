@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { cn } from "cn";
 import { AlertTriangleIcon, CircleCheckIcon } from "lucide-react";
 
@@ -10,6 +17,12 @@ import { TextareaField } from "@/components/textarea-field";
 import { Button } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
 import type { Locale } from "@/lib/i18n/locales";
+import {
+  clearLeadDraft,
+  getLeadDraftMessageSnapshot,
+  getLeadDraftServerSnapshot,
+  subscribeLeadDraft,
+} from "@/lib/leads/lead-draft";
 import type { Region } from "@/lib/region/region";
 import type { RequestIdState } from "@/lib/request-id";
 
@@ -37,6 +50,7 @@ type LeadFormProps = {
   source: LeadSource;
   countries: readonly CountryOption[];
   productId?: number | null;
+  fromChat?: boolean;
   labels: LeadFormLabels;
   className?: string;
 };
@@ -60,10 +74,20 @@ export function LeadForm({
   source,
   countries,
   productId = null,
+  fromChat = false,
   labels,
   className,
 }: LeadFormProps) {
-  const isQuote = source === "quoteForm";
+  const chatDraftMessage = useSyncExternalStore(
+    subscribeLeadDraft,
+    getLeadDraftMessageSnapshot,
+    getLeadDraftServerSnapshot,
+  );
+  const [appliedDraft, setAppliedDraft] = useState<string | null>(null);
+  const [usingChatDraft, setUsingChatDraft] = useState(false);
+
+  const effectiveSource: LeadSource = usingChatDraft ? "chat" : source;
+  const isQuote = effectiveSource !== "consultationForm";
   const hasProduct = isQuote && productId !== null;
   const isInternational = region === "international";
 
@@ -78,6 +102,20 @@ export function LeadForm({
   const [generalError, setGeneralError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // Pre-fill the message and mark source as "chat" when arriving via ?from=chat with a saved draft.
+  if (fromChat && chatDraftMessage && appliedDraft !== chatDraftMessage) {
+    const previousApplied = appliedDraft;
+    setAppliedDraft(chatDraftMessage);
+    setUsingChatDraft(true);
+    setValues((previous) => ({
+      ...previous,
+      message:
+        previous.message === "" || previous.message === previousApplied
+          ? chatDraftMessage
+          : previous.message,
+    }));
+  }
 
   const submittingRef = useRef(false);
   const requestIdStateRef = useRef<RequestIdState | null>(null);
@@ -101,6 +139,8 @@ export function LeadForm({
         requestIdStateRef.current = null;
         setSubmitting(false);
         setSubmitted(false);
+        setAppliedDraft(null);
+        setUsingChatDraft(false);
         setValues(createInitialValues(hasProduct));
         setFieldErrors({});
         setGeneralError(null);
@@ -178,6 +218,8 @@ export function LeadForm({
     requestIdStateRef.current = null;
     submittingRef.current = false;
     shouldFocusNameRef.current = true;
+    setAppliedDraft(null);
+    setUsingChatDraft(false);
     setValues(createInitialValues(hasProduct));
     setFieldErrors({});
     setGeneralError(null);
@@ -190,7 +232,11 @@ export function LeadForm({
     if (submittingRef.current) return;
 
     const nextErrors = toFieldErrors(
-      validateLeadForm(values, { region, source, hasProduct }),
+      validateLeadForm(values, {
+        region,
+        source: effectiveSource,
+        hasProduct,
+      }),
     );
 
     if (Object.keys(nextErrors).length > 0) {
@@ -203,7 +249,7 @@ export function LeadForm({
     const payloadWithoutId = buildLeadSubmitPayload(values, {
       locale,
       region,
-      source,
+      source: effectiveSource,
       productId: hasProduct ? productId : null,
     });
     const nextRequestIdState = resolveLeadRequestId(
@@ -227,6 +273,9 @@ export function LeadForm({
 
     if (result.status === "submitted") {
       requestIdStateRef.current = null;
+      if (usingChatDraft) {
+        clearLeadDraft();
+      }
       setSubmitted(true);
       return;
     }

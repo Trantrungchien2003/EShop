@@ -6,6 +6,7 @@ import {
   buildLeadSubmitPayload,
   extractQuoteProduct,
   hasQuoteProductParam,
+  isFromChatParam,
   mapServerLeadErrors,
   MAX_MESSAGE_LENGTH,
   MAX_NAME_LENGTH,
@@ -47,6 +48,14 @@ describe("hasQuoteProductParam and parseQuoteProductId", () => {
     expect(hasQuoteProductParam({ product: "12" })).toBe(true);
     expect(hasQuoteProductParam({ product: "abc" })).toBe(true);
     expect(hasQuoteProductParam({ product: ["", "5"] })).toBe(true);
+  });
+
+  it("detects when from=chat is supplied", () => {
+    expect(isFromChatParam({ from: "chat" })).toBe(true);
+    expect(isFromChatParam({ from: " chat " })).toBe(true);
+    expect(isFromChatParam({})).toBe(false);
+    expect(isFromChatParam({ from: "home" })).toBe(false);
+    expect(isFromChatParam({ from: ["chat", "other"] })).toBe(false);
   });
 
   it("parses valid positive integer product ids and rejects others", () => {
@@ -300,6 +309,29 @@ describe("buildLeadSubmitPayload and resolveLeadRequestId", () => {
       hasConsented: true,
       website: "",
     });
+  });
+
+  it("builds a chat handoff payload keeping optional email and product fields like quoteForm", () => {
+    expect(
+      validateLeadForm(
+        { ...BASE_VN_QUOTE_VALUES, email: "khach@example.com" },
+        { region: "vn", source: "chat", hasProduct: false },
+      ),
+    ).toEqual({});
+
+    const payload = buildLeadSubmitPayload(
+      { ...BASE_VN_QUOTE_VALUES, email: "khach@example.com" },
+      {
+        locale: "vi",
+        region: "vn",
+        source: "chat",
+        productId: null,
+      },
+    );
+
+    expect(payload.source).toBe("chat");
+    expect(payload.email).toBe("khach@example.com");
+    expect(payload.message).toBe("Cần báo giá gấp");
   });
 
   it("reuses requestId on identical retry and mints a new id on any change", () => {

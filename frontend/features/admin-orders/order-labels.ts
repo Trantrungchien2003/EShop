@@ -21,11 +21,13 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cashOnDelivery: "Thanh toán khi nhận hàng (COD)",
   bankTransfer: "Chuyển khoản ngân hàng",
+  vnPay: "VNPay",
 };
 
 export const PAYMENT_METHOD_SHORT_LABELS: Record<PaymentMethod, string> = {
   cashOnDelivery: "COD",
   bankTransfer: "Chuyển khoản",
+  vnPay: "VNPay",
 };
 
 const REGION_NAMES_VI = new Intl.DisplayNames(["vi"], { type: "region" });

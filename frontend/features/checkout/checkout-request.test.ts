@@ -62,6 +62,7 @@ const SAMPLE_ORDER: OrderTracking = {
   amountDue: 2400000,
   history: [{ status: "new", at: "2026-12-21T07:00:00Z" }],
   bankTransfer: null,
+  canPayOnline: false,
 };
 
 const UUID_V4_PATTERN =
@@ -239,6 +240,33 @@ describe("validateCheckoutForm and mapServerCheckoutErrors", () => {
       paymentMethod: "paymentMethodInvalid",
       hasConsented: "consentRequired",
     });
+  });
+
+  it("accepts vnPay only when enabled and maps server unavailable errors", () => {
+    const vnPayValues: CheckoutFormValues = {
+      ...VALID_VALUES,
+      paymentMethod: "vnPay",
+    };
+
+    expect(validateCheckoutForm(vnPayValues, false, true)).toEqual({});
+    expect(validateCheckoutForm(vnPayValues, true, false)).toEqual({
+      paymentMethod: "paymentMethodInvalid",
+    });
+
+    expect(
+      buildOrderSubmitPayload(vnPayValues, "vi", SAMPLE_SUMMARY, false, true)
+        .paymentMethod,
+    ).toBe("vnPay");
+    expect(
+      buildOrderSubmitPayload(vnPayValues, "vi", SAMPLE_SUMMARY, true, false)
+        .paymentMethod,
+    ).toBe("cashOnDelivery");
+
+    expect(
+      mapServerCheckoutErrors({
+        paymentMethod: ["unavailable"],
+      }),
+    ).toEqual({ paymentMethod: "paymentMethodUnavailable" });
   });
 
   it("maps server 400 errors to form fields and falls back to general message", () => {

@@ -151,4 +151,44 @@ describe("formatOrderHistoryEntry", () => {
       ).summary,
     ).toBe("Thêm ghi chú: Giao giờ hành chính");
   });
+
+  it("formats automatic VNPay payment entries with and without a transaction number", () => {
+    expect(
+      formatOrderHistoryEntry(
+        {
+          kind: "payment",
+          status: "confirmed",
+          note: "VnPay 14567890",
+          amount: 1530000,
+          userEmail: null,
+          at: AT,
+        },
+        "VND",
+      ),
+    ).toEqual({
+      who: "Hệ thống",
+      when: "14:05 21/12/2026",
+      summary: "Đã nhận thanh toán VNPay (mã giao dịch 14567890)",
+      note: null,
+    });
+
+    expect(
+      formatOrderHistoryEntry(
+        {
+          kind: "payment",
+          status: "confirmed",
+          note: "VnPay",
+          amount: 1530000,
+          userEmail: null,
+          at: AT,
+        },
+        "VND",
+      ),
+    ).toEqual({
+      who: "Hệ thống",
+      when: "14:05 21/12/2026",
+      summary: "Đã nhận thanh toán VNPay",
+      note: null,
+    });
+  });
 });

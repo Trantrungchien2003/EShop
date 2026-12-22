@@ -3,7 +3,7 @@ import type { ApiCurrency } from "@/lib/format-price";
 export type OrderStatus =
   "new" | "confirmed" | "shipping" | "completed" | "cancelled";
 
-export type PaymentMethod = "cashOnDelivery" | "bankTransfer";
+export type PaymentMethod = "cashOnDelivery" | "bankTransfer" | "vnPay";
 
 export type PaymentStatus = "unpaid" | "paid";
 

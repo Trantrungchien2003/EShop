@@ -141,7 +141,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | KH-07 | Tra cứu đơn bằng mã đơn và số điện thoại | 1 |
 | KH-08 | Form yêu cầu báo giá, nút chat Zalo | 1 |
 | KH-09 | Trang chính sách, giới thiệu, liên hệ | 1 |
-| KH-10 | VND: VNPay hoặc MoMo, phí GHN hoặc GHTK. USD: PayPal hoặc cổng thẻ, phí DHL hoặc FedEx | 2 |
+| KH-10 | VND: VNPay (đã làm bản sandbox ngày 22/12/2026) hoặc MoMo, phí GHN hoặc GHTK. USD: PayPal hoặc cổng thẻ, phí DHL hoặc FedEx | 2 |
 | KH-11 | Ghép combo thiết bị, xuất báo giá PDF (đã làm ngày 22/12/2026) | 2 |
 | KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng (đưa từ đợt 3 lên ngày 22/12/2026) | 1 |
 | KH-13 | Tra cứu bảo hành theo serial, gửi yêu cầu sửa chữa | 3 |
@@ -179,15 +179,17 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - **AI-04:** tạo yêu cầu báo giá khi khách đồng ý để lại thông tin.
 - **AI-05:** chuyển cho nhân viên khi khách yêu cầu, khiếu nại, xin giảm giá, hoặc AI không có dữ liệu.
 
+AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài liệu driver mà AI đọc được. Trợ lý chạy bằng Claude (Anthropic) và tắt cho đến khi cửa hàng bật lên, vì mỗi tin nhắn đều tốn tiền. Với AI-04, trợ lý điền sẵn form báo giá bằng phần tóm tắt cuộc trò chuyện, và khách tự gửi.
+
 ### Hàm AI được gọi
 
 | Hàm | Đầu vào | Kết quả |
 |---|---|---|
-| SearchProducts | từ khóa, danh mục, khoảng giá, thông số | Danh sách sản phẩm |
-| GetProduct | mã sản phẩm | Giá, thông số, tài liệu |
-| CheckStock | mã sản phẩm | Còn hàng hay hết |
-| CreateLead | tên, điện thoại, nhu cầu | Mã yêu cầu |
-| HandoffToStaff | lý do, tóm tắt | Thông báo cho nhân viên |
+| search_products | từ khóa, danh mục, giá cao nhất, chỉ hàng đang giảm | Tối đa 8 sản phẩm đang hiện: giá (sản phẩm chỉ báo giá thì không có), giảm giá, còn hàng hay hết |
+| get_product | slug sản phẩm | Giá, giảm giá, thông số, thiết bị tương thích, bảo hành, tài liệu, còn hàng hay hết |
+| list_categories | không có | Các danh mục đang hiện |
+| get_store_contact | không có | Tên cửa hàng, điện thoại, Zalo, email và địa chỉ |
+| request_staff | lý do, tóm tắt | Khách nhận form báo giá đã điền sẵn phần tóm tắt |
 
 ### Quy tắc
 
@@ -195,7 +197,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Không tiết lộ giá nhập, dữ liệu khách khác hay cấu hình hệ thống.
 - Chỉ trả lời về sản phẩm và dịch vụ của cửa hàng.
 - Khung chat ghi rõ khách đang nói chuyện với AI và luôn có nút gặp nhân viên.
-- API key chỉ nằm ở server. Đề xuất giới hạn 30 tin nhắn mỗi phiên.
+- API key chỉ nằm ở server. Giới hạn: 30 tin nhắn của khách mỗi cuộc trò chuyện và 10 tin mỗi phút từ một địa chỉ. Cuộc trò chuyện bị xóa sau 90 ngày; nhân viên bán hàng đọc được trong trang quản trị.
 - Khi dịch vụ AI lỗi, hiện form liên hệ và nút Zalo.
 
 ## 6. Dữ liệu
@@ -214,7 +216,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Kind (trạng thái, phí vận chuyển, thanh toán hoặc ghi chú), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
-| ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
+| ChatSessions, ChatMessages | Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; mỗi tin nhắn: SessionId, Role, Content, CreatedAt | 2 |
+| OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | StockMovements, Serials | ProductId, Quantity hoặc SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
 | Coupons, Reviews, Posts | theo chức năng | 4 |
@@ -235,7 +238,12 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/store | Thông tin liên hệ của cửa hàng |
 | POST /api/leads | Gửi yêu cầu báo giá |
 | POST /api/quotes/pdf | Báo giá PDF cho một bộ sản phẩm, server tính giá (không lưu gì) |
-| POST /api/chat | Chat với AI |
+| GET /api/chat/status | Trợ lý AI có đang bật không |
+| POST /api/chat | Gửi tin nhắn cho trợ lý AI |
+| GET /api/payments/vnpay/status | Trang đặt hàng có cho chọn VNPay không |
+| POST /api/payments/vnpay | Link VNPay cho số tiền còn phải trả của đơn đã xác nhận, tìm theo mã đơn và số điện thoại hoặc trong tài khoản của khách |
+| POST /api/payments/vnpay/return | Ghi nhận và báo kết quả VNPay ở trang VNPay đưa khách quay về |
+| GET /api/payments/vnpay/ipn | Máy chủ VNPay báo từng giao dịch, có chữ ký; địa chỉ này khai trong trang quản lý merchant của VNPay |
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
 | PUT /api/auth/password | Tự đổi mật khẩu |
@@ -248,7 +256,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
 | GET /api/admin/reports/sales | Báo cáo bán hàng theo khoảng thời gian, chỉ quản trị viên: doanh thu theo từng loại tiền, đơn theo trạng thái, yêu cầu báo giá và số đã thành đơn, số đơn theo ngày, sản phẩm bán chạy |
-| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
+| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu, và các cuộc trò chuyện với AI (`/api/admin/chats`) |
 
 ## 8. Quy tắc nghiệp vụ
 
@@ -257,6 +265,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Đơn hàng giữ nguyên đơn giá, mã và tên sản phẩm tại lúc đặt, dù sản phẩm đổi sau đó.
 - Khách chỉ đặt hàng trực tuyến khi giao tại Việt Nam; nước khác thì gửi yêu cầu báo giá. Lúc đặt chưa có phí vận chuyển: nhân viên nhập phí khi xác nhận đơn.
 - Chuyển khoản: mã QR chứa số tiền còn phải trả và mã đơn. Nhân viên xác nhận đã nhận tiền thủ công.
+- VNPay (đơn bằng VND giao tại Việt Nam): khách chọn VNPay khi đặt hàng và trả toàn bộ số tiền còn phải trả sau khi nhân viên xác nhận đơn và phí vận chuyển. Mỗi link thanh toán dùng được 15 phút và đòi đúng số tiền còn phải trả lúc tạo link. Chỉ những kết quả có chữ ký bằng mã bí mật VNPay của cửa hàng mới được tính, và chỉ với đúng số tiền link đó đòi. Đơn được ghi đã thanh toán một lần, bởi thông báo nào đến trước: thông báo từ máy chủ VNPay hay lúc khách quay về trang cửa hàng.
+- Trợ lý AI: chỉ nêu thông tin lấy từ dữ liệu cửa hàng qua các hàm của nó, không bao giờ nói số lượng tồn kho, giá nhập hay dữ liệu của khách khác. Báo giá, giá sản phẩm chỉ báo giá, chiết khấu, đơn số lượng lớn, đơn quốc tế, khiếu nại và bảo hành đều được chuyển cho nhân viên qua form báo giá.
 - Sản phẩm có giá thay đổi theo ngày được đánh dấu chỉ báo giá (`IsQuoteOnly`). Web hiện nút "Yêu cầu báo giá" thay cho giá, server từ chối đơn đặt trực tiếp, và AI tạo yêu cầu báo giá thay vì nêu giá.
 - Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
 - Sản phẩm giá cố định phải có cả giá VND và giá USD. Sản phẩm chỉ báo giá không lưu giá.
@@ -317,6 +327,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - [ ] Yêu cầu gặp nhân viên tạo được thông báo.
 - [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
 
+VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNPay ký; chạy thử trên sandbox VNPay cần tài khoản merchant của cửa hàng.
+
 **Báo cáo (QT-11, làm sớm từ đợt 4)**
 
 - [x] Quản trị viên xem được, theo khoảng thời gian chọn, doanh thu VND và USD tách riêng, đơn theo trạng thái, yêu cầu báo giá và tỷ lệ thành đơn, số đơn theo ngày và sản phẩm bán chạy; nhân viên bán hàng không mở được báo cáo.
@@ -328,5 +340,5 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 ## 11. Cần chốt thêm
 
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
-- Dùng nhà cung cấp mô hình AI nào, ngân sách mỗi tháng?
+- Trợ lý AI dùng mô hình Claude nào (mặc định Opus 5.5; Haiku 5.5 rẻ hơn khoảng 40 lần), ngân sách mỗi tháng bao nhiêu?
 - Có cần đồng bộ kho với phần mềm đang dùng không?

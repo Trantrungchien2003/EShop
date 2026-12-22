@@ -19,6 +19,7 @@ import { BankTransferCard } from "./bank-transfer-card";
 import { OrderDetailsCard } from "./order-details-card";
 import { AccountOrderSkeleton } from "./order-skeleton";
 import { OrderStatusSteps } from "./order-status-steps";
+import { VnPayPaymentCard } from "./vn-pay-payment-card";
 
 type AccountOrderViewProps = {
   locale: Locale;
@@ -46,6 +47,7 @@ export function AccountOrderView({
 }: AccountOrderViewProps) {
   const router = useRouter();
   const [state, setState] = useState<OrderState>({ kind: "loading" });
+  const [reloadCount, setReloadCount] = useState(0);
   const alertRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,7 +88,14 @@ export function AccountOrderView({
     return () => {
       cancelled = true;
     };
-  }, [code, locale, router, labels.failed, labels.tooManyRequests]);
+  }, [
+    code,
+    locale,
+    router,
+    labels.failed,
+    labels.tooManyRequests,
+    reloadCount,
+  ]);
 
   useEffect(() => {
     if (state.kind === "notFound" || state.kind === "error") {
@@ -182,6 +191,14 @@ export function AccountOrderView({
           />
 
           <BankTransferCard order={state.order} labels={labels} />
+
+          <VnPayPaymentCard
+            order={state.order}
+            phone={null}
+            locale={locale}
+            labels={labels}
+            onReloadOrder={() => setReloadCount((count) => count + 1)}
+          />
 
           <OrderDetailsCard
             order={state.order}

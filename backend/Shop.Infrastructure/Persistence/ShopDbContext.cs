@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
+using Shop.Domain.Chats;
 using Shop.Domain.Common;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
+using Shop.Domain.Payments;
 using Shop.Domain.Products;
 using Shop.Domain.Stores;
 using Shop.Infrastructure.Persistence.Converters;
@@ -26,6 +28,10 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
 
     public DbSet<CategoryTranslation> CategoryTranslations => Set<CategoryTranslation>();
 
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+
+    public DbSet<ChatSession> ChatSessions => Set<ChatSession>();
+
     public DbSet<Download> Downloads => Set<Download>();
 
     public DbSet<Lead> Leads => Set<Lead>();
@@ -35,6 +41,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<OrderLog> OrderLogs => Set<OrderLog>();
 
     public DbSet<Order> Orders => Set<Order>();
+
+    public DbSet<OnlinePayment> OnlinePayments => Set<OnlinePayment>();
 
     public DbSet<Product> Products => Set<Product>();
 

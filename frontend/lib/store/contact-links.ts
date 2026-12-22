@@ -1,6 +1,15 @@
 import type { Locale } from "@/lib/i18n/locales";
+import type { Region } from "@/lib/region/region";
 
 import type { PublicStoreInfo } from "./types";
+
+export type FloatingContactKind = "zalo" | "call" | "whatsApp" | "email";
+
+export type FloatingContactLink = {
+  kind: FloatingContactKind;
+  href: string;
+  external: boolean;
+};
 
 export type StoreContactDetails = {
   storeName: string | null;
@@ -67,6 +76,43 @@ export function buildMailtoHref(
 ): string | null {
   const trimmed = trimToNull(email);
   return trimmed ? `mailto:${trimmed}` : null;
+}
+
+/**
+ * Chooses the floating contact links for the visitor's region:
+ * - vn: Zalo when zaloPhone is set, and call when phone is set.
+ * - international: WhatsApp when whatsAppPhone is set, otherwise email when email is set.
+ */
+export function getFloatingContactLinks(
+  store: PublicStoreInfo | null,
+  region: Region,
+): FloatingContactLink[] {
+  if (!store) return [];
+
+  if (region === "vn") {
+    const links: FloatingContactLink[] = [];
+    const zaloHref = buildZaloHref(store.zaloPhone);
+    if (zaloHref) {
+      links.push({ kind: "zalo", href: zaloHref, external: true });
+    }
+    const telHref = buildTelHref(store.phone);
+    if (telHref) {
+      links.push({ kind: "call", href: telHref, external: false });
+    }
+    return links;
+  }
+
+  const whatsAppHref = buildWhatsAppHref(store.whatsAppPhone);
+  if (whatsAppHref) {
+    return [{ kind: "whatsApp", href: whatsAppHref, external: true }];
+  }
+
+  const emailHref = buildMailtoHref(store.email);
+  if (emailHref) {
+    return [{ kind: "email", href: emailHref, external: false }];
+  }
+
+  return [];
 }
 
 /** Extracts visible contact details from store settings, or null when nothing is set. */

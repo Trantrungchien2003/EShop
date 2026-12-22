@@ -138,6 +138,26 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/vi/checkout/complete");
 
     expect(
+      getSwitchLanguageHref(
+        "/vi/payment-result",
+        "vnp_TxnRef=123&vnp_ResponseCode=00",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/payment-result?vnp_TxnRef=123&vnp_ResponseCode=00");
+    expect(
+      getSwitchLanguageHref(
+        "/en/payment-result/",
+        "?vnp_ResponseCode=24",
+        "en",
+        CATEGORIES,
+      ),
+    ).toBe("/vi/payment-result?vnp_ResponseCode=24");
+    expect(
+      getSwitchLanguageHref("/vi/payment-result", "", "vi", CATEGORIES),
+    ).toBe("/en/payment-result");
+
+    expect(
       getSwitchLanguageHref("/vi/order-tracking", "", "vi", CATEGORIES),
     ).toBe("/en/order-tracking");
     expect(
@@ -258,6 +278,14 @@ describe("getSwitchLanguageHref", () => {
       getSwitchLanguageHref(
         "/vi/checkout/complete/extra",
         "",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref(
+        "/vi/payment-result/extra",
+        "vnp_ResponseCode=00",
         "vi",
         CATEGORIES,
       ),

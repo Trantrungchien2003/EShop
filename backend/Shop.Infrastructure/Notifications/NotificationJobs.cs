@@ -272,7 +272,12 @@ public class NotificationJobs(
         }
 
         var adminUrl = BuildUrl($"/admin/leads/{lead.Id}");
-        var sourceLabel = lead.Source == LeadSource.QuoteForm ? "Yêu cầu báo giá" : "Yêu cầu tư vấn";
+        var sourceLabel = lead.Source switch
+        {
+            LeadSource.QuoteForm => "Yêu cầu báo giá",
+            LeadSource.Chat => "Yêu cầu gặp nhân viên từ trợ lý AI",
+            _ => "Yêu cầu tư vấn",
+        };
         var productName = lead.Product?.Translations
             .FirstOrDefault(translation => translation.Language == Language.Vi)?.Name;
         var subject = $"{sourceLabel} mới từ {SanitizeHeader(lead.Name)}";

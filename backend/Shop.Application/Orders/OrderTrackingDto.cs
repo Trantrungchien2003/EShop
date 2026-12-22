@@ -18,4 +18,7 @@ public sealed record OrderTrackingDto(
     decimal Total,
     decimal AmountDue,
     IReadOnlyList<OrderHistoryEntryDto> History,
-    BankTransferInfoDto? BankTransfer);
+    BankTransferInfoDto? BankTransfer,
+
+    /// <summary>Whether the customer can pay the amount due online now (VNPay, after staff confirm the shipping fee).</summary>
+    bool CanPayOnline);

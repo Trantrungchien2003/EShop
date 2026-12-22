@@ -15,9 +15,12 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
 {
     private const string MissingId = "999999";
 
+    private const string MissingGuid = "00000000-0000-0000-0000-000000000001";
+
     // What sales staff may reach; everything else under /api/admin is for administrators only.
     private static readonly string[] _salesPrefixes =
     [
+        "api/admin/chats",
         "api/admin/orders",
         "api/admin/leads",
         "api/admin/order-products",
@@ -98,7 +101,8 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
         List<string> wrong = [];
         foreach (var (method, template) in routes)
         {
-            var path = "/" + RouteParameter().Replace(template, MissingId);
+            var path = "/" + RouteParameter().Replace(
+                template, parameter => parameter.Value.EndsWith(":guid}", StringComparison.Ordinal) ? MissingGuid : MissingId);
             using var request = new HttpRequestMessage(new HttpMethod(method), new Uri(path, UriKind.Relative));
             if (method is "POST" or "PUT" or "PATCH")
             {

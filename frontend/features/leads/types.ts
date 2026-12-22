@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
-export type LeadSource = "quoteForm" | "consultationForm";
+export type LeadSource = "quoteForm" | "consultationForm" | "chat";
 
 export type LeadProductSummary = {
   id: number;

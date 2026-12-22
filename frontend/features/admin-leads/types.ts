@@ -3,7 +3,7 @@ export type LeadStatus = "new" | "contacted" | "converted" | "closed";
 export type LeadOrderStatus =
   "new" | "confirmed" | "shipping" | "completed" | "cancelled";
 
-export type LeadPaymentMethod = "cashOnDelivery" | "bankTransfer";
+export type LeadPaymentMethod = "cashOnDelivery" | "bankTransfer" | "vnPay";
 
 export type LeadAssignee = {
   id: number;

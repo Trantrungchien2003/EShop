@@ -27,6 +27,7 @@ import { BankTransferCard } from "./bank-transfer-card";
 import { CopyButton } from "./copy-button";
 import { OrderDetailsCard } from "./order-details-card";
 import { OrderCompleteSkeleton } from "./order-skeleton";
+import { VnPayPaymentCard } from "./vn-pay-payment-card";
 
 type OrderCompleteViewProps = {
   locale: Locale;
@@ -35,7 +36,7 @@ type OrderCompleteViewProps = {
 
 type CompleteState =
   | { kind: "loading" }
-  | { kind: "ready"; order: OrderTracking }
+  | { kind: "ready"; order: OrderTracking; phone: string | null }
   | { kind: "empty" }
   | { kind: "error"; status: "tooManyRequests" | "failed" };
 
@@ -73,11 +74,19 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
           if (cancelled) return;
 
           if (result.status === "found") {
-            setState({ kind: "ready", order: result.order });
+            setState({
+              kind: "ready",
+              order: result.order,
+              phone: storedReference.phone,
+            });
             return;
           }
           if (memoryMatch) {
-            setState({ kind: "ready", order: memoryMatch });
+            setState({
+              kind: "ready",
+              order: memoryMatch,
+              phone: storedReference.phone,
+            });
             return;
           }
           if (result.status === "notFound") {
@@ -94,7 +103,11 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
         } catch (error) {
           if (cancelled || isAbortError(error)) return;
           if (memoryMatch) {
-            setState({ kind: "ready", order: memoryMatch });
+            setState({
+              kind: "ready",
+              order: memoryMatch,
+              phone: storedReference.phone,
+            });
             return;
           }
           setState({ kind: "error", status: "failed" });
@@ -104,7 +117,11 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
 
       if (memoryEntry) {
         if (!cancelled) {
-          setState({ kind: "ready", order: memoryEntry.order });
+          setState({
+            kind: "ready",
+            order: memoryEntry.order,
+            phone: memoryEntry.reference.phone,
+          });
         }
         return;
       }
@@ -271,6 +288,14 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
           </section>
 
           <BankTransferCard order={state.order} labels={labels.tracking} />
+
+          <VnPayPaymentCard
+            order={state.order}
+            phone={state.phone}
+            locale={locale}
+            labels={labels.tracking}
+            onReloadOrder={handleRetry}
+          />
 
           <OrderDetailsCard
             order={state.order}

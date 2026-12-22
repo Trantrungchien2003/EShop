@@ -141,7 +141,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | CU-07 | Order tracking by order code and phone number | 1 |
 | CU-08 | Quote request form and Zalo chat button | 1 |
 | CU-09 | Policy, about and contact pages | 1 |
-| CU-10 | VND: VNPay or MoMo, GHN or GHTK fees. USD: PayPal or card gateway, DHL or FedEx fees | 2 |
+| CU-10 | VND: VNPay (sandbox built 2026-12-22) or MoMo, GHN or GHTK fees. USD: PayPal or card gateway, DHL or FedEx fees | 2 |
 | CU-11 | Bundle builder and PDF quotes (built 2026-12-22) | 2 |
 | CU-12 | Customer account, order history and status (brought forward from phase 3 on 2026-12-22) | 1 |
 | CU-13 | Warranty lookup by serial number, repair requests | 3 |
@@ -179,15 +179,17 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 - **AI-04:** creates a quote request when the customer agrees to leave contact details.
 - **AI-05:** hands over to staff on request, for complaints or discounts, or when it has no data.
 
+AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver documents the AI can read. The assistant runs on Claude (Anthropic) and stays off until the shop turns it on, because every message costs money. For AI-04 it fills the quote form with a summary of the conversation, and the customer sends it.
+
 ### Functions the AI can call
 
 | Function | Input | Result |
 |---|---|---|
-| SearchProducts | keyword, category, price range, specs | Product list |
-| GetProduct | product ID | Price, specs, documents |
-| CheckStock | product ID | In stock or not |
-| CreateLead | name, phone, needs | Request ID |
-| HandoffToStaff | reason, summary | Staff notification |
+| search_products | keyword, category, highest price, on sale only | Up to 8 visible products: price (none for quote-only products), sale, in stock or not |
+| get_product | product slug | Price, sale, specs, compatible devices, warranty, documents, in stock or not |
+| list_categories | none | Visible categories |
+| get_store_contact | none | Store name, phone, Zalo, email and address |
+| request_staff | reason, summary | The customer gets the quote form, filled with the summary |
 
 ### Rules
 
@@ -195,7 +197,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 - Never reveal cost prices, other customers' data or system configuration.
 - Answer only about the store's products and services.
 - The chat window states that the customer is talking to an AI and always offers a staff button.
-- The API key stays on the server. Proposed limit: 30 messages per session.
+- The API key stays on the server. Limits: 30 customer messages per conversation and 10 per minute from one address. Conversations are deleted after 90 days; sales staff read them in the admin area.
 - If the AI service fails, show the contact form and Zalo button.
 
 ## 6. Data
@@ -216,7 +218,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
-| ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
+| ChatSessions, ChatMessages | Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
+| OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
 | Coupons, Reviews, Posts | per feature | 4 |
@@ -237,7 +240,12 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/store | Contact details of the store |
 | POST /api/leads | Send a quote request |
 | POST /api/quotes/pdf | A PDF quote for a set of products, priced by the server (saves nothing) |
-| POST /api/chat | Chat with AI |
+| GET /api/chat/status | Whether the AI assistant is on |
+| POST /api/chat | Send a message to the AI assistant |
+| GET /api/payments/vnpay/status | Whether checkout offers VNPay |
+| POST /api/payments/vnpay | A VNPay link for the amount due of a confirmed order, found by code and phone or in the customer's account |
+| POST /api/payments/vnpay/return | Records and reports VNPay's answer on the page VNPay sends the customer back to |
+| GET /api/payments/vnpay/ipn | VNPay's server reports each payment, signed; the address is entered in the VNPay merchant portal |
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
 | PUT /api/auth/password | Change one's own password |
@@ -250,7 +258,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
 | GET /api/admin/reports/sales | Sales report for a period, administrators only: sales by currency, orders by status, quote requests and how many became orders, orders by day, best sellers |
-| /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
+| /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one, and AI conversations (`/api/admin/chats`) |
 
 ## 8. Business rules
 
@@ -259,6 +267,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 - An order keeps the unit price, SKU and product name at the time of purchase.
 - Customers order online only for delivery in Vietnam; for other countries they request a quote. The shipping fee is not known when ordering: staff enter it when they confirm the order.
 - Bank transfer: the QR code contains the amount still to pay and the order code. Staff confirm the payment manually.
+- VNPay (orders in VND for delivery in Vietnam): the customer chooses VNPay when ordering and pays the whole amount due after staff confirm the order and its shipping fee. A payment link lasts 15 minutes and asks for the amount due at that moment. Only answers signed with the shop's VNPay secret count, and only for the amount their link asked for. The order is marked paid once, by whichever arrives first: VNPay's server notice or the customer's return to the shop.
+- AI assistant: it states facts only from the shop's data through its functions and never gives stock quantities, cost prices or other customers' data. It passes quotes, prices of quote-only products, discounts, bulk and international orders, complaints and warranty claims to staff through the quote form.
 - Products whose price changes daily are marked quote-only (`IsQuoteOnly`). The site shows "Request a quote" instead of a price, the server rejects direct orders for them, and the AI creates a quote request instead of stating a price.
 - Fixed-price products can be ordered directly. For quote-only products: the customer requests a quote → staff discuss and agree the price → staff create the order, linked to the request through `LeadId`. Customers never create these orders themselves.
 - A fixed-price product needs both a VND and a USD price. A quote-only product stores no price.
@@ -319,6 +329,8 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 - [ ] A request for staff creates a notification.
 - [ ] Successful and failed test payments both update the order correctly.
 
+VNPay is checked with API tests that sign answers the way VNPay does; a run against the VNPay sandbox needs the shop's merchant account.
+
 **Reports (AD-11, brought forward from phase 4)**
 
 - [x] An administrator sees, for a chosen period, revenue in VND and USD kept apart, orders by status, quote requests with the share that became orders, orders by day and best sellers; sales staff cannot open the report.
@@ -331,5 +343,5 @@ Checked in a browser and with API tests on 2026-12-22.
 
 - Which countries will international orders ship to?
 - How many products at launch, and are photos and specs ready?
-- Which AI model provider, and what monthly budget?
+- Which Claude model for the AI assistant (Opus 5.5 by default; Haiku 5.5 costs about 40 times less), and what monthly budget?
 - Must inventory sync with software already in use?

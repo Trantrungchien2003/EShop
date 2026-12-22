@@ -10,6 +10,7 @@ import { getInternationalCountries } from "@/features/leads/countries";
 import { getQuoteProduct } from "@/features/leads/get-quote-product";
 import {
   hasQuoteProductParam,
+  isFromChatParam,
   parseQuoteProductId,
 } from "@/features/leads/lead-request";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
@@ -28,7 +29,10 @@ export async function generateMetadata({
     getDictionary(),
   ]);
 
-  if (hasQuoteProductParam(resolvedSearchParams)) {
+  if (
+    hasQuoteProductParam(resolvedSearchParams) ||
+    isFromChatParam(resolvedSearchParams)
+  ) {
     return {
       title: quoteRequest.title,
       description: quoteRequest.description,
@@ -57,6 +61,7 @@ async function QuoteRequestPageContent({
   ]);
 
   const productId = parseQuoteProductId(resolvedSearchParams);
+  const fromChat = isFromChatParam(resolvedSearchParams);
   const product =
     productId !== null
       ? await getQuoteProduct(productId, locale, getCurrency(region))
@@ -106,12 +111,13 @@ async function QuoteRequestPageContent({
 
         <FreshContent>
           <LeadForm
-            key={`${region}:${product?.id ?? "general"}`}
+            key={`${region}:${product?.id ?? "general"}:${fromChat ? "chat" : "quote"}`}
             locale={locale}
             region={region}
             source="quoteForm"
             countries={countries}
             productId={product?.id ?? null}
+            fromChat={fromChat}
             labels={leads}
           />
         </FreshContent>

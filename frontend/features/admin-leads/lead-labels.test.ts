@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { COUNTRY_OPTIONS_VI, getCurrencyForCountry } from "./countries";
-import { buildContactLinks } from "./lead-labels";
+import { buildContactLinks, getLeadSourceLabel } from "./lead-labels";
 
 describe("buildContactLinks", () => {
   it("builds tel, mailto, and Zalo link for local 0... phone numbers", () => {
@@ -29,6 +29,15 @@ describe("buildContactLinks", () => {
       zaloHref: null,
       whatsAppHref: null,
     });
+  });
+});
+
+describe("getLeadSourceLabel", () => {
+  it("maps known lead sources including chat and passes unknown values through", () => {
+    expect(getLeadSourceLabel("quoteForm")).toBe("Yêu cầu báo giá");
+    expect(getLeadSourceLabel("consultationForm")).toBe("Tư vấn");
+    expect(getLeadSourceLabel("chat")).toBe("Trợ lý AI");
+    expect(getLeadSourceLabel("other")).toBe("other");
   });
 });
 

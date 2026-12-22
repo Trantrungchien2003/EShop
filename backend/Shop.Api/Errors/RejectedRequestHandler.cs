@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Chats;
 using Shop.Application.Common;
 using Shop.Application.Leads;
 using Shop.Application.Orders;
+using Shop.Application.Payments;
 using Shop.Application.Users;
 
 namespace Shop.Api.Errors;
@@ -59,6 +61,22 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                 Extensions =
                 {
                     ["reason"] = "lastAdministrator",
+                },
+            },
+            ChatLimitReachedException => new()
+            {
+                Status = StatusCodes.Status429TooManyRequests,
+                Extensions =
+                {
+                    ["reason"] = "messageLimit",
+                },
+            },
+            PaymentNotAvailableException => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions =
+                {
+                    ["reason"] = "notPayable",
                 },
             },
             OutdatedVersionException => new() { Status = StatusCodes.Status412PreconditionFailed },

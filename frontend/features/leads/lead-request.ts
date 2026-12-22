@@ -110,6 +110,12 @@ export function getLeadFieldOrder(region: Region): readonly LeadFieldName[] {
       ];
 }
 
+/** Returns true when `?from=chat` is supplied (handoff from the AI assistant). */
+export function isFromChatParam(params: RawSearchParams): boolean {
+  const value = params.from;
+  return typeof value === "string" && value.trim() === "chat";
+}
+
 /** Returns true when a non-empty `product` query parameter was supplied. */
 export function hasQuoteProductParam(params: RawSearchParams): boolean {
   const value = params.product;
@@ -177,7 +183,8 @@ export function validateLeadForm(
   options: ValidateLeadOptions,
 ): LeadFieldErrorCodes {
   const errors: LeadFieldErrorCodes = {};
-  const showSecondaryContact = options.source === "quoteForm";
+  const isQuoteLike = options.source !== "consultationForm";
+  const showSecondaryContact = isQuoteLike;
 
   const trimmedName = values.name.trim();
   if (!trimmedName) {
@@ -219,7 +226,7 @@ export function validateLeadForm(
     }
   }
 
-  if (options.source === "quoteForm" && options.hasProduct) {
+  if (isQuoteLike && options.hasProduct) {
     if (parseLeadQuantity(values.quantity) === null) {
       errors.quantity = "quantityInvalid";
     }
@@ -247,9 +254,9 @@ export function buildLeadSubmitPayload(
   values: LeadFormValues,
   options: BuildLeadPayloadOptions,
 ): LeadSubmitPayloadWithoutRequestId {
-  const showSecondaryContact = options.source === "quoteForm";
-  const hasProduct =
-    options.source === "quoteForm" && options.productId !== null;
+  const isQuoteLike = options.source !== "consultationForm";
+  const showSecondaryContact = isQuoteLike;
+  const hasProduct = isQuoteLike && options.productId !== null;
 
   const trimmedPhone =
     options.region === "vn" || showSecondaryContact ? values.phone.trim() : "";

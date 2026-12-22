@@ -41,6 +41,7 @@ const SAMPLE_ORDER: OrderTracking = {
   amountDue: 1290000,
   history: [{ status: "new", at: "2026-12-21T07:00:00Z" }],
   bankTransfer: null,
+  canPayOnline: false,
 };
 
 afterEach(() => {

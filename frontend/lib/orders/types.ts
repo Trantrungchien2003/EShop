@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/locales";
 export type OrderStatus =
   "new" | "confirmed" | "shipping" | "completed" | "cancelled";
 
-export type PaymentMethod = "cashOnDelivery" | "bankTransfer";
+export type PaymentMethod = "cashOnDelivery" | "bankTransfer" | "vnPay";
 
 export type PaymentStatus = "unpaid" | "paid";
 
@@ -47,4 +47,5 @@ export type OrderTracking = {
   amountDue: number;
   history: OrderHistoryEntry[];
   bankTransfer: BankTransferInfo | null;
+  canPayOnline: boolean;
 };

@@ -92,6 +92,21 @@ export function formatOrderHistoryEntry(
   }
 
   if (entry.kind === "payment") {
+    if (!entry.userEmail && noteText) {
+      const vnPayMatch = /^VnPay(?:\s+(.+))?$/i.exec(noteText);
+      if (vnPayMatch) {
+        const transactionNo = vnPayMatch[1]?.trim();
+        return {
+          who,
+          when,
+          summary: transactionNo
+            ? `Đã nhận thanh toán VNPay (mã giao dịch ${transactionNo})`
+            : "Đã nhận thanh toán VNPay",
+          note: null,
+        };
+      }
+    }
+
     if (entry.amount !== null && entry.amount > 0) {
       return {
         who,

@@ -184,6 +184,30 @@ public class Order
         });
     }
 
+    /// <summary>
+    /// Adds money received through a payment service. It is recorded even when the order was cancelled meanwhile,
+    /// because the money arrived and staff must refund it.
+    /// </summary>
+    public void RecordOnlinePayment(decimal amount, string note, DateTimeOffset at)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+
+        PaidAmount += amount;
+        if (Total > 0m && PaidAmount >= Total)
+        {
+            PaymentStatus = PaymentStatus.Paid;
+        }
+
+        Logs.Add(new OrderLog
+        {
+            Kind = OrderLogKind.Payment,
+            Status = Status,
+            Amount = PaidAmount,
+            Note = note,
+            CreatedAt = at,
+        });
+    }
+
     public void MarkUnpaid(int userId, DateTimeOffset at)
     {
         PaidAmount = 0m;

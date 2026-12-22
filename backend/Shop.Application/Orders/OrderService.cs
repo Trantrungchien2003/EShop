@@ -19,6 +19,7 @@ public class OrderService(
     IStoreSettingsRepository storeSettings,
     INotificationScheduler notifications,
     INotificationLogger notificationLogger,
+    IVnPayGateway vnPay,
     TimeProvider timeProvider)
 {
     private const int MaxCustomerNameLength = 100;
@@ -44,7 +45,7 @@ public class OrderService(
             return new(await ToTrackingDtoAsync(existing, cancellationToken), Created: false);
         }
 
-        var validated = ValidateCustomerOrder(request);
+        var validated = ValidateCustomerOrder(request, vnPay.IsEnabled);
         var currency = CountryCode.CurrencyFor(validated.CountryCode);
         var productIds = request.Items.Select(item => item.ProductId).ToArray();
         var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, cancellationToken);
@@ -126,7 +127,7 @@ public class OrderService(
             throw new LeadAlreadyConvertedException();
         }
 
-        var (validated, errors) = ValidateLeadOrderFields(request, lead.Language);
+        var (validated, errors) = ValidateLeadOrderFields(request, lead.Language, vnPay.IsEnabled);
         var currency = CountryCode.CurrencyFor(validated.CountryCode);
         List<OrderItemSnapshot> lines = [];
 
@@ -267,7 +268,7 @@ public class OrderService(
         }
     }
 
-    private static ValidatedOrder ValidateCustomerOrder(PlaceOrderRequest request)
+    private static ValidatedOrder ValidateCustomerOrder(PlaceOrderRequest request, bool vnPayEnabled)
     {
         Dictionary<string, string[]> errors = [];
 
@@ -295,6 +296,7 @@ public class OrderService(
             request.Address,
             request.Note,
             request.PaymentMethod,
+            vnPayEnabled,
             errors);
 
         if (!request.HasConsented)
@@ -313,7 +315,7 @@ public class OrderService(
     }
 
     private static (ValidatedOrder Validated, Dictionary<string, string[]> Errors) ValidateLeadOrderFields(
-        CreateOrderFromLeadRequest request, Language language)
+        CreateOrderFromLeadRequest request, Language language, bool vnPayEnabled)
     {
         Dictionary<string, string[]> errors = [];
 
@@ -335,6 +337,7 @@ public class OrderService(
             request.Address,
             request.Note,
             request.PaymentMethod,
+            vnPayEnabled,
             errors);
 
         ValidateLeadItems(request.Items, errors);
@@ -352,6 +355,7 @@ public class OrderService(
         string? rawAddress,
         string? rawNote,
         PaymentMethod? rawPaymentMethod,
+        bool vnPayEnabled,
         Dictionary<string, string[]> errors)
     {
         if (requestId == Guid.Empty)
@@ -411,6 +415,12 @@ public class OrderService(
         {
             errors["paymentMethod"] = ["A valid payment method is required."];
             paymentMethod = PaymentMethod.CashOnDelivery;
+        }
+        else if (paymentMethod == PaymentMethod.VnPay
+            && (!vnPayEnabled || !string.Equals(countryCode, CountryCode.Vietnam, StringComparison.Ordinal)))
+        {
+            // VNPay takes only VND, and the currency follows the delivery country.
+            errors["paymentMethod"] = ["unavailable"];
         }
 
         return new(
@@ -630,7 +640,8 @@ public class OrderService(
             order.Total,
             order.AmountDue,
             BuildHistory(order.Logs),
-            bankTransfer);
+            bankTransfer,
+            OnlinePaymentRules.CanPay(order, vnPay.IsEnabled));
     }
 
     private static List<OrderHistoryEntryDto> BuildHistory(IEnumerable<OrderLog> logs)

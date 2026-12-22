@@ -4,4 +4,5 @@ public enum LeadSource
 {
     QuoteForm,
     ConsultationForm,
+    Chat,
 }

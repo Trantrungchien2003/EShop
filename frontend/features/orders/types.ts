@@ -13,3 +13,8 @@ export type OrderCompleteLabels = Dictionary["orderComplete"] & {
   tracking: Dictionary["orderTracking"];
   account: Pick<Dictionary["account"], "orderSaved" | "viewInAccount">;
 };
+
+export type PaymentResultLabels = Dictionary["paymentResult"] & {
+  home: string;
+  breadcrumbNav: string;
+};

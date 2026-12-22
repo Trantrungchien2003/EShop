@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Shop.Application.Chats;
 using Shop.Application.Notifications;
 using Shop.Application.Users;
 using Shop.Infrastructure;
@@ -37,9 +38,24 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
 
     protected virtual int QuotePdfsPerMinute => 10_000;
 
+    protected virtual int ChatMessagesPerMinute => 10_000;
+
+    protected virtual int PaymentsPerMinute => 10_000;
+
+    /// <summary>A made-up VNPay merchant account, so tests can sign answers the way VNPay does.</summary>
+    public const string VnPayTmnCode = "TESTCODE";
+
+    public const string VnPayHashSecret = "TESTSECRET0123456789";
+
     public FakeNotificationScheduler Notifications { get; } = new();
 
     public FakeEmailSender SentEmails { get; } = new();
+
+    public FakeChatClient Chat { get; } = new();
+
+    public FakeChatClientProvider ChatProvider => _chatProvider ??= new FakeChatClientProvider(Chat);
+
+    private FakeChatClientProvider? _chatProvider;
 
     /// <summary>The names of the files in the upload folder.</summary>
     public IEnumerable<string> UploadedFileNames =>
@@ -93,6 +109,10 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("RateLimits:RegistrationsPerMinute", $"{RegistrationsPerMinute}");
         builder.UseSetting("RateLimits:PasswordResetsPerMinute", $"{PasswordResetsPerMinute}");
         builder.UseSetting("RateLimits:QuotePdfsPerMinute", $"{QuotePdfsPerMinute}");
+        builder.UseSetting("RateLimits:ChatMessagesPerMinute", $"{ChatMessagesPerMinute}");
+        builder.UseSetting("RateLimits:PaymentsPerMinute", $"{PaymentsPerMinute}");
+        builder.UseSetting("VnPay:TmnCode", VnPayTmnCode);
+        builder.UseSetting("VnPay:HashSecret", VnPayHashSecret);
         builder.UseSetting("BackgroundJobs:Enabled", "false");
         builder.UseSetting("Site:BaseUrl", "https://shop.example");
         builder.ConfigureTestServices(services =>
@@ -101,6 +121,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
             services.AddSingleton<INotificationScheduler>(Notifications);
             services.RemoveAll<IEmailSender>();
             services.AddSingleton<IEmailSender>(SentEmails);
+            services.RemoveAll<IChatClientProvider>();
+            services.AddSingleton<IChatClientProvider>(ChatProvider);
             services.AddControllers().AddApplicationPart(typeof(ApiFixture).Assembly);
         });
     }

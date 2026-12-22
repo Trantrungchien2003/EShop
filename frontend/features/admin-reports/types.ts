@@ -3,7 +3,7 @@ import type { ApiCurrency } from "@/lib/format-price";
 export type ReportOrderStatus =
   "new" | "confirmed" | "shipping" | "completed" | "cancelled";
 
-export type ReportLeadSource = "quoteForm" | "consultationForm";
+export type ReportLeadSource = "quoteForm" | "consultationForm" | "chat";
 
 export type CurrencySalesSummary = {
   currency: ApiCurrency;

@@ -5,6 +5,7 @@ import { cn } from "cn";
 import {
   AlertTriangleIcon,
   BanknoteIcon,
+  CreditCardIcon,
   QrCodeIcon,
   ShoppingBagIcon,
 } from "lucide-react";
@@ -26,10 +27,12 @@ import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
 import { saveLastOrder } from "@/lib/orders/last-order-storage";
 import type { PaymentMethod } from "@/lib/orders/types";
+import { fetchVnPayStatus } from "@/lib/payments/vnpay-api";
 
 import {
   buildOrderSubmitPayload,
   CHECKOUT_FIELD_ORDER,
+  isAllowedPaymentMethod,
   mapServerCheckoutErrors,
   placeOrder,
   resolveRequestId,
@@ -96,6 +99,7 @@ export function CheckoutView({
   const consentErrorId = useId();
 
   const [values, setValues] = useState<CheckoutFormValues>(INITIAL_FORM_VALUES);
+  const [acceptsVnPay, setAcceptsVnPay] = useState(false);
   const session = useCustomerSession();
   const [hasPrefilled, setHasPrefilled] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<CheckoutFieldErrors>({});
@@ -165,6 +169,21 @@ export function CheckoutView({
     window.addEventListener("pageshow", handlePageShow);
     return () => {
       window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
+
+  // Check in the browser whether VNPay is turned on; keep the option hidden until confirmed enabled.
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchVnPayStatus(controller.signal).then((enabled) => {
+      if (!controller.signal.aborted) {
+        setAcceptsVnPay(enabled);
+      }
+    });
+
+    return () => {
+      controller.abort();
     };
   }, []);
 
@@ -286,7 +305,7 @@ export function CheckoutView({
     }
 
     const nextErrors = toFieldErrors(
-      validateCheckoutForm(values, acceptsBankTransfer),
+      validateCheckoutForm(values, acceptsBankTransfer, acceptsVnPay),
     );
 
     if (Object.keys(nextErrors).length > 0) {
@@ -301,6 +320,7 @@ export function CheckoutView({
       locale,
       currentSummary,
       acceptsBankTransfer,
+      acceptsVnPay,
     );
     const nextRequestIdState = resolveRequestId(
       requestIdStateRef.current,
@@ -332,9 +352,16 @@ export function CheckoutView({
     setSubmitting(false);
 
     if (result.status === "invalid") {
-      const serverErrors = toFieldErrors(
-        mapServerCheckoutErrors(result.errors),
-      );
+      const mappedCodes = mapServerCheckoutErrors(result.errors);
+      if (mappedCodes.paymentMethod === "paymentMethodUnavailable") {
+        setAcceptsVnPay(false);
+        setValues((previous) =>
+          previous.paymentMethod === "vnPay"
+            ? { ...previous, paymentMethod: "cashOnDelivery" }
+            : previous,
+        );
+      }
+      const serverErrors = toFieldErrors(mappedCodes);
       const hasFieldErrors = Object.keys(serverErrors).length > 0;
       setFieldErrors(serverErrors);
       setGeneralError(
@@ -390,7 +417,11 @@ export function CheckoutView({
   const currency: Currency = summary?.currency === "usd" ? "USD" : "VND";
   const isBlocked =
     unavailableAfterSubmit || (summary !== null && !summary.canCheckOut);
-  const selectedPaymentMethod: PaymentMethod = acceptsBankTransfer
+  const selectedPaymentMethod: PaymentMethod = isAllowedPaymentMethod(
+    values.paymentMethod,
+    acceptsBankTransfer,
+    acceptsVnPay,
+  )
     ? values.paymentMethod
     : "cashOnDelivery";
 
@@ -693,6 +724,32 @@ export function CheckoutView({
                       </span>
                       <p className="text-sm text-muted-foreground">
                         {labels.bankTransferDescription}
+                      </p>
+                    </div>
+                  </label>
+                )}
+
+                {acceptsVnPay && (
+                  <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="vnPay"
+                      checked={selectedPaymentMethod === "vnPay"}
+                      disabled={submitting}
+                      onChange={() => updateField("paymentMethod", "vnPay")}
+                      className="mt-1 size-4 shrink-0 accent-primary focus-visible:outline-none"
+                    />
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-foreground sm:text-base">
+                        <CreditCardIcon
+                          className="size-4 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>{labels.vnPay}</span>
+                      </span>
+                      <p className="text-sm text-muted-foreground">
+                        {labels.vnPayDescription}
                       </p>
                     </div>
                   </label>

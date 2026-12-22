@@ -48,3 +48,17 @@ export function AccountOrderSkeleton() {
     </div>
   );
 }
+
+export function PaymentResultSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true">
+      <div className="h-4 w-44 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      <div className="mx-auto max-w-xl space-y-4 rounded-xl border border-border bg-card p-6 sm:p-8">
+        <div className="mx-auto size-12 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
+        <div className="mx-auto h-8 w-64 max-w-full animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="mx-auto h-4 w-80 max-w-full animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="mx-auto h-11 w-48 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      </div>
+    </div>
+  );
+}

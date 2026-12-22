@@ -23,6 +23,7 @@ const SAMPLE_ORDER: OrderTracking = {
     { status: "confirmed", at: "2026-12-21T08:30:00Z" },
   ],
   bankTransfer: null,
+  canPayOnline: false,
 };
 
 describe("buildOrderSteps", () => {

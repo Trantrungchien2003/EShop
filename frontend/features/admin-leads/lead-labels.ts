@@ -18,6 +18,7 @@ export const LINKED_ORDER_STATUS_LABELS: Record<LeadOrderStatus, string> = {
 const SOURCE_LABELS: Record<string, string> = {
   quoteForm: "Yêu cầu báo giá",
   consultationForm: "Tư vấn",
+  chat: "Trợ lý AI",
 };
 
 export function getLeadSourceLabel(source: string): string {

@@ -2,9 +2,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Brands;
 using Shop.Application.Carts;
 using Shop.Application.Categories;
+using Shop.Application.Chats;
 using Shop.Application.Discounts;
 using Shop.Application.Leads;
 using Shop.Application.Orders;
+using Shop.Application.Payments;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Quotes;
@@ -21,9 +23,11 @@ public static class DependencyInjection
             .AddScoped<BrandService>()
             .AddScoped<CartService>()
             .AddScoped<CategoryService>()
+            .AddScoped<ChatService>()
             .AddScoped<DiscountService>()
             .AddScoped<LeadService>()
             .AddScoped<OrderService>()
+            .AddScoped<PaymentService>()
             .AddScoped<ProductAccessoryService>()
             .AddScoped<ProductDownloadService>()
             .AddScoped<ProductImageService>()

@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  Bot,
   FolderTree,
   KeyRound,
   LayoutDashboard,
@@ -40,6 +41,12 @@ export const MENU_ITEMS: MenuItem[] = [
     href: "/admin/leads",
     label: "Yêu cầu báo giá",
     icon: MessageSquareQuote,
+    allowed: ["Sales"],
+  },
+  {
+    href: "/admin/chats",
+    label: "Trợ lý AI",
+    icon: Bot,
     allowed: ["Sales"],
   },
   { href: "/admin/products", label: "Sản phẩm", icon: Package, allowed: [] },

@@ -90,7 +90,11 @@ public class SalesReportCalculatorTests
         Assert.Equal(3, report.Leads.Total);
         Assert.Equal(1, report.Leads.Converted);
         Assert.Equal(
-            [new LeadSourceCountDto(LeadSource.QuoteForm, 2, 1), new LeadSourceCountDto(LeadSource.ConsultationForm, 1, 0)],
+            [
+                new LeadSourceCountDto(LeadSource.QuoteForm, 2, 1),
+                new LeadSourceCountDto(LeadSource.ConsultationForm, 1, 0),
+                new LeadSourceCountDto(LeadSource.Chat, 0, 0),
+            ],
             report.Leads.BySource);
     }
 
