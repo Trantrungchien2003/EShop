@@ -6,7 +6,7 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 10 items to Administrator", () => {
+  it("shows all 11 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -15,6 +15,7 @@ describe("getMenuItems", () => {
       "Danh mục",
       "Thương hiệu",
       "Khuyến mãi",
+      "Báo cáo",
       "Nhân viên",
       "Thông tin cửa hàng",
       "Tài khoản của tôi",
@@ -56,16 +57,18 @@ describe("getMenuItems", () => {
     ]);
   });
 
-  it("checks access to orders, leads, staff, and account via canOpen", () => {
+  it("checks access to orders, leads, reports, staff, and account via canOpen", () => {
     const orders = MENU_ITEMS.find((item) => item.href === "/admin/orders");
     const leads = MENU_ITEMS.find((item) => item.href === "/admin/leads");
+    const reports = MENU_ITEMS.find((item) => item.href === "/admin/reports");
     const staff = MENU_ITEMS.find((item) => item.href === "/admin/staff");
     const account = MENU_ITEMS.find((item) => item.href === "/admin/account");
     expect(orders).toBeDefined();
     expect(leads).toBeDefined();
+    expect(reports).toBeDefined();
     expect(staff).toBeDefined();
     expect(account).toBeDefined();
-    if (!orders || !leads || !staff || !account) return;
+    if (!orders || !leads || !reports || !staff || !account) return;
 
     expect(canOpen(orders, ["Sales"])).toBe(true);
     expect(canOpen(orders, ["Administrator"])).toBe(true);
@@ -74,6 +77,10 @@ describe("getMenuItems", () => {
     expect(canOpen(leads, ["Sales"])).toBe(true);
     expect(canOpen(leads, ["Administrator"])).toBe(true);
     expect(canOpen(leads, ["Warehouse"])).toBe(false);
+
+    expect(canOpen(reports, ["Administrator"])).toBe(true);
+    expect(canOpen(reports, ["Sales"])).toBe(false);
+    expect(canOpen(reports, ["Warehouse"])).toBe(false);
 
     expect(canOpen(staff, ["Administrator"])).toBe(true);
     expect(canOpen(staff, ["Sales"])).toBe(false);

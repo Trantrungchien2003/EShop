@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
+using Shop.Application.Common;
 using Shop.Application.Quotes;
 using Shop.Domain.Common;
 using Shop.Infrastructure.Notifications;
@@ -20,8 +21,6 @@ public sealed class MigraDocQuotePdfRenderer(IOptions<SiteOptions> siteOptions) 
 
     /// <summary>MigraDoc moves a table left by its cell padding, so that the text lines up with the margin.</summary>
     private const double CellPaddingPt = 4;
-
-    private static readonly TimeSpan _vietnamOffset = TimeSpan.FromHours(7);
 
     private static readonly CultureInfo _vndCulture = CultureInfo.GetCultureInfo("vi-VN");
 
@@ -326,7 +325,7 @@ public sealed class MigraDocQuotePdfRenderer(IOptions<SiteOptions> siteOptions) 
         : amount.ToString("C2", _usdCulture);
 
     private static string FormatDate(DateTimeOffset value) =>
-        value.ToOffset(_vietnamOffset).ToString(DateFormat, CultureInfo.InvariantCulture);
+        value.ToOffset(VietnamTime.Offset).ToString(DateFormat, CultureInfo.InvariantCulture);
 
     private string? GetSiteUrl()
     {

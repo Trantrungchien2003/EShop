@@ -164,7 +164,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | QT-08 | Phiếu bảo hành, sửa chữa; hóa đơn điện tử | 3 |
 | QT-09 | Khuyến mãi, banner, bài viết | 4 |
 | QT-10 | Hồ sơ khách hàng, lịch chăm sóc | 4 |
-| QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi | 4 |
+| QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi (đã làm ngày 22/12/2026) | 4 |
 | QT-12 | AI viết nháp mô tả sản phẩm, người duyệt trước khi đăng | 4 |
 | QT-13 | Đặt % giảm kèm thời gian bắt đầu và kết thúc cho một hoặc nhiều sản phẩm; xem chương trình sắp chạy, đang chạy, đã kết thúc | 1 |
 | QT-14 | Quản lý tài khoản nhân viên: thêm, đổi vai trò, khóa, đặt lại mật khẩu; nhân viên tự đổi mật khẩu của mình | 1 |
@@ -247,6 +247,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/account/orders, /api/account/orders/{code} | Đơn hàng của chính khách đang đăng nhập |
 | GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
+| GET /api/admin/reports/sales | Báo cáo bán hàng theo khoảng thời gian, chỉ quản trị viên: doanh thu theo từng loại tiền, đơn theo trạng thái, yêu cầu báo giá và số đã thành đơn, số đơn theo ngày, sản phẩm bán chạy |
 | /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
 
 ## 8. Quy tắc nghiệp vụ
@@ -276,6 +277,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Xóa tài khoản sẽ xóa họ tên, email, số điện thoại và mật khẩu của khách. Đơn hàng vẫn được giữ cho sổ sách và bảo hành của cửa hàng, không còn gắn với tài khoản nào; đơn vẫn chứa thông tin giao hàng khách đã nhập lúc đặt.
 - Ghép combo: khách chọn sản phẩm theo từng danh mục; bộ đã chọn nằm trong địa chỉ trang nên gửi cho người khác được. Tổng tiền do server tính, như giỏ hàng.
 - Báo giá PDF (từ trang ghép combo hoặc giỏ hàng) do server tính giá như giỏ hàng và không lưu lại. Sản phẩm hết hàng vẫn có giá kèm ghi chú; sản phẩm báo giá theo ngày ghi "Liên hệ" và không cộng vào tổng. Báo giá ghi rõ giá tính tại ngày lập và chưa gồm phí vận chuyển; không bao giờ in thông tin tài khoản ngân hàng.
+- Báo cáo tính đơn theo ngày đặt, giờ Việt Nam, tối đa 366 ngày. Doanh thu là tổng tiền các đơn đã hoàn tất, gồm phí vận chuyển; bên cạnh có giá trị đơn đang xử lý và số tiền đã thu, mỗi loại tiền tính riêng. Sản phẩm bán chạy tính các đơn chưa hủy. Một yêu cầu báo giá được tính là đã thành đơn khi có đơn hàng chưa hủy.
 
 ## 9. Yêu cầu phi chức năng
 
@@ -314,6 +316,12 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - [ ] Hỏi sản phẩm không bán, AI nói không có và không bịa.
 - [ ] Yêu cầu gặp nhân viên tạo được thông báo.
 - [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
+
+**Báo cáo (QT-11, làm sớm từ đợt 4)**
+
+- [x] Quản trị viên xem được, theo khoảng thời gian chọn, doanh thu VND và USD tách riêng, đơn theo trạng thái, yêu cầu báo giá và tỷ lệ thành đơn, số đơn theo ngày và sản phẩm bán chạy; nhân viên bán hàng không mở được báo cáo.
+
+Đã kiểm tra trên trình duyệt và bằng test API ngày 22/12/2026.
 
 **Đợt 3 và 4:** viết tiêu chí trước khi bắt đầu từng đợt.
 

@@ -19,6 +19,7 @@ using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Quotes;
+using Shop.Application.Reports;
 using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Infrastructure.Files;
@@ -66,6 +67,7 @@ public static class DependencyInjection
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IReportRepository, ReportRepository>();
         services.AddSingleton<IQuotePdfRenderer, MigraDocQuotePdfRenderer>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<IUserLookupRepository, UserLookupRepository>();

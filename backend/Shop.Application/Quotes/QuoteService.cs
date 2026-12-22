@@ -17,9 +17,6 @@ public partial class QuoteService(
 {
     public const int MaxCustomerNameLength = 100;
 
-    /// <summary>Vietnam has no daylight saving time, so its offset never changes.</summary>
-    private static readonly TimeSpan _vietnamOffset = TimeSpan.FromHours(7);
-
     public async Task<QuotePdf> CreatePdfAsync(QuoteRequest request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -53,7 +50,7 @@ public partial class QuoteService(
             });
         }
 
-        var date = createdAt.ToOffset(_vietnamOffset).ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+        var date = VietnamTime.DateOf(createdAt).ToString("yyyyMMdd", CultureInfo.InvariantCulture);
         var fileName = language == Language.Vi ? $"bao-gia-{date}.pdf" : $"quote-{date}.pdf";
         return new QuotePdf(renderer.Render(quote), fileName);
     }

@@ -164,7 +164,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | AD-08 | Warranty and repair tickets; e-invoices | 3 |
 | AD-09 | Promotions, banners, articles | 4 |
 | AD-10 | Customer profiles and follow-up schedule | 4 |
-| AD-11 | Reports: revenue, best sellers, conversion rate | 4 |
+| AD-11 | Reports: revenue, best sellers, conversion rate (built 2026-12-22) | 4 |
 | AD-12 | AI drafts product descriptions, approved by a person before publishing | 4 |
 | AD-13 | Set a percentage sale with start and end times for one or many products; view upcoming, running and ended sales | 1 |
 | AD-14 | Manage staff accounts: add, change role, lock, reset password; staff change their own password | 1 |
@@ -249,6 +249,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/account/orders, /api/account/orders/{code} | The signed-in customer's own orders |
 | GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
+| GET /api/admin/reports/sales | Sales report for a period, administrators only: sales by currency, orders by status, quote requests and how many became orders, orders by day, best sellers |
 | /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
 
 ## 8. Business rules
@@ -278,6 +279,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Deleting an account removes the customer's name, email, phone and password. Orders stay for the shop's records and warranty, no longer linked to any account; they still hold the delivery details given when ordering.
 - Bundle builder: the customer picks products by category; the chosen set lives in the page address, so it can be shared. Totals come from the server, as for a cart.
 - PDF quotes (from the bundle builder or the cart) are priced by the server like a cart and saved nowhere. A product out of stock keeps its price with a note; a quote-only product shows "Contact us" and stays out of the total. The quote states that prices are those at its date and that shipping is not included; it never shows bank details.
+- Reports count orders by the day they were placed, in Vietnam time, for at most 366 days. Revenue is what completed orders came to, shipping included; orders still open and payments received are shown beside it, each currency on its own. Best sellers count orders that were not cancelled. A quote request counts as converted when it has an order that was not cancelled.
 
 ## 9. Non-functional requirements
 
@@ -316,6 +318,12 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 - [ ] Asked about a product not sold, the AI says so and invents nothing.
 - [ ] A request for staff creates a notification.
 - [ ] Successful and failed test payments both update the order correctly.
+
+**Reports (AD-11, brought forward from phase 4)**
+
+- [x] An administrator sees, for a chosen period, revenue in VND and USD kept apart, orders by status, quote requests with the share that became orders, orders by day and best sellers; sales staff cannot open the report.
+
+Checked in a browser and with API tests on 2026-12-22.
 
 **Phases 3 and 4:** write the criteria before each phase starts.
 
