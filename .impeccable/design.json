@@ -389,7 +389,7 @@
       {
         "name": "slide-push",
         "value": "500ms cubic-bezier(0.65, 0, 0.35, 1)",
-        "purpose": "Hero banner: the chosen slide slides in sideways and pushes the old one out (from the right for a later slide, from the left for an earlier one; no autoplay); with reduced motion the new slide fades in over the old one in 150ms."
+        "purpose": "Hero banner: the chosen slide slides in sideways and pushes the old one out (from the right for a later slide, from the left for an earlier one; moves on by itself every 5 seconds while nobody uses the banner, with a pause button); with reduced motion the new slide fades in over the old one in 150ms."
       },
       {
         "name": "back-to-top",
@@ -526,7 +526,7 @@
       },
       {
         "name": "The Showroom Rule",
-        "body": "Motion has one authored moment: when the home page opens, the text rises (560ms, 70ms apart) and the machines land on their pedestals one by one (650ms each, 90ms apart) while each pedestal's light flares and fades. It plays once per visit, and after it nothing moves on its own. All other motion answers the visitor: a chosen tab sinks 3px in 150ms, its products nudge 12px in from that side in 320ms, a changed countdown value rolls like an odometer in 280ms, and the cart count pops in 500ms. Arrivals use cubic-bezier(0.16, 1, 0.3, 1); only the cart count overshoots.",
+        "body": "Motion has one authored moment: when the home page opens, the text rises (560ms, 70ms apart) and the machines land on their pedestals one by one (650ms each, 90ms apart) while each pedestal's light flares and fades. It plays once per visit, and after it nothing moves on its own. The one exception, chosen by the owner on 2026-12-22, is the hero banner: it moves to the next slide every 5 seconds while nobody uses it. All other motion answers the visitor: a chosen tab sinks 3px in 150ms, its products nudge 12px in from that side in 320ms, a changed countdown value rolls like an odometer in 280ms, and the cart count pops in 500ms. Arrivals use cubic-bezier(0.16, 1, 0.3, 1); only the cart count overshoots.",
         "section": "elevation"
       },
       {
@@ -549,7 +549,7 @@
       "**Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.",
       "**Don't** draw decorative grid backgrounds behind the 3D stage or any section.",
       "**Don't** invent promotions, counts or reviews to fill a banner.",
-      "**Don't** add motion that loops on its own or replays when a visitor comes back to a page.",
+      "**Don't** add motion that loops on its own (the hero banner's slides are the one exception) or replays when a visitor comes back to a page.",
       "**Don't** move or tilt anything for visitors who ask for reduced motion; fade or change colour instead."
     ]
   }

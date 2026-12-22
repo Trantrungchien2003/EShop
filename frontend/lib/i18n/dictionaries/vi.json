@@ -97,6 +97,8 @@
     "heroTabsLabel": "Chọn nội dung nổi bật",
     "heroPreviousSlide": "Slide trước",
     "heroNextSlide": "Slide tiếp theo",
+    "heroPauseSlides": "Dừng tự chuyển slide",
+    "heroPlaySlides": "Tự chuyển slide",
     "heroPriceFrom": "Giá từ {price}",
     "heroSaleTitle": "Đang giảm giá",
     "heroSaleSubtitle": "Giảm đến -{percent}%",

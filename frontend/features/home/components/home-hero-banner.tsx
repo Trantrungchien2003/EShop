@@ -1,11 +1,15 @@
 "use client";
 
 import {
+  useEffect,
+  useEffectEvent,
   useId,
   useRef,
   useState,
   type AnimationEvent,
+  type FocusEvent,
   type KeyboardEvent,
+  type PointerEvent,
 } from "react";
 import { cn } from "cn";
 import {
@@ -13,6 +17,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   PackageIcon,
+  PauseIcon,
+  PlayIcon,
   TagIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -20,6 +26,7 @@ import Link from "next/link";
 
 import type { Locale } from "@/lib/i18n/locales";
 
+import { HERO_AUTOPLAY_MS, shouldAutoplay } from "../hero-autoplay";
 import type { HeroSlide } from "../hero-slides";
 import { HeroStage } from "./hero-stage";
 import { SaleCountdown, type SaleCountdownLabels } from "./sale-countdown";
@@ -40,6 +47,8 @@ type HomeHeroBannerProps = {
     tabsLabel: string;
     previousSlide: string;
     nextSlide: string;
+    pauseSlides: string;
+    playSlides: string;
   };
   countdownLabels: SaleCountdownLabels;
 };
@@ -228,7 +237,8 @@ function SlideBody({
 /**
  * Center hero banner: labelled tabs above a sliding stage (desktop) or a
  * scroll-snap swipe strip (phones). The chosen slide pushes the old one out
- * sideways. Strictly no autoplay (Stillness rule).
+ * sideways. Slides move on by themselves every few seconds while nobody is
+ * using the banner, and a pause button stops them.
  */
 export function HomeHeroBanner({
   locale,
@@ -243,7 +253,60 @@ export function HomeHeroBanner({
   const baseId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
   const [change, setChange] = useState<SlideChange | null>(null);
+  const [isStopped, setIsStopped] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [isPageHidden, setIsPageHidden] = useState(false);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+
+  const safeIndex = Math.min(activeIndex, Math.max(slides.length - 1, 0));
+
+  function goToSlide(
+    nextIndex: number,
+    direction: SlideDirection = nextIndex < safeIndex ? "prev" : "next",
+  ) {
+    const wrapped =
+      ((nextIndex % slides.length) + slides.length) % slides.length;
+    if (wrapped !== safeIndex) setChange({ from: safeIndex, direction });
+    setActiveIndex(wrapped);
+
+    const track = mobileTrackRef.current;
+    if (track && track.offsetWidth > 0) {
+      const reducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      track.scrollTo({
+        left: wrapped * track.clientWidth,
+        behavior: reducedMotion ? "instant" : "smooth",
+      });
+    }
+  }
+
+  const isPlaying = shouldAutoplay({
+    slideCount: slides.length,
+    isStopped,
+    isHovered,
+    hasFocus,
+    isPageHidden,
+  });
+
+  const advance = useEffectEvent(() => {
+    goToSlide(safeIndex + 1, "next");
+  });
+
+  // Any change of slide, by hand or by the timer, starts the wait again.
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setTimeout(advance, HERO_AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, activeIndex]);
+
+  useEffect(() => {
+    const update = () => setIsPageHidden(document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
 
   if (slides.length === 0) {
     return (
@@ -277,29 +340,6 @@ export function HomeHeroBanner({
     );
   }
 
-  const safeIndex = Math.min(activeIndex, slides.length - 1);
-
-  function goToSlide(
-    nextIndex: number,
-    direction: SlideDirection = nextIndex < safeIndex ? "prev" : "next",
-  ) {
-    const wrapped =
-      ((nextIndex % slides.length) + slides.length) % slides.length;
-    if (wrapped !== safeIndex) setChange({ from: safeIndex, direction });
-    setActiveIndex(wrapped);
-
-    const track = mobileTrackRef.current;
-    if (track && track.offsetWidth > 0) {
-      const reducedMotion = window.matchMedia?.(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      track.scrollTo({
-        left: wrapped * track.clientWidth,
-        behavior: reducedMotion ? "instant" : "smooth",
-      });
-    }
-  }
-
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     let target: number | null = null;
     let direction: SlideDirection | undefined;
@@ -324,6 +364,19 @@ export function HomeHeroBanner({
     if (event.target === event.currentTarget) setChange(null);
   }
 
+  function handlePointerEnter(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse") setIsHovered(true);
+  }
+
+  // Only keyboard focus pauses: a mouse click on an arrow must not stop the slides.
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    if (event.target.matches(":focus-visible")) setHasFocus(true);
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+  }
+
   function handleMobileScroll() {
     const track = mobileTrackRef.current;
     if (!track || track.clientWidth <= 0) return;
@@ -334,7 +387,13 @@ export function HomeHeroBanner({
   }
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-[18px] border border-border bg-white shadow-[0_4px_0_var(--sky-edge),0_20px_36px_-22px_var(--sky-glow)]">
+    <div
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      className="flex flex-1 flex-col overflow-hidden rounded-[18px] border border-border bg-white shadow-[0_4px_0_var(--sky-edge),0_20px_36px_-22px_var(--sky-glow)]"
+    >
       {/* Labelled tabs above the slide area. */}
       <div
         role="tablist"
@@ -390,7 +449,10 @@ export function HomeHeroBanner({
       {/* Slide viewport: sliding stage on md+, scroll-snap swipe on phones. */}
       <div className="relative flex-1">
         {/* Desktop & tablet sliding stage */}
-        <div className="relative hidden h-full overflow-hidden md:grid">
+        <div
+          aria-live={isPlaying ? "off" : "polite"}
+          className="relative hidden h-full overflow-hidden md:grid"
+        >
           {slides.map((slide, index) => {
             const isSelected = index === safeIndex;
             const isLeaving = !isSelected && change?.from === index;
@@ -466,6 +528,18 @@ export function HomeHeroBanner({
               className="absolute top-1/2 right-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
             >
               <ChevronRightIcon className="size-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label={isStopped ? labels.playSlides : labels.pauseSlides}
+              onClick={() => setIsStopped(!isStopped)}
+              className="absolute right-2.5 bottom-2.5 z-20 inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            >
+              {isStopped ? (
+                <PlayIcon className="size-4" aria-hidden="true" />
+              ) : (
+                <PauseIcon className="size-4" aria-hidden="true" />
+              )}
             </button>
           </>
         )}

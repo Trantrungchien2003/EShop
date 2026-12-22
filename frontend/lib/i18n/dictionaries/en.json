@@ -97,6 +97,8 @@
     "heroTabsLabel": "Choose featured slide",
     "heroPreviousSlide": "Previous slide",
     "heroNextSlide": "Next slide",
+    "heroPauseSlides": "Pause the slides",
+    "heroPlaySlides": "Play the slides",
     "heroPriceFrom": "From {price}",
     "heroSaleTitle": "On sale",
     "heroSaleSubtitle": "Up to -{percent}% off",
