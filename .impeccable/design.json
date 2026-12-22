@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T03:49:19.665Z",
+  "title": "Design System: EShop",
+  "extensions": {
+    "colorMeta": {
+      "sky-ground": {
+        "role": "neutral",
+        "displayName": "Sky Ground",
+        "canonical": "#eef6ff",
+        "oklch": "oklch(97.0% 0.015 251.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222529",
+          "#3e4248",
+          "#5c6269",
+          "#7d838a",
+          "#a0a6ac",
+          "#c5cace",
+          "#eceff2"
+        ]
+      },
+      "tile-white": {
+        "role": "neutral",
+        "displayName": "Tile White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#0b2545",
+        "oklch": "oklch(26.4% 0.068 255.3)",
+        "tonalRamp": [
+          "#050b15",
+          "#192637",
+          "#30435c",
+          "#496384",
+          "#6a84a7",
+          "#91a7c4",
+          "#bacbe1",
+          "#e4f0ff"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Ink Slate",
+        "canonical": "#2b4763",
+        "oklch": "oklch(38.9% 0.059 249.6)",
+        "tonalRamp": [
+          "#050c14",
+          "#192634",
+          "#304458",
+          "#4a647f",
+          "#6a85a2",
+          "#91a8bf",
+          "#bacbdd",
+          "#e4f0fc"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4a6380",
+        "oklch": "oklch(49.2% 0.056 252.6)",
+        "tonalRamp": [
+          "#060c13",
+          "#1b2633",
+          "#334357",
+          "#4d637e",
+          "#6d85a0",
+          "#94a7be",
+          "#bccbdd",
+          "#e6f0fc"
+        ]
+      },
+      "counter-blue": {
+        "role": "primary",
+        "displayName": "Counter Blue",
+        "canonical": "#1971c2",
+        "oklch": "oklch(54.3% 0.149 251.7)",
+        "tonalRamp": [
+          "#000b1e",
+          "#002549",
+          "#064378",
+          "#1563aa",
+          "#3d85d0",
+          "#72a9e6",
+          "#a4cdfc",
+          "#e3f0ff"
+        ]
+      },
+      "counter-blue-hover": {
+        "role": "primary",
+        "displayName": "Counter Blue Hover",
+        "canonical": "#1864ab",
+        "oklch": "oklch(49.7% 0.133 251.6)",
+        "tonalRamp": [
+          "#000b1d",
+          "#042646",
+          "#124373",
+          "#2363a3",
+          "#4786c8",
+          "#77a9e0",
+          "#a8cdf7",
+          "#e4f0fe"
+        ]
+      },
+      "counter-blue-deep": {
+        "role": "primary",
+        "displayName": "Counter Blue Deep",
+        "canonical": "#0f4f8a",
+        "oklch": "oklch(42.3% 0.115 251.6)",
+        "tonalRamp": [
+          "#010b1b",
+          "#0b2642",
+          "#1c446c",
+          "#2f649a",
+          "#5186bf",
+          "#7ea9d8",
+          "#accdf1",
+          "#e3f0ff"
+        ]
+      },
+      "night-blue": {
+        "role": "primary",
+        "displayName": "Night Blue",
+        "canonical": "#0b3d6b",
+        "oklch": "oklch(35.5% 0.094 251.3)",
+        "tonalRamp": [
+          "#020c19",
+          "#11263d",
+          "#254465",
+          "#3a6490",
+          "#5b86b4",
+          "#86a9cf",
+          "#b2ccea",
+          "#e4f0fe"
+        ]
+      },
+      "daylight-blue": {
+        "role": "primary",
+        "displayName": "Daylight Blue",
+        "canonical": "#339af0",
+        "oklch": "oklch(66.9% 0.157 248.3)",
+        "tonalRamp": [
+          "#000c1b",
+          "#012645",
+          "#024475",
+          "#0264a8",
+          "#2c87d3",
+          "#69abe9",
+          "#9ecefe",
+          "#e3f0fe"
+        ]
+      },
+      "focus-blue": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "canonical": "#1c7ed6",
+        "oklch": "oklch(58.6% 0.159 251.3)",
+        "tonalRamp": [
+          "#000b1d",
+          "#002649",
+          "#00437a",
+          "#0062af",
+          "#3485d5",
+          "#6da9eb",
+          "#a1cdfe",
+          "#e3f0fe"
+        ]
+      },
+      "shelf-edge": {
+        "role": "neutral",
+        "displayName": "Shelf Edge",
+        "canonical": "#b9d6f5",
+        "oklch": "oklch(86.5% 0.053 250.2)",
+        "tonalRamp": [
+          "#060c13",
+          "#1a2633",
+          "#324456",
+          "#4c647c",
+          "#6d859f",
+          "#93a7bd",
+          "#bccbdc",
+          "#e5f0fb"
+        ]
+      },
+      "hairline-blue": {
+        "role": "neutral",
+        "displayName": "Hairline Blue",
+        "canonical": "#cfe2f7",
+        "oklch": "oklch(90.5% 0.035 250.9)",
+        "tonalRamp": [
+          "#070c10",
+          "#1e262e",
+          "#38434f",
+          "#546373",
+          "#748495",
+          "#9aa7b5",
+          "#c0cad5",
+          "#e9eff7"
+        ]
+      },
+      "mist-blue": {
+        "role": "neutral",
+        "displayName": "Mist Blue",
+        "canonical": "#e1effd",
+        "oklch": "oklch(94.6% 0.024 248.1)",
+        "tonalRamp": [
+          "#080c0f",
+          "#20262b",
+          "#3b434b",
+          "#58636d",
+          "#78848f",
+          "#9da6b0",
+          "#c3cad1",
+          "#eaeff4"
+        ]
+      },
+      "pedestal-blue": {
+        "role": "neutral",
+        "displayName": "Pedestal Blue",
+        "canonical": "#74c0fc",
+        "oklch": "oklch(78.2% 0.115 243.8)",
+        "tonalRamp": [
+          "#000c1a",
+          "#032740",
+          "#10466a",
+          "#206698",
+          "#4589bc",
+          "#77abd5",
+          "#a8ceef",
+          "#e1f1fe"
+        ]
+      },
+      "sale-red": {
+        "role": "secondary",
+        "displayName": "Sale Red",
+        "canonical": "#c92a2a",
+        "oklch": "oklch(54.6% 0.195 26.6)",
+        "tonalRamp": [
+          "#1f0001",
+          "#4c0205",
+          "#7c1113",
+          "#b02323",
+          "#d84c45",
+          "#f07f75",
+          "#ffb3aa",
+          "#ffe9e6"
+        ]
+      },
+      "search-yellow": {
+        "role": "secondary",
+        "displayName": "Search Yellow",
+        "canonical": "#ffd43b",
+        "oklch": "oklch(88.3% 0.165 92.2)",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2400",
+          "#514001",
+          "#755f04",
+          "#9d7f03",
+          "#c0a243",
+          "#ddc886",
+          "#fceec3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 in the hero banner."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, led by the cube mark; the deals and consultation bands."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Category, business-type and banner names."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Every price and countdown digit, with tabular numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and benefits."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, chips, countdown units and service notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tile",
+        "value": "0 4px 0 #b9d6f5, 0 18px 30px -18px rgb(25 113 194 / 0.28)",
+        "purpose": "Cards, category tiles, shared tiles and forms."
+      },
+      {
+        "name": "pressable",
+        "value": "0 4px 0 #0f4f8a, 0 12px 20px -12px rgb(25 113 194 / 0.28)",
+        "purpose": "Primary buttons at rest; secondary buttons use a #9cc7f0 edge."
+      },
+      {
+        "name": "pressable-active",
+        "value": "0 1px 0 #0f4f8a, 0 4px 8px -6px rgb(25 113 194 / 0.28)",
+        "purpose": "Buttons while pressed, with a 3px drop."
+      },
+      {
+        "name": "blue-band",
+        "value": "0 5px 0 #0b3d6b, 0 26px 40px -26px rgb(11 37 69 / 0.7)",
+        "purpose": "The deals band."
+      },
+      {
+        "name": "blue-banner",
+        "value": "0 4px 0 #0b3d6b, 0 20px 32px -20px rgb(11 37 69 / 0.6)",
+        "purpose": "The best-seller banner."
+      },
+      {
+        "name": "machine",
+        "value": "drop-shadow(0 18px 14px rgb(11 37 69 / 0.28))",
+        "purpose": "Cut-out machines on pedestals (a filter, not a box-shadow)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "120ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Buttons sinking 3px when pressed."
+      },
+      {
+        "name": "tilt-follow",
+        "value": "80ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Cards following the pointer."
+      },
+      {
+        "name": "tilt-settle",
+        "value": "500ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Cards and banner tiles settling back."
+      },
+      {
+        "name": "float",
+        "value": "6s cubic-bezier(0.45, 0, 0.55, 1) infinite",
+        "purpose": "Machines floating over their pedestals; off with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: raised Counter Blue block that sinks when pressed.",
+      "html": "<button class=\"ds-btn-primary\">Xem sản phẩm</button>",
+      "css": ".ds-btn-primary { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; background: #1971c2; border: none; border-radius: 14px; height: 48px; padding: 0 24px; cursor: pointer; box-shadow: 0 4px 0 #0f4f8a, 0 12px 20px -12px rgb(25 113 194 / 0.28); transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: #1864ab; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 4px 0 #0f4f8a, 0 0 0 2px #ffffff, 0 0 0 5px rgb(28 126 214 / 0.6); } .ds-btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f4f8a, 0 4px 8px -6px rgb(25 113 194 / 0.28); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The second action beside a primary one: white block with a light blue edge.",
+      "html": "<button class=\"ds-btn-secondary\">Đang giảm giá</button>",
+      "css": ".ds-btn-secondary { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #1971c2; background: #ffffff; border: 1px solid #b9d6f5; border-radius: 14px; height: 48px; padding: 0 24px; cursor: pointer; box-shadow: 0 4px 0 #9cc7f0, 0 12px 20px -12px rgb(25 113 194 / 0.28); transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: #f5faff; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 4px 0 #9cc7f0, 0 0 0 2px #ffffff, 0 0 0 5px rgb(28 126 214 / 0.6); } .ds-btn-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #9cc7f0, 0 4px 8px -6px rgb(25 113 194 / 0.28); }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-button",
+      "description": "The header search: white field and yellow button on the Counter Blue bar.",
+      "html": "<form class=\"ds-search\" role=\"search\" onsubmit=\"return false\"><input class=\"ds-search-input\" placeholder=\"Tìm kiếm sản phẩm...\" aria-label=\"Tìm kiếm sản phẩm\" /><button class=\"ds-search-button\" aria-label=\"Tìm kiếm\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg></button></form>",
+      "css": ".ds-search { display: flex; max-width: 420px; padding: 12px; background: #1971c2; border-radius: 14px; } .ds-search-input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; color: #0b2545; background: #ffffff; border: none; border-radius: 10px 0 0 10px; } .ds-search-input::placeholder { color: #4a6380; } .ds-search-input:focus-visible { outline: 3px solid rgb(255 255 255 / 0.6); outline-offset: 0; } .ds-search-button { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 44px; color: #0b2545; background: #ffd43b; border: none; border-radius: 0 10px 10px 0; cursor: pointer; } .ds-search-button:hover { background: #fcc419; } .ds-search-button:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; } .ds-search-button:active { background: #fab005; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Every product: white tile, photo panel, two-line name, tabular price; a sale adds the red badge and price.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-photo\"><span class=\"ds-badge\">-15%</span><span class=\"ds-card-device\"></span></span><span class=\"ds-card-body\"><span class=\"ds-card-name\">Máy in hóa đơn OCOM OCPP-80A</span><span class=\"ds-card-price\"><span class=\"ds-sale\">1.352.000 ₫</span><s>1.590.000 ₫</s></span></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 220px; overflow: hidden; text-decoration: none; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #ffffff; border: 1px solid #cfe2f7; border-radius: 14px; box-shadow: 0 4px 0 #b9d6f5, 0 18px 30px -18px rgb(25 113 194 / 0.28); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover { transform: perspective(900px) rotateX(3deg) rotateY(-5deg); } .ds-card:focus-visible { outline: none; box-shadow: 0 4px 0 #b9d6f5, 0 0 0 2px #ffffff, 0 0 0 4px #1c7ed6; } .ds-card:active { transform: none; } .ds-card-photo { position: relative; display: flex; align-items: center; justify-content: center; height: 180px; background: linear-gradient(180deg, #ffffff 0%, #ffffff 50%, #e7f2fe 100%); } .ds-card-device { width: 110px; height: 96px; border-radius: 12px; background: linear-gradient(160deg, #3b4652, #12171d); box-shadow: 0 16px 14px -8px rgb(11 37 69 / 0.35); } .ds-badge { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 9999px; background: #c92a2a; color: #ffffff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-card-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid #e1effd; } .ds-card-name { min-height: 2.6em; font-size: 14px; font-weight: 500; line-height: 1.3; color: #0b2545; } .ds-card-price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-sale { font-size: 18px; font-weight: 700; color: #c92a2a; } .ds-card-price s { font-size: 12px; color: #4a6380; }"
+    },
+    {
+      "name": "Category Tab",
+      "kind": "chip",
+      "refersTo": "tab-selected",
+      "description": "Raised tabs for one category at a time; the selected tab is blue and pressed in.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Máy in nhiệt</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Máy quét mã vạch</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 8px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-tab { min-height: 40px; padding: 0 16px; font-family: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; color: #0b2545; background: #ffffff; border: 1px solid #cfe2f7; border-radius: 14px; cursor: pointer; box-shadow: 0 3px 0 #b9d6f5; transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-tab:hover { background: #e1effd; color: #1971c2; } .ds-tab:focus-visible { outline: none; box-shadow: 0 3px 0 #b9d6f5, 0 0 0 2px #ffffff, 0 0 0 4px #1c7ed6; } .ds-tab:active { transform: translateY(2px); } .ds-tab[aria-selected=\"true\"] { color: #ffffff; background: #1971c2; border-color: #1971c2; transform: translateY(3px); box-shadow: 0 1px 0 #0f4f8a; }"
+    },
+    {
+      "name": "Shared Tile",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "Equal items in one tile split by thin lines, as in the store's promises.",
+      "html": "<ul class=\"ds-shared\"><li class=\"ds-shared-cell\"><span class=\"ds-icon-block\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg></span><span><b>Bảo hành theo từng máy</b><small>Thời hạn ghi trên trang sản phẩm</small></span></li><li class=\"ds-shared-cell\"><span class=\"ds-icon-block\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg></span><span><b>Hàng chính hãng</b><small>Giá rõ trên từng máy</small></span></li></ul>",
+      "css": ".ds-shared { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #cfe2f7; border: 1px solid #cfe2f7; border-radius: 14px; box-shadow: 0 4px 0 #b9d6f5, 0 18px 30px -18px rgb(25 113 194 / 0.28); } .ds-shared-cell { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #ffffff; } .ds-shared-cell b { display: block; font-size: 14px; color: #0b2545; } .ds-shared-cell small { display: block; font-size: 13px; color: #4a6380; } .ds-icon-block { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; color: #ffffff; border-radius: 14px; background: linear-gradient(180deg, #4dabf7, #1971c2); box-shadow: 0 3px 0 #0f4f8a; }"
+    },
+    {
+      "name": "Sale Countdown",
+      "kind": "custom",
+      "refersTo": "sale-badge",
+      "description": "Time left until the first running sale ends, on the deals band.",
+      "html": "<div class=\"ds-countdown\" role=\"timer\"><span class=\"ds-countdown-label\">Kết thúc sau</span><span class=\"ds-digit\"><b>89</b><small>ngày</small></span><span class=\"ds-digit\"><b>02</b><small>giờ</small></span><span class=\"ds-digit\"><b>10</b><small>phút</small></span></div>",
+      "css": ".ds-countdown { display: inline-flex; align-items: center; gap: 6px; padding: 16px 20px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #ffffff; background: radial-gradient(90% 140% at 0% 0%, #339af0 0%, #1971c2 50%, #145a9c 100%); border-radius: 20px; box-shadow: 0 5px 0 #0b3d6b, 0 26px 40px -26px rgb(11 37 69 / 0.7); } .ds-countdown-label { margin-right: 4px; font-size: 14px; font-weight: 600; } .ds-digit { display: inline-flex; flex-direction: column; align-items: center; min-width: 34px; padding: 4px 8px; color: #0b2545; background: #ffffff; border-radius: 10px; box-shadow: 0 3px 0 #0f4f8a; } .ds-digit b { font-size: 16px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-digit small { font-size: 10px; line-height: 1.25; font-weight: 500; color: #4a6380; }"
+    },
+    {
+      "name": "Best-seller Banner",
+      "kind": "custom",
+      "refersTo": "header-bar",
+      "description": "The best-selling product on a blue banner, its photo tile turned toward the page with a yellow sticker.",
+      "html": "<a class=\"ds-banner\" href=\"#\"><span class=\"ds-banner-text\"><b>Máy in hóa đơn di động OCOM OCPP-M15</b><span class=\"ds-banner-price\">890.000 ₫</span><span class=\"ds-banner-link\">Xem máy <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></span><span class=\"ds-banner-stage\"><span class=\"ds-banner-tile\"><span class=\"ds-sticker\">Bán chạy nhất</span></span></span></a>",
+      "css": ".ds-banner { position: relative; display: flex; width: 420px; min-height: 200px; overflow: hidden; text-decoration: none; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #ffffff; border-radius: 18px; background: radial-gradient(110% 120% at 85% 20%, #339af0 0%, #1971c2 45%, #0f4f8a 100%); box-shadow: 0 4px 0 #0b3d6b, 0 20px 32px -20px rgb(11 37 69 / 0.6); } .ds-banner:focus-visible { outline: none; box-shadow: 0 4px 0 #0b3d6b, 0 0 0 2px #ffffff, 0 0 0 5px rgb(28 126 214 / 0.6); } .ds-banner-text { display: flex; flex-direction: column; justify-content: space-between; width: 58%; padding: 20px; } .ds-banner-text b { font-size: 15px; line-height: 1.375; } .ds-banner-price { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-banner-link { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; } .ds-banner-stage { position: absolute; inset: 0 16px 0 auto; display: flex; align-items: center; width: 40%; perspective: 700px; } .ds-banner-tile { position: relative; width: 100%; max-width: 160px; aspect-ratio: 1; border-radius: 16px; background: #ffffff; transform: rotateY(-16deg); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 6px 0 #0b3d6b, 0 24px 30px -12px rgb(0 0 0 / 0.45); } .ds-banner:hover .ds-banner-tile { transform: rotateY(-4deg); } .ds-banner:active .ds-banner-tile { transform: rotateY(-4deg) translateY(2px); } .ds-sticker { position: absolute; top: -10px; left: -10px; padding: 4px 10px; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; color: #0b2545; background: #ffd43b; border-radius: 9999px; box-shadow: 0 3px 0 #e0a800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Showroom",
+    "overview": "EShop looks like a bright electronics retailer, not a template. Search, categories, banners, deals and products all share the first screens, the way Vietnamese electronics stores lay out their pages, so a buyer sees the range and the prices at once. The world is pale sky blue and white. Every surface that holds something stands a few pixels proud of the page, and the machines themselves stand on lit pedestals or lean toward the pointer, so the hardware has weight and depth.\n\nThe owner chose this look: a retail storefront like the electronics chains, in light blue, with 3D effects. It replaced an earlier flat blue look with a gradient hero over plain card grids. Red is held back for sales, because a page that is red everywhere reads as a discount marketplace, which the owner does not want. Nothing is invented: prices, sale percentages, countdowns and best sellers come from the API, and the page drops a section rather than fake it.",
+    "keyCharacteristics": [
+      "Dense retail layout: header with a wide search, category bar, main banner with two side banners, then deals and products.",
+      "Pale sky ground (#eef6ff) with white tiles that have a visible blue edge underneath.",
+      "Real depth: cut-out machines on pedestals in the hero, cards that tilt toward the pointer, buttons that sink when pressed.",
+      "Equal items share one tile split by thin lines (the store's promises, the business types) instead of a grid of same-size cards.",
+      "One face, Be Vietnam Pro, drawn for Vietnamese, with tabular numerals for every price.",
+      "Red only for sales; yellow only for the search button, the cart count and the best-seller sticker."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Sale Rule",
+        "body": "On the storefront, red marks a sale and nothing else: the sale price, the sale percentage and the link to the sale page. The only other red is an error message. Headings, buttons and the deals band stay blue, navy or white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Bar Rule",
+        "body": "The only solid blue regions are the header bar, the deals band and the best-seller banner. Everything else is white or pale sky, so the blue keeps pointing at what matters.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Every price and every countdown digit uses tabular numerals, so prices line up in rows and digits do not jump while counting down.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Word Rule",
+        "body": "A large Vietnamese heading never breaks inside a compound word such as \"bán hàng\" or \"cửa hàng\"; the dictionary text joins them with a no-break space.",
+        "section": "typography"
+      },
+      {
+        "name": "The Thickness Rule",
+        "body": "An edge is always straight down (0 offset sideways), 1 to 6px, in the darker blue of its surface. It shows the thickness of the surface; it is never a sideways offset block.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tilt Rule",
+        "body": "Only cards lean toward the pointer (4 to 9 degrees at most), their picture rises toward the viewer, and they settle back over 500ms with an ease-out. Touch screens and reduced motion get flat cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every new surface on the Sky Ground (#eef6ff) and every content box on a white tile with the Tile shadow.",
+      "**Do** use Counter Blue (#1971c2) for primary actions and links, and give buttons the Pressable edge.",
+      "**Do** group a set of equal items into one shared tile split by 1px Hairline Blue lines.",
+      "**Do** set every price in Be Vietnam Pro with tabular numerals.",
+      "**Do** take prices, sale percentages, end times and best sellers from the API, and hide a section when there is nothing true to show.",
+      "**Do** show products with the shared product card so tilt, badges and quote-only labels stay consistent."
+    ],
+    "donts": [
+      "**Don't** use red for anything but a sale or an error message.",
+      "**Don't** put a card inside a card; a band or a banner may hold a card, a card holds only content.",
+      "**Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.",
+      "**Don't** draw decorative grid backgrounds behind the 3D stage or any section.",
+      "**Don't** invent promotions, counts or reviews to fill a banner.",
+      "**Don't** tilt or float anything for visitors who ask for reduced motion."
+    ]
+  }
+}

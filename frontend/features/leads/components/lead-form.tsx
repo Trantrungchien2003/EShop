@@ -270,12 +270,7 @@ export function LeadForm({
 
   if (submitted) {
     return (
-      <div
-        className={cn(
-          "space-y-4 rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8",
-          className,
-        )}
-      >
+      <div className={cn("space-y-4 tile-3d p-6 sm:p-8", className)}>
         <div className="inline-flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
           <CircleCheckIcon className="size-6" aria-hidden="true" />
         </div>
@@ -355,10 +350,7 @@ export function LeadForm({
       method="post"
       noValidate
       onSubmit={handleSubmit}
-      className={cn(
-        "space-y-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:p-6",
-        className,
-      )}
+      className={cn("space-y-4 tile-3d p-5 sm:p-6", className)}
     >
       {/* Off-screen trap field: never visible or reachable by people or assistive technology. */}
       <div

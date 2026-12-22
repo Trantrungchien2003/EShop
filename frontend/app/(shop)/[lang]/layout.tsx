@@ -5,7 +5,7 @@ import "@/app/globals.css";
 import { FloatingContactButtons } from "@/features/shop-layout/components/floating-contact-buttons";
 import { ShopFooter } from "@/features/shop-layout/components/shop-footer";
 import { ShopHeader } from "@/features/shop-layout/components/shop-header";
-import { inter } from "@/lib/fonts";
+import { beVietnamPro } from "@/lib/fonts";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import { LOCALES } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site-url";
@@ -28,8 +28,12 @@ export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
 
   return (
     // Browser extensions change <html> before React loads; this ignores only that tag.
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col">
+    <html
+      lang={locale}
+      className={beVietnamPro.variable}
+      suppressHydrationWarning
+    >
+      <body className="shop-theme flex min-h-dvh flex-col">
         <ShopHeader />
         <main className="shop-main w-full flex-1 py-8">{children}</main>
         <ShopFooter />

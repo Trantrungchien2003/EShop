@@ -44,7 +44,7 @@ export function RegionSelect({ region, labels }: RegionSelectProps) {
     <div className="flex min-w-0 items-center gap-1.5">
       <label
         htmlFor={id}
-        className="sr-only text-xs whitespace-nowrap text-muted-foreground sm:not-sr-only"
+        className="sr-only text-xs whitespace-nowrap text-white lg:not-sr-only"
       >
         {labels.deliverTo}
       </label>
@@ -54,7 +54,7 @@ export function RegionSelect({ region, labels }: RegionSelectProps) {
         onChange={handleChange}
         disabled={isPending}
         aria-busy={isPending}
-        className="w-auto max-w-36 sm:max-w-none [&_select]:h-10 [&_select]:truncate [&_select]:pr-7 [&_select]:pl-2 [&_select]:text-xs sm:[&_select]:h-8 sm:[&_select]:pr-8 sm:[&_select]:pl-2.5 sm:[&_select]:text-sm [&_svg]:right-2 sm:[&_svg]:right-2.5"
+        className="w-auto max-w-36 sm:max-w-none [&_select]:h-10 [&_select]:truncate [&_select]:border-white/40 [&_select]:bg-transparent [&_select]:pr-7 [&_select]:pl-2 [&_select]:text-xs [&_select]:font-medium [&_select]:text-white [&_select]:hover:border-white [&_select]:focus-visible:border-white [&_select]:focus-visible:ring-white/50 sm:[&_select]:pr-8 sm:[&_select]:pl-2.5 sm:[&_select]:text-sm [&_svg]:right-2 [&_svg]:text-white/85 sm:[&_svg]:right-2.5"
       >
         <NativeSelectOption value="vn">{labels.vn}</NativeSelectOption>
         <NativeSelectOption value="international">

@@ -9,17 +9,20 @@ import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
 
 import { getHomeCategoryProducts } from "../get-home-products";
+import { CategoryTabs } from "./category-tabs";
+import { HomeSectionHeading, SEE_ALL_LINK_CLASS } from "./home-section-heading";
 
 type HomeCategoryRowsProps = {
   locale: Locale;
-  seeAllLabel: string;
+  heading: string;
   seeAllCategoryTemplate: string;
   productLabels: ProductCardLabels;
 };
 
+/** Each category's first products behind a tab. */
 export async function HomeCategoryRows({
   locale,
-  seeAllLabel,
+  heading,
   seeAllCategoryTemplate,
   productLabels,
 }: HomeCategoryRowsProps) {
@@ -37,39 +40,19 @@ export async function HomeCategoryRows({
     ),
   );
 
-  const nonEmptyRows = categories
+  const tabs = categories
     .map((category, index) => ({
       category,
       items: pages[index]?.items ?? [],
     }))
-    .filter((row) => row.items.length > 0);
-
-  if (nonEmptyRows.length === 0) return null;
-
-  return (
-    <div className="space-y-12 py-10 sm:space-y-14 sm:py-12">
-      {nonEmptyRows.map(({ category, items }) => {
-        const categoryName = category[locale].name;
-
-        return (
-          <section key={category.id} className="space-y-5">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                {categoryName}
-              </h2>
-              <Link
-                href={`/${locale}/categories/${category[locale].slug}`}
-                aria-label={seeAllCategoryTemplate.replace(
-                  "{name}",
-                  () => categoryName,
-                )}
-                className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-md px-1 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
-              >
-                <span>{seeAllLabel}</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-
+    .filter((row) => row.items.length > 0)
+    .map(({ category, items }) => {
+      const categoryName = category[locale].name;
+      return {
+        id: category.id,
+        name: categoryName,
+        panel: (
+          <div className="space-y-4">
             <ProductRowGrid
               products={items}
               locale={locale}
@@ -77,9 +60,28 @@ export async function HomeCategoryRows({
               labels={productLabels}
               headingLevel="h3"
             />
-          </section>
-        );
-      })}
-    </div>
+            <div className="flex justify-center">
+              <Link
+                href={`/${locale}/categories/${category[locale].slug}`}
+                className={SEE_ALL_LINK_CLASS}
+              >
+                <span>
+                  {seeAllCategoryTemplate.replace("{name}", () => categoryName)}
+                </span>
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        ),
+      };
+    });
+
+  if (tabs.length === 0) return null;
+
+  return (
+    <section aria-labelledby="home-category-tabs-title" className="pt-10">
+      <HomeSectionHeading id="home-category-tabs-title" title={heading} />
+      <CategoryTabs label={heading} tabs={tabs} />
+    </section>
   );
 }

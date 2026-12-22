@@ -1,3 +1,4 @@
+import type { CatalogProduct } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -60,4 +61,69 @@ export function formatProductCount(
 export function buildIndustrySearchHref(locale: Locale, query: string): string {
   const params = new URLSearchParams({ q: query });
   return `/${locale}/search?${params}`;
+}
+
+export type DisplayPrice =
+  | { kind: "quote" }
+  | { kind: "regular"; price: number }
+  | { kind: "sale"; price: number; original: number; percent: number };
+
+/** What a banner shows for a product's price, by the same rules as the product card. */
+export function getDisplayPrice(
+  product: Pick<
+    CatalogProduct,
+    "isQuoteOnly" | "priceVnd" | "priceUsd" | "sale"
+  >,
+  currency: Currency,
+): DisplayPrice {
+  const original = currency === "VND" ? product.priceVnd : product.priceUsd;
+  if (product.isQuoteOnly || original === null) return { kind: "quote" };
+
+  const sale = product.sale;
+  const salePrice = sale
+    ? currency === "VND"
+      ? sale.priceVnd
+      : sale.priceUsd
+    : null;
+  if (sale && salePrice !== null && salePrice < original) {
+    return { kind: "sale", price: salePrice, original, percent: sale.percent };
+  }
+  return { kind: "regular", price: original };
+}
+
+/** The earliest end among running sales, or null when none is shown. */
+export function getEarliestSaleEnd(
+  products: readonly Pick<CatalogProduct, "sale">[],
+): string | null {
+  let earliest: string | null = null;
+  for (const product of products) {
+    const endAt = product.sale?.endAt;
+    if (!endAt) continue;
+    if (earliest === null || Date.parse(endAt) < Date.parse(earliest)) {
+      earliest = endAt;
+    }
+  }
+  return earliest;
+}
+
+export type CountdownParts = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+
+/** Splits the time left until `endAt` into parts; null once it has passed. */
+export function getCountdownParts(
+  endAt: string,
+  now: number,
+): CountdownParts | null {
+  const left = Math.floor((Date.parse(endAt) - now) / 1000);
+  if (!Number.isFinite(left) || left <= 0) return null;
+  return {
+    days: Math.floor(left / 86400),
+    hours: Math.floor((left % 86400) / 3600),
+    minutes: Math.floor((left % 3600) / 60),
+    seconds: left % 60,
+  };
 }

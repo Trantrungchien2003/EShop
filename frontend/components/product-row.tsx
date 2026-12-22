@@ -63,7 +63,7 @@ export function ProductRowGrid({
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="overflow-hidden tile-3d">
       <div className="aspect-square w-full animate-pulse bg-muted motion-reduce:animate-none" />
       <div className="space-y-2 p-3 sm:p-4">
         <div className="h-4 w-4/5 animate-pulse rounded bg-muted motion-reduce:animate-none" />

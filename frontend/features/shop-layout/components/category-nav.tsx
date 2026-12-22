@@ -32,7 +32,7 @@ export function CategoryNav({
   return (
     <nav
       aria-label={navLabel}
-      className="min-w-0 [scrollbar-width:thin] overflow-x-auto py-1"
+      className="min-w-0 [scrollbar-width:thin] overflow-x-auto py-1.5"
     >
       <ul className="flex items-center gap-1">
         <li className="shrink-0">
@@ -40,7 +40,7 @@ export function CategoryNav({
             href={onSaleHref}
             aria-current={isOnSaleCurrent ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-10 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8",
+              "inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               isOnSaleCurrent
                 ? "bg-destructive/10 text-destructive"
                 : "text-destructive hover:bg-destructive/10",
@@ -58,10 +58,10 @@ export function CategoryNav({
                 href={href}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-10 items-center rounded-md px-3 text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8",
+                  "inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                   isCurrent
-                    ? "bg-muted font-medium text-foreground"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                    ? "bg-muted text-primary"
+                    : "text-foreground/80 hover:bg-muted hover:text-primary",
                 )}
               >
                 {category.name}

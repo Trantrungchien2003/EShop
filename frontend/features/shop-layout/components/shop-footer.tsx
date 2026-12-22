@@ -130,8 +130,8 @@ export async function ShopFooter() {
   return (
     <footer className="bg-[oklch(0.20_0.06_260)] text-white">
       <div className="page-width pt-12 pb-32 sm:pb-24 lg:pb-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-2 sm:col-span-2 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12">
+          <div className="col-span-2 space-y-2 lg:col-span-4">
             <Link
               href={`/${locale}`}
               className="inline-flex min-h-10 items-center text-lg font-bold text-white focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:min-h-8"

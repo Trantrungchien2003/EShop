@@ -5,6 +5,9 @@ import {
   buildHomeProductsQuery,
   buildIndustrySearchHref,
   formatProductCount,
+  getCountdownParts,
+  getDisplayPrice,
+  getEarliestSaleEnd,
   HOME_BEST_SELLERS_COUNT,
   HOME_CATEGORY_PAGE_SIZE,
   HOME_ON_SALE_PAGE_SIZE,
@@ -74,5 +77,98 @@ describe("buildIndustrySearchHref", () => {
     expect(buildIndustrySearchHref("vi", "máy in hóa đơn")).toBe(
       "/vi/search?q=m%C3%A1y+in+h%C3%B3a+%C4%91%C6%A1n",
     );
+  });
+});
+
+describe("getDisplayPrice", () => {
+  const base = {
+    isQuoteOnly: false,
+    priceVnd: 1_590_000,
+    priceUsd: 64,
+    sale: null,
+  };
+
+  it("asks for a quote for quote-only products", () => {
+    expect(getDisplayPrice({ ...base, isQuoteOnly: true }, "VND")).toEqual({
+      kind: "quote",
+    });
+  });
+
+  it("asks for a quote when the currency has no price", () => {
+    expect(getDisplayPrice({ ...base, priceUsd: null }, "USD")).toEqual({
+      kind: "quote",
+    });
+  });
+
+  it("shows the sale price in the region's currency", () => {
+    const sale = {
+      percent: 15,
+      endAt: "2027-03-01T00:00:00Z",
+      priceVnd: 1_352_000,
+      priceUsd: 54.4,
+    };
+    expect(getDisplayPrice({ ...base, sale }, "VND")).toEqual({
+      kind: "sale",
+      price: 1_352_000,
+      original: 1_590_000,
+      percent: 15,
+    });
+    expect(getDisplayPrice({ ...base, sale }, "USD")).toEqual({
+      kind: "sale",
+      price: 54.4,
+      original: 64,
+      percent: 15,
+    });
+  });
+
+  it("keeps the regular price when the sale is not cheaper", () => {
+    const sale = {
+      percent: 1,
+      endAt: "2027-03-01T00:00:00Z",
+      priceVnd: 1_590_000,
+      priceUsd: 64,
+    };
+    expect(getDisplayPrice({ ...base, sale }, "VND")).toEqual({
+      kind: "regular",
+      price: 1_590_000,
+    });
+  });
+});
+
+describe("getEarliestSaleEnd", () => {
+  it("returns the first end among running sales", () => {
+    const sale = (endAt: string) => ({
+      sale: { percent: 10, endAt, priceVnd: 1, priceUsd: 1 },
+    });
+    expect(
+      getEarliestSaleEnd([
+        sale("2027-03-01T00:00:00Z"),
+        { sale: null },
+        sale("2027-01-15T10:00:00Z"),
+      ]),
+    ).toBe("2027-01-15T10:00:00Z");
+  });
+
+  it("returns null without sales", () => {
+    expect(getEarliestSaleEnd([{ sale: null }])).toBeNull();
+  });
+});
+
+describe("getCountdownParts", () => {
+  it("splits the time left into days, hours, minutes and seconds", () => {
+    const now = Date.parse("2027-01-01T00:00:00Z");
+    expect(getCountdownParts("2027-01-03T04:05:06Z", now)).toEqual({
+      days: 2,
+      hours: 4,
+      minutes: 5,
+      seconds: 6,
+    });
+  });
+
+  it("returns null once the sale has ended or the date is invalid", () => {
+    const now = Date.parse("2027-01-01T00:00:00Z");
+    expect(getCountdownParts("2026-12-31T23:59:59Z", now)).toBeNull();
+    expect(getCountdownParts("2027-01-01T00:00:00Z", now)).toBeNull();
+    expect(getCountdownParts("not a date", now)).toBeNull();
   });
 });

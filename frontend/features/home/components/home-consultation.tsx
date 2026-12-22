@@ -22,20 +22,23 @@ export function HomeConsultation({
   children,
 }: HomeConsultationProps) {
   return (
-    // -mb-8 cancels <main>'s py-8 bottom padding so this band meets the footer flush.
     <section
       id="consultation"
+      aria-labelledby="home-consultation-title"
       data-full-bleed
-      className="-mb-8 border-t border-border bg-primary/[0.04]"
+      className="mt-12 -mb-8 scroll-mt-6 border-t border-white bg-[linear-gradient(180deg,#f7fbff_0%,#e3f1fe_45%,#cfe6fb_100%)] py-12 sm:py-14"
     >
-      <div className="page-width py-12 sm:py-16">
+      <div className="page-width">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="space-y-5 lg:col-span-5">
             <div className="space-y-2.5">
-              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h2
+                id="home-consultation-title"
+                className="text-2xl font-extrabold tracking-[-0.015em] text-foreground sm:text-3xl"
+              >
                 {heading}
               </h2>
-              <p className="text-sm leading-relaxed text-foreground/80 sm:text-base">
+              <p className="text-sm leading-relaxed text-[#2b4763] sm:text-base">
                 {description}
               </p>
             </div>
@@ -57,11 +60,11 @@ export function HomeConsultation({
             <div className="pt-1">
               <Link
                 href={`/${locale}/quote-request`}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+                className="inline-block rounded-md py-2.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:py-1.5"
               >
-                <span>{quoteLinkLabel}</span>
+                {quoteLinkLabel}
                 <ArrowRightIcon
-                  className="size-4 shrink-0"
+                  className="ml-1.5 inline size-4 align-[-3px]"
                   aria-hidden="true"
                 />
               </Link>

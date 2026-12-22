@@ -10,10 +10,15 @@ import { HomeHero } from "@/features/home/components/home-hero";
 import { HomeIndustries } from "@/features/home/components/home-industries";
 import { HomeOnSale } from "@/features/home/components/home-on-sale";
 import {
+  HomeBestSellerBanner,
+  HomeQuoteBanner,
+} from "@/features/home/components/home-side-banners";
+import {
   HomeCategoriesSkeleton,
   HomeCategoryRowsSkeleton,
   HomeConsultationFormSkeleton,
   HomeOnSaleSkeleton,
+  HomeSideBannerSkeleton,
 } from "@/features/home/components/home-skeletons";
 import { LeadForm } from "@/features/leads/components/lead-form";
 import { getInternationalCountries } from "@/features/leads/countries";
@@ -82,10 +87,8 @@ async function HomeConsultationForm({
 }
 
 export default async function HomePage() {
-  const [locale, { catalog, home, leads, product, site }] = await Promise.all([
-    getLocale(),
-    getDictionary(),
-  ]);
+  const [locale, { catalog, home, leads, product, productDetail, site }] =
+    await Promise.all([getLocale(), getDictionary()]);
 
   return (
     <>
@@ -95,6 +98,22 @@ export default async function HomePage() {
         description={home.heroDescription}
         shopProductsLabel={home.shopProducts}
         onSaleLabel={site.onSale}
+        servicesLabel={home.servicesLabel}
+        services={home.services}
+        sideBanners={
+          <>
+            <Suspense fallback={<HomeSideBannerSkeleton />}>
+              <HomeBestSellerBanner
+                locale={locale}
+                labels={home.bestSellerBanner}
+                viewLabel={home.viewProduct}
+                quoteOnlyLabel={product.quoteOnly}
+                tracking={home.trackingBanner}
+              />
+            </Suspense>
+            <HomeQuoteBanner locale={locale} labels={home.quoteBanner} />
+          </>
+        }
       />
 
       <Suspense fallback={null}>
@@ -117,6 +136,9 @@ export default async function HomePage() {
           description={home.onSaleDescription}
           seeAllLabel={home.seeAll}
           productLabels={product}
+          viewLabel={home.viewProduct}
+          savingsTemplate={productDetail.savings}
+          countdownLabels={{ endsIn: home.saleEndsIn, ...home.countdown }}
         />
       </Suspense>
 
@@ -132,7 +154,7 @@ export default async function HomePage() {
       <Suspense fallback={<HomeCategoryRowsSkeleton />}>
         <HomeCategoryRows
           locale={locale}
-          seeAllLabel={home.seeAll}
+          heading={home.categoryTabsHeading}
           seeAllCategoryTemplate={home.seeAllCategory}
           productLabels={product}
         />

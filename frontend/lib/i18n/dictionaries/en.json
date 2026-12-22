@@ -35,6 +35,47 @@
       "Dedicated quotes for quote-only products, bulk orders, and international deliveries."
     ],
     "consultationQuoteLink": "Need a detailed quote? Open the quote request page",
+    "services": [
+      {
+        "title": "Genuine products",
+        "text": "A clear price on every machine"
+      },
+      {
+        "title": "Warranty per product",
+        "text": "The term is on each product page"
+      },
+      {
+        "title": "Cash on delivery",
+        "text": "Or a bank transfer with a QR code"
+      },
+      {
+        "title": "Help choosing",
+        "text": "By Zalo, phone or the form"
+      }
+    ],
+    "servicesLabel": "What the store promises",
+    "bestSellerBanner": {
+      "label": "Best seller"
+    },
+    "quoteBanner": {
+      "title": "Self-order kiosks",
+      "text": "Prices change daily. Send a request and our staff will quote you.",
+      "action": "Request a quote"
+    },
+    "trackingBanner": {
+      "title": "Track your order",
+      "text": "Enter the order code and phone number to see where your order is.",
+      "action": "Track"
+    },
+    "saleEndsIn": "Ends in",
+    "countdown": {
+      "days": "days",
+      "hours": "hrs",
+      "minutes": "min",
+      "seconds": "sec"
+    },
+    "categoryTabsHeading": "Products by category",
+    "viewProduct": "View",
     "industries": {
       "restaurant": {
         "title": "Restaurants & cafes",

@@ -16,7 +16,7 @@
     "cartWithCountPlural": "Giỏ hàng, {count} sản phẩm"
   },
   "home": {
-    "title": "Thiết bị bán hàng cho cửa hàng của bạn",
+    "title": "Thiết bị bán\u00a0hàng cho cửa\u00a0hàng của bạn",
     "heroDescription": "Máy POS, máy in nhiệt, máy quét mã vạch và ngăn kéo đựng tiền cho quầy thu ngân và kho hàng.",
     "shopProducts": "Xem sản phẩm",
     "categoriesHeading": "Danh mục sản phẩm",
@@ -35,6 +35,47 @@
       "Hỗ trợ báo giá riêng cho sản phẩm báo giá theo ngày, đơn hàng số lượng hoặc giao hàng quốc tế."
     ],
     "consultationQuoteLink": "Cần báo giá chi tiết? Mở trang yêu cầu báo giá",
+    "services": [
+      {
+        "title": "Hàng chính hãng",
+        "text": "Giá rõ trên từng máy"
+      },
+      {
+        "title": "Bảo hành theo từng máy",
+        "text": "Thời hạn ghi trên trang sản phẩm"
+      },
+      {
+        "title": "Thanh toán khi nhận hàng",
+        "text": "Hoặc chuyển khoản bằng mã QR"
+      },
+      {
+        "title": "Tư vấn chọn máy",
+        "text": "Qua Zalo, điện thoại hoặc biểu mẫu"
+      }
+    ],
+    "servicesLabel": "Cam kết của cửa hàng",
+    "bestSellerBanner": {
+      "label": "Bán chạy nhất"
+    },
+    "quoteBanner": {
+      "title": "Kiosk tự đặt món",
+      "text": "Giá thay đổi theo ngày. Gửi yêu cầu, nhân viên sẽ báo giá cho bạn.",
+      "action": "Yêu cầu báo giá"
+    },
+    "trackingBanner": {
+      "title": "Tra cứu đơn hàng",
+      "text": "Nhập mã đơn và số điện thoại để xem đơn đang ở bước nào.",
+      "action": "Tra cứu"
+    },
+    "saleEndsIn": "Kết thúc sau",
+    "countdown": {
+      "days": "ngày",
+      "hours": "giờ",
+      "minutes": "phút",
+      "seconds": "giây"
+    },
+    "categoryTabsHeading": "Sản phẩm theo danh mục",
+    "viewProduct": "Xem máy",
     "industries": {
       "restaurant": {
         "title": "Nhà hàng & quán cà phê",

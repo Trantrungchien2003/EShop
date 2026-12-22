@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { cn } from "cn";
+import { PackageSearchIcon } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -22,7 +23,7 @@ async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
 function RegionSelectSkeleton() {
   return (
     <div
-      className="h-10 w-32 animate-pulse rounded-lg bg-muted sm:h-8 sm:w-40"
+      className="h-10 w-32 animate-pulse rounded-lg bg-white/15 sm:w-40"
       aria-hidden="true"
     />
   );
@@ -96,9 +97,32 @@ function CategoryNavSkeleton({
   );
 }
 
+function LogoMark() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className="size-8 shrink-0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#a5d8ff" />
+      <path d="M16 2 29 9.5 16 17 3 9.5Z" fill="#ffffff" />
+      <path d="M16 17v13l13-7.5v-13Z" fill="#4dabf7" />
+      <path
+        d="m10 12.2 6 3.5 6-3.5"
+        fill="none"
+        stroke="#1971c2"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export async function ShopHeader() {
   const locale = await getLocale();
-  const { site } = await getDictionary();
+  const { site, footer } = await getDictionary();
   const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const searchLabels: SearchBoxLabels = {
     label: site.searchLabel,
@@ -107,73 +131,87 @@ export async function ShopHeader() {
   };
 
   return (
-    <header className="border-b border-border bg-background">
-      <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 sm:h-14 sm:flex-nowrap sm:gap-4 sm:py-0">
-        <Link
-          href={`/${locale}`}
-          className="order-1 inline-flex min-h-10 shrink-0 items-center text-lg font-bold text-primary focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
-        >
-          {site.name}
-        </Link>
-
-        <div className="order-3 w-full sm:order-2 sm:max-w-md sm:min-w-0 sm:flex-1">
-          <Suspense
-            fallback={
-              <SearchBoxForm
-                locale={locale}
-                initialQuery=""
-                labels={searchLabels}
-              />
-            }
+    <header className="relative z-30 shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)]">
+      <div className="bg-primary text-white">
+        <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 py-2.5 lg:h-[68px] lg:flex-nowrap lg:gap-5 lg:py-0">
+          <Link
+            href={`/${locale}`}
+            className="order-1 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md text-xl font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
           >
-            <SearchBox locale={locale} labels={searchLabels} />
-          </Suspense>
-        </div>
+            <LogoMark />
+            {site.name}
+          </Link>
 
-        <div className="order-2 flex min-w-0 items-center gap-1.5 sm:order-3 sm:shrink-0 sm:gap-3">
-          <Suspense fallback={<RegionSelectSkeleton />}>
-            <RegionSelectServer
+          <div className="order-3 w-full lg:order-2 lg:max-w-2xl lg:min-w-0 lg:flex-1">
+            <Suspense
+              fallback={
+                <SearchBoxForm
+                  locale={locale}
+                  initialQuery=""
+                  labels={searchLabels}
+                />
+              }
+            >
+              <SearchBox locale={locale} labels={searchLabels} />
+            </Suspense>
+          </div>
+
+          <div className="order-2 flex min-w-0 items-center gap-1 lg:order-3 lg:shrink-0 lg:gap-2">
+            <Suspense fallback={<RegionSelectSkeleton />}>
+              <RegionSelectServer
+                labels={{
+                  deliverTo: site.deliverTo,
+                  vn: site.regionVn,
+                  international: site.regionInternational,
+                }}
+              />
+            </Suspense>
+
+            <Link
+              href={`/${locale}/order-tracking`}
+              className="hidden min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:inline-flex lg:px-3"
+            >
+              <PackageSearchIcon className="size-5" aria-hidden="true" />
+              <span className="sr-only xl:not-sr-only">
+                {footer.orderTracking}
+              </span>
+            </Link>
+
+            <CartLink
+              locale={locale}
               labels={{
-                deliverTo: site.deliverTo,
-                vn: site.regionVn,
-                international: site.regionInternational,
+                short: site.cart,
+                empty: site.cart,
+                singular: site.cartWithCountSingular,
+                plural: site.cartWithCountPlural,
               }}
             />
-          </Suspense>
 
-          <CartLink
-            locale={locale}
-            labels={{
-              empty: site.cart,
-              singular: site.cartWithCountSingular,
-              plural: site.cartWithCountPlural,
-            }}
-          />
-
-          <Suspense
-            fallback={
-              <Link
-                href={`/${otherLocale}`}
-                hrefLang={otherLocale}
-                aria-label={site.switchLanguage}
-                className={cn(
-                  buttonVariants({ variant: "ghost" }),
-                  "min-h-10 min-w-10 sm:min-h-8 sm:min-w-8",
-                )}
-              >
-                {otherLocale.toUpperCase()}
-              </Link>
-            }
-          >
-            <LanguageSwitcherServer
-              locale={locale}
-              label={site.switchLanguage}
-            />
-          </Suspense>
+            <Suspense
+              fallback={
+                <Link
+                  href={`/${otherLocale}`}
+                  hrefLang={otherLocale}
+                  aria-label={site.switchLanguage}
+                  className={cn(
+                    buttonVariants({ variant: "ghost" }),
+                    "min-h-10 min-w-10 font-semibold text-white hover:bg-white/15 hover:text-white",
+                  )}
+                >
+                  {otherLocale.toUpperCase()}
+                </Link>
+              }
+            >
+              <LanguageSwitcherServer
+                locale={locale}
+                label={site.switchLanguage}
+              />
+            </Suspense>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-border/60">
+      <div className="border-b border-border bg-white">
         <div className="page-width">
           <Suspense
             fallback={

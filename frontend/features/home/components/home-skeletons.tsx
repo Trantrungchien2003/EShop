@@ -1,5 +1,3 @@
-import { cn } from "cn";
-
 import {
   ProductCardSkeleton,
   ProductRowSkeleton,
@@ -7,37 +5,27 @@ import {
 
 import { HOME_ON_SALE_PAGE_SIZE } from "../home-helpers";
 
+export function HomeSideBannerSkeleton() {
+  return (
+    <div
+      className="min-h-[200px] animate-pulse rounded-[18px] bg-[#cfe6fb] motion-reduce:animate-none"
+      aria-hidden="true"
+    />
+  );
+}
+
 export function HomeCategoriesSkeleton() {
   return (
-    <section className="py-10 sm:py-12" aria-busy="true">
-      <div className="mb-6 h-8 w-52 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+    <section className="pt-10" aria-busy="true">
+      <div className="mb-5 h-8 w-52 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-        {Array.from({ length: 5 }, (_, index) => {
-          const isOddLastTile = index === 4;
-          return (
-            <div
-              key={index}
-              className={cn(
-                "flex overflow-hidden rounded-xl border border-border bg-card",
-                isOddLastTile
-                  ? "col-span-2 flex-row items-center sm:col-span-1 sm:flex-col sm:items-stretch"
-                  : "flex-col",
-              )}
-            >
-              <div
-                className={cn(
-                  "aspect-square animate-pulse bg-muted motion-reduce:animate-none",
-                  isOddLastTile ? "w-28 shrink-0 sm:w-full" : "w-full",
-                )}
-              />
-              <div className="flex-1 space-y-2 p-3 sm:p-4">
-                <div className="h-4 w-3/4 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-                <div className="h-3.5 w-1/2 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-              </div>
-            </div>
-          );
-        })}
+        {Array.from({ length: 5 }, (_, index) => (
+          <div key={index} className="flex items-center gap-3 tile-3d p-2.5">
+            <div className="size-16 shrink-0 animate-pulse rounded-xl bg-muted motion-reduce:animate-none sm:size-20" />
+            <div className="h-4 flex-1 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -46,24 +34,20 @@ export function HomeCategoriesSkeleton() {
 export function HomeOnSaleSkeleton() {
   return (
     <section
-      data-full-bleed
-      className="border-y border-red-200/70 bg-red-50/70"
+      className="mt-10 rounded-[20px] bg-primary/85 p-4 sm:p-6"
       aria-busy="true"
     >
-      <div className="page-width py-12 sm:py-16">
-        <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8 xl:grid-cols-[280px_1fr]">
-          <div className="space-y-4">
-            <div className="h-8 w-40 animate-pulse rounded bg-red-200/70 motion-reduce:animate-none" />
-            <div className="h-4 w-full animate-pulse rounded bg-red-200/60 motion-reduce:animate-none" />
-            <div className="h-4 w-4/5 animate-pulse rounded bg-red-200/60 motion-reduce:animate-none" />
-            <div className="h-10 w-32 animate-pulse rounded-lg bg-red-200/70 motion-reduce:animate-none" />
-          </div>
+      <div className="grid gap-5 lg:grid-cols-[minmax(240px,1fr)_auto]">
+        <div className="space-y-4">
+          <div className="h-8 w-40 animate-pulse rounded-lg bg-white/30 motion-reduce:animate-none" />
+          <div className="h-4 w-4/5 animate-pulse rounded bg-white/25 motion-reduce:animate-none" />
+          <div className="h-11 w-32 animate-pulse rounded-xl bg-white/30 motion-reduce:animate-none" />
+        </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
-            {Array.from({ length: HOME_ON_SALE_PAGE_SIZE }, (_, index) => (
-              <ProductCardSkeleton key={index} />
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:auto-cols-[220px] lg:grid-flow-col lg:grid-cols-none">
+          {Array.from({ length: HOME_ON_SALE_PAGE_SIZE }, (_, index) => (
+            <ProductCardSkeleton key={index} />
+          ))}
         </div>
       </div>
     </section>
@@ -72,27 +56,24 @@ export function HomeOnSaleSkeleton() {
 
 export function HomeCategoryRowsSkeleton() {
   return (
-    <div className="space-y-12 py-10 sm:space-y-14 sm:py-12" aria-busy="true">
-      {Array.from({ length: 2 }, (_, rowIndex) => (
-        <section key={rowIndex} className="space-y-5">
-          <div className="flex items-center justify-between gap-4">
-            <div className="h-7 w-48 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-            <div className="h-5 w-24 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-          </div>
-
-          <ProductRowSkeleton />
-        </section>
-      ))}
-    </div>
+    <section className="space-y-4 pt-10" aria-busy="true">
+      <div className="h-8 w-56 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="flex gap-2">
+        {Array.from({ length: 4 }, (_, index) => (
+          <div
+            key={index}
+            className="h-10 w-32 animate-pulse rounded-xl bg-muted motion-reduce:animate-none"
+          />
+        ))}
+      </div>
+      <ProductRowSkeleton />
+    </section>
   );
 }
 
 export function HomeConsultationFormSkeleton() {
   return (
-    <div
-      className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:p-6"
-      aria-busy="true"
-    >
+    <div className="space-y-4 tile-3d p-5 sm:p-6" aria-busy="true">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="h-11 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
         <div className="h-11 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />

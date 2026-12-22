@@ -8,6 +8,7 @@ import {
   HOME_BEST_SELLERS_COUNT,
   HOME_BEST_SELLERS_MIN_COUNT,
 } from "../home-helpers";
+import { HomeSectionHeading } from "./home-section-heading";
 
 const BEST_SELLERS_IMAGE_SIZES =
   "(min-width: 1280px) 340px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
@@ -38,21 +39,17 @@ export async function HomeBestSellers({
   const visibleProducts = products.slice(0, HOME_BEST_SELLERS_COUNT);
 
   return (
-    <section data-full-bleed className="border-b border-border bg-muted/35">
-      <div className="page-width py-12 sm:py-16">
-        <div className="mb-8 max-w-2xl space-y-2">
-          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {heading}
-          </h2>
-          <p className="text-sm leading-relaxed text-foreground/80 sm:text-base">
-            {description}
-          </p>
-        </div>
+    <section aria-labelledby="home-best-sellers-title" className="pt-10">
+      <HomeSectionHeading
+        id="home-best-sellers-title"
+        title={heading}
+        description={description}
+      />
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {visibleProducts.map((product) => (
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        {visibleProducts.map((product) => (
+          <li key={product.id} className="grid">
             <ProductCard
-              key={product.id}
               product={product}
               locale={locale}
               currency={currency}
@@ -60,9 +57,9 @@ export async function HomeBestSellers({
               headingLevel="h3"
               imageSizes={BEST_SELLERS_IMAGE_SIZES}
             />
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

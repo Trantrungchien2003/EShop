@@ -1,8 +1,8 @@
-import { cn } from "cn";
 import { PackageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { TiltCard } from "@/components/tilt-card";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
@@ -10,6 +10,7 @@ import { getCurrency } from "@/lib/region/region";
 
 import { getHomeCategoryProducts } from "../get-home-products";
 import { formatProductCount } from "../home-helpers";
+import { HomeSectionHeading } from "./home-section-heading";
 
 type HomeCategoriesProps = {
   locale: Locale;
@@ -39,78 +40,68 @@ export async function HomeCategories({
   );
 
   return (
-    <section id="categories" className="scroll-mt-8 py-10 sm:py-12">
-      <h2 className="mb-6 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-        {heading}
-      </h2>
+    <section
+      id="categories"
+      aria-labelledby="home-categories-title"
+      className="scroll-mt-6 pt-10"
+    >
+      <HomeSectionHeading id="home-categories-title" title={heading} />
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+      <ul className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-5">
         {categories.map((category, index) => {
           const page = pages[index];
           const firstImageUrl = page?.items[0]?.imageUrl ?? null;
           const totalCount = page?.totalCount ?? 0;
-          const isOddLastTile =
-            categories.length % 2 === 1 && index === categories.length - 1;
 
           return (
             <li
               key={category.id}
-              className={cn(isOddLastTile && "col-span-2 sm:col-span-1")}
+              className="w-[70%] shrink-0 snap-start sm:w-auto"
             >
-              <article
-                className={cn(
-                  "group relative flex h-full overflow-hidden rounded-xl border border-border bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring hover:shadow-md motion-reduce:transition-none",
-                  isOddLastTile
-                    ? "flex-row items-center sm:flex-col sm:items-stretch"
-                    : "flex-col",
-                )}
-              >
-                <div
-                  className={cn(
-                    "relative aspect-square overflow-hidden bg-white",
-                    isOddLastTile
-                      ? "w-28 shrink-0 border-r border-border sm:w-full sm:border-r-0 sm:border-b"
-                      : "w-full border-b border-border",
-                  )}
-                >
-                  {firstImageUrl ? (
-                    <Image
-                      src={firstImageUrl}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
-                      className="object-contain p-3 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div
-                      className="flex size-full items-center justify-center bg-muted/60 text-muted-foreground"
-                      aria-hidden="true"
-                    >
-                      <PackageIcon className="size-10 opacity-40" />
-                    </div>
-                  )}
-                </div>
+              <TiltCard className="h-full rounded-[14px]" maxTilt={9}>
+                <article className="group relative flex h-full items-center gap-3 tile-3d p-2.5 pr-3 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background">
+                  <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-xl bg-linear-to-b from-white to-[#dcedfd] sm:w-20">
+                    {firstImageUrl ? (
+                      <div data-depth className="absolute inset-0 [--depth:40]">
+                        <Image
+                          src={firstImageUrl}
+                          alt=""
+                          fill
+                          sizes="80px"
+                          className="object-contain p-1.5"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="flex size-full items-center justify-center text-muted-foreground"
+                        aria-hidden="true"
+                      >
+                        <PackageIcon className="size-7 opacity-40" />
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex flex-1 flex-col justify-center gap-1 p-3 sm:p-4">
-                  <h3 className="text-sm font-semibold text-card-foreground sm:text-base">
-                    <Link
-                      href={`/${locale}/categories/${category[locale].slug}`}
-                      className="after:absolute after:inset-0 focus-visible:outline-none"
-                    >
-                      {category[locale].name}
-                    </Link>
-                  </h3>
-                  {totalCount > 0 && (
-                    <p className="text-xs text-muted-foreground sm:text-sm">
-                      {formatProductCount(
-                        totalCount,
-                        countSingular,
-                        countPlural,
-                      )}
-                    </p>
-                  )}
-                </div>
-              </article>
+                  <div className="min-w-0 space-y-0.5">
+                    <h3 className="text-sm leading-snug font-bold text-card-foreground sm:text-[15px]">
+                      <Link
+                        href={`/${locale}/categories/${category[locale].slug}`}
+                        className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none"
+                      >
+                        {category[locale].name}
+                      </Link>
+                    </h3>
+                    {totalCount > 0 && (
+                      <p className="text-xs text-muted-foreground sm:text-[13px]">
+                        {formatProductCount(
+                          totalCount,
+                          countSingular,
+                          countPlural,
+                        )}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              </TiltCard>
             </li>
           );
         })}
