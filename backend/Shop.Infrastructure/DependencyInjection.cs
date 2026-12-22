@@ -153,6 +153,7 @@ public static class DependencyInjection
             options => options.ValidationInterval = TimeSpan.FromMinutes(1));
 
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IStaffAccountService, StaffAccountService>();
         services.AddScoped<StaffAccountManager>();
         return services;
     }
@@ -169,7 +170,7 @@ public static class DependencyInjection
         options.SlidingExpiration = true;
         options.Events = new CookieAuthenticationEvents
         {
-            OnValidatePrincipal = SecurityStampValidator.ValidatePrincipalAsync,
+            OnValidatePrincipal = StaffSessionValidator.ValidatePrincipalAsync,
 
             // The API has no pages to redirect to.
             OnRedirectToLogin = context => SetStatus(context, StatusCodes.Status401Unauthorized),

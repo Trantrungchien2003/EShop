@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Common;
 using Shop.Application.Leads;
 using Shop.Application.Orders;
+using Shop.Application.Users;
 
 namespace Shop.Api.Errors;
 
@@ -50,6 +51,14 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                 Extensions =
                 {
                     ["reason"] = "alreadyConverted",
+                },
+            },
+            LastAdministratorException => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions =
+                {
+                    ["reason"] = "lastAdministrator",
                 },
             },
             OutdatedVersionException => new() { Status = StatusCodes.Status412PreconditionFailed },

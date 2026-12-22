@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Shop.Api.Authorization;
 using Shop.Application.Users;
 
 namespace Shop.Api.Controllers;
@@ -10,6 +11,8 @@ namespace Shop.Api.Controllers;
 public class AuthController(IAuthService authService) : ControllerBase
 {
     public const string SignInRateLimit = "SignIn";
+
+    public const string ChangePasswordRateLimit = "ChangePassword";
 
     [HttpPost("sign-in")]
     [AllowAnonymous]
@@ -39,4 +42,10 @@ public class AuthController(IAuthService authService) : ControllerBase
         var user = await authService.GetCurrentUserAsync();
         return user is null ? Unauthorized() : user;
     }
+
+    [HttpPut("password")]
+    [StaffOnly]
+    [EnableRateLimiting(ChangePasswordRateLimit)]
+    public async Task<IActionResult> ChangePasswordAsync(ChangePasswordRequest request) =>
+        await authService.ChangePasswordAsync(request) ? NoContent() : Unauthorized();
 }

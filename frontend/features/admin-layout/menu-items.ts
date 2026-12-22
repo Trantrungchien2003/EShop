@@ -1,12 +1,14 @@
 import {
-  LayoutDashboard,
   FolderTree,
+  KeyRound,
+  LayoutDashboard,
   MessageSquareQuote,
   Package,
   Percent,
   ShoppingCart,
   Store,
   Tag,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -48,11 +50,18 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   { href: "/admin/brands", label: "Thương hiệu", icon: Tag, allowed: [] },
   { href: "/admin/discounts", label: "Khuyến mãi", icon: Percent, allowed: [] },
+  { href: "/admin/staff", label: "Nhân viên", icon: Users, allowed: [] },
   {
     href: "/admin/store",
     label: "Thông tin cửa hàng",
     icon: Store,
     allowed: [],
+  },
+  {
+    href: "/admin/account",
+    label: "Tài khoản của tôi",
+    icon: KeyRound,
+    allowed: "anyStaff",
   },
 ];
 

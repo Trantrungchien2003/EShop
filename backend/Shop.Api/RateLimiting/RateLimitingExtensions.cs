@@ -12,6 +12,7 @@ public static class RateLimitingExtensions
     {
         // Slows down guessing across many accounts and abusive order or lookup traffic per address.
         var signInsPerMinute = configuration.GetValue("SignIn:AttemptsPerMinute", 10);
+        var changePasswordsPerMinute = configuration.GetValue("RateLimits:ChangePasswordPerMinute", 10);
         var ordersPerMinute = configuration.GetValue("RateLimits:OrdersPerMinute", 10);
         var lookupsPerMinute = configuration.GetValue("RateLimits:LookupsPerMinute", 10);
         var leadsPerMinute = configuration.GetValue("RateLimits:LeadsPerMinute", 5);
@@ -20,6 +21,7 @@ public static class RateLimitingExtensions
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             AddPerAddressLimit(options, AuthController.SignInRateLimit, signInsPerMinute);
+            AddPerAddressLimit(options, AuthController.ChangePasswordRateLimit, changePasswordsPerMinute);
             AddPerAddressLimit(options, OrdersController.PlaceOrderRateLimit, ordersPerMinute);
             AddPerAddressLimit(options, OrdersController.LookUpOrderRateLimit, lookupsPerMinute);
             AddPerAddressLimit(options, LeadsController.SubmitLeadRateLimit, leadsPerMinute);

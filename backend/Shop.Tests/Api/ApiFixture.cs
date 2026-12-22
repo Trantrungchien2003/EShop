@@ -23,6 +23,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     /// <summary>High by default, because every test client shares one address.</summary>
     protected virtual int SignInsPerMinute => 10_000;
 
+    protected virtual int ChangePasswordsPerMinute => 10_000;
+
     protected virtual int OrdersPerMinute => 10_000;
 
     protected virtual int LookupsPerMinute => 10_000;
@@ -78,6 +80,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("ConnectionStrings:ShopDatabase", _database.ConnectionString);
         builder.UseSetting("FileStorage:RootPath", _uploads.FullName);
         builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
+        builder.UseSetting("RateLimits:ChangePasswordPerMinute", $"{ChangePasswordsPerMinute}");
         builder.UseSetting("RateLimits:OrdersPerMinute", $"{OrdersPerMinute}");
         builder.UseSetting("RateLimits:LookupsPerMinute", $"{LookupsPerMinute}");
         builder.UseSetting("RateLimits:LeadsPerMinute", $"{LeadsPerMinute}");

@@ -13,4 +13,7 @@ public interface IAuthService
 
     /// <returns>Null when nobody is signed in.</returns>
     Task<CurrentUserDto?> GetCurrentUserAsync();
+
+    /// <returns>False when the signed-in user no longer exists.</returns>
+    Task<bool> ChangePasswordAsync(ChangePasswordRequest request);
 }

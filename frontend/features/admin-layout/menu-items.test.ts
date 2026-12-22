@@ -6,7 +6,7 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 8 items to Administrator", () => {
+  it("shows all 10 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -15,25 +15,32 @@ describe("getMenuItems", () => {
       "Danh mục",
       "Thương hiệu",
       "Khuyến mãi",
+      "Nhân viên",
       "Thông tin cửa hàng",
+      "Tài khoản của tôi",
     ]);
   });
 
-  it("shows dashboard, orders, and leads to Sales", () => {
+  it("shows dashboard, orders, leads, and account to Sales", () => {
     expect(labelsFor(["Sales"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
       "Yêu cầu báo giá",
+      "Tài khoản của tôi",
     ]);
     expect(getMenuItems(["Sales"]).map((item) => item.href)).toEqual([
       "/admin",
       "/admin/orders",
       "/admin/leads",
+      "/admin/account",
     ]);
   });
 
-  it("shows only dashboard to Warehouse", () => {
-    expect(labelsFor(["Warehouse"])).toEqual(["Tổng quan"]);
+  it("shows dashboard and account to Warehouse", () => {
+    expect(labelsFor(["Warehouse"])).toEqual([
+      "Tổng quan",
+      "Tài khoản của tôi",
+    ]);
   });
 
   it("shows no items when user has no role", () => {
@@ -45,15 +52,20 @@ describe("getMenuItems", () => {
       "Tổng quan",
       "Đơn hàng",
       "Yêu cầu báo giá",
+      "Tài khoản của tôi",
     ]);
   });
 
-  it("checks access to orders and leads via canOpen", () => {
+  it("checks access to orders, leads, staff, and account via canOpen", () => {
     const orders = MENU_ITEMS.find((item) => item.href === "/admin/orders");
     const leads = MENU_ITEMS.find((item) => item.href === "/admin/leads");
+    const staff = MENU_ITEMS.find((item) => item.href === "/admin/staff");
+    const account = MENU_ITEMS.find((item) => item.href === "/admin/account");
     expect(orders).toBeDefined();
     expect(leads).toBeDefined();
-    if (!orders || !leads) return;
+    expect(staff).toBeDefined();
+    expect(account).toBeDefined();
+    if (!orders || !leads || !staff || !account) return;
 
     expect(canOpen(orders, ["Sales"])).toBe(true);
     expect(canOpen(orders, ["Administrator"])).toBe(true);
@@ -62,5 +74,14 @@ describe("getMenuItems", () => {
     expect(canOpen(leads, ["Sales"])).toBe(true);
     expect(canOpen(leads, ["Administrator"])).toBe(true);
     expect(canOpen(leads, ["Warehouse"])).toBe(false);
+
+    expect(canOpen(staff, ["Administrator"])).toBe(true);
+    expect(canOpen(staff, ["Sales"])).toBe(false);
+    expect(canOpen(staff, ["Warehouse"])).toBe(false);
+
+    expect(canOpen(account, ["Administrator"])).toBe(true);
+    expect(canOpen(account, ["Sales"])).toBe(true);
+    expect(canOpen(account, ["Warehouse"])).toBe(true);
+    expect(canOpen(account, [])).toBe(false);
   });
 });

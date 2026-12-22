@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using Microsoft.AspNetCore.Identity;
 using Shop.Application.Users;
 
@@ -7,11 +6,6 @@ namespace Shop.Infrastructure.Users;
 /// <summary>Creates staff accounts from the command line, including the first administrator.</summary>
 public class StaffAccountManager(UserManager<User> userManager)
 {
-    private const int PasswordLength = 20;
-
-    // Without characters that look alike, such as l and 1.
-    private const string PasswordCharacters = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-
     /// <summary>
     /// Creates the account, or resets the password, role and lockout of an existing staff account.
     /// </summary>
@@ -23,7 +17,7 @@ public class StaffAccountManager(UserManager<User> userManager)
             throw new ArgumentException($"The role must be one of: {string.Join(", ", RoleNames.All)}.", nameof(role));
         }
 
-        var password = RandomNumberGenerator.GetString(PasswordCharacters, PasswordLength);
+        var password = StaffPasswordGenerator.Generate();
         var user = await userManager.FindByEmailAsync(email);
         if (user is null)
         {
