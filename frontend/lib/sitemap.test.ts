@@ -31,6 +31,8 @@ describe("buildSitemapEntries", () => {
     const urls = entries.map((entry) => entry.url);
     expect(urls).toContain("https://shop.example/vi/on-sale");
     expect(urls).toContain("https://shop.example/en/on-sale");
+    expect(urls).toContain("https://shop.example/vi/bundle-builder");
+    expect(urls).toContain("https://shop.example/en/bundle-builder");
     expect(urls).toContain("https://shop.example/vi/about");
     expect(urls).toContain("https://shop.example/en/about");
     expect(urls).toContain("https://shop.example/vi/contact");

@@ -78,6 +78,26 @@ describe("getSwitchLanguageHref", () => {
 
     expect(
       getSwitchLanguageHref(
+        "/vi/bundle-builder",
+        "items=12x1",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/bundle-builder?items=12x1");
+    expect(
+      getSwitchLanguageHref(
+        "/en/bundle-builder/",
+        "?items=12x1.15x2",
+        "en",
+        CATEGORIES,
+      ),
+    ).toBe("/vi/bundle-builder?items=12x1.15x2");
+    expect(
+      getSwitchLanguageHref("/vi/bundle-builder", "", "vi", CATEGORIES),
+    ).toBe("/en/bundle-builder");
+
+    expect(
+      getSwitchLanguageHref(
         "/vi/quote-request",
         "product=12",
         "vi",
@@ -221,6 +241,9 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en");
     expect(
       getSwitchLanguageHref("/vi/on-sale/extra", "", "vi", CATEGORIES),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/vi/bundle-builder/extra", "", "vi", CATEGORIES),
     ).toBe("/en");
     expect(
       getSwitchLanguageHref("/vi/quote-request/extra", "", "vi", CATEGORIES),

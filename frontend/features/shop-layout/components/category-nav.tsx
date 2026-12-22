@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "cn";
+import { Boxes } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -17,6 +18,7 @@ type CategoryNavProps = {
   locale: Locale;
   navLabel: string;
   onSaleLabel: string;
+  bundleLabel: string;
 };
 
 export function CategoryNav({
@@ -24,10 +26,13 @@ export function CategoryNav({
   locale,
   navLabel,
   onSaleLabel,
+  bundleLabel,
 }: CategoryNavProps) {
   const pathname = usePathname();
   const onSaleHref = `/${locale}/on-sale`;
   const isOnSaleCurrent = pathname === onSaleHref;
+  const bundleHref = `/${locale}/bundle-builder`;
+  const isBundleCurrent = pathname === bundleHref;
 
   return (
     <nav
@@ -47,6 +52,21 @@ export function CategoryNav({
             )}
           >
             {onSaleLabel}
+          </Link>
+        </li>
+        <li className="shrink-0">
+          <Link
+            href={bundleHref}
+            aria-current={isBundleCurrent ? "page" : undefined}
+            className={cn(
+              "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+              isBundleCurrent
+                ? "bg-primary/10 text-primary"
+                : "text-primary hover:bg-primary/10",
+            )}
+          >
+            <Boxes className="size-4 shrink-0" aria-hidden="true" />
+            {bundleLabel}
           </Link>
         </li>
         {categories.map((category) => {

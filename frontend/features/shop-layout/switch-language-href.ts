@@ -8,6 +8,7 @@ export type CategorySlugPair = {
 const SHARED_PATHS = new Set([
   "/search",
   "/on-sale",
+  "/bundle-builder",
   "/quote-request",
   "/cart",
   "/checkout",
@@ -35,10 +36,10 @@ function formatQuery(search: string): string {
  * Maps the current route to the other language. Category pages keep the matching
  * translated slug and query string; product pages keep the slug and drop the query
  * so the destination page can redirect to the translated slug; shared customer paths
- * (/search, /on-sale, /quote-request, /cart, /checkout, /checkout/complete,
- * /order-tracking, the account and sign-in pages) keep their path and query
- * string, and so does an order in the account; other pages go to the other
- * language's home.
+ * (/search, /on-sale, /bundle-builder, /quote-request, /cart, /checkout,
+ * /checkout/complete, /order-tracking, the account and sign-in pages) keep
+ * their path and query string, and so does an order in the account; other
+ * pages go to the other language's home.
  */
 export function getSwitchLanguageHref(
   pathname: string,

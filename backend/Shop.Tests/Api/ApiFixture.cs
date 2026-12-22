@@ -35,6 +35,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
 
     protected virtual int PasswordResetsPerMinute => 10_000;
 
+    protected virtual int QuotePdfsPerMinute => 10_000;
+
     public FakeNotificationScheduler Notifications { get; } = new();
 
     public FakeEmailSender SentEmails { get; } = new();
@@ -90,6 +92,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("RateLimits:LeadsPerMinute", $"{LeadsPerMinute}");
         builder.UseSetting("RateLimits:RegistrationsPerMinute", $"{RegistrationsPerMinute}");
         builder.UseSetting("RateLimits:PasswordResetsPerMinute", $"{PasswordResetsPerMinute}");
+        builder.UseSetting("RateLimits:QuotePdfsPerMinute", $"{QuotePdfsPerMinute}");
         builder.UseSetting("BackgroundJobs:Enabled", "false");
         builder.UseSetting("Site:BaseUrl", "https://shop.example");
         builder.ConfigureTestServices(services =>

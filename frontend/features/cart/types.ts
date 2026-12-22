@@ -1,3 +1,5 @@
+import type { QuotePdfLabels } from "@/components/quote-pdf-download";
+
 export type {
   CartItemStatus,
   CartSummary,
@@ -41,4 +43,5 @@ export type CartLabels = {
   storageError: string;
   totalsAnnouncement: string;
   totalsWithSavingsAnnouncement: string;
+  quotePdf: QuotePdfLabels;
 };

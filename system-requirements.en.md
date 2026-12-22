@@ -142,7 +142,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | CU-08 | Quote request form and Zalo chat button | 1 |
 | CU-09 | Policy, about and contact pages | 1 |
 | CU-10 | VND: VNPay or MoMo, GHN or GHTK fees. USD: PayPal or card gateway, DHL or FedEx fees | 2 |
-| CU-11 | Bundle builder and PDF quotes | 2 |
+| CU-11 | Bundle builder and PDF quotes (built 2026-12-22) | 2 |
 | CU-12 | Customer account, order history and status (brought forward from phase 3 on 2026-12-22) | 1 |
 | CU-13 | Warranty lookup by serial number, repair requests | 3 |
 | CU-14 | Compare, wishlist, reviews, questions and answers | 4 |
@@ -236,6 +236,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/orders/lookup | Track an order by code and phone number (POST keeps the phone number out of addresses and logs) |
 | GET /api/store | Contact details of the store |
 | POST /api/leads | Send a quote request |
+| POST /api/quotes/pdf | A PDF quote for a set of products, priced by the server (saves nothing) |
 | POST /api/chat | Chat with AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
@@ -275,6 +276,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Guests can still order without an account. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
 - Forgotten password: the reset link is sent by email and works for 60 minutes; setting a new password signs the account out everywhere. The form answers the same whether or not the email has an account.
 - Deleting an account removes the customer's name, email, phone and password. Orders stay for the shop's records and warranty, no longer linked to any account; they still hold the delivery details given when ordering.
+- Bundle builder: the customer picks products by category; the chosen set lives in the page address, so it can be shared. Totals come from the server, as for a cart.
+- PDF quotes (from the bundle builder or the cart) are priced by the server like a cart and saved nowhere. A product out of stock keeps its price with a note; a quote-only product shows "Contact us" and stays out of the total. The quote states that prices are those at its date and that shipping is not included; it never shows bank details.
 
 ## 9. Non-functional requirements
 
@@ -308,6 +311,7 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 
 **Phase 2**
 
+- [x] A customer can build a set from several categories, share its link, add it to the cart and download a PDF quote in Vietnamese or English whose prices match the cart.
 - [ ] On a set of 30 sample questions, AI prices and specs match the database.
 - [ ] Asked about a product not sold, the AI says so and invents nothing.
 - [ ] A request for staff creates a notification.

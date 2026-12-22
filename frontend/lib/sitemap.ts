@@ -15,6 +15,7 @@ export type SitemapCatalogData = {
 export const STATIC_SITEMAP_PATHS = [
   "",
   "/on-sale",
+  "/bundle-builder",
   "/quote-request",
   "/about",
   "/contact",

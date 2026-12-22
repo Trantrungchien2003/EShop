@@ -27,7 +27,7 @@ async function CartPageContent() {
     getRegion(),
   ]);
   const currency = getCurrency(region);
-  const { cart, catalog, product } = dictionary;
+  const { cart, catalog, product, quotePdf } = dictionary;
 
   return (
     <CartView
@@ -70,6 +70,7 @@ async function CartPageContent() {
         storageError: cart.storageError,
         totalsAnnouncement: cart.totalsAnnouncement,
         totalsWithSavingsAnnouncement: cart.totalsWithSavingsAnnouncement,
+        quotePdf,
       }}
       emptyCategories={
         <CatalogCategoryLinks

@@ -7,6 +7,7 @@ using Shop.Application.Leads;
 using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
+using Shop.Application.Quotes;
 using Shop.Application.Stores;
 
 namespace Shop.Application;
@@ -28,5 +29,6 @@ public static class DependencyInjection
             .AddScoped<ProductImportService>()
             .AddScoped<ProductService>()
             .AddScoped<ProductValidator>()
+            .AddScoped<QuoteService>()
             .AddScoped<StoreSettingsService>();
 }

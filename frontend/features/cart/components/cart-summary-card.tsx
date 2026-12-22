@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { AlertTriangleIcon } from "lucide-react";
 import Link from "next/link";
 
+import { QuotePdfDownload } from "@/components/quote-pdf-download";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
@@ -117,6 +118,19 @@ export function CartSummaryCard({
         >
           {labels.continueShopping}
         </Link>
+      </div>
+
+      <div className="mt-4 border-t border-border pt-4">
+        <QuotePdfDownload
+          language={locale}
+          currency={currency}
+          items={summary.items.map(({ productId, quantity }) => ({
+            productId,
+            quantity,
+          }))}
+          labels={labels.quotePdf}
+          disabled={isLoading || hasError}
+        />
       </div>
     </aside>
   );

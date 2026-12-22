@@ -18,6 +18,7 @@ using Shop.Application.Notifications;
 using Shop.Application.Orders;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
+using Shop.Application.Quotes;
 using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Infrastructure.Files;
@@ -26,6 +27,7 @@ using Shop.Infrastructure.Persistence;
 using Shop.Infrastructure.Persistence.Repositories;
 using Shop.Infrastructure.Persistence.Seeding;
 using Shop.Infrastructure.ProductImports;
+using Shop.Infrastructure.Quotes;
 using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure;
@@ -64,6 +66,7 @@ public static class DependencyInjection
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddSingleton<IProductImportFile, ProductImportFile>();
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddSingleton<IQuotePdfRenderer, MigraDocQuotePdfRenderer>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<IUserLookupRepository, UserLookupRepository>();
         services.AddScoped<SampleDataSeeder>();

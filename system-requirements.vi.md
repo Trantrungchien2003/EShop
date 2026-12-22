@@ -142,7 +142,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | KH-08 | Form yêu cầu báo giá, nút chat Zalo | 1 |
 | KH-09 | Trang chính sách, giới thiệu, liên hệ | 1 |
 | KH-10 | VND: VNPay hoặc MoMo, phí GHN hoặc GHTK. USD: PayPal hoặc cổng thẻ, phí DHL hoặc FedEx | 2 |
-| KH-11 | Ghép combo thiết bị, xuất báo giá PDF | 2 |
+| KH-11 | Ghép combo thiết bị, xuất báo giá PDF (đã làm ngày 22/12/2026) | 2 |
 | KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng (đưa từ đợt 3 lên ngày 22/12/2026) | 1 |
 | KH-13 | Tra cứu bảo hành theo serial, gửi yêu cầu sửa chữa | 3 |
 | KH-14 | So sánh, yêu thích, đánh giá, hỏi đáp | 4 |
@@ -234,6 +234,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | POST /api/orders/lookup | Tra cứu đơn bằng mã đơn và số điện thoại (dùng POST để số điện thoại không nằm trong địa chỉ và nhật ký) |
 | GET /api/store | Thông tin liên hệ của cửa hàng |
 | POST /api/leads | Gửi yêu cầu báo giá |
+| POST /api/quotes/pdf | Báo giá PDF cho một bộ sản phẩm, server tính giá (không lưu gì) |
 | POST /api/chat | Chat với AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
@@ -273,6 +274,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Khách vẫn đặt hàng được mà không cần tài khoản. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
 - Quên mật khẩu: link đặt lại được gửi qua email và dùng được trong 60 phút; đặt mật khẩu mới thì tài khoản bị đăng xuất ở mọi nơi. Form trả lời giống nhau dù email có tài khoản hay không.
 - Xóa tài khoản sẽ xóa họ tên, email, số điện thoại và mật khẩu của khách. Đơn hàng vẫn được giữ cho sổ sách và bảo hành của cửa hàng, không còn gắn với tài khoản nào; đơn vẫn chứa thông tin giao hàng khách đã nhập lúc đặt.
+- Ghép combo: khách chọn sản phẩm theo từng danh mục; bộ đã chọn nằm trong địa chỉ trang nên gửi cho người khác được. Tổng tiền do server tính, như giỏ hàng.
+- Báo giá PDF (từ trang ghép combo hoặc giỏ hàng) do server tính giá như giỏ hàng và không lưu lại. Sản phẩm hết hàng vẫn có giá kèm ghi chú; sản phẩm báo giá theo ngày ghi "Liên hệ" và không cộng vào tổng. Báo giá ghi rõ giá tính tại ngày lập và chưa gồm phí vận chuyển; không bao giờ in thông tin tài khoản ngân hàng.
 
 ## 9. Yêu cầu phi chức năng
 
@@ -306,6 +309,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 **Đợt 2**
 
+- [x] Khách ghép được một bộ từ nhiều danh mục, gửi được link của bộ, thêm cả bộ vào giỏ và tải báo giá PDF tiếng Việt hoặc tiếng Anh có giá khớp với giỏ hàng.
 - [ ] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
 - [ ] Hỏi sản phẩm không bán, AI nói không có và không bịa.
 - [ ] Yêu cầu gặp nhân viên tạo được thông báo.

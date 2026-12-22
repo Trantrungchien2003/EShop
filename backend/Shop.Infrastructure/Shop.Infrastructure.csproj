@@ -7,6 +7,7 @@
     <PackageReference Include="Hangfire.SqlServer" />
     <PackageReference Include="MailKit" />
     <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="PDFsharp-MigraDoc" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
   </ItemGroup>
@@ -17,6 +18,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Persistence\Seeding\SampleCatalog.json" />
+    <EmbeddedResource Include="Quotes\Fonts\*.ttf" />
   </ItemGroup>
 
 </Project>

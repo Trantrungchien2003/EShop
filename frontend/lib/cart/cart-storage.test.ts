@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  addManyToCart,
   addToCart,
   CART_STORAGE_KEY,
   clampCartQuantity,
@@ -263,6 +264,59 @@ describe("addToCart", () => {
       },
     };
     expect(addToCart(1, 1, quotaExceeded)).toEqual({
+      ok: false,
+      error: "storageUnavailable",
+    });
+  });
+});
+
+describe("addManyToCart", () => {
+  it("adds new products and raises existing ones in one write", () => {
+    const storage = createFakeStorage({
+      [CART_STORAGE_KEY]: JSON.stringify([{ productId: 1, quantity: 98 }]),
+    });
+
+    const result = addManyToCart(
+      [
+        { productId: 1, quantity: 5 },
+        { productId: 2, quantity: 3 },
+        { productId: 0, quantity: 1 },
+      ],
+      storage,
+    );
+
+    expect(result).toEqual({
+      ok: true,
+      items: [
+        { productId: 1, quantity: MAX_CART_QUANTITY },
+        { productId: 2, quantity: 3 },
+      ],
+    });
+    expect(readCart(storage)).toEqual(result.ok ? result.items : []);
+  });
+
+  it("adds nothing when the products do not all fit", () => {
+    const full = Array.from({ length: MAX_CART_ITEMS - 1 }, (_, index) => ({
+      productId: index + 1,
+      quantity: 1,
+    }));
+    const raw = JSON.stringify(full);
+    const storage = createFakeStorage({ [CART_STORAGE_KEY]: raw });
+
+    const result = addManyToCart(
+      [
+        { productId: 1000, quantity: 1 },
+        { productId: 1001, quantity: 1 },
+      ],
+      storage,
+    );
+
+    expect(result).toEqual({ ok: false, error: "cartFull" });
+    expect(storage.data.get(CART_STORAGE_KEY)).toBe(raw);
+  });
+
+  it("reports storage that cannot be written", () => {
+    expect(addManyToCart([{ productId: 1, quantity: 1 }], null)).toEqual({
       ok: false,
       error: "storageUnavailable",
     });

@@ -287,6 +287,55 @@ export function addToCart(
 }
 
 /**
+ * Adds several products at once, as addToCart does for one, in a single write:
+ * when they do not all fit in the 50 products of a cart, nothing is added.
+ */
+export function addManyToCart(
+  entries: readonly CartItem[],
+  storage?: StorageLike | null,
+): AddToCartResult {
+  const target = resolveStorage(storage);
+  if (!target) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  let raw: string | null;
+  try {
+    raw = target.getItem(CART_STORAGE_KEY);
+  } catch {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  const nextItems = parseCartJson(raw).map((item) => ({ ...item }));
+  for (const entry of entries) {
+    if (!Number.isInteger(entry.productId) || entry.productId <= 0) continue;
+
+    const safeQuantity = clampCartQuantity(entry.quantity);
+    const existing = nextItems.find(
+      (item) => item.productId === entry.productId,
+    );
+    if (existing) {
+      existing.quantity = Math.min(
+        MAX_CART_QUANTITY,
+        existing.quantity + safeQuantity,
+      );
+    } else {
+      nextItems.push({ productId: entry.productId, quantity: safeQuantity });
+    }
+  }
+
+  if (nextItems.length > MAX_CART_ITEMS) {
+    return { ok: false, error: "cartFull" };
+  }
+
+  if (!saveCartItems(target, nextItems, storage === undefined)) {
+    return { ok: false, error: "storageUnavailable" };
+  }
+
+  return { ok: true, items: nextItems };
+}
+
+/**
  * Updates the stored quantity (clamped to 1..99) for an existing item in the cart.
  * Leaves the cart unchanged if the item is not present. Never throws on storage errors.
  */

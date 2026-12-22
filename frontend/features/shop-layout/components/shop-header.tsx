@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { cn } from "cn";
-import { PackageSearchIcon } from "lucide-react";
+import { Boxes, PackageSearchIcon } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -51,10 +51,12 @@ async function CategoryNavServer({
   locale,
   navLabel,
   onSaleLabel,
+  bundleLabel,
 }: {
   locale: Locale;
   navLabel: string;
   onSaleLabel: string;
+  bundleLabel: string;
 }) {
   const categories = await getMenuCategories();
   const items = categories.map((category) => ({
@@ -68,6 +70,7 @@ async function CategoryNavServer({
       locale={locale}
       navLabel={navLabel}
       onSaleLabel={onSaleLabel}
+      bundleLabel={bundleLabel}
     />
   );
 }
@@ -76,10 +79,12 @@ function CategoryNavSkeleton({
   locale,
   navLabel,
   onSaleLabel,
+  bundleLabel,
 }: {
   locale: Locale;
   navLabel: string;
   onSaleLabel: string;
+  bundleLabel: string;
 }) {
   return (
     <nav aria-label={navLabel} className="flex items-center gap-2 py-1">
@@ -88,6 +93,13 @@ function CategoryNavSkeleton({
         className="inline-flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-destructive transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
       >
         {onSaleLabel}
+      </Link>
+      <Link
+        href={`/${locale}/bundle-builder`}
+        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-primary transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+      >
+        <Boxes className="size-4 shrink-0" aria-hidden="true" />
+        {bundleLabel}
       </Link>
       {/* Clipped, so that the placeholders never make a phone screen scroll sideways. */}
       <div
@@ -235,6 +247,7 @@ export async function ShopHeader() {
                 locale={locale}
                 navLabel={site.categoriesNav}
                 onSaleLabel={site.onSale}
+                bundleLabel={site.bundleBuilder}
               />
             }
           >
@@ -242,6 +255,7 @@ export async function ShopHeader() {
               locale={locale}
               navLabel={site.categoriesNav}
               onSaleLabel={site.onSale}
+              bundleLabel={site.bundleBuilder}
             />
           </Suspense>
         </div>

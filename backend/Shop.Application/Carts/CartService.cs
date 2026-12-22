@@ -42,24 +42,35 @@ public class CartService(ICatalogRepository catalog)
             errors["currency"] = ["A valid currency is required."];
         }
 
-        if (request.Items is null)
+        ValidateItems(request.Items, errors);
+
+        if (errors.Count > 0)
+        {
+            throw new InvalidValueException(errors);
+        }
+    }
+
+    /// <summary>Checks the items of a cart or a quote: count, quantities and no product twice.</summary>
+    internal static void ValidateItems(CartItemRequest[]? items, Dictionary<string, string[]> errors)
+    {
+        if (items is null)
         {
             errors["items"] = ["Cart items are required."];
         }
-        else if (request.Items.Length > MaxItems)
+        else if (items.Length > MaxItems)
         {
             errors["items"] = [$"A cart may contain at most {MaxItems} items."];
         }
-        else if (request.Items.Any(item => item is null))
+        else if (items.Any(item => item is null))
         {
             errors["items"] = ["Each cart item must be an object."];
         }
         else
         {
             HashSet<int> seenIds = [];
-            for (var index = 0; index < request.Items.Length; index++)
+            for (var index = 0; index < items.Length; index++)
             {
-                var item = request.Items[index];
+                var item = items[index];
                 if (item.Quantity is < 1 or > MaxQuantity)
                 {
                     errors[$"items[{index}].quantity"] = [$"Quantity must be between 1 and {MaxQuantity}."];
@@ -70,11 +81,6 @@ public class CartService(ICatalogRepository catalog)
                     errors["items"] = ["Each product may appear only once in the cart."];
                 }
             }
-        }
-
-        if (errors.Count > 0)
-        {
-            throw new InvalidValueException(errors);
         }
     }
 }
