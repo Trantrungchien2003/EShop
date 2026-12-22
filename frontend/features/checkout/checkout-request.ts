@@ -1,7 +1,14 @@
 import type { CartSummary } from "@/lib/cart/cart-summary";
+import { isValidEmail, isValidVietnamPhone } from "@/lib/contact-validation";
 import type { Locale } from "@/lib/i18n/locales";
 import type { OrderTracking, PaymentMethod } from "@/lib/orders/types";
-import { isValidVietnamPhone } from "@/lib/orders/vietnam-phone";
+import {
+  generateRequestId,
+  resolveRequestId as resolveSharedRequestId,
+  type RequestIdState,
+} from "@/lib/request-id";
+
+export { generateRequestId, type RequestIdState };
 
 export type CheckoutFormValues = {
   customerName: string;
@@ -64,11 +71,6 @@ export type OrderSubmitPayload = OrderSubmitPayloadWithoutRequestId & {
   requestId: string;
 };
 
-export type RequestIdState = {
-  payloadKey: string;
-  requestId: string;
-};
-
 export type PlaceOrderResult =
   | { status: "created"; order: OrderTracking }
   | { status: "invalid"; errors: Record<string, string[]> }
@@ -87,41 +89,6 @@ export const CHECKOUT_FIELD_ORDER: readonly CheckoutFieldName[] = [
   "paymentMethod",
   "hasConsented",
 ];
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-type CryptoLike = Partial<Pick<Crypto, "randomUUID" | "getRandomValues">>;
-
-/**
- * Generates an RFC 4122 v4 UUID using crypto.randomUUID when available,
- * falling back to crypto.getRandomValues for plain HTTP origins.
- */
-export function generateRequestId(cryptoSource?: CryptoLike | null): string {
-  const target =
-    cryptoSource === undefined
-      ? (globalThis.crypto as CryptoLike | undefined)
-      : cryptoSource;
-
-  if (target && typeof target.randomUUID === "function") {
-    return target.randomUUID();
-  }
-
-  const bytes = new Uint8Array(16);
-  if (target && typeof target.getRandomValues === "function") {
-    target.getRandomValues(bytes);
-  } else {
-    for (let index = 0; index < bytes.length; index += 1) {
-      bytes[index] = Math.floor(Math.random() * 256);
-    }
-  }
-
-  // Set RFC 4122 version 4 and variant 1 bits.
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-
-  const hex = Array.from(bytes, (value) => value.toString(16).padStart(2, "0"));
-  return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10, 16).join("")}`;
-}
 
 /**
  * Reuses the previous requestId when the exact same order payload is submitted again
@@ -150,11 +117,7 @@ export function resolveRequestId(
     expectedTotal: payload.expectedTotal,
   });
 
-  if (previous && previous.payloadKey === payloadKey) {
-    return previous;
-  }
-
-  return { payloadKey, requestId: createId() };
+  return resolveSharedRequestId(previous, payloadKey, createId);
 }
 
 export function buildOrderSubmitPayload(
@@ -206,7 +169,7 @@ export function validateCheckoutForm(
   }
 
   const trimmedEmail = values.email.trim();
-  if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) {
+  if (trimmedEmail && !isValidEmail(trimmedEmail)) {
     errors.email = "emailInvalid";
   }
 

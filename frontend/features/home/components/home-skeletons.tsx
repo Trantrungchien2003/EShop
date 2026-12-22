@@ -86,3 +86,20 @@ export function HomeCategoryRowsSkeleton() {
     </div>
   );
 }
+
+export function HomeConsultationFormSkeleton() {
+  return (
+    <div
+      className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:p-6"
+      aria-busy="true"
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="h-11 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+        <div className="h-11 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      </div>
+      <div className="h-24 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="h-10 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="h-11 w-48 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+    </div>
+  );
+}

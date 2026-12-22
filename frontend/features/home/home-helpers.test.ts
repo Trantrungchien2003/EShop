@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildBestSellersQuery,
   buildHomeProductsQuery,
   buildIndustrySearchHref,
   formatProductCount,
+  HOME_BEST_SELLERS_COUNT,
   HOME_CATEGORY_PAGE_SIZE,
   HOME_ON_SALE_PAGE_SIZE,
 } from "./home-helpers";
@@ -29,6 +31,15 @@ describe("buildHomeProductsQuery", () => {
         pageSize: HOME_ON_SALE_PAGE_SIZE,
       }),
     ).toBe("?language=en&onSale=true&currency=usd&page=1&pageSize=4");
+  });
+});
+
+describe("buildBestSellersQuery", () => {
+  it("builds a best-sellers query with default and explicit counts", () => {
+    expect(buildBestSellersQuery("vi")).toBe(
+      `?language=vi&count=${HOME_BEST_SELLERS_COUNT}`,
+    );
+    expect(buildBestSellersQuery("en", 6)).toBe("?language=en&count=6");
   });
 });
 

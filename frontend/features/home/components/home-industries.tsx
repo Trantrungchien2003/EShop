@@ -39,11 +39,7 @@ export function HomeIndustries({
   industries,
 }: HomeIndustriesProps) {
   return (
-    // -mb-8 cancels <main>'s py-8 bottom padding so this band meets the footer flush.
-    <section
-      data-full-bleed
-      className="-mb-8 border-t border-border bg-muted/60"
-    >
+    <section data-full-bleed className="border-t border-border bg-muted/60">
       <div className="page-width py-12 sm:py-16">
         <div className="mb-8 max-w-2xl space-y-2">
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">

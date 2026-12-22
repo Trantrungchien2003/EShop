@@ -30,8 +30,8 @@ export function AdminMenu({ roles }: { roles: Role[] }) {
                 aria-current={current ? "page" : undefined}
                 className={
                   current
-                    ? "flex items-center gap-2 rounded-md bg-sidebar-accent px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-accent-foreground transition-colors"
-                    : "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                    ? "flex min-h-10 items-center gap-2 rounded-md bg-sidebar-accent px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-accent-foreground transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
+                    : "flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
                 }
               >
                 <Icon className="size-4 shrink-0" aria-hidden="true" />

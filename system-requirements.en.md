@@ -214,8 +214,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (one row) | 1 |
 | Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
 | OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
-| OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
-| Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
+| OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
+| Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
 | StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
@@ -228,6 +228,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products | List, filter, search |
 | GET /api/products/filters | Brands and specs to filter by, with the number of products |
 | GET /api/categories | Visible categories |
+| GET /api/products/best-sellers | Best-selling visible products, for the home page |
 | GET /api/products/{slug} | Product details |
 | GET /api/products/{id}/accessories | Visible accessories of a product |
 | POST /api/cart/summary | Current prices, totals and availability for the products in a cart |
@@ -239,7 +240,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
-| /api/admin/* | Administration; sign-in and correct role required |
+| /api/admin/* | Administration; sign-in and correct role required. Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
 
 ## 8. Business rules
 

@@ -212,8 +212,8 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (một dòng) | 1 |
 | Orders | Code, RequestId, UserId (có thể trống), CustomerName, Phone, Email (có thể trống), Province, Address, Note, Language, ConsentAt, ShippingFee (trống đến khi nhân viên xác nhận), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
 | OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
-| OrderLogs | OrderId, Status, UserId, Note, CreatedAt | 1 |
-| Leads | Name, Phone, Message, ProductId, Source, AssignedToId, Status, ConsentAt | 1 |
+| OrderLogs | OrderId, Kind (trạng thái, phí vận chuyển, thanh toán hoặc ghi chú), Status, Amount, UserId, Note, CreatedAt | 1 |
+| Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
 | ChatSessions, ChatMessages | SessionId, Role, Content, LeadId, CreatedAt | 2 |
 | StockMovements, Serials | ProductId, Quantity hoặc SerialNumber, OrderItemId | 3 |
 | Warranties | SerialId, StartDate, EndDate, Status | 3 |
@@ -226,6 +226,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | GET /api/products | Danh sách, lọc, tìm kiếm |
 | GET /api/products/filters | Thương hiệu và thông số dùng để lọc, kèm số sản phẩm |
 | GET /api/categories | Các danh mục đang hiển thị |
+| GET /api/products/best-sellers | Sản phẩm bán chạy đang hiển thị, cho trang chủ |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
 | GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
 | POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng |
@@ -237,7 +238,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
-| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền |
+| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
 
 ## 8. Quy tắc nghiệp vụ
 

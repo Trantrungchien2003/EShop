@@ -1,5 +1,12 @@
 export type Currency = "VND" | "USD";
 
+/** How the API writes a currency in JSON (enums are camelCase text). */
+export type ApiCurrency = "vnd" | "usd";
+
+export function fromApiCurrency(currency: ApiCurrency): Currency {
+  return currency === "usd" ? "USD" : "VND";
+}
+
 const FORMATTERS: Record<Currency, Intl.NumberFormat> = {
   VND: new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }),
   USD: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }),

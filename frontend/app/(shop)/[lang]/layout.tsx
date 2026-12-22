@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
+import { FloatingContactButtons } from "@/features/shop-layout/components/floating-contact-buttons";
 import { ShopFooter } from "@/features/shop-layout/components/shop-footer";
 import { ShopHeader } from "@/features/shop-layout/components/shop-header";
 import { inter } from "@/lib/fonts";
@@ -29,6 +31,9 @@ export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
         <ShopHeader />
         <main className="shop-main w-full flex-1 py-8">{children}</main>
         <ShopFooter />
+        <Suspense fallback={null}>
+          <FloatingContactButtons />
+        </Suspense>
       </body>
     </html>
   );

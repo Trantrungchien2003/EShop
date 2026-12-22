@@ -5,6 +5,10 @@ export const HOME_CATEGORY_PAGE_SIZE = 5;
 
 export const HOME_ON_SALE_PAGE_SIZE = 4;
 
+export const HOME_BEST_SELLERS_COUNT = 8;
+
+export const HOME_BEST_SELLERS_MIN_COUNT = 4;
+
 type HomeProductsQueryOptions = {
   language: Locale;
   currency: Currency;
@@ -31,6 +35,16 @@ export function buildHomeProductsQuery(
   query.set("page", "1");
   query.set("pageSize", String(options.pageSize));
 
+  return `?${query}`;
+}
+
+export function buildBestSellersQuery(
+  language: Locale,
+  count: number = HOME_BEST_SELLERS_COUNT,
+): string {
+  const query = new URLSearchParams();
+  query.set("language", language);
+  query.set("count", String(count));
   return `?${query}`;
 }
 

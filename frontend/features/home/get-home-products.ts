@@ -4,11 +4,12 @@ import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 
 import { getFromPublicApi } from "@/lib/api/public-api";
-import type { CatalogProductPage } from "@/lib/catalog/types";
+import type { CatalogProduct, CatalogProductPage } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
 import {
+  buildBestSellersQuery,
   buildHomeProductsQuery,
   HOME_CATEGORY_PAGE_SIZE,
   HOME_ON_SALE_PAGE_SIZE,
@@ -75,5 +76,22 @@ export const getHomeOnSaleProducts = cache(
       pageSize: HOME_ON_SALE_PAGE_SIZE,
     });
     return fetchHomeProducts(query, HOME_ON_SALE_PAGE_SIZE, "on-sale");
+  },
+);
+
+/** Loads up to 8 best-selling products for the home page; empty when the API fails. */
+export const getHomeBestSellers = cache(
+  async (language: Locale): Promise<CatalogProduct[]> => {
+    try {
+      const data = await getFromPublicApi<CatalogProduct[]>(
+        `/api/products/best-sellers${buildBestSellersQuery(language)}`,
+      );
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      // Next.js uses errors for its own signals, such as redirects and dynamic bailouts.
+      unstable_rethrow(error);
+      console.error("The home best sellers could not be loaded.", error);
+      return [];
+    }
   },
 );
