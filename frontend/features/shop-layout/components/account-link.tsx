@@ -23,7 +23,7 @@ type AccountLinkProps = {
 };
 
 const LINK_CLASS =
-  "inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none lg:px-3";
+  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5";
 
 /**
  * "Sign in / Register" for guests and "Account" for a signed-in customer. Only the browser knows the session, so

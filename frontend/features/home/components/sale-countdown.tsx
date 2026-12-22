@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cn } from "cn";
 
 import { getCountdownParts, type CountdownParts } from "../home-helpers";
 
@@ -15,6 +16,7 @@ export type SaleCountdownLabels = {
 type SaleCountdownProps = {
   endAt: string;
   labels: SaleCountdownLabels;
+  variant?: "on-blue" | "on-light";
 };
 
 function pad(value: number): string {
@@ -56,7 +58,11 @@ function RollingValue({ value }: { value: number }) {
 }
 
 /** Time left until the sale's real end; renders nothing before the first tick or after it ends. */
-export function SaleCountdown({ endAt, labels }: SaleCountdownProps) {
+export function SaleCountdown({
+  endAt,
+  labels,
+  variant = "on-blue",
+}: SaleCountdownProps) {
   const [parts, setParts] = useState<CountdownParts | null>(null);
 
   useEffect(() => {
@@ -77,14 +83,26 @@ export function SaleCountdown({ endAt, labels }: SaleCountdownProps) {
     [parts.seconds, labels.seconds, false],
   ];
 
+  const isLight = variant === "on-light";
+
   return (
-    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white">
+    <p
+      className={cn(
+        "flex flex-wrap items-center gap-2 text-sm font-semibold",
+        isLight ? "text-foreground" : "text-white",
+      )}
+    >
       <span>{labels.endsIn}</span>
       <span className="flex items-center gap-1.5" role="timer" aria-live="off">
         {units.map(([value, label, rolls]) => (
           <span
             key={label}
-            className="inline-flex flex-col items-center rounded-lg bg-white px-2 py-1 text-[#0b2545] shadow-[0_3px_0_#0f4f8a]"
+            className={cn(
+              "inline-flex min-w-9 flex-col items-center rounded-lg px-2 py-1",
+              isLight
+                ? "border border-border bg-muted text-foreground shadow-[0_2px_0_var(--sky-edge)]"
+                : "bg-white text-[#0b2545] shadow-[0_3px_0_#0f4f8a]",
+            )}
           >
             <span className="relative block h-4 overflow-hidden text-base leading-none font-extrabold price">
               {rolls ? (

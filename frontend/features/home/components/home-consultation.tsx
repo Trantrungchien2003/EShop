@@ -1,23 +1,47 @@
 import type { ReactNode } from "react";
-import { ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BadgeCheckIcon,
+  BanknoteIcon,
+  CheckCircle2Icon,
+  MessagesSquareIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import Link from "next/link";
 
 import type { Locale } from "@/lib/i18n/locales";
+
+const SERVICE_ICONS = [
+  BadgeCheckIcon,
+  ShieldCheckIcon,
+  BanknoteIcon,
+  MessagesSquareIcon,
+] as const;
+
+type HomeService = {
+  title: string;
+  text: string;
+};
 
 type HomeConsultationProps = {
   locale: Locale;
   heading: string;
   description: string;
   benefits: readonly string[];
+  servicesLabel: string;
+  services: readonly HomeService[];
   quoteLinkLabel: string;
   children: ReactNode;
 };
 
+/** Business & consultation band: business guidance and store commitments beside the form on desktop. */
 export function HomeConsultation({
   locale,
   heading,
   description,
   benefits,
+  servicesLabel,
+  services,
   quoteLinkLabel,
   children,
 }: HomeConsultationProps) {
@@ -26,11 +50,11 @@ export function HomeConsultation({
       id="consultation"
       aria-labelledby="home-consultation-title"
       data-full-bleed
-      className="mt-12 -mb-8 scroll-mt-6 border-t border-white bg-[linear-gradient(180deg,#f7fbff_0%,#e3f1fe_45%,#cfe6fb_100%)] py-12 sm:py-14"
+      className="mt-12 -mb-6 scroll-mt-6 border-t border-white bg-[linear-gradient(180deg,#f7fbff_0%,#e3f1fe_45%,#cfe6fb_100%)] py-12 sm:-mb-8 sm:py-14"
     >
       <div className="page-width">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <div className="space-y-5 lg:col-span-5">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div className="space-y-6 lg:col-span-5">
             <div className="space-y-2.5">
               <h2
                 id="home-consultation-title"
@@ -57,14 +81,44 @@ export function HomeConsultation({
               ))}
             </ul>
 
-            <div className="pt-1">
+            <ul
+              aria-label={servicesLabel}
+              className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2"
+            >
+              {services.map((service, index) => {
+                const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length];
+                return (
+                  <li
+                    key={service.title}
+                    className="flex items-center gap-2.5 bg-white/90 px-3.5 py-3"
+                  >
+                    <span
+                      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-primary"
+                      aria-hidden="true"
+                    >
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs leading-snug font-bold text-foreground">
+                        {service.title}
+                      </span>
+                      <span className="block text-xs leading-snug text-muted-foreground">
+                        {service.text}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div>
               <Link
                 href={`/${locale}/quote-request`}
-                className="inline-block rounded-md py-2.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:py-1.5"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
               >
-                {quoteLinkLabel}
+                <span>{quoteLinkLabel}</span>
                 <ArrowRightIcon
-                  className="ml-1.5 inline size-4 align-[-3px]"
+                  className="size-4 shrink-0"
                   aria-hidden="true"
                 />
               </Link>

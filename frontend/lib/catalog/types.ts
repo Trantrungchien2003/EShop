@@ -25,6 +25,7 @@ export type CatalogProduct = {
   priceVnd: number | null;
   priceUsd: number | null;
   isQuoteOnly: boolean;
+  inStock?: boolean;
   sale: ProductSale | null;
 };
 
@@ -33,4 +34,50 @@ export type CatalogProductPage = {
   totalCount: number;
   page: number;
   pageSize: number;
+};
+
+export type BrandFacet = {
+  id: number;
+  name: string;
+  count: number;
+};
+
+export type SpecFacet = {
+  value: string;
+  count: number;
+};
+
+export type CatalogFilterFacets = {
+  brands: BrandFacet[];
+  connectivity: SpecFacet[];
+  paperWidth: SpecFacet[];
+  barcodeType: SpecFacet[];
+};
+
+export type QuickFilterParam = "connectivity" | "paperWidth" | "barcodeType";
+
+export type QuickFilterChip = {
+  param: QuickFilterParam;
+  value: string;
+  count: number;
+  href: string;
+};
+
+export type MegaMenuBrandChip = {
+  id: number;
+  name: string;
+  count: number;
+  href: string;
+};
+
+export type MegaMenuCategory = {
+  id: number;
+  name: string;
+  slug: string;
+  viSlug: string;
+  enSlug: string;
+  totalCount: number;
+  quickFilters: QuickFilterChip[];
+  brands: MegaMenuBrandChip[];
+  featuredProducts: CatalogProduct[];
 };

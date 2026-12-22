@@ -385,12 +385,26 @@
         "name": "badge-pop",
         "value": "500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         "purpose": "The cart count growing from half size with a fading yellow ring; a yellow flash with reduced motion."
+      },
+      {
+        "name": "slide-crossfade",
+        "value": "200ms ease-out",
+        "purpose": "Hero banner slides crossfading on tab or arrow change (no autoplay); instant with reduced motion."
+      },
+      {
+        "name": "back-to-top",
+        "value": "200ms ease-out",
+        "purpose": "Floating Back-to-top button fading in after scrolling 600px; instant with reduced motion."
       }
     ],
     "breakpoints": [
       {
         "name": "sm",
         "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
       },
       {
         "name": "lg",
@@ -472,12 +486,12 @@
     "northStar": "The Lit Showroom",
     "overview": "EShop looks like a bright electronics retailer, not a template. Search, categories, banners, deals and products all share the first screens, the way Vietnamese electronics stores lay out their pages, so a buyer sees the range and the prices at once. The world is pale sky blue and white. Every surface that holds something stands a few pixels proud of the page, and the machines themselves stand on lit pedestals or lean toward the pointer, so the hardware has weight and depth.\n\nThe owner chose this look: a retail storefront like the electronics chains, in light blue, with 3D effects. It replaced an earlier flat blue look with a gradient hero over plain card grids. Red is held back for sales, because a page that is red everywhere reads as a discount marketplace, which the owner does not want. Nothing is invented: prices, sale percentages, countdowns and best sellers come from the API, and the page drops a section rather than fake it.",
     "keyCharacteristics": [
-      "Dense retail layout: header with a wide search, category bar, main banner with two side banners, then deals and products.",
+      "Dense retail layout: utility strip, sticky header with Categories mega menu and wide search, 3-column hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & quick links), sale strip, Featured product tabs, per-category promo + product carousels, industry grid, brands strip and consultation band.",
       "Pale sky ground (#eef6ff) with white tiles that have a visible blue edge underneath.",
-      "Real depth: cut-out machines on pedestals in the hero, cards that tilt toward the pointer, buttons that sink when pressed.",
-      "Equal items share one tile split by thin lines (the store's promises, the business types) instead of a grid of same-size cards.",
+      "Real depth: cut-out machines on pedestals in the hero slides and category promo panels, cards that tilt toward the pointer, buttons that sink when pressed.",
+      "Equal items share hairline-divided surfaces (banner tabs, right-column link groups, store promises in the consultation band) without nesting cards inside cards.",
       "One face, Be Vietnam Pro, drawn for Vietnamese, with tabular numerals for every price.",
-      "Red only for sales; yellow only for the search button, the cart count and the best-seller sticker."
+      "Red only for sales; yellow only for the search button and the cart count badge."
     ],
     "rules": [
       {

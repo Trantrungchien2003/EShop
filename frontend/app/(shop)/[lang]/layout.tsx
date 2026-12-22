@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
+import { BackToTopButton } from "@/features/shop-layout/components/back-to-top-button";
 import { FloatingContactButtons } from "@/features/shop-layout/components/floating-contact-buttons";
 import { ShopFooter } from "@/features/shop-layout/components/shop-footer";
 import { ShopHeader } from "@/features/shop-layout/components/shop-header";
@@ -24,7 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
-  const locale = await getLocale();
+  const [locale, { contact }] = await Promise.all([
+    getLocale(),
+    getDictionary(),
+  ]);
 
   return (
     // Browser extensions change <html> before React loads; this ignores only that tag.
@@ -35,11 +39,17 @@ export default async function ShopLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body className="shop-theme flex min-h-dvh flex-col">
         <ShopHeader />
-        <main className="shop-main w-full flex-1 py-8">{children}</main>
+        <main className="shop-main w-full flex-1 py-6 sm:py-8">{children}</main>
         <ShopFooter />
-        <Suspense fallback={null}>
-          <FloatingContactButtons />
-        </Suspense>
+        <aside
+          aria-label={contact.regionLabel}
+          className="pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6"
+        >
+          <BackToTopButton label={contact.backToTop} />
+          <Suspense fallback={null}>
+            <FloatingContactButtons />
+          </Suspense>
+        </aside>
       </body>
     </html>
   );

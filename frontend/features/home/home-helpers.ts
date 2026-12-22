@@ -2,11 +2,22 @@ import type { CatalogProduct } from "@/lib/catalog/types";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
+export {
+  getDisplayPrice,
+  type DisplayPrice,
+} from "@/lib/catalog/display-price";
+
 export const HOME_CATEGORY_PAGE_SIZE = 5;
 
 export const HOME_ON_SALE_PAGE_SIZE = 4;
 
+export const HOME_ON_SALE_FETCH_SIZE = 20;
+
+export const HOME_NEWEST_FETCH_SIZE = 15;
+
 export const HOME_BEST_SELLERS_COUNT = 8;
+
+export const HOME_BEST_SELLERS_FETCH_COUNT = 12;
 
 export const HOME_BEST_SELLERS_MIN_COUNT = 4;
 
@@ -16,6 +27,7 @@ type HomeProductsQueryOptions = {
   pageSize: number;
   categoryId?: number;
   onSale?: true;
+  sort?: "newest" | "priceAsc" | "priceDesc";
 };
 
 /** Builds the query string for GET /api/products on the home page. */
@@ -30,6 +42,9 @@ export function buildHomeProductsQuery(
   }
   if (options.onSale) {
     query.set("onSale", "true");
+  }
+  if (options.sort) {
+    query.set("sort", options.sort);
   }
 
   query.set("currency", options.currency.toLowerCase());
@@ -63,34 +78,6 @@ export function buildIndustrySearchHref(locale: Locale, query: string): string {
   return `/${locale}/search?${params}`;
 }
 
-export type DisplayPrice =
-  | { kind: "quote" }
-  | { kind: "regular"; price: number }
-  | { kind: "sale"; price: number; original: number; percent: number };
-
-/** What a banner shows for a product's price, by the same rules as the product card. */
-export function getDisplayPrice(
-  product: Pick<
-    CatalogProduct,
-    "isQuoteOnly" | "priceVnd" | "priceUsd" | "sale"
-  >,
-  currency: Currency,
-): DisplayPrice {
-  const original = currency === "VND" ? product.priceVnd : product.priceUsd;
-  if (product.isQuoteOnly || original === null) return { kind: "quote" };
-
-  const sale = product.sale;
-  const salePrice = sale
-    ? currency === "VND"
-      ? sale.priceVnd
-      : sale.priceUsd
-    : null;
-  if (sale && salePrice !== null && salePrice < original) {
-    return { kind: "sale", price: salePrice, original, percent: sale.percent };
-  }
-  return { kind: "regular", price: original };
-}
-
 /** The earliest end among running sales, or null when none is shown. */
 export function getEarliestSaleEnd(
   products: readonly Pick<CatalogProduct, "sale">[],
@@ -104,6 +91,18 @@ export function getEarliestSaleEnd(
     }
   }
   return earliest;
+}
+
+/** Highest real discount percentage among running sales, or 0 when none. */
+export function getHighestSalePercent(
+  products: readonly Pick<CatalogProduct, "sale">[],
+): number {
+  let highest = 0;
+  for (const product of products) {
+    const percent = product.sale?.percent ?? 0;
+    if (percent > highest) highest = percent;
+  }
+  return highest;
 }
 
 export type CountdownParts = {

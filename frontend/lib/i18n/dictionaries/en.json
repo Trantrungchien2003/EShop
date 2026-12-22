@@ -18,7 +18,17 @@
     "signIn": "Sign in",
     "register": "Register",
     "account": "Account",
-    "signInOrRegister": "Sign in or register"
+    "signInOrRegister": "Sign in or register",
+    "categoriesButton": "Categories",
+    "closeMenu": "Close categories",
+    "quickLinksNav": "Quick links",
+    "callStore": "Call {phone}",
+    "quickFilters": "Quick filters",
+    "brands": "Brands",
+    "featured": "Featured",
+    "viewAllCategory": "See all",
+    "bundleShort": "Build a set",
+    "quoteShort": "Request a quote"
   },
   "home": {
     "title": "Point-of-sale equipment for your store",
@@ -30,7 +40,7 @@
     "bestSellersDescription": "Popular POS hardware ordered by stores recently.",
     "seeAll": "See all",
     "seeAllCategory": "See all {name}",
-    "industriesHeading": "Shop by industry",
+    "industriesHeading": "Solutions by industry",
     "industriesDescription": "Find hardware suited to your counter, floor, and warehouse workflows.",
     "consultationHeading": "Need help choosing equipment?",
     "consultationDescription": "Tell us about your store setup and what you need. Our staff will review your request and get in touch with suitable equipment options.",
@@ -81,6 +91,48 @@
     },
     "categoryTabsHeading": "Products by category",
     "viewProduct": "View",
+    "heroRegionLabel": "Explore categories and deals",
+    "heroTabsLabel": "Choose featured slide",
+    "heroPreviousSlide": "Previous slide",
+    "heroNextSlide": "Next slide",
+    "heroPriceFrom": "From {price}",
+    "heroSaleTitle": "On sale",
+    "heroSaleSubtitle": "Up to -{percent}% off",
+    "heroSaleHeadline": "Up to {percent}% off",
+    "heroCategoryCta": "Shop category",
+    "bundleBanner": {
+      "title": "Build a POS set",
+      "text": "Pick a POS terminal, printer and scanner for your counter and get a PDF quote.",
+      "action": "Build now"
+    },
+    "welcomeGuest": "Welcome to {store}",
+    "welcomeGuestHint": "Sign in to track your orders and check out faster.",
+    "welcomeOrders": "My orders",
+    "businessLinksHeading": "For business",
+    "businessLinks": {
+      "bulkQuote": "Bulk order quote",
+      "bundleBuilder": "Build a POS set",
+      "pdfQuote": "Download PDF quote"
+    },
+    "supportLinksHeading": "Support",
+    "supportLinks": {
+      "orderTracking": "Track order",
+      "warranty": "Warranty policy",
+      "contact": "Contact"
+    },
+    "quickAccessLabel": "Business and support shortcuts",
+    "featuredHeading": "Featured",
+    "featuredTabsLabel": "Featured product groups",
+    "featuredOnSaleTab": "On sale",
+    "featuredBestSellersTab": "Best sellers",
+    "featuredNewArrivalsTab": "New arrivals",
+    "allCategoriesChip": "All",
+    "categoryFilterLabel": "Filter by category",
+    "carouselPrevious": "Previous products",
+    "carouselNext": "Next products",
+    "brandsHeading": "Brands",
+    "saleStripCount": "{count} items on sale",
+    "saleStripCountSingular": "{count} item on sale",
     "industries": {
       "restaurant": {
         "title": "Restaurants & cafes",
@@ -143,7 +195,8 @@
     "zalo": "Chat on Zalo",
     "call": "Call the store",
     "whatsApp": "Chat on WhatsApp",
-    "email": "Email the store"
+    "email": "Email the store",
+    "backToTop": "Back to top"
   },
   "notFound": {
     "title": "Page not found",
@@ -158,7 +211,8 @@
   },
   "product": {
     "quoteOnly": "Request a quote",
-    "originalPrice": "Original price"
+    "originalPrice": "Original price",
+    "outOfStock": "Out of stock"
   },
   "productDetail": {
     "brand": "Brand",
@@ -309,7 +363,10 @@
     "noResultsTitle": "No products found for \"{query}\"",
     "noResultsTips": "Try fewer words or search by the product code.",
     "emptyFilteredDescription": "Try removing some filters to see more results.",
-    "browseCategories": "Browse categories"
+    "browseCategories": "Browse categories",
+    "filteredHeading": "Matching products",
+    "brandHeading": "{name} products",
+    "newestHeading": "New arrivals"
   },
   "onSale": {
     "heading": "On sale",

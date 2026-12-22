@@ -162,11 +162,11 @@
     0 4px 0 var(--press-edge, var(--sky-deep)),
     0 12px 20px -12px var(--sky-glow);
   transition:
-    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 120ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &:active {
-    transform: translateY(3px);
+    translate: 0 3px;
     box-shadow:
       0 1px 0 var(--press-edge, var(--sky-deep)),
       0 4px 8px -6px var(--sky-glow);
@@ -183,16 +183,16 @@
 }
 
 /*
- * The header's blue bar stays at the top of the screen, and from 1024px the
- * category bar under it. --shop-sticky-h is their height: anchors and focused
+ * The header's blue bar stays at the top of the screen (two rows below 1024px,
+ * one 68px row from 1024px). --shop-sticky-h is its height: anchors and focused
  * fields scroll clear of it, and sticky side panels sit below it.
  */
 html:has(> body.shop-theme) {
-  --shop-sticky-h: 7.125rem;
+  --shop-sticky-h: 7.25rem;
   scroll-padding-top: calc(var(--shop-sticky-h) + 0.75rem);
 
   @media (min-width: 64rem) {
-    --shop-sticky-h: 7.5625rem;
+    --shop-sticky-h: 4.25rem;
   }
 }
 

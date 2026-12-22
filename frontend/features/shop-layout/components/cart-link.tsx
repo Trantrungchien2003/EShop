@@ -84,7 +84,7 @@ export function CartLink({ locale, labels }: CartLinkProps) {
     <Link
       href={`/${locale}/cart`}
       aria-label={ariaLabel}
-      className="relative inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none lg:px-3"
+      className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5"
     >
       <span className="relative">
         <ShoppingCartIcon ref={iconRef} className="size-5" aria-hidden="true" />

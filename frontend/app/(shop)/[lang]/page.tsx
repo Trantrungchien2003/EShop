@@ -2,23 +2,18 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { FreshContent } from "@/components/fresh-content";
-import { HomeBestSellers } from "@/features/home/components/home-best-sellers";
-import { HomeCategories } from "@/features/home/components/home-categories";
-import { HomeCategoryRows } from "@/features/home/components/home-category-rows";
+import { HomeBrands } from "@/features/home/components/home-brands";
+import { HomeCategorySections } from "@/features/home/components/home-category-sections";
 import { HomeConsultation } from "@/features/home/components/home-consultation";
+import { HomeFeatured } from "@/features/home/components/home-featured";
 import { HomeHero } from "@/features/home/components/home-hero";
 import { HomeIndustries } from "@/features/home/components/home-industries";
-import { HomeOnSale } from "@/features/home/components/home-on-sale";
+import { HomeSaleStrip } from "@/features/home/components/home-sale-strip";
 import {
-  HomeBestSellerBanner,
-  HomeQuoteBanner,
-} from "@/features/home/components/home-side-banners";
-import {
-  HomeCategoriesSkeleton,
-  HomeCategoryRowsSkeleton,
+  HomeCategorySectionsSkeleton,
   HomeConsultationFormSkeleton,
-  HomeOnSaleSkeleton,
-  HomeSideBannerSkeleton,
+  HomeFeaturedSkeleton,
+  HomeHeroSkeleton,
 } from "@/features/home/components/home-skeletons";
 import { LeadForm } from "@/features/leads/components/lead-form";
 import { getInternationalCountries } from "@/features/leads/countries";
@@ -87,76 +82,64 @@ async function HomeConsultationForm({
 }
 
 export default async function HomePage() {
-  const [locale, { catalog, home, leads, product, productDetail, site }] =
-    await Promise.all([getLocale(), getDictionary()]);
+  const [locale, dictionary] = await Promise.all([
+    getLocale(),
+    getDictionary(),
+  ]);
+  const { catalog, home, leads, product, site } = dictionary;
 
   return (
     <>
-      <HomeHero
-        locale={locale}
-        title={home.title}
-        description={home.heroDescription}
-        shopProductsLabel={home.shopProducts}
-        onSaleLabel={site.onSale}
-        servicesLabel={home.servicesLabel}
-        services={home.services}
-        sideBanners={
-          <>
-            <Suspense fallback={<HomeSideBannerSkeleton />}>
-              <HomeBestSellerBanner
-                locale={locale}
-                labels={home.bestSellerBanner}
-                viewLabel={home.viewProduct}
-                quoteOnlyLabel={product.quoteOnly}
-                tracking={home.trackingBanner}
-              />
-            </Suspense>
-            <HomeQuoteBanner locale={locale} labels={home.quoteBanner} />
-          </>
-        }
-      />
+      <Suspense fallback={<HomeHeroSkeleton />}>
+        <HomeHero locale={locale} dictionary={dictionary} />
+      </Suspense>
 
       <Suspense fallback={null}>
         <HomeStoreJsonLd locale={locale} fallbackName={site.name} />
       </Suspense>
 
-      <Suspense fallback={<HomeCategoriesSkeleton />}>
-        <HomeCategories
-          locale={locale}
-          heading={home.categoriesHeading}
-          countSingular={catalog.productCountSingular}
-          countPlural={catalog.productCountPlural}
-        />
-      </Suspense>
-
-      <Suspense fallback={<HomeOnSaleSkeleton />}>
-        <HomeOnSale
+      <Suspense fallback={null}>
+        <HomeSaleStrip
           locale={locale}
           heading={site.onSale}
-          description={home.onSaleDescription}
           seeAllLabel={home.seeAll}
-          productLabels={product}
-          viewLabel={home.viewProduct}
-          savingsTemplate={productDetail.savings}
+          countSingular={home.saleStripCountSingular}
+          countPlural={home.saleStripCount}
           countdownLabels={{ endsIn: home.saleEndsIn, ...home.countdown }}
         />
       </Suspense>
 
-      <Suspense fallback={null}>
-        <HomeBestSellers
+      <Suspense fallback={<HomeFeaturedSkeleton />}>
+        <HomeFeatured
           locale={locale}
-          heading={home.bestSellersHeading}
-          description={home.bestSellersDescription}
+          heading={home.featuredHeading}
           productLabels={product}
+          labels={{
+            tabsLabel: home.featuredTabsLabel,
+            onSaleTab: home.featuredOnSaleTab,
+            bestSellersTab: home.featuredBestSellersTab,
+            newArrivalsTab: home.featuredNewArrivalsTab,
+            categoryFilterLabel: home.categoryFilterLabel,
+            allCategories: home.allCategoriesChip,
+            seeAll: home.seeAll,
+            carouselPrevious: home.carouselPrevious,
+            carouselNext: home.carouselNext,
+          }}
         />
       </Suspense>
 
-      <Suspense fallback={<HomeCategoryRowsSkeleton />}>
-        <HomeCategoryRows
+      <Suspense fallback={<HomeCategorySectionsSkeleton />}>
+        <HomeCategorySections
           locale={locale}
-          heading={home.categoryTabsHeading}
-          seeAllCategoryTemplate={home.seeAllCategory}
           productLabels={product}
+          labels={{
+            seeAll: home.seeAll,
+            seeAllCategory: home.seeAllCategory,
+            countSingular: catalog.productCountSingular,
+            countPlural: catalog.productCountPlural,
+            carouselPrevious: home.carouselPrevious,
+            carouselNext: home.carouselNext,
+          }}
         />
       </Suspense>
 
@@ -167,11 +150,22 @@ export default async function HomePage() {
         industries={home.industries}
       />
 
+      <Suspense fallback={null}>
+        <HomeBrands
+          locale={locale}
+          heading={home.brandsHeading}
+          countSingular={catalog.productCountSingular}
+          countPlural={catalog.productCountPlural}
+        />
+      </Suspense>
+
       <HomeConsultation
         locale={locale}
         heading={home.consultationHeading}
         description={home.consultationDescription}
         benefits={home.consultationBenefits}
+        servicesLabel={home.servicesLabel}
+        services={home.services}
         quoteLinkLabel={home.consultationQuoteLink}
       >
         <Suspense fallback={<HomeConsultationFormSkeleton />}>

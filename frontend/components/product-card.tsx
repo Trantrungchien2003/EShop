@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TiltCard } from "@/components/tilt-card";
+import {
+  getDisplayPrice,
+  getProductStatusKind,
+} from "@/lib/catalog/display-price";
 import type { CatalogProduct } from "@/lib/catalog/types";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
@@ -10,6 +14,7 @@ import type { Locale } from "@/lib/i18n/locales";
 export type ProductCardLabels = {
   quoteOnly: string;
   originalPrice: string;
+  outOfStock?: string;
 };
 
 const DEFAULT_IMAGE_SIZES =
@@ -33,19 +38,8 @@ export function ProductCard({
   imageSizes = DEFAULT_IMAGE_SIZES,
 }: ProductCardProps) {
   const Heading = headingLevel;
-  const originalPrice =
-    currency === "VND" ? product.priceVnd : product.priceUsd;
-  const salePrice = product.sale
-    ? currency === "VND"
-      ? product.sale.priceVnd
-      : product.sale.priceUsd
-    : null;
-  const hasSale =
-    !product.isQuoteOnly &&
-    product.sale !== null &&
-    originalPrice !== null &&
-    salePrice !== null &&
-    salePrice < originalPrice;
+  const price = getDisplayPrice(product, currency);
+  const status = getProductStatusKind(product, currency);
 
   return (
     <TiltCard className="h-full rounded-[14px]">
@@ -70,11 +64,24 @@ export function ProductCard({
             </div>
           )}
 
-          {hasSale && product.sale && (
-            <span className="absolute top-2.5 left-2.5 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white shadow-[0_2px_0_#8f1d1d]">
-              -{product.sale.percent}%
+          {price.kind === "sale" && (
+            <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white shadow-[0_2px_0_#8f1d1d]">
+              -{price.percent}%
             </span>
           )}
+
+          {status === "outOfStock" && labels.outOfStock ? (
+            <span className="absolute top-2.5 right-2.5 z-10 max-w-[65%] truncate rounded-full bg-[#0b2545]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              {labels.outOfStock}
+            </span>
+          ) : status === "quoteOnly" ? (
+            <span
+              aria-hidden="true"
+              className="absolute top-2.5 right-2.5 z-10 max-w-[68%] truncate rounded-full border border-primary/40 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-primary"
+            >
+              {labels.quoteOnly}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex flex-1 flex-col gap-2 border-t border-border p-3 sm:p-4">
@@ -88,23 +95,23 @@ export function ProductCard({
           </Heading>
 
           <div className="mt-auto">
-            {product.isQuoteOnly || originalPrice === null ? (
+            {price.kind === "quote" ? (
               <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2.5 py-0.5 text-sm font-semibold text-primary">
                 {labels.quoteOnly}
               </p>
-            ) : hasSale && salePrice !== null ? (
+            ) : price.kind === "sale" ? (
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="text-lg font-bold price text-(--sale)">
-                  {formatPrice(salePrice, currency)}
+                  {formatPrice(price.price, currency)}
                 </span>
                 <span className="text-xs price text-muted-foreground line-through">
                   <span className="sr-only">{labels.originalPrice} </span>
-                  {formatPrice(originalPrice, currency)}
+                  {formatPrice(price.original, currency)}
                 </span>
               </div>
             ) : (
               <p className="text-lg font-bold price text-foreground">
-                {formatPrice(originalPrice, currency)}
+                {formatPrice(price.price, currency)}
               </p>
             )}
           </div>

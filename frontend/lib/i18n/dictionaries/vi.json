@@ -18,7 +18,17 @@
     "signIn": "Đăng nhập",
     "register": "Đăng ký",
     "account": "Tài khoản",
-    "signInOrRegister": "Đăng nhập hoặc đăng ký"
+    "signInOrRegister": "Đăng nhập hoặc đăng ký",
+    "categoriesButton": "Danh mục",
+    "closeMenu": "Đóng danh mục",
+    "quickLinksNav": "Tiện ích nhanh",
+    "callStore": "Gọi {phone}",
+    "quickFilters": "Lọc nhanh",
+    "brands": "Thương hiệu",
+    "featured": "Nổi bật",
+    "viewAllCategory": "Xem tất cả",
+    "bundleShort": "Ghép combo",
+    "quoteShort": "Yêu cầu báo giá"
   },
   "home": {
     "title": "Thiết bị bán\u00a0hàng cho cửa\u00a0hàng của bạn",
@@ -30,7 +40,7 @@
     "bestSellersDescription": "Những thiết bị được nhiều cửa hàng đặt mua trong thời gian gần đây.",
     "seeAll": "Xem tất cả",
     "seeAllCategory": "Xem tất cả {name}",
-    "industriesHeading": "Chọn thiết bị theo mô hình kinh doanh",
+    "industriesHeading": "Giải pháp theo ngành",
     "industriesDescription": "Tìm nhanh các dòng máy phù hợp với quy trình bán hàng tại quầy và kho của bạn.",
     "consultationHeading": "Cần tư vấn chọn thiết bị?",
     "consultationDescription": "Cho chúng tôi biết mô hình cửa hàng và nhu cầu sử dụng. Nhân viên cửa hàng sẽ xem yêu cầu và liên hệ tư vấn bộ thiết bị phù hợp.",
@@ -81,6 +91,48 @@
     },
     "categoryTabsHeading": "Sản phẩm theo danh mục",
     "viewProduct": "Xem máy",
+    "heroRegionLabel": "Khám phá danh mục và ưu đãi",
+    "heroTabsLabel": "Chọn nội dung nổi bật",
+    "heroPreviousSlide": "Slide trước",
+    "heroNextSlide": "Slide tiếp theo",
+    "heroPriceFrom": "Giá từ {price}",
+    "heroSaleTitle": "Đang giảm giá",
+    "heroSaleSubtitle": "Giảm đến -{percent}%",
+    "heroSaleHeadline": "Giảm đến {percent}%",
+    "heroCategoryCta": "Xem sản phẩm",
+    "bundleBanner": {
+      "title": "Ghép bộ thiết bị",
+      "text": "Chọn máy POS, máy in, máy quét theo quầy và tải báo giá PDF.",
+      "action": "Ghép ngay"
+    },
+    "welcomeGuest": "Chào mừng bạn đến {store}",
+    "welcomeGuestHint": "Đăng nhập để theo dõi đơn hàng và đặt mua nhanh hơn.",
+    "welcomeOrders": "Đơn hàng của tôi",
+    "businessLinksHeading": "Doanh nghiệp",
+    "businessLinks": {
+      "bulkQuote": "Báo giá số lượng lớn",
+      "bundleBuilder": "Ghép bộ thiết bị",
+      "pdfQuote": "Tải báo giá PDF"
+    },
+    "supportLinksHeading": "Hỗ trợ",
+    "supportLinks": {
+      "orderTracking": "Tra cứu đơn hàng",
+      "warranty": "Chính sách bảo hành",
+      "contact": "Liên hệ"
+    },
+    "quickAccessLabel": "Lối tắt doanh nghiệp và hỗ trợ",
+    "featuredHeading": "Nổi bật",
+    "featuredTabsLabel": "Nhóm sản phẩm nổi bật",
+    "featuredOnSaleTab": "Đang giảm giá",
+    "featuredBestSellersTab": "Bán chạy",
+    "featuredNewArrivalsTab": "Hàng mới về",
+    "allCategoriesChip": "Tất cả",
+    "categoryFilterLabel": "Lọc nhanh theo danh mục",
+    "carouselPrevious": "Xem sản phẩm trước",
+    "carouselNext": "Xem sản phẩm tiếp theo",
+    "brandsHeading": "Thương hiệu",
+    "saleStripCount": "{count} sản phẩm đang giảm",
+    "saleStripCountSingular": "{count} sản phẩm đang giảm",
     "industries": {
       "restaurant": {
         "title": "Nhà hàng & quán cà phê",
@@ -143,7 +195,8 @@
     "zalo": "Nhắn tin qua Zalo",
     "call": "Gọi điện cho cửa hàng",
     "whatsApp": "Nhắn tin qua WhatsApp",
-    "email": "Gửi email cho cửa hàng"
+    "email": "Gửi email cho cửa hàng",
+    "backToTop": "Lên đầu trang"
   },
   "notFound": {
     "title": "Không tìm thấy trang",
@@ -158,7 +211,8 @@
   },
   "product": {
     "quoteOnly": "Liên hệ báo giá",
-    "originalPrice": "Giá gốc"
+    "originalPrice": "Giá gốc",
+    "outOfStock": "Hết hàng"
   },
   "productDetail": {
     "brand": "Thương hiệu",
@@ -309,7 +363,10 @@
     "noResultsTitle": "Không tìm thấy sản phẩm nào cho \"{query}\"",
     "noResultsTips": "Thử tìm với ít từ hơn hoặc nhập mã sản phẩm.",
     "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm kết quả.",
-    "browseCategories": "Xem theo danh mục"
+    "browseCategories": "Xem theo danh mục",
+    "filteredHeading": "Sản phẩm phù hợp",
+    "brandHeading": "Thương hiệu {name}",
+    "newestHeading": "Hàng mới về"
   },
   "onSale": {
     "heading": "Đang giảm giá",

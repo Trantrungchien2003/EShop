@@ -8,6 +8,7 @@ import {
   getCountdownParts,
   getDisplayPrice,
   getEarliestSaleEnd,
+  getHighestSalePercent,
   HOME_BEST_SELLERS_COUNT,
   HOME_CATEGORY_PAGE_SIZE,
   HOME_ON_SALE_PAGE_SIZE,
@@ -151,6 +152,23 @@ describe("getEarliestSaleEnd", () => {
 
   it("returns null without sales", () => {
     expect(getEarliestSaleEnd([{ sale: null }])).toBeNull();
+  });
+});
+
+describe("getHighestSalePercent", () => {
+  it("returns the largest discount percentage across products on sale", () => {
+    const sale = (percent: number) => ({
+      sale: {
+        percent,
+        endAt: "2027-03-01T00:00:00Z",
+        priceVnd: 1,
+        priceUsd: 1,
+      },
+    });
+    expect(
+      getHighestSalePercent([sale(10), { sale: null }, sale(25), sale(15)]),
+    ).toBe(25);
+    expect(getHighestSalePercent([{ sale: null }])).toBe(0);
   });
 });
 

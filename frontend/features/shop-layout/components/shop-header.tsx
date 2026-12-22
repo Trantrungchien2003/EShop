@@ -1,20 +1,26 @@
 import { Suspense } from "react";
 import { cn } from "cn";
-import { Boxes, PackageSearchIcon } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
+import { getMegaMenuCategories } from "@/lib/catalog/get-catalog-data";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
+import { getCurrency } from "@/lib/region/region";
 
 import { AccountLink } from "./account-link";
 import { CartLink } from "./cart-link";
-import { CategoryNav } from "./category-nav";
+import {
+  HeaderCategoryMenu,
+  HeaderCategoryMenuFallback,
+  type HeaderCategoryMenuLabels,
+} from "./header-category-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import { RegionSelect, type RegionSelectLabels } from "./region-select";
 import { SearchBox, SearchBoxForm, type SearchBoxLabels } from "./search-box";
+import { UtilityStrip } from "./utility-strip";
 
 async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
   const region = await getRegion();
@@ -24,7 +30,7 @@ async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
 function RegionSelectSkeleton() {
   return (
     <div
-      className="h-10 w-16 animate-pulse rounded-lg bg-white/15 motion-reduce:animate-none sm:w-40"
+      className="h-11 w-14 shrink-0 animate-pulse rounded-[10px] bg-white/15 motion-reduce:animate-none sm:h-10 sm:w-36"
       aria-hidden="true"
     />
   );
@@ -47,70 +53,24 @@ async function LanguageSwitcherServer({
   );
 }
 
-async function CategoryNavServer({
+async function HeaderCategoryMenuServer({
   locale,
-  navLabel,
-  onSaleLabel,
-  bundleLabel,
+  labels,
 }: {
   locale: Locale;
-  navLabel: string;
-  onSaleLabel: string;
-  bundleLabel: string;
+  labels: HeaderCategoryMenuLabels;
 }) {
-  const categories = await getMenuCategories();
-  const items = categories.map((category) => ({
-    id: category.id,
-    name: category[locale].name,
-    slug: category[locale].slug,
-  }));
-  return (
-    <CategoryNav
-      categories={items}
-      locale={locale}
-      navLabel={navLabel}
-      onSaleLabel={onSaleLabel}
-      bundleLabel={bundleLabel}
-    />
-  );
-}
+  const region = await getRegion();
+  const currency = getCurrency(region);
+  const categories = await getMegaMenuCategories(locale, currency);
 
-function CategoryNavSkeleton({
-  locale,
-  navLabel,
-  onSaleLabel,
-  bundleLabel,
-}: {
-  locale: Locale;
-  navLabel: string;
-  onSaleLabel: string;
-  bundleLabel: string;
-}) {
   return (
-    <nav aria-label={navLabel} className="flex items-center gap-2 py-1">
-      <Link
-        href={`/${locale}/on-sale`}
-        className="inline-flex min-h-10 shrink-0 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-destructive transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
-      >
-        {onSaleLabel}
-      </Link>
-      <Link
-        href={`/${locale}/bundle-builder`}
-        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-primary transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
-      >
-        <Boxes className="size-4 shrink-0" aria-hidden="true" />
-        {bundleLabel}
-      </Link>
-      {/* Clipped, so that the placeholders never make a phone screen scroll sideways. */}
-      <div
-        className="flex min-w-0 items-center gap-2 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="h-7 w-24 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
-        <div className="h-7 w-28 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
-        <div className="h-7 w-20 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
-      </div>
-    </nav>
+    <HeaderCategoryMenu
+      categories={categories}
+      locale={locale}
+      currency={currency}
+      labels={labels}
+    />
   );
 }
 
@@ -118,7 +78,7 @@ function LogoMark() {
   return (
     <svg
       viewBox="0 0 32 32"
-      className="size-8 shrink-0"
+      className="size-7 shrink-0 sm:size-8"
       aria-hidden="true"
       focusable="false"
     >
@@ -139,71 +99,101 @@ function LogoMark() {
 
 export async function ShopHeader() {
   const locale = await getLocale();
-  const { site, footer } = await getDictionary();
+  const { site, footer, product } = await getDictionary();
   const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const searchLabels: SearchBoxLabels = {
     label: site.searchLabel,
     placeholder: site.searchPlaceholder,
     submit: site.searchSubmit,
   };
+  const menuLabels: HeaderCategoryMenuLabels = {
+    buttonLabel: site.categoriesButton,
+    closeLabel: site.closeMenu,
+    navLabel: site.categoriesNav,
+    onSale: site.onSale,
+    bundleBuilder: site.bundleShort,
+    quoteRequest: site.quoteShort,
+    quickFilters: site.quickFilters,
+    brands: site.brands,
+    featured: site.featured,
+    viewAll: site.viewAllCategory,
+    quoteOnly: product.quoteOnly,
+    originalPrice: product.originalPrice,
+    orderTracking: footer.orderTracking,
+  };
 
   return (
     <>
-      {/* The blue bar stays at the top of the screen; from 1024px the category bar stays under it. */}
-      <header className="sticky top-0 z-30 bg-primary text-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)] lg:shadow-none">
-        <div className="page-width flex flex-wrap items-center justify-between gap-x-1.5 gap-y-2.5 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-5 lg:py-0">
+      <UtilityStrip
+        locale={locale}
+        labels={{
+          navLabel: site.quickLinksNav,
+          orderTracking: footer.orderTracking,
+          quoteRequest: footer.quoteRequest,
+          bundleBuilder: site.bundleBuilder,
+          callStore: site.callStore,
+        }}
+      />
+
+      {/* Sticky Counter Blue header: logo, Categories mega menu, Deliver to, search, cart, account, language. */}
+      <header className="sticky top-0 z-40 bg-primary text-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.4)]">
+        <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2.5 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
           <Link
             href={`/${locale}`}
-            className="order-1 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md text-xl font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:gap-2"
+            className="order-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md text-lg font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:min-h-10 sm:gap-2 sm:text-xl"
           >
             <LogoMark />
-            {site.name}
+            <span>{site.name}</span>
           </Link>
 
-          <div className="order-3 w-full lg:order-2 lg:max-w-2xl lg:min-w-0 lg:flex-1">
+          <div className="order-3 flex w-full min-w-0 items-center gap-2 lg:order-2 lg:w-auto lg:flex-1 lg:gap-3">
             <Suspense
               fallback={
-                <SearchBoxForm
-                  locale={locale}
-                  initialQuery=""
-                  labels={searchLabels}
-                />
+                <HeaderCategoryMenuFallback label={site.categoriesButton} />
               }
             >
-              <SearchBox locale={locale} labels={searchLabels} />
+              <HeaderCategoryMenuServer locale={locale} labels={menuLabels} />
             </Suspense>
+
+            <div className="hidden lg:block">
+              <Suspense fallback={<RegionSelectSkeleton />}>
+                <RegionSelectServer
+                  labels={{
+                    deliverTo: site.deliverTo,
+                    vn: site.regionVn,
+                    international: site.regionInternational,
+                  }}
+                />
+              </Suspense>
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <Suspense
+                fallback={
+                  <SearchBoxForm
+                    locale={locale}
+                    initialQuery=""
+                    labels={searchLabels}
+                  />
+                }
+              >
+                <SearchBox locale={locale} labels={searchLabels} />
+              </Suspense>
+            </div>
           </div>
 
-          <div className="order-2 flex min-w-0 items-center gap-1 lg:order-3 lg:shrink-0 lg:gap-2">
-            <Suspense fallback={<RegionSelectSkeleton />}>
-              <RegionSelectServer
-                labels={{
-                  deliverTo: site.deliverTo,
-                  vn: site.regionVn,
-                  international: site.regionInternational,
-                }}
-              />
-            </Suspense>
-
-            <Link
-              href={`/${locale}/order-tracking`}
-              className="hidden min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:inline-flex lg:px-3"
-            >
-              <PackageSearchIcon className="size-5" aria-hidden="true" />
-              <span className="sr-only xl:not-sr-only">
-                {footer.orderTracking}
-              </span>
-            </Link>
-
-            <AccountLink
-              locale={locale}
-              labels={{
-                signIn: site.signIn,
-                register: site.register,
-                account: site.account,
-                signInOrRegister: site.signInOrRegister,
-              }}
-            />
+          <div className="order-2 flex min-w-0 items-center gap-0.5 sm:gap-1 lg:order-3 lg:shrink-0 lg:gap-1.5">
+            <div className="lg:hidden">
+              <Suspense fallback={<RegionSelectSkeleton />}>
+                <RegionSelectServer
+                  labels={{
+                    deliverTo: site.deliverTo,
+                    vn: site.regionVn,
+                    international: site.regionInternational,
+                  }}
+                />
+              </Suspense>
+            </div>
 
             <CartLink
               locale={locale}
@@ -215,6 +205,16 @@ export async function ShopHeader() {
               }}
             />
 
+            <AccountLink
+              locale={locale}
+              labels={{
+                signIn: site.signIn,
+                register: site.register,
+                account: site.account,
+                signInOrRegister: site.signInOrRegister,
+              }}
+            />
+
             <Suspense
               fallback={
                 <Link
@@ -223,7 +223,7 @@ export async function ShopHeader() {
                   aria-label={site.switchLanguage}
                   className={cn(
                     buttonVariants({ variant: "ghost" }),
-                    "min-h-10 min-w-10 font-semibold text-white hover:bg-white/15 hover:text-white",
+                    "min-h-11 min-w-11 font-semibold text-white hover:bg-white/15 hover:text-white sm:min-h-10 sm:min-w-10",
                   )}
                 >
                   {otherLocale.toUpperCase()}
@@ -238,28 +238,6 @@ export async function ShopHeader() {
           </div>
         </div>
       </header>
-
-      <div className="border-b border-border bg-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)] lg:sticky lg:top-[68px] lg:z-20">
-        <div className="page-width">
-          <Suspense
-            fallback={
-              <CategoryNavSkeleton
-                locale={locale}
-                navLabel={site.categoriesNav}
-                onSaleLabel={site.onSale}
-                bundleLabel={site.bundleBuilder}
-              />
-            }
-          >
-            <CategoryNavServer
-              locale={locale}
-              navLabel={site.categoriesNav}
-              onSaleLabel={site.onSale}
-              bundleLabel={site.bundleBuilder}
-            />
-          </Suspense>
-        </div>
-      </div>
     </>
   );
 }

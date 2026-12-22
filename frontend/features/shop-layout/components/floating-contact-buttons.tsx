@@ -77,10 +77,7 @@ export async function FloatingContactButtons() {
   };
 
   return (
-    <aside
-      aria-label={contact.regionLabel}
-      className="fixed right-4 bottom-4 z-40 flex flex-col gap-2.5 sm:right-6 sm:bottom-6"
-    >
+    <>
       {links.map((link) => (
         <a
           key={link.kind}
@@ -89,13 +86,13 @@ export async function FloatingContactButtons() {
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noopener noreferrer" : undefined}
           className={cn(
-            "inline-flex size-12 items-center justify-center rounded-full shadow-lg ring-1 ring-black/10 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
+            "pointer-events-auto inline-flex size-12 items-center justify-center rounded-full shadow-lg ring-1 ring-black/10 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
             BUTTON_STYLES[link.kind],
           )}
         >
           {renderContactIcon(link.kind)}
         </a>
       ))}
-    </aside>
+    </>
   );
 }

@@ -72,7 +72,7 @@ function CheckboxGroup({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 text-sm transition-colors hover:bg-muted/60 sm:min-h-8"
+            className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors hover:bg-muted/60 motion-reduce:transition-none sm:min-h-8"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <input
@@ -132,15 +132,18 @@ export function CatalogFilterForm({
   );
 
   return (
-    <details className="catalog-filter-details group rounded-xl border border-border bg-card lg:border-0 lg:bg-transparent">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-medium select-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+    <details className="catalog-filter-details group tile-3d">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold select-none focus-visible:rounded-[14px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2">
-          <SlidersHorizontalIcon className="size-4" aria-hidden="true" />
+          <SlidersHorizontalIcon
+            className="size-4 text-primary"
+            aria-hidden="true"
+          />
           <span>{labels.filters}</span>
           {activeCount > 0 && <Badge variant="secondary">{activeCount}</Badge>}
         </span>
         <ChevronDownIcon
-          className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
+          className="size-4 text-muted-foreground transition-[rotate] group-open:rotate-180 motion-reduce:transition-none"
           aria-hidden="true"
         />
       </summary>
@@ -148,7 +151,7 @@ export function CatalogFilterForm({
       <Form
         key={queryKey}
         action={basePath}
-        className="space-y-6 border-t border-border p-4 lg:border-0 lg:p-0"
+        className="space-y-5 border-t border-border p-4 lg:border-0"
       >
         {"search" in scope && scope.search && (
           <input type="hidden" name="q" value={scope.search} />
@@ -207,7 +210,7 @@ export function CatalogFilterForm({
                   filters.minPrice !== null ? String(filters.minPrice) : ""
                 }
                 placeholder="0"
-                className="h-10 sm:h-8"
+                className="h-11 sm:h-9"
               />
             </div>
             <div className="space-y-1">
@@ -226,7 +229,7 @@ export function CatalogFilterForm({
                   filters.maxPrice !== null ? String(filters.maxPrice) : ""
                 }
                 placeholder={currency === "USD" ? "500" : "5.000.000"}
-                className="h-10 sm:h-8"
+                className="h-11 sm:h-9"
               />
             </div>
           </div>
@@ -242,7 +245,7 @@ export function CatalogFilterForm({
               href={clearHref}
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "min-h-10 w-full sm:min-h-9",
+                "min-h-11 w-full sm:min-h-9",
               )}
             >
               {labels.clearAll}

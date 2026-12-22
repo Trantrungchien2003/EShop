@@ -1,121 +1,378 @@
-import type { ReactNode } from "react";
+import { Suspense } from "react";
 import {
-  BadgeCheckIcon,
-  BanknoteIcon,
-  MessagesSquareIcon,
+  ArrowRightIcon,
+  BoxesIcon,
+  ChevronRightIcon,
+  FileDownIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PackageSearchIcon,
   ShieldCheckIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
+import {
+  CategoryMegaMenu,
+  type CategoryMegaMenuLabels,
+} from "@/components/category-mega-menu";
+import { getMegaMenuCategories } from "@/lib/catalog/get-catalog-data";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
+import { getRegion } from "@/lib/region/get-region";
+import { getCurrency } from "@/lib/region/region";
+import { getPublicStore } from "@/lib/store/get-public-store";
 
-import { HeroStage } from "./hero-stage";
-
-const SERVICE_ICONS = [
-  BadgeCheckIcon,
-  ShieldCheckIcon,
-  BanknoteIcon,
-  MessagesSquareIcon,
-] as const;
-
-type HomeService = {
-  title: string;
-  text: string;
-};
+import {
+  getHomeCategoryLowestPriceProduct,
+  getHomeOnSaleProducts,
+} from "../get-home-products";
+import { buildHeroSlides } from "../hero-slides";
+import { HomeHeroBanner } from "./home-hero-banner";
+import { HomeWelcomeCard } from "./home-welcome-card";
 
 type HomeHeroProps = {
   locale: Locale;
-  title: string;
-  description: string;
-  shopProductsLabel: string;
-  onSaleLabel: string;
-  servicesLabel: string;
-  services: readonly HomeService[];
-  /** The two side banners, stacked beside the main banner on wide screens. */
-  sideBanners: ReactNode;
+  dictionary: Dictionary;
 };
 
-export function HomeHero({
-  locale,
-  title,
-  description,
-  shopProductsLabel,
-  onSaleLabel,
-  servicesLabel,
-  services,
-  sideBanners,
-}: HomeHeroProps) {
+function WelcomeCardFallback() {
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-12">
-        <section
-          aria-labelledby="home-hero-title"
-          className="relative overflow-hidden rounded-[18px] border border-white bg-[radial-gradient(120%_90%_at_75%_10%,#ffffff_0%,#dff0ff_42%,#b9dcfb_100%)] shadow-[0_4px_0_var(--sky-edge),0_24px_40px_-24px_var(--sky-glow)] lg:col-span-8"
-        >
-          <div className="grid items-stretch lg:min-h-[420px] lg:grid-cols-2">
-            <div className="relative z-10 flex flex-col justify-center gap-5 px-5 pt-7 sm:px-8 sm:pt-9 lg:py-10 lg:pr-0 lg:pl-10">
-              <h1
-                id="home-hero-title"
-                className="hero-rise text-[1.9rem] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance text-foreground sm:text-4xl lg:text-[2.5rem]"
+    <div className="space-y-3 tile-3d p-4" aria-hidden="true">
+      <div className="h-9 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="grid grid-cols-2 gap-2">
+        <div className="h-10 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />
+        <div className="h-10 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Home hero row:
+ * - Desktop (>= 1280px): 3-column grid [220px category rail | center banner + 3 promo tiles | 260px welcome + links].
+ * - Laptop (1024-1279px): 2-column grid [220px category rail | center banner + 3 promo tiles]; right links move below.
+ * - Mobile/tablet (< 1024px): center banner + 3 promo tiles + horizontal quick-access chip row.
+ */
+export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
+  const { account, catalog, home, product, site } = dictionary;
+
+  const region = await getRegion();
+  const currency = getCurrency(region);
+
+  const [categories, onSalePage, store] = await Promise.all([
+    getMegaMenuCategories(locale, currency),
+    getHomeOnSaleProducts(locale, currency),
+    getPublicStore(),
+  ]);
+
+  const lowestPriceProducts = await Promise.all(
+    categories.map((category) =>
+      category.totalCount > 0
+        ? getHomeCategoryLowestPriceProduct(locale, category.id, currency)
+        : Promise.resolve(null),
+    ),
+  );
+
+  const slides = buildHeroSlides({
+    locale,
+    currency,
+    onSaleProducts: onSalePage.items,
+    onSaleTotalCount: onSalePage.totalCount,
+    categories: categories.map((category, index) => ({
+      category,
+      newestProduct: category.featuredProducts[0] ?? null,
+      lowestPriceProduct: lowestPriceProducts[index] ?? null,
+    })),
+    labels: {
+      saleTitle: home.heroSaleTitle,
+      saleSubtitle: home.heroSaleSubtitle,
+      saleHeadline: home.heroSaleHeadline,
+      saleCta: home.seeAll,
+      priceFrom: home.heroPriceFrom,
+      quoteOnly: product.quoteOnly,
+      categoryCta: home.heroCategoryCta,
+      productCountSingular: catalog.productCountSingular,
+      productCountPlural: catalog.productCountPlural,
+      saleCountSingular: home.saleStripCountSingular,
+      saleCountPlural: home.saleStripCount,
+    },
+  });
+
+  const storeName = store?.storeName?.trim() || site.name;
+
+  const railLabels: CategoryMegaMenuLabels = {
+    navLabel: site.categoriesNav,
+    onSale: site.onSale,
+    bundleBuilder: site.bundleShort,
+    quoteRequest: site.quoteShort,
+    quickFilters: site.quickFilters,
+    brands: site.brands,
+    featured: site.featured,
+    viewAll: site.viewAllCategory,
+    quoteOnly: product.quoteOnly,
+    originalPrice: product.originalPrice,
+  };
+
+  const businessLinks = [
+    {
+      href: `/${locale}/quote-request`,
+      label: home.businessLinks.bulkQuote,
+      icon: FileTextIcon,
+    },
+    {
+      href: `/${locale}/bundle-builder`,
+      label: home.businessLinks.bundleBuilder,
+      icon: BoxesIcon,
+    },
+    {
+      href: `/${locale}/cart`,
+      label: home.businessLinks.pdfQuote,
+      icon: FileDownIcon,
+    },
+  ] as const;
+
+  const supportLinks = [
+    {
+      href: `/${locale}/order-tracking`,
+      label: home.supportLinks.orderTracking,
+      icon: PackageSearchIcon,
+    },
+    {
+      href: `/${locale}/policies/warranty`,
+      label: home.supportLinks.warranty,
+      icon: ShieldCheckIcon,
+    },
+    {
+      href: `/${locale}/contact`,
+      label: home.supportLinks.contact,
+      icon: HeadphonesIcon,
+    },
+  ] as const;
+
+  const allQuickLinks = [...businessLinks, ...supportLinks];
+
+  return (
+    <section aria-labelledby="home-hero-title" className="space-y-4">
+      <h1 id="home-hero-title" className="sr-only">
+        {home.title}
+      </h1>
+
+      <div className="relative grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[220px_minmax(0,1fr)_260px]">
+        {/* 3a. Left category rail + flyout panel over center and right columns (desktop >= 1024px). */}
+        <div className="hidden lg:block">
+          <CategoryMegaMenu
+            categories={categories}
+            locale={locale}
+            currency={currency}
+            labels={railLabels}
+            mode="rail"
+          />
+        </div>
+
+        {/* 3b. Center banner (labelled tabs + slide area) and 3 small promo tiles below. */}
+        <div className="flex min-w-0 flex-col gap-3">
+          <HomeHeroBanner
+            locale={locale}
+            slides={slides}
+            fallbackTitle={home.title}
+            fallbackDescription={home.heroDescription}
+            fallbackShopLabel={home.shopProducts}
+            fallbackOnSaleLabel={site.onSale}
+            labels={{
+              tabsLabel: home.heroTabsLabel,
+              previousSlide: home.heroPreviousSlide,
+              nextSlide: home.heroNextSlide,
+            }}
+            countdownLabels={{ endsIn: home.saleEndsIn, ...home.countdown }}
+          />
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {/* Tile 1: Bundle builder */}
+            <Link
+              href={`/${locale}/bundle-builder`}
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <span
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#4dabf7] to-primary text-white shadow-[0_3px_0_var(--sky-deep)]"
+                aria-hidden="true"
               >
-                {title}
-              </h1>
-              <p className="hero-rise max-w-md text-[15px] leading-relaxed text-[#2b4763] [--rise-delay:70ms] sm:text-base">
-                {description}
+                <BoxesIcon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1 space-y-0.5">
+                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary">
+                  {home.bundleBanner.title}
+                </span>
+                <span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">
+                  {home.bundleBanner.text}
+                </span>
+              </span>
+            </Link>
+
+            {/* Tile 2: Quote request / Kiosk (reuses quoteBanner text & kiosk cut-out) */}
+            <Link
+              href={`/${locale}/quote-request`}
+              className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[radial-gradient(120%_120%_at_90%_10%,#ffffff_0%,#eef6ff_55%,#d8ecfd_100%)] p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <span className="min-w-0 flex-1 space-y-0.5 pr-12">
+                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary">
+                  {home.quoteBanner.title}
+                </span>
+                <span className="line-clamp-2 block text-xs leading-snug text-[#2b4763]">
+                  {home.quoteBanner.text}
+                </span>
+              </span>
+              <span
+                className="pointer-events-none absolute right-2 bottom-0 flex h-[86%] w-12 items-end justify-center"
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/home/pos-k2102.webp"
+                  alt=""
+                  width={391}
+                  height={720}
+                  sizes="48px"
+                  className="h-full w-auto object-contain drop-shadow-[0_8px_8px_rgb(11_37_69/0.25)]"
+                />
+              </span>
+            </Link>
+
+            {/* Tile 3: Order tracking (reuses trackingBanner text) */}
+            <Link
+              href={`/${locale}/order-tracking`}
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <span
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#e7f5ff] to-[#c5e3fd] text-primary shadow-[0_3px_0_var(--sky-edge)]"
+                aria-hidden="true"
+              >
+                <PackageSearchIcon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1 space-y-0.5">
+                <span className="flex items-center gap-1 text-sm font-bold text-foreground group-hover:text-primary">
+                  <span className="truncate">{home.trackingBanner.title}</span>
+                  <ArrowRightIcon
+                    className="size-3.5 shrink-0 transition-[translate] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">
+                  {home.trackingBanner.text}
+                </span>
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* 3c. Right column (desktop >= 1280px): welcome card + Business / Support links. */}
+        <aside
+          aria-label={home.quickAccessLabel}
+          className="hidden xl:flex xl:flex-col xl:gap-3"
+        >
+          <Suspense fallback={<WelcomeCardFallback />}>
+            <HomeWelcomeCard
+              locale={locale}
+              storeName={storeName}
+              labels={{
+                guestGreeting: home.welcomeGuest,
+                guestHint: home.welcomeGuestHint,
+                signedInGreeting: account.greeting,
+                signIn: site.signIn,
+                register: site.register,
+                orders: home.welcomeOrders,
+                account: site.account,
+              }}
+            />
+          </Suspense>
+
+          <div className="flex flex-1 flex-col justify-between divide-y divide-border overflow-hidden tile-3d">
+            <div className="p-3.5">
+              <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
+                {home.businessLinksHeading}
               </p>
-              <div className="hero-rise flex flex-wrap gap-3 pt-1 [--rise-delay:140ms]">
-                <a
-                  href="#categories"
-                  className="inline-flex min-h-11 press-3d items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:px-6 sm:text-[15px]"
-                >
-                  {shopProductsLabel}
-                </a>
-                <Link
-                  href={`/${locale}/on-sale`}
-                  className="inline-flex min-h-11 press-3d items-center justify-center rounded-xl border border-[#b9d6f5] bg-white px-5 text-sm font-bold text-primary [--press-edge:#9cc7f0] hover:bg-[#f5faff] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:px-6 sm:text-[15px]"
-                >
-                  {onSaleLabel}
-                </Link>
-              </div>
+              <ul className="space-y-0.5">
+                {businessLinks.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Icon
+                            className="size-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <ChevronRightIcon
+                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            <HeroStage />
+            <div className="p-3.5">
+              <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
+                {home.supportLinksHeading}
+              </p>
+              <ul className="space-y-0.5">
+                {supportLinks.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Icon
+                            className="size-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <ChevronRightIcon
+                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
-        </section>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 lg:grid-rows-2">
-          {sideBanners}
-        </div>
+        </aside>
       </div>
 
-      <div className="overflow-hidden tile-3d">
-        <ul
-          aria-label={servicesLabel}
-          className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {services.map((service, index) => {
-            const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length];
+      {/* 4. Below 1280px: horizontal chip row containing the right column's links (scrolls inside itself only). */}
+      <nav aria-label={home.quickAccessLabel} className="min-w-0 xl:hidden">
+        <ul className="flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1.5">
+          {allQuickLinks.map((item) => {
+            const Icon = item.icon;
             return (
-              <li
-                key={service.title}
-                className="flex items-center gap-2.5 bg-card px-3 py-3 sm:gap-3 sm:px-4"
-              >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#4dabf7] to-primary text-white shadow-[0_3px_0_var(--sky-deep)] sm:size-10">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm leading-snug font-bold text-foreground">
-                    {service.title}
-                  </span>
-                  <span className="block text-xs leading-snug text-muted-foreground sm:text-[13px]">
-                    {service.text}
-                  </span>
-                </span>
+              <li key={item.href} className="shrink-0">
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-3.5 text-xs font-semibold whitespace-nowrap text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:border-[#9cc7f0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+                >
+                  <Icon
+                    className="size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </Link>
               </li>
             );
           })}
         </ul>
-      </div>
-    </div>
+      </nav>
+    </section>
   );
 }

@@ -118,12 +118,12 @@ EShop looks like a bright electronics retailer, not a template. Search, categori
 The owner chose this look: a retail storefront like the electronics chains, in light blue, with 3D effects. It replaced an earlier flat blue look with a gradient hero over plain card grids. Red is held back for sales, because a page that is red everywhere reads as a discount marketplace, which the owner does not want. Nothing is invented: prices, sale percentages, countdowns and best sellers come from the API, and the page drops a section rather than fake it.
 
 **Key Characteristics:**
-- Dense retail layout: header with a wide search, category bar, main banner with two side banners, then deals and products.
+- Dense retail layout: static utility strip, sticky header with a Categories mega menu and wide search, 3-column hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & quick links), sale strip, Featured product tabs, per-category promo + product carousels, industry grid, brands strip and consultation band.
 - Pale sky ground (#eef6ff) with white tiles that have a visible blue edge underneath.
-- Real depth: cut-out machines on pedestals in the hero, cards that tilt toward the pointer, buttons that sink when pressed.
-- Equal items share one tile split by thin lines (the store's promises, the business types) instead of a grid of same-size cards.
+- Real depth: cut-out machines on pedestals in the hero slides and category promo panels, cards that tilt toward the pointer, buttons that sink when pressed.
+- Equal items share hairline-divided surfaces (banner tabs, right-column link groups, store promises in the consultation band) without nesting cards inside cards.
 - One face, Be Vietnam Pro, drawn for Vietnamese, with tabular numerals for every price.
-- Red only for sales; yellow only for the search button, the cart count and the best-seller sticker.
+- Red only for sales; yellow only for the search button and the cart count badge.
 
 ## Colors
 
@@ -176,7 +176,7 @@ A pale sky ground, white tiles, one strong counter blue and navy ink; red and ye
 
 ## Layout
 
-The content column is at most 1440px wide (90rem) with 16px side padding on phones, 24px from 640px and 32px from 1024px. The home page opens with a 12-column grid at 1024px and wider: the main banner takes 8 columns and is at least 420px tall, and two side banners are stacked in the other 4; between 640px and 1024px the side banners sit side by side under it. Sections follow 40px apart. Product grids use 2 columns on phones, 3 from 640px, 4 from 1024px and 5 from 1280px, with 12px gaps (16px from 640px). Shared tiles split into 1 column on phones, 2 from 640px and 4 from 1024px. On phones the category tiles and the business types scroll sideways with snap points, so the page stays short. The consultation band spans the full screen width and meets the footer. Breakpoints: 640px, 1024px, 1280px.
+The content column is at most 1440px wide (90rem) with 16px side padding on phones, 24px from 640px and 32px from 1024px. The home page opens with a 3-column grid from 1280px (`220px | minmax(0,1fr) | 260px`, 16px gap, equal column heights): the category rail on the left, the tabbed slide banner over 3 small promo tiles in the center, and the welcome card with Business/Support links on the right. Between 1024px and 1280px the grid keeps the left rail and center column while the right links move into a horizontal chip strip below; below 1024px only the center banner, promo tiles and chip strip show. Sections follow 40px apart. Product carousels show 2 cards on phones, 3 from 640px, 4 from 1024px and 5 from 1280px (4 inside category sections beside the 240–260px left promo panel), with 12px gaps (16px from 640px). Industry tiles form a 1/2/4-column grid. The consultation band spans the full screen width and meets the footer. Breakpoints: 640px, 768px, 1024px, 1280px.
 
 ## Elevation & Depth
 
@@ -206,29 +206,35 @@ Corners are generous and consistent: 14px for tiles, cards and buttons, 18px for
 ### Buttons
 Raised blocks that sink when pressed. Primary: Counter Blue, white bold text (15px, 14px on phones), 48px tall (44px on phones), 24px side padding (20px on phones), 14px corners, Pressable edge; hover #1864ab; pressed drops 3px over 120ms. Secondary: white with a Shelf Edge border and Counter Blue text, same size. Focus shows a 3px blue ring with a 2px offset.
 
+### Utility strip
+A static 36px bar (`#f4f9ff`, 1px Hairline Blue bottom border) above the sticky header, hidden below 768px. Left: icon links to order tracking, quote request and bundle builder. Right: the store phone from `/api/store` as a `tel:` link, hidden when unset. Never scrolls or animates.
+
 ### Header
-A Counter Blue bar, 68px tall on wide screens, with the cube logo, a white search field with a yellow search button, the delivery country select, order tracking, the account link, the cart with a yellow count badge that pops when a product is added, and the language link, all in white. Below it a white category bar with the sale link in Sale Red. Below 1024px the search takes its own row; below 640px order tracking leaves the bar and stays in the footer, and the delivery country shows only its currency (VND or USD). The account link is a person icon that reads "Đăng nhập" from 1024px and "Đăng nhập / Đăng ký" from 1280px; once the customer is signed in it becomes a person in a circle that reads "Tài khoản". It stays invisible, keeping its place, until the browser knows who is signed in. The blue bar stays at the top of the screen while the page scrolls, and from 1024px the category bar stays under it; a soft shadow under the lowest one separates them from the page. Nothing else sticks to the top, and side panels that follow the scroll (cart and checkout totals) sit below them.
+A sticky Counter Blue bar, 68px tall from 1024px (`--shop-sticky-h: 4.25rem`; `7.25rem` on phones across two rows), holding the cube logo, the "Danh mục / Categories" mega-menu button, the stacked "Giao đến" delivery country select (VND/USD pill on phones), the white search field with its yellow search button, the cart with a yellow count badge that pops when a product is added, the account link and the language switch. On desktop the Categories button opens the category rail and flyout as a full-width dropdown under the header; below 1024px it opens a full-height white sheet where tapping any category goes straight to its page.
+
+### Category rail & flyout
+A 220px white `tile-3d` vertical list (hidden below 1024px in the hero, also used in the header dropdown and without flyouts in catalog sidebars). Each category row pairs a slug-matched lucide icon, name and chevron, followed by a divider and rows for On sale (Sale Red), Build a set and Request a quote. On desktop hover or keyboard focus, a `tile-3d` flyout panel opens across the center and right hero columns (150ms close delay on pointer leave, Escape/ArrowLeft closes, ArrowUp/Down/Right navigates) with three flat groups: Quick filters (spec chips with counts), Brands and up to 6 Featured products. Touch devices treat every row as a plain link.
+
+### Banner tabs & slide area
+One elevated banner (`18px` radius, Tile shadow) with equal hairline-divided labelled tabs across the top (title + one-line subtitle per slide; active tab gets a 3px Counter Blue underline on `#f0f7ff`). Slides come from real API data: a Counter Blue sale slide first when a sale runs (highest percent, `SaleCountdown`, `/on-sale` CTA), then one pale-sky slide per non-empty category with its lowest real price ("Giá từ ...") and cut-out or product image on an elliptical blue pedestal. Tabs and prev/next buttons crossfade in 200ms (instant with reduced motion); phones swipe with scroll-snap. Strictly no autoplay. Below sit three compact `tile-3d` promo tiles (bundle builder, kiosk/quote request, order tracking).
 
 ### Product card
-A white tile with the photo in a white-to-mist panel, the name clamped to two lines, and the price at the bottom. A sale shows a red pill badge with the percentage on the photo, the sale price in red and the original struck through. A quote-only product shows "Liên hệ báo giá" in a dashed blue pill. The whole card is one link and tilts toward the pointer.
+A white `tile-3d` with the photo in a white-to-mist panel, equal heights across rows, the name clamped to two lines, and the price at the bottom. A sale shows a top-left Sale Red pill badge (`-x%`), the sale price in red and the original struck through. When relevant, the top-right shows an "Hết hàng / Out of stock" pill (dark navy) or a "Liên hệ báo giá / Request a quote" pill (sky border on white); quote-only products keep the dashed blue label in the price row. The whole card is one link and tilts toward the pointer.
 
-### Hero stage
-Four cut-out machines on sky-blue pedestals in a shallow 3D room over a soft pool of light. They land one by one when the page opens and then stand still. The stage turns a few degrees toward the pointer. It is decorative and hidden from screen readers.
+### Product row (carousel)
+A horizontal scroll-snap row (`ProductCarousel`) showing 2 cards on phones, 3 at 640px, 4 at 1024px and 5 at 1280px (4 inside category sections beside the promo panel), with equal card heights and keyboard-focusable prev/next round `tile-3d` buttons that fade out when at an edge and jump instantly with reduced motion. Used in the Featured tabs block and every category section.
 
-### Side banners
-The best-seller banner is Counter Blue with the best-selling product's name and price, and its photo on a white tile turned toward the page with a yellow "best seller" sticker on the corner; with no best seller it links to order tracking instead. The quote banner is a white-to-mist tile with the kiosk cut-out on a pedestal and a pressable "Yêu cầu báo giá" button.
+### Sale strip
+A full-width white `tile-3d` band shown only while a sale runs: a Sale Red `-x%` badge (the only red on the band), the sale label, the on-sale count, `SaleCountdown` in light-surface digit blocks, and a Counter Blue `press-3d` "See all" button to `/on-sale`.
 
-### Shared tile
-One white tile split by 1px Hairline Blue lines into cells, used for the store's four promises (icon block, title, one line) and the four business types (icon block, title, description, search chips).
+### Featured tabs & category sections
+"Nổi bật / Featured" pairs raised Counter Blue tabs (On sale when running, Best sellers when present, New arrivals) with category filter chips (`aria-pressed`) above a 5-up `ProductCarousel`. Below it, each non-empty category gets a section with a 240–260px left pale-sky promo panel (icon, name, count, cut-out or product photo on a pedestal, "See all" button; collapses to a slim header below 1024px) beside the category heading, spec quick-filter chips with counts, and a 4-up `ProductCarousel`.
 
-### Deals band
-A Counter Blue band with the heading, the time left until the first sale ends (white digit blocks with tabular numerals; a changed value rolls, seconds change in place) and a "See all" button. One or two sales show as wide cards with the percentage and the amount saved; three or four show as product cards.
-
-### Category tabs
-Raised tab buttons; the selected tab is Counter Blue and pressed in, and its colour changes at once while it sinks. Arrow keys, Home and End move between tabs. One category's products are shown at a time and nudge in from the side of the chosen tab.
+### Back-to-top & floating actions
+A round 48px white button (`ArrowUpIcon` in Counter Blue, Tile edge shadow) stacked above the floating Zalo/call/WhatsApp/email buttons in the bottom-right corner. Appears after scrolling 600px (200ms fade-in, instant with reduced motion), keyboard focusable only when visible, and scrolls smoothly (or instantly with reduced motion) to the top.
 
 ### Consultation band
-A full-width band from white to light sky with the heading, three benefits and the quote link on the left and the form tile on the right.
+A full-width band from white to light sky with the heading, three benefits, the hairline-divided store promises grid and the quote link on the left and the `tile-3d` consultation form on the right.
 
 ### Account pages
 Signing in, registering and setting a password use one white tile, 448px wide and centred under the breadcrumb; sign-in and register are two tabs at its top, the chosen one Counter Blue. The account page lists the orders on the left and stacks the profile, password and account deletion tiles on the right from 1024px. Each order is one white tile that links to its details, with the status in a grey pill. The button that deletes the account is red, because it cannot be undone.

@@ -1,73 +1,91 @@
-import {
-  ProductCardSkeleton,
-  ProductRowSkeleton,
-} from "@/components/product-row";
+import { ProductRowSkeleton } from "@/components/product-row";
 
-import { HOME_ON_SALE_PAGE_SIZE } from "../home-helpers";
-
-export function HomeSideBannerSkeleton() {
+export function HomeHeroSkeleton() {
   return (
-    <div
-      className="min-h-[200px] animate-pulse rounded-[18px] bg-[#cfe6fb] motion-reduce:animate-none"
-      aria-hidden="true"
-    />
-  );
-}
-
-export function HomeCategoriesSkeleton() {
-  return (
-    <section className="pt-10" aria-busy="true">
-      <div className="mb-5 h-8 w-52 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-        {Array.from({ length: 5 }, (_, index) => (
-          <div key={index} className="flex items-center gap-3 tile-3d p-2.5">
-            <div className="size-16 shrink-0 animate-pulse rounded-xl bg-muted motion-reduce:animate-none sm:size-20" />
-            <div className="h-4 flex-1 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function HomeOnSaleSkeleton() {
-  return (
-    <section
-      className="mt-10 rounded-[20px] bg-primary/85 p-4 sm:p-6"
-      aria-busy="true"
-    >
-      <div className="grid gap-5 lg:grid-cols-[minmax(240px,1fr)_auto]">
-        <div className="space-y-4">
-          <div className="h-8 w-40 animate-pulse rounded-lg bg-white/30 motion-reduce:animate-none" />
-          <div className="h-4 w-4/5 animate-pulse rounded bg-white/25 motion-reduce:animate-none" />
-          <div className="h-11 w-32 animate-pulse rounded-xl bg-white/30 motion-reduce:animate-none" />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:auto-cols-[220px] lg:grid-flow-col lg:grid-cols-none">
-          {Array.from({ length: HOME_ON_SALE_PAGE_SIZE }, (_, index) => (
-            <ProductCardSkeleton key={index} />
+    <section aria-busy="true" className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_260px]">
+        <div className="hidden space-y-2 tile-3d p-3 lg:block">
+          {Array.from({ length: 8 }, (_, index) => (
+            <div
+              key={index}
+              className="h-9 animate-pulse rounded-xl bg-muted motion-reduce:animate-none"
+            />
           ))}
         </div>
+
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="overflow-hidden tile-3d">
+            <div className="flex gap-2 overflow-hidden border-b border-border p-2.5">
+              {Array.from({ length: 4 }, (_, index) => (
+                <div
+                  key={index}
+                  className="h-9 min-w-28 flex-1 animate-pulse rounded-lg bg-muted motion-reduce:animate-none"
+                />
+              ))}
+            </div>
+            <div className="h-[260px] animate-pulse bg-[#dff0ff] motion-reduce:animate-none" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {Array.from({ length: 3 }, (_, index) => (
+              <div
+                key={index}
+                className="h-24 animate-pulse tile-3d bg-muted/50 motion-reduce:animate-none"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden flex-col gap-3 xl:flex">
+          <div className="h-36 animate-pulse tile-3d bg-muted/50 motion-reduce:animate-none" />
+          <div className="flex-1 animate-pulse tile-3d bg-muted/50 motion-reduce:animate-none" />
+        </div>
       </div>
     </section>
   );
 }
 
-export function HomeCategoryRowsSkeleton() {
+export function HomeFeaturedSkeleton() {
   return (
     <section className="space-y-4 pt-10" aria-busy="true">
-      <div className="h-8 w-56 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
-      <div className="flex gap-2">
-        {Array.from({ length: 4 }, (_, index) => (
+      <div className="h-8 w-44 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="flex gap-2 overflow-hidden">
+        {Array.from({ length: 3 }, (_, index) => (
           <div
             key={index}
-            className="h-10 w-32 animate-pulse rounded-xl bg-muted motion-reduce:animate-none"
+            className="h-10 w-32 shrink-0 animate-pulse rounded-xl bg-muted motion-reduce:animate-none"
           />
         ))}
       </div>
       <ProductRowSkeleton />
     </section>
+  );
+}
+
+export function HomeCategorySectionsSkeleton() {
+  return (
+    <div className="space-y-10 pt-10" aria-busy="true">
+      {Array.from({ length: 2 }, (_, sectionIndex) => (
+        <section
+          key={sectionIndex}
+          className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]"
+        >
+          <div className="hidden h-80 animate-pulse rounded-[18px] bg-[#dff0ff] motion-reduce:animate-none lg:block" />
+          <div className="min-w-0 space-y-3">
+            <div className="h-8 w-48 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+            <div className="flex gap-2 overflow-hidden">
+              {Array.from({ length: 4 }, (_, chipIndex) => (
+                <div
+                  key={chipIndex}
+                  className="h-8 w-20 shrink-0 animate-pulse rounded-full bg-muted motion-reduce:animate-none"
+                />
+              ))}
+            </div>
+            <ProductRowSkeleton count={4} />
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 
