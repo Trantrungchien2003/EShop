@@ -281,10 +281,12 @@ All money columns are `decimal(18,2)` in VND or USD.
 
 **Phase 1**
 
-- [ ] A customer can order on a phone and track the order.
-- [ ] A new product added by an admin appears on the site immediately.
-- [ ] Changing the price in a request does not change the order total.
-- [ ] Users who are not signed in cannot call admin APIs.
+- [x] A customer can order on a phone and track the order.
+- [x] A new product added by an admin appears on the site immediately.
+- [x] Changing the price in a request does not change the order total.
+- [x] Users who are not signed in cannot call admin APIs.
+
+Checked in a browser on 2026-12-22. Before launch: HTTPS web server, daily backups with a tested restore, and the legal checks in section 9.
 
 **Phase 2**
 

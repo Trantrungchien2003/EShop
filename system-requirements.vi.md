@@ -279,10 +279,12 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 **Đợt 1**
 
-- [ ] Khách đặt được đơn trên điện thoại và tra cứu lại được.
-- [ ] Quản trị viên thêm sản phẩm mới và thấy ngay trên web.
-- [ ] Sửa giá trong request không làm đổi tổng tiền của đơn.
-- [ ] Người chưa đăng nhập không gọi được API quản trị.
+- [x] Khách đặt được đơn trên điện thoại và tra cứu lại được.
+- [x] Quản trị viên thêm sản phẩm mới và thấy ngay trên web.
+- [x] Sửa giá trong request không làm đổi tổng tiền của đơn.
+- [x] Người chưa đăng nhập không gọi được API quản trị.
+
+Đã kiểm tra trên trình duyệt ngày 22/12/2026. Trước khi chạy thật: máy chủ web HTTPS, sao lưu hằng ngày có thử khôi phục, và các kiểm tra pháp lý ở mục 9.
 
 **Đợt 2**
 
