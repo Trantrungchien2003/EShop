@@ -9,6 +9,7 @@ using Shop.Application;
 using Shop.Application.Customers;
 using Shop.Application.Users;
 using Shop.Infrastructure;
+using Shop.Infrastructure.Chats.Checks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,31 @@ builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
-var isCommandLineAction = args is ["seed", ..] or ["staff-account", ..];
+var isCommandLineAction = args is ["seed" or "staff-account" or "chat-check", ..];
+ChatCheckDatabase? chatCheck = null;
+if (args is ["chat-check", .. var checkArgs])
+{
+    if (!builder.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Chat checks are only for the Development environment.");
+    }
+
+    try
+    {
+        chatCheck = new(checkArgs, builder.Configuration.GetConnectionString("ShopDatabase"), DateTime.Now);
+        builder.Configuration["ConnectionStrings:ShopDatabase"] = chatCheck.ConnectionString;
+    }
+    catch (Exception exception) when (exception is ArgumentException or IOException or UnauthorizedAccessException)
+    {
+        Console.Error.WriteLine(exception.Message);
+        Environment.ExitCode = 1;
+        return;
+    }
+
+    builder.Logging.AddFilter(null, LogLevel.Warning);
+    builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Warning);
+}
+
 builder.Services.AddInfrastructure(
     builder.Configuration, builder.Environment.ContentRootPath, enableBackgroundJobs: !isCommandLineAction);
 
@@ -48,6 +73,9 @@ var app = builder.Build();
 
 switch (args)
 {
+    case ["chat-check", ..]:
+        Environment.ExitCode = await chatCheck!.RunAsync(app.Services, Console.Out);
+        return;
     case ["seed", ..] when !app.Environment.IsDevelopment():
         throw new InvalidOperationException("Sample data is only for the Development environment.");
     case ["seed", ..]:

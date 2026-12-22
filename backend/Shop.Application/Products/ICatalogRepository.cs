@@ -9,6 +9,8 @@ public interface ICatalogRepository
 {
     Task<PagedResult<ProductCardDto>> SearchAsync(CatalogQuery query, CancellationToken cancellationToken);
 
+    Task<string?> GetSlugBySkuAsync(string sku, Language language, CancellationToken cancellationToken);
+
     Task<ProductDetailDto?> GetBySlugAsync(
         string slug, Language preferredLanguage, CancellationToken cancellationToken);
 

@@ -104,6 +104,14 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return await ProjectCardsAsync(accessories, language, now, cancellationToken);
     }
 
+    // The SKU column uses the shop's case-insensitive collation.
+    public Task<string?> GetSlugBySkuAsync(string sku, Language language, CancellationToken cancellationToken) =>
+        context.Products.Where(product => product.IsActive && product.Sku == sku)
+            .SelectMany(product => product.Translations)
+            .Where(translation => translation.Language == language)
+            .Select(translation => translation.Slug)
+            .SingleOrDefaultAsync(cancellationToken);
+
     public async Task<ProductDetailDto?> GetBySlugAsync(
         string slug, Language preferredLanguage, CancellationToken cancellationToken)
     {

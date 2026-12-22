@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Chats\Checks\ChatCheckQuestions.json" />
     <EmbeddedResource Include="Persistence\Seeding\SampleCatalog.json" />
     <EmbeddedResource Include="Quotes\Fonts\*.ttf" />
   </ItemGroup>

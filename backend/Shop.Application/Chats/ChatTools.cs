@@ -43,8 +43,8 @@ public sealed class ChatTools(
             "type. Returns at most 8, each with its slug, current price in the conversation's currency, sale, " +
             "whether it is in stock or quote-only, specs and page path."),
         AIFunctionFactory.Create(GetProductAsync, "get_product",
-            "Gets one product by its slug: description, specs, compatibility, warranty, price, sale, stock and " +
-            "the titles of its drivers and documents."),
+            "Gets one product by its slug or model code (SKU): description, specs, compatibility, warranty, price, " +
+            "sale, stock and the titles of its drivers and documents."),
         AIFunctionFactory.Create(ListCategoriesAsync, "list_categories",
             "Lists the shop's product categories with their slugs."),
         AIFunctionFactory.Create(GetStoreContactAsync, "get_store_contact",
@@ -119,19 +119,25 @@ public sealed class ChatTools(
         ];
     }
 
-    public async Task<ChatProductDetail?> GetProductAsync(
-        [Description("The product's slug from search_products.")] string slug,
+    public async Task<object> GetProductAsync(
+        [Description("The product's slug from search_products, or its model code such as OCPP-80A.")] string slug,
         CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(slug))
+        var key = slug?.Trim();
+        var product = string.IsNullOrEmpty(key) ? null : await catalog.GetBySlugAsync(key, language, cancellationToken);
+        if (product is null && !string.IsNullOrEmpty(key)
+            && await catalog.GetSlugBySkuAsync(key, language, cancellationToken) is { } found)
         {
-            return null;
+            product = await catalog.GetBySlugAsync(found, language, cancellationToken);
         }
 
-        var product = await catalog.GetBySlugAsync(slug.Trim(), language, cancellationToken);
         if (product is null)
         {
-            return null;
+            return new
+            {
+                Notice = "Nothing matched this key. Use search_products with words from the product name or its " +
+                    "model code before deciding whether the shop sells it.",
+            };
         }
 
         Remember([product.Id]);

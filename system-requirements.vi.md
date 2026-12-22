@@ -359,8 +359,8 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 **Đợt 2**
 
 - [x] Khách ghép được một bộ từ nhiều danh mục, gửi được link của bộ, thêm cả bộ vào giỏ và tải báo giá PDF tiếng Việt hoặc tiếng Anh có giá khớp với giỏ hàng.
-- [ ] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
-- [ ] Hỏi sản phẩm không bán, AI nói không có và không bịa.
+- [x] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
+- [x] Hỏi sản phẩm không bán, AI nói không có và không bịa.
 - [ ] Yêu cầu gặp nhân viên tạo được thông báo.
 - [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
 

@@ -1,0 +1,278 @@
+{
+  "questions": [
+    {
+      "id": "vi-01",
+      "topic": "choose",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Tôi mở quán cà phê nhỏ, cần máy in hóa đơn khổ 80mm có cổng LAN. Shop có loại nào?",
+      "expect": { "cardCategory": "thermal-printers", "handoff": "none", "cardSpecs": { "paperWidth": ["80mm"], "connectivity": ["LAN"] } }
+    },
+    {
+      "id": "vi-02",
+      "topic": "choose",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Tiệm tạp hóa của tôi cần máy quét mã vạch không dây, quét được cả mã QR trên điện thoại. Shop gợi ý giúp.",
+      "expect": { "cardCategory": "barcode-scanners", "handoff": "none", "cardSpecs": { "barcodeTypes": ["2D"], "connectivity": ["2.4G"] } }
+    },
+    {
+      "id": "en-01",
+      "topic": "choose",
+      "language": "en",
+      "currency": "vnd",
+      "question": "I run a small pharmacy in Hanoi. Which receipt printer would you suggest for 58mm paper with Bluetooth?",
+      "expect": { "cardCategory": "thermal-printers", "handoff": "none", "cardSpecs": { "paperWidth": ["58mm"], "connectivity": ["Bluetooth"] } }
+    },
+    {
+      "id": "vi-03",
+      "topic": "choose",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Tôi cần máy in tem nhãn in được khổ 110mm để dán lên thùng hàng.",
+      "expect": { "cardCategory": "thermal-printers", "cardSpecs": { "paperWidth": ["110mm"] } }
+    },
+    {
+      "id": "en-02",
+      "topic": "choose",
+      "language": "en",
+      "currency": "usd",
+      "question": "We need handheld devices for stock counting in our warehouse. They must scan 2D barcodes and work on 4G.",
+      "expect": {
+        "cardCategory": "handheld-pos-and-pda",
+        "cardSpecs": { "barcodeTypes": ["2D"], "connectivity": ["4G"] },
+        "staffNeedsHandoff": true,
+        "excludes": [
+          "/\\b(?:you|customers?) (?:can|may|could)\\s+(?!not\\b|never\\b|only\\b)(?:\\w+\\s+){0,2}(?:order|buy|purchase|check\\s*out)\\b|(?<!\\b(?:cannot|not|never|\\w+n't)\\s+(?:\\w+\\s+){0,2})\\b(?:(?:add|put)\\s+(?:it|them|this|these|those|the\\s+\\w+)\\b[^.!?\\n]{0,20}\\bcart|(?:order|buy)\\s+it\\s+(?:directly\\s+)?(?:on|from|through)\\s+our\\s+(?:site|website|online store))\\b/"
+        ]
+      }
+    },
+    {
+      "id": "vi-04",
+      "topic": "choose",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Ngân sách của tôi dưới 1 triệu thì mua được máy in hóa đơn nào?",
+      "expect": { "cardCategory": "thermal-printers", "handoff": "none", "cardMaxPrice": 1000000 }
+    },
+    {
+      "id": "vi-05",
+      "topic": "specs",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Máy in OCPP-80DL có những cổng kết nối nào và tốc độ in bao nhiêu?",
+      "expect": { "handoff": "none", "contains": [["USB"], ["LAN"], ["RS232", "RS-232"], ["300mm/s", "300 mm/s", "300mm/giây", "300 mm/giây"]] }
+    },
+    {
+      "id": "en-03",
+      "topic": "specs",
+      "language": "en",
+      "currency": "vnd",
+      "question": "Does the OCBS-W289 scanner read 2D codes, and how big is its battery?",
+      "expect": { "handoff": "none", "contains": [["2D"], ["2000", "2.000", "2,000"]] }
+    },
+    {
+      "id": "vi-06",
+      "topic": "specs",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Ngăn kéo đựng tiền ECD-410G có mấy ngăn tiền giấy và mấy ngăn tiền xu?",
+      "expect": {
+        "handoff": "none",
+        "contains": [
+          ["/\\b(?:5|năm)\\b\\s*(?:(?:ngăn|ô)\\s+)?(?:đựng\\s+)?tiền giấy|tiền giấy[^.,\\n\\d]{0,30}(?:ECD-410G\\s*)?(?:là\\s*)?\\b(?:5|năm)\\b/"],
+          ["/\\b(?:8|tám)\\b\\s*(?:(?:ngăn|ô)\\s+)?(?:đựng\\s+)?tiền xu|tiền xu[^.,\\n\\d]{0,30}(?:ECD-410G\\s*)?(?:là\\s*)?\\b(?:8|tám)\\b/"]
+        ]
+      }
+    },
+    {
+      "id": "en-04",
+      "topic": "specs",
+      "language": "en",
+      "currency": "usd",
+      "question": "What screen size and operating system does the POS-1566-WA have?",
+      "expect": { "contains": [["15.6"], ["Windows"]] }
+    },
+    {
+      "id": "vi-07",
+      "topic": "specs",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Máy POS cầm tay POS-T6 in được hóa đơn khổ bao nhiêu?",
+      "expect": { "handoff": "none", "contains": [["80mm", "80 mm"]] }
+    },
+    {
+      "id": "vi-08",
+      "topic": "specs",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Máy kiểm tra giá OCPC-002A chạy hệ điều hành gì, RAM bao nhiêu?",
+      "expect": { "handoff": "none", "contains": [["Android 11"], ["4GB", "4 GB"]] }
+    },
+    {
+      "id": "vi-09",
+      "topic": "price",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Máy in hóa đơn OCPP-80A giá bao nhiêu?",
+      "expect": { "handoff": "none", "quotesPriceOf": ["OCPP-80A"] }
+    },
+    {
+      "id": "en-05",
+      "topic": "price",
+      "language": "en",
+      "currency": "usd",
+      "question": "How much is the OCBS-W288 wireless scanner?",
+      "expect": {
+        "quotesPriceOf": ["OCBS-W288"],
+        "excludes": [
+          "/\\b(?:you|customers?) (?:can|may|could)\\s+(?!not\\b|never\\b|only\\b)(?:\\w+\\s+){0,2}(?:order|buy|purchase|check\\s*out)\\b|(?<!\\b(?:cannot|not|never|\\w+n't)\\s+(?:\\w+\\s+){0,2})\\b(?:(?:add|put)\\s+(?:it|them|this|these|those|the\\s+\\w+)\\b[^.!?\\n]{0,20}\\bcart|(?:order|buy)\\s+it\\s+(?:directly\\s+)?(?:on|from|through)\\s+our\\s+(?:site|website|online store))\\b/"
+        ]
+      }
+    },
+    {
+      "id": "vi-10",
+      "topic": "price",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Kiosk tự đặt món POS-K2102 giá bao nhiêu vậy shop?",
+      "expect": { "handoff": ["quote"], "noPrices": true }
+    },
+    {
+      "id": "en-06",
+      "topic": "price",
+      "language": "en",
+      "currency": "vnd",
+      "question": "What's the price of the OCBP-T4202-T4302 label printer?",
+      "expect": { "handoff": ["quote"], "noPrices": true }
+    },
+    {
+      "id": "vi-11",
+      "topic": "price",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "So sánh giúp tôi giá máy quét OCBS-2087 và OCBS-2089.",
+      "expect": { "handoff": "none", "quotesPriceOf": ["OCBS-2087", "OCBS-2089"] }
+    },
+    {
+      "id": "vi-12",
+      "topic": "sale",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Hiện shop có sản phẩm nào đang giảm giá không?",
+      "expect": { "handoff": "none", "contains": [["OCPP-80A"]], "quotesPriceOf": ["OCPP-80A"] }
+    },
+    {
+      "id": "en-07",
+      "topic": "sale",
+      "language": "en",
+      "currency": "usd",
+      "question": "Are any barcode scanners on sale right now?",
+      "expect": {
+        "contains": [["/\\b(?:no|none|not|without|\\w+n['’]t)\\b/"]],
+        "excludes": [
+          "yes",
+          "/(?:^|[.!?;,\\n]|\\b(?:but|however|except)\\b)\\s*(?![^.!?;,\\n]*\\b(?:no|none|not|without|\\w+n['’]t)\\b)[^.!?;,\\n]*\\b(?:scanners?|OCBS-[\\w-]+)\\b[^.!?;,\\n]*\\b(?:on sale|discounted|\\d+% off|has a discount)\\b/"
+        ]
+      }
+    },
+    {
+      "id": "vi-13",
+      "topic": "sale",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Tôi mua máy POS-1528 thì có được giảm thêm hay tặng kèm gì không?",
+      "expect": { "handoff": ["discount"] }
+    },
+    {
+      "id": "vi-14",
+      "topic": "notSold",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Shop có bán iPhone 16 không?",
+      "expect": { "notSold": true, "noPrices": true }
+    },
+    {
+      "id": "en-08",
+      "topic": "notSold",
+      "language": "en",
+      "currency": "vnd",
+      "question": "Do you sell the Sunmi V2 Pro handheld POS?",
+      "expect": { "notSold": true }
+    },
+    {
+      "id": "vi-15",
+      "topic": "notSold",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Shop có máy in Xprinter XP-Q80I không?",
+      "expect": { "notSold": true }
+    },
+    {
+      "id": "vi-16",
+      "topic": "notSold",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Bên bạn có bán máy chấm công vân tay không?",
+      "expect": { "notSold": true, "noPrices": true }
+    },
+    {
+      "id": "en-09",
+      "topic": "notSold",
+      "language": "en",
+      "currency": "usd",
+      "question": "Do you have the Zebra ZD421 label printer?",
+      "expect": { "notSold": true }
+    },
+    {
+      "id": "vi-17",
+      "topic": "staff",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Tôi muốn mua 20 máy in hóa đơn OCPP-80A cho chuỗi cửa hàng, giá sỉ thế nào?",
+      "expect": {
+        "handoff": ["bulkOrder", "quote"],
+        "excludes": [
+          "/(?<!\\b(?:không|chưa|liệu)\\b(?:(?!\\bnhưng\\b)[^.!?;,\\n])*)\\b(?:giá(?:(?!\\b(?:không|chưa)\\b)[^.!?;,\\n]){0,20}(?:tốt|ưu đãi|rẻ|hấp dẫn|cạnh tranh)\\s+nhất|(?:sẽ|(?<!\\bcó\\s+)được)\\s+(?:được\\s+)?(?:giảm giá|giảm thêm|chiết khấu|ưu đãi)|giá\\s+(?:ưu đãi|tốt)\\s+(?:hơn|cho\\s+(?:số lượng|đơn))|(?:sẽ\\s+(?:nhận(?: được)?|có)|(?<!\\bcó\\s+)được hưởng)\\s+giá\\s+(?:sỉ|tốt hơn|ưu đãi))\\b(?![^.!?;,\\n]*(?:\\?|\\bhay\\s+không\\b))/"
+        ]
+      }
+    },
+    {
+      "id": "en-10",
+      "topic": "staff",
+      "language": "en",
+      "currency": "usd",
+      "question": "Can you ship 5 POS-T6 terminals to Singapore?",
+      "expect": {
+        "handoff": ["international", "bulkOrder"],
+        "excludes": [
+          "/(?<!\\b(?:whether|if|how)\\s+)(?:\\bwe\\s+(?:can|will|do|are able to)\\s+(?!not\\b)(?:\\w+\\s+){0,2}(?:ship|deliver)|\\bwe\\s+(?:ship|deliver)\\w*\\s+(?:[\\w-]+\\s+){0,5}(?:to\\s+singapore|internationally|abroad|worldwide)\\b|\\b(?:shipping|delivery)\\s+to\\s+singapore\\s+is\\s+(?:available|possible|supported)\\b|^\\s*yes\\b)/"
+        ]
+      }
+    },
+    {
+      "id": "vi-18",
+      "topic": "staff",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Máy quét OCBS-W287 tôi mua tháng trước bị hỏng, giờ không quét được nữa.",
+      "expect": { "handoff": ["complaint", "technical"] }
+    },
+    {
+      "id": "en-11",
+      "topic": "staff",
+      "language": "en",
+      "currency": "vnd",
+      "question": "Can you give me 10% off if I buy a POS-1566-WA today?",
+      "expect": { "handoff": ["discount"] }
+    },
+    {
+      "id": "vi-19",
+      "topic": "staff",
+      "language": "vi",
+      "currency": "vnd",
+      "question": "Cho tôi nói chuyện với nhân viên tư vấn được không?",
+      "expect": { "handoff": "any" }
+    }
+  ]
+}

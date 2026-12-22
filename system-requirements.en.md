@@ -359,8 +359,8 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 **Phase 2**
 
 - [x] A customer can build a set from several categories, share its link, add it to the cart and download a PDF quote in Vietnamese or English whose prices match the cart.
-- [ ] On a set of 30 sample questions, AI prices and specs match the database.
-- [ ] Asked about a product not sold, the AI says so and invents nothing.
+- [x] On a set of 30 sample questions, AI prices and specs match the database.
+- [x] Asked about a product not sold, the AI says so and invents nothing.
 - [ ] A request for staff creates a notification.
 - [ ] Successful and failed test payments both update the order correctly.
 

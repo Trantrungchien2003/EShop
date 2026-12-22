@@ -144,14 +144,8 @@ public class ChatService(
             await chats.DeleteUnchangedSinceAsync(now - Retention, cancellationToken);
         }
 
-        var cards = await catalog.GetCardsWithStockAsync(
-            [.. tools.ProductIds.Take(MaxProductCards)], language, cancellationToken);
-        IReadOnlyList<ProductCardDto> products =
-        [
-            .. tools.ProductIds.Take(MaxProductCards)
-                .Where(cards.ContainsKey)
-                .Select(productId => cards[productId].Card),
-        ];
+        var cards = await catalog.GetCardsWithStockAsync(tools.ProductIds, language, cancellationToken);
+        var products = ChatProductMentions.SelectCards(reply, cards.Values.Select(item => item.Card));
 
         return new ChatReplyDto(
             session.Id,

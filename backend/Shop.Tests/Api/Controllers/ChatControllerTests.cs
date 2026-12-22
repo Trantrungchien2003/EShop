@@ -81,12 +81,13 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         {
             toolResult = JsonSerializer.Serialize(
                 messages.SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result);
-            return new ChatResponse(new ChatMessage(ChatRole.Assistant, "  Có hai sản phẩm phù hợp.  "));
+            return new ChatResponse(new ChatMessage(
+                ChatRole.Assistant, $"  Có hai sản phẩm phù hợp là {printer.Sku} và {quoteOnly.Sku}.  "));
         });
 
         var reply = await SendAsync(null, "Tôi cần máy in nhiệt");
 
-        Assert.Equal("Có hai sản phẩm phù hợp.", reply.Reply);
+        Assert.Equal($"Có hai sản phẩm phù hợp là {printer.Sku} và {quoteOnly.Sku}.", reply.Reply);
         Assert.Equal(ChatService.MaxUserMessages - 1, reply.RemainingMessages);
         Assert.Null(reply.Handoff);
         Assert.Equal([printer.Id, quoteOnly.Id], reply.Products.Select(card => card.Id).Order());
@@ -133,7 +134,7 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         {
             toolResult = JsonSerializer.Serialize(
                 messages.SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result);
-            return new ChatResponse(new ChatMessage(ChatRole.Assistant, "Có một máy in 80mm cổng LAN."));
+            return new ChatResponse(new ChatMessage(ChatRole.Assistant, $"Máy {lan.Sku} in 80mm có cổng LAN."));
         });
 
         var reply = await SendAsync(null, "Máy in 80mm nào có cổng LAN?");
@@ -175,6 +176,64 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
 
         using var results = JsonDocument.Parse(toolResult!);
         Assert.Equal(twoD.Sku, Assert.Single(results.RootElement.EnumerateArray()).GetProperty("sku").GetString());
+    }
+
+    [Fact]
+    public async Task CardsFollowOnlyNamedModelsAndStopAtFourAsync()
+    {
+        var category = await AddCategoryAsync();
+        string[] codes = ["OCBS-W289C", "OCBS-W289", "TEST-A", "TEST-B", "TEST-C", "TEST-D"];
+        foreach (var code in codes)
+        {
+            await CreateProductAsync(category.Id, category.BrandId, sku: code);
+        }
+
+        async Task<ChatReplyDto> AskAsync(string text)
+        {
+            api.Chat.ThenCall("search_products", new()
+            {
+                ["keyword"] = null,
+                ["categorySlug"] = category.Slug,
+                ["maxPrice"] = null,
+                ["onSaleOnly"] = false,
+            });
+            api.Chat.ThenAnswer(text);
+            return await SendAsync(null, "Có mẫu nào phù hợp?");
+        }
+
+        Assert.Empty((await AskAsync("Không có mẫu phù hợp.")).Products);
+        var single = await AskAsync("Hãy chọn OCBS-W289.");
+        Assert.Equal("OCBS-W289", Assert.Single(single.Products).Sku);
+        var many = await AskAsync("TEST-C, TEST-A, OCBS-W289, TEST-D, TEST-B.");
+        Assert.Equal(["TEST-C", "TEST-A", "OCBS-W289", "TEST-D"], many.Products.Select(card => card.Sku));
+    }
+
+    [Fact]
+    public async Task ProductLookupAcceptsMixedCaseSkuAndSuggestsSearchOnMissAsync()
+    {
+        var category = await AddCategoryAsync();
+        var product = await CreateProductAsync(category.Id, category.BrandId);
+        var hidden = await CreateProductAsync(category.Id, category.BrandId, active: false);
+        await using var scope = api.Services.CreateAsyncScope();
+        var catalog = scope.ServiceProvider.GetRequiredService<ICatalogRepository>();
+        var key = product.Sku.ToLowerInvariant();
+        Assert.Equal(product.En.Slug, await catalog.GetSlugBySkuAsync(key, Language.En, CancellationToken.None));
+        Assert.Null(await catalog.GetSlugBySkuAsync(hidden.Sku, Language.Vi, CancellationToken.None));
+
+        api.Chat.ThenCall("get_product", new() { ["slug"] = $"  {key}  " });
+        api.Chat.ThenAnswer(product.Sku);
+        Assert.Equal(product.Id, Assert.Single((await SendAsync(null, key)).Products).Id);
+
+        foreach (var missing in new[] { hidden.Sku, "unknown-slug" })
+        {
+            api.Chat.ThenCall("get_product", new() { ["slug"] = missing });
+            api.Chat.ThenAnswer("Tôi sẽ tìm thêm.");
+            Assert.Empty((await SendAsync(null, missing)).Products);
+            var result = api.Chat.Calls[^1].SelectMany(message => message.Contents)
+                .OfType<FunctionResultContent>().Single().Result;
+            var notice = JsonSerializer.SerializeToElement(result).GetProperty("notice").GetString();
+            Assert.Contains("search_products", notice, StringComparison.Ordinal);
+        }
     }
 
     [Fact]
@@ -516,17 +575,18 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
     }
 
     private async Task<ProductDto> CreateProductAsync(
-        int categoryId, int brandId, bool isQuoteOnly = false, Dictionary<string, string[]>? specs = null)
+        int categoryId, int brandId, bool isQuoteOnly = false, Dictionary<string, string[]>? specs = null,
+        string? sku = null, bool active = true)
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
-            $"CHAT-{number:D4}",
+            sku ?? $"CHAT-{number:D4}",
             categoryId,
             brandId,
             10,
             12,
             isQuoteOnly,
-            true,
+            active,
             isQuoteOnly ? null : 1_290_000m,
             isQuoteOnly ? null : 52m,
             specs ?? [],
