@@ -193,6 +193,10 @@ Depth is the signature of this world and comes from two layers: a short solid ed
 
 **The Tilt Rule.** Only cards lean toward the pointer (4 to 9 degrees at most), their picture rises toward the viewer, and they settle back over 500ms with an ease-out. Touch screens and reduced motion get flat cards.
 
+**The Showroom Rule.** Motion has one authored moment: when the home page opens, the text rises (560ms, 70ms apart) and the machines land on their pedestals one by one (650ms each, 90ms apart) while each pedestal's light flares and fades. It plays once per visit, and after it nothing moves on its own. All other motion answers the visitor: a chosen tab sinks 3px in 150ms, its products nudge 12px in from that side in 320ms, a changed countdown value rolls like an odometer in 280ms, and the cart count pops in 500ms. Arrivals use cubic-bezier(0.16, 1, 0.3, 1); only the cart count overshoots.
+
+**The Stillness Rule.** With reduced motion nothing moves: the entrance fades in place, tabs and their products change at once, the countdown cross-fades and the cart count flashes yellow. Content is never hidden while it changes: products stay opaque as they arrive, and an old countdown value leaves as the new one comes in.
+
 ## Shapes
 
 Corners are generous and consistent: 14px for tiles, cards and buttons, 18px for banners, 20px for the deals band, 10px for inputs and small controls, and full pills for badges and chips. Borders are 1px Hairline Blue. Pedestals are true ellipses stacked into a cylinder. Product photos keep their own studio background inside a white-to-mist panel; only the hero and banner machines are cut out.
@@ -203,13 +207,13 @@ Corners are generous and consistent: 14px for tiles, cards and buttons, 18px for
 Raised blocks that sink when pressed. Primary: Counter Blue, white bold text (15px, 14px on phones), 48px tall (44px on phones), 24px side padding (20px on phones), 14px corners, Pressable edge; hover #1864ab; pressed drops 3px over 120ms. Secondary: white with a Shelf Edge border and Counter Blue text, same size. Focus shows a 3px blue ring with a 2px offset.
 
 ### Header
-A Counter Blue bar, 68px tall on wide screens, with the cube logo, a white search field with a yellow search button, the delivery country select, order tracking, the cart with a yellow count badge and the language link, all in white. Below it a white category bar with the sale link in Sale Red. Below 1024px the search takes its own row; below 640px order tracking leaves the bar and stays in the footer.
+A Counter Blue bar, 68px tall on wide screens, with the cube logo, a white search field with a yellow search button, the delivery country select, order tracking, the cart with a yellow count badge that pops when a product is added, and the language link, all in white. Below it a white category bar with the sale link in Sale Red. Below 1024px the search takes its own row; below 640px order tracking leaves the bar and stays in the footer.
 
 ### Product card
 A white tile with the photo in a white-to-mist panel, the name clamped to two lines, and the price at the bottom. A sale shows a red pill badge with the percentage on the photo, the sale price in red and the original struck through. A quote-only product shows "Liên hệ báo giá" in a dashed blue pill. The whole card is one link and tilts toward the pointer.
 
 ### Hero stage
-Four cut-out machines on sky-blue pedestals in a shallow 3D room over a soft pool of light, floating slowly. The stage turns a few degrees toward the pointer. It is decorative and hidden from screen readers.
+Four cut-out machines on sky-blue pedestals in a shallow 3D room over a soft pool of light. They land one by one when the page opens and then stand still. The stage turns a few degrees toward the pointer. It is decorative and hidden from screen readers.
 
 ### Side banners
 The best-seller banner is Counter Blue with the best-selling product's name and price, and its photo on a white tile turned toward the page with a yellow "best seller" sticker on the corner; with no best seller it links to order tracking instead. The quote banner is a white-to-mist tile with the kiosk cut-out on a pedestal and a pressable "Yêu cầu báo giá" button.
@@ -218,10 +222,10 @@ The best-seller banner is Counter Blue with the best-selling product's name and 
 One white tile split by 1px Hairline Blue lines into cells, used for the store's four promises (icon block, title, one line) and the four business types (icon block, title, description, search chips).
 
 ### Deals band
-A Counter Blue band with the heading, the time left until the first sale ends (white digit blocks with tabular numerals) and a "See all" button. One or two sales show as wide cards with the percentage and the amount saved; three or four show as product cards.
+A Counter Blue band with the heading, the time left until the first sale ends (white digit blocks with tabular numerals; a changed value rolls, seconds change in place) and a "See all" button. One or two sales show as wide cards with the percentage and the amount saved; three or four show as product cards.
 
 ### Category tabs
-Raised tab buttons; the selected tab is Counter Blue and pressed in. Arrow keys, Home and End move between tabs. One category's products are shown at a time.
+Raised tab buttons; the selected tab is Counter Blue and pressed in, and its colour changes at once while it sinks. Arrow keys, Home and End move between tabs. One category's products are shown at a time and nudge in from the side of the chosen tab.
 
 ### Consultation band
 A full-width band from white to light sky with the heading, three benefits and the quote link on the left and the form tile on the right.
@@ -242,4 +246,5 @@ A full-width band from white to light sky with the heading, three benefits and t
 - **Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.
 - **Don't** draw decorative grid backgrounds behind the 3D stage or any section.
 - **Don't** invent promotions, counts or reviews to fill a banner.
-- **Don't** tilt or float anything for visitors who ask for reduced motion.
+- **Don't** add motion that loops on its own or replays when a visitor comes back to a page.
+- **Don't** move or tilt anything for visitors who ask for reduced motion; fade or change colour instead.

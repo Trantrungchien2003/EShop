@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ShoppingCartIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -20,8 +21,56 @@ type CartLinkProps = {
   labels: CartLinkLabels;
 };
 
+/** Acknowledges a product added to the cart: the count pops in, the cart dips. */
+function acknowledgeAdd(badge: HTMLElement, icon: SVGSVGElement | null) {
+  if (typeof badge.animate !== "function") return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    badge.animate(
+      [
+        {
+          backgroundColor: "#ffffff",
+          boxShadow: "0 0 0 3px rgb(255 255 255 / 0.85)",
+        },
+        {
+          backgroundColor: "#ffd43b",
+          boxShadow: "0 0 0 3px rgb(255 255 255 / 0)",
+        },
+      ],
+      { duration: 450, easing: "ease-out" },
+    );
+    return;
+  }
+  badge.animate(
+    [
+      { transform: "scale(0.5)", boxShadow: "0 0 0 0 rgb(255 212 59 / 0.8)" },
+      { transform: "scale(1)", boxShadow: "0 0 0 10px rgb(255 212 59 / 0)" },
+    ],
+    { duration: 500, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+  );
+  icon?.animate(
+    [
+      { transform: "translateY(0)" },
+      { transform: "translateY(2px)", offset: 0.35 },
+      { transform: "translateY(0)" },
+    ],
+    { duration: 380, delay: 60, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+  );
+}
+
 export function CartLink({ locale, labels }: CartLinkProps) {
-  const { totalQuantity } = useCart();
+  const { totalQuantity, isLoaded } = useCart();
+  const badgeRef = useRef<HTMLSpanElement>(null);
+  const iconRef = useRef<SVGSVGElement>(null);
+  const previousQuantity = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    const before = previousQuantity.current;
+    previousQuantity.current = totalQuantity;
+    if (before !== null && totalQuantity > before && badgeRef.current) {
+      acknowledgeAdd(badgeRef.current, iconRef.current);
+    }
+  }, [isLoaded, totalQuantity]);
 
   const ariaLabel =
     totalQuantity === 0
@@ -38,9 +87,10 @@ export function CartLink({ locale, labels }: CartLinkProps) {
       className="relative inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none lg:px-3"
     >
       <span className="relative">
-        <ShoppingCartIcon className="size-5" aria-hidden="true" />
+        <ShoppingCartIcon ref={iconRef} className="size-5" aria-hidden="true" />
         {totalQuantity > 0 && (
           <span
+            ref={badgeRef}
             aria-hidden="true"
             className="pointer-events-none absolute -top-2 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ffd43b] px-1 text-[10px] leading-none font-bold price text-[#0b2545]"
           >

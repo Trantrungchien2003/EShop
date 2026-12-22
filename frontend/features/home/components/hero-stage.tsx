@@ -1,6 +1,11 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import Image from "next/image";
 
 type StageDevice = {
@@ -17,7 +22,8 @@ type StageDevice = {
   y: number;
   /** How far the machine stands toward the viewer. */
   depth: number;
-  delay: string;
+  /** When the machine lands on its pedestal, in milliseconds after load. */
+  land: number;
 };
 
 const DEVICES: readonly StageDevice[] = [
@@ -30,7 +36,7 @@ const DEVICES: readonly StageDevice[] = [
     x: 20,
     y: 196,
     depth: -60,
-    delay: "-1.2s",
+    land: 310,
   },
   {
     src: "/images/home/ecd-410g.webp",
@@ -41,7 +47,7 @@ const DEVICES: readonly StageDevice[] = [
     x: 74,
     y: 190,
     depth: -80,
-    delay: "-3.4s",
+    land: 490,
   },
   {
     src: "/images/home/pos-1528.webp",
@@ -52,7 +58,7 @@ const DEVICES: readonly StageDevice[] = [
     x: 45,
     y: 40,
     depth: 40,
-    delay: "0s",
+    land: 220,
   },
   {
     src: "/images/home/ocbs-w289.webp",
@@ -63,7 +69,7 @@ const DEVICES: readonly StageDevice[] = [
     x: 82,
     y: 34,
     depth: 90,
-    delay: "-2.1s",
+    land: 400,
   },
 ];
 
@@ -74,9 +80,30 @@ function canMove(): boolean {
   );
 }
 
-/** Machines standing on lit pedestals; the stage turns a little toward the pointer. */
+/**
+ * Machines land one by one on lit pedestals, and the stage turns a little toward
+ * the pointer. Nothing moves on its own after the entrance, so the page rests.
+ */
 export function HeroStage() {
   const ref = useRef<HTMLDivElement>(null);
+
+  // The entrance plays once per visit. Next.js keeps the home page hidden while the
+  // visitor is elsewhere and restarts its CSS animations when it shows it again.
+  useEffect(() => {
+    const hero = ref.current?.closest("section");
+    const root = document.documentElement;
+    if (
+      !hero ||
+      typeof hero.getAnimations !== "function" ||
+      root.hasAttribute("data-hero-entered")
+    ) {
+      return;
+    }
+    const entrance = hero.getAnimations({ subtree: true });
+    void Promise.allSettled(
+      entrance.map((animation) => animation.finished),
+    ).then(() => root.setAttribute("data-hero-entered", ""));
+  }, []);
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {
     const element = ref.current;
@@ -107,19 +134,21 @@ export function HeroStage() {
           <div
             key={device.src}
             className="hero-stand"
-            style={{
-              left: `${device.x}%`,
-              bottom: `calc(${device.y}px * var(--stage-scale))`,
-              width: `calc(${device.pedestal}px * var(--stage-scale))`,
-              transform: `translateX(-50%) translateZ(${device.depth}px)`,
-              zIndex: device.depth + 100,
-            }}
+            style={
+              {
+                left: `${device.x}%`,
+                bottom: `calc(${device.y}px * var(--stage-scale))`,
+                width: `calc(${device.pedestal}px * var(--stage-scale))`,
+                transform: `translateX(-50%) translateZ(${device.depth}px)`,
+                zIndex: device.depth + 100,
+                "--land-delay": `${device.land}ms`,
+              } as CSSProperties
+            }
           >
             <div
               className="hero-device"
               style={{
                 height: `calc(${device.size}px * var(--stage-scale))`,
-                animationDelay: device.delay,
               }}
             >
               <Image

@@ -56,14 +56,14 @@ export function HomeHero({
             <div className="relative z-10 flex flex-col justify-center gap-5 px-5 pt-7 sm:px-8 sm:pt-9 lg:py-10 lg:pr-0 lg:pl-10">
               <h1
                 id="home-hero-title"
-                className="text-[1.9rem] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance text-foreground sm:text-4xl lg:text-[2.5rem]"
+                className="hero-rise text-[1.9rem] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance text-foreground sm:text-4xl lg:text-[2.5rem]"
               >
                 {title}
               </h1>
-              <p className="max-w-md text-[15px] leading-relaxed text-[#2b4763] sm:text-base">
+              <p className="hero-rise max-w-md text-[15px] leading-relaxed text-[#2b4763] [--rise-delay:70ms] sm:text-base">
                 {description}
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="hero-rise flex flex-wrap gap-3 pt-1 [--rise-delay:140ms]">
                 <a
                   href="#categories"
                   className="inline-flex min-h-11 press-3d items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:px-6 sm:text-[15px]"

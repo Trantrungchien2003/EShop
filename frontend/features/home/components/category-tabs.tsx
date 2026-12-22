@@ -14,14 +14,24 @@ type CategoryTabsProps = {
   tabs: readonly CategoryTab[];
 };
 
-/** One category's products at a time, so the home page stays short. */
+/**
+ * One category's products at a time, so the home page stays short. After the
+ * first change of tab, the new products slide in from the side of the tab.
+ */
 export function CategoryTabs({ label, tabs }: CategoryTabsProps) {
   const baseId = useId();
   const [selected, setSelected] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev" | null>(null);
+
+  function select(index: number) {
+    if (index === selected) return;
+    setDirection(index > selected ? "next" : "prev");
+    setSelected(index);
+  }
 
   function focusTab(index: number) {
     const next = (index + tabs.length) % tabs.length;
-    setSelected(next);
+    select(next);
     document.getElementById(`${baseId}-tab-${next}`)?.focus();
   }
 
@@ -52,10 +62,10 @@ export function CategoryTabs({ label, tabs }: CategoryTabsProps) {
               aria-selected={isSelected}
               aria-controls={`${baseId}-panel-${index}`}
               tabIndex={isSelected ? 0 : -1}
-              onClick={() => setSelected(index)}
+              onClick={() => select(index)}
               onKeyDown={handleKeyDown}
               className={cn(
-                "min-h-10 shrink-0 rounded-xl border px-4 text-sm font-semibold whitespace-nowrap transition-[background-color,color,transform,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
+                "min-h-10 shrink-0 rounded-xl border px-4 text-sm font-semibold whitespace-nowrap transition-[translate,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
                 isSelected
                   ? "translate-y-[3px] border-primary bg-primary text-white shadow-[0_1px_0_var(--sky-deep)]"
                   : "border-border bg-white text-foreground shadow-[0_4px_0_var(--sky-edge)] hover:text-primary",
@@ -74,6 +84,18 @@ export function CategoryTabs({ label, tabs }: CategoryTabsProps) {
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${index}`}
           hidden={index !== selected}
+          data-enter={direction ?? undefined}
+          onAnimationEnd={(event) => {
+            // Forget the direction once the products have arrived, or they would
+            // slide in again when Next.js shows the kept page again.
+            if (
+              event.currentTarget.getAnimations?.({ subtree: true }).length ===
+              0
+            ) {
+              setDirection(null);
+            }
+          }}
+          className="category-tab-panel"
         >
           {tab.panel}
         </div>

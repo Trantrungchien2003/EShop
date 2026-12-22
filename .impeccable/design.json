@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T03:49:19.665Z",
+  "generatedAt": "2026-12-22T04:30:10.733Z",
   "title": "Design System: EShop",
   "extensions": {
     "colorMeta": {
@@ -352,9 +352,39 @@
         "purpose": "Cards and banner tiles settling back."
       },
       {
-        "name": "float",
-        "value": "6s cubic-bezier(0.45, 0, 0.55, 1) infinite",
-        "purpose": "Machines floating over their pedestals; off with reduced motion."
+        "name": "hero-rise",
+        "value": "560ms cubic-bezier(0.16, 1, 0.3, 1), 70ms apart",
+        "purpose": "Home hero text rising 14px into place, once per visit; fades in place with reduced motion."
+      },
+      {
+        "name": "hero-land",
+        "value": "650ms cubic-bezier(0.16, 1, 0.3, 1), from 220ms, 90ms apart",
+        "purpose": "Machines dropping 34px onto their pedestals with a 3px settle, once per visit; fades in place with reduced motion."
+      },
+      {
+        "name": "pedestal-light",
+        "value": "1100ms cubic-bezier(0.16, 1, 0.3, 1), 360ms after each landing",
+        "purpose": "A pedestal's light flaring and fading as its machine lands (opacity only)."
+      },
+      {
+        "name": "tab-press",
+        "value": "150ms",
+        "purpose": "A chosen tab sinking 3px as its edge shortens; colours change at once."
+      },
+      {
+        "name": "tab-nudge",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1), 30ms apart, 120ms at most",
+        "purpose": "A new tab's products moving 12px in from that side, opaque throughout; none with reduced motion."
+      },
+      {
+        "name": "odometer",
+        "value": "280ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A changed countdown value rolling in from above as the old one leaves below; 150ms cross-fade with reduced motion."
+      },
+      {
+        "name": "badge-pop",
+        "value": "500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "The cart count growing from half size with a fading yellow ring; a yellow flash with reduced motion."
       }
     ],
     "breakpoints": [
@@ -479,6 +509,16 @@
         "name": "The Tilt Rule",
         "body": "Only cards lean toward the pointer (4 to 9 degrees at most), their picture rises toward the viewer, and they settle back over 500ms with an ease-out. Touch screens and reduced motion get flat cards.",
         "section": "elevation"
+      },
+      {
+        "name": "The Showroom Rule",
+        "body": "Motion has one authored moment: when the home page opens, the text rises (560ms, 70ms apart) and the machines land on their pedestals one by one (650ms each, 90ms apart) while each pedestal's light flares and fades. It plays once per visit, and after it nothing moves on its own. All other motion answers the visitor: a chosen tab sinks 3px in 150ms, its products nudge 12px in from that side in 320ms, a changed countdown value rolls like an odometer in 280ms, and the cart count pops in 500ms. Arrivals use cubic-bezier(0.16, 1, 0.3, 1); only the cart count overshoots.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stillness Rule",
+        "body": "With reduced motion nothing moves: the entrance fades in place, tabs and their products change at once, the countdown cross-fades and the cart count flashes yellow. Content is never hidden while it changes: products stay opaque as they arrive, and an old countdown value leaves as the new one comes in.",
+        "section": "elevation"
       }
     ],
     "dos": [
@@ -495,7 +535,8 @@
       "**Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.",
       "**Don't** draw decorative grid backgrounds behind the 3D stage or any section.",
       "**Don't** invent promotions, counts or reviews to fill a banner.",
-      "**Don't** tilt or float anything for visitors who ask for reduced motion."
+      "**Don't** add motion that loops on its own or replays when a visitor comes back to a page.",
+      "**Don't** move or tilt anything for visitors who ask for reduced motion; fade or change colour instead."
     ]
   }
 }
