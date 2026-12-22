@@ -303,7 +303,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - **Speed (proposed):** main content visible within 2.5 seconds on 4G.
 - **Security:** HTTPS, hashed passwords, input validation, protection against spam and password guessing.
 - **Personal data:** ask for consent before saving, state the purpose, allow deletion requests; customers delete their own account from the account page.
-- **Backup:** daily, with tested restores. Covers both the database and the folder of uploaded files.
+- **Backup:** daily, with tested restores. Covers both the database and the folder of uploaded files. The scripts and steps are in `ops/backup`; a restore was tested on the development machine on 2026-12-22. Copies older than 30 days are removed unless the shop chooses another number.
 - **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
 - **Legal:** check promotion rules (including the maximum discount), the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
 - **AI assistant on Gemini's free tier:** Google's terms allow it only in an app that is not offered to users in the EEA, Switzerland or the UK and is not likely to be used by people under 18, and ask that no personal data be sent. Google may use the chats to improve its products, and people may read them. Before real customers arrive, accept these limits or move to the paid tier, which does not use the chats.
@@ -317,7 +317,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - [x] Changing the price in a request does not change the order total.
 - [x] Users who are not signed in cannot call admin APIs.
 
-Checked in a browser on 2026-12-22. Before launch: HTTPS web server, daily backups with a tested restore, and the legal checks in section 9.
+Checked in a browser on 2026-12-22. Before launch: HTTPS web server, the daily backup scheduled on the server with a copy kept off it, a restore tested there, and the legal checks in section 9.
 
 **Customer accounts (CU-12, brought forward to phase 1)**
 
@@ -359,3 +359,4 @@ Checked in a browser and with API tests on 2026-12-22.
 - How many products at launch, and are photos and specs ready?
 - Once real customers arrive, does the AI assistant stay on Gemini's free tier or move to the paid tier (see section 9)?
 - Must inventory sync with software already in use?
+- How many days are backups kept, and where does the copy off the server go?

@@ -301,7 +301,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - **Tốc độ (đề xuất):** nội dung chính hiện trong 2,5 giây trên 4G.
 - **Bảo mật:** HTTPS, mật khẩu được băm, kiểm tra dữ liệu đầu vào, chống spam và thử mật khẩu liên tục.
 - **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa; khách tự xóa tài khoản trong trang tài khoản.
-- **Sao lưu:** hằng ngày, có thử khôi phục. Gồm cả database và thư mục tệp tải lên.
+- **Sao lưu:** hằng ngày, có thử khôi phục. Gồm cả database và thư mục tệp tải lên. Script và các bước nằm trong `ops/backup`; đã thử khôi phục trên máy phát triển ngày 22/12/2026. Bản quá 30 ngày bị xóa, trừ khi cửa hàng chọn số ngày khác.
 - **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
 - **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP, quy định bảo vệ dữ liệu cá nhân và quy định về ngoại tệ trước khi chạy chính thức.
 - **Trợ lý AI trên gói miễn phí của Gemini:** điều khoản của Google chỉ cho dùng trong ứng dụng không phục vụ người dùng ở Khu vực Kinh tế châu Âu (EEA), Thụy Sĩ hay Vương quốc Anh và không có khả năng được người dưới 18 tuổi sử dụng, đồng thời yêu cầu không gửi dữ liệu cá nhân. Google được dùng nội dung chat để cải thiện sản phẩm, và người của Google có thể đọc nội dung đó. Trước khi có khách thật, chấp nhận các giới hạn này hoặc chuyển sang gói trả phí, gói này không dùng nội dung chat.
@@ -315,7 +315,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - [x] Sửa giá trong request không làm đổi tổng tiền của đơn.
 - [x] Người chưa đăng nhập không gọi được API quản trị.
 
-Đã kiểm tra trên trình duyệt ngày 22/12/2026. Trước khi chạy thật: máy chủ web HTTPS, sao lưu hằng ngày có thử khôi phục, và các kiểm tra pháp lý ở mục 9.
+Đã kiểm tra trên trình duyệt ngày 22/12/2026. Trước khi chạy thật: máy chủ web HTTPS, lịch sao lưu hằng ngày trên máy chủ kèm một bản để ngoài máy, thử khôi phục ở đó, và các kiểm tra pháp lý ở mục 9.
 
 **Tài khoản khách (KH-12, đưa lên đợt 1)**
 
@@ -357,3 +357,4 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
 - Khi có khách thật, trợ lý AI giữ gói miễn phí của Gemini hay chuyển sang gói trả phí (xem phần 9)?
 - Có cần đồng bộ kho với phần mềm đang dùng không?
+- Giữ bản sao lưu bao nhiêu ngày, và bản để ngoài máy chủ đặt ở đâu?
