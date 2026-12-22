@@ -131,12 +131,13 @@ export async function ShopHeader() {
   };
 
   return (
-    <header className="relative z-30 shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)]">
-      <div className="bg-primary text-white">
-        <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 py-2.5 lg:h-[68px] lg:flex-nowrap lg:gap-5 lg:py-0">
+    <>
+      {/* The blue bar stays at the top of the screen; from 1024px the category bar stays under it. */}
+      <header className="sticky top-0 z-30 bg-primary text-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)] lg:shadow-none">
+        <div className="page-width flex flex-wrap items-center justify-between gap-x-1.5 gap-y-2.5 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-5 lg:py-0">
           <Link
             href={`/${locale}`}
-            className="order-1 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md text-xl font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+            className="order-1 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md text-xl font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:gap-2"
           >
             <LogoMark />
             {site.name}
@@ -209,9 +210,9 @@ export async function ShopHeader() {
             </Suspense>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="border-b border-border bg-white">
+      <div className="border-b border-border bg-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.35)] lg:sticky lg:top-[68px] lg:z-20">
         <div className="page-width">
           <Suspense
             fallback={
@@ -230,6 +231,6 @@ export async function ShopHeader() {
           </Suspense>
         </div>
       </div>
-    </header>
+    </>
   );
 }

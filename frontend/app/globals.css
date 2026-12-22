@@ -182,6 +182,20 @@
   letter-spacing: -0.01em;
 }
 
+/*
+ * The header's blue bar stays at the top of the screen, and from 1024px the
+ * category bar under it. --shop-sticky-h is their height: anchors and focused
+ * fields scroll clear of it, and sticky side panels sit below it.
+ */
+html:has(> body.shop-theme) {
+  --shop-sticky-h: 7.125rem;
+  scroll-padding-top: calc(var(--shop-sticky-h) + 0.75rem);
+
+  @media (min-width: 64rem) {
+    --shop-sticky-h: 7.5625rem;
+  }
+}
+
 /* TiltCard: the card leans toward the pointer; [data-depth] children rise toward the viewer. */
 .tilt-card {
   --tilt-x: 0deg;

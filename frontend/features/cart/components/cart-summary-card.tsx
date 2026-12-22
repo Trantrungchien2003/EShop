@@ -34,7 +34,7 @@ export function CartSummaryCard({
   return (
     <aside
       aria-labelledby="cart-summary-heading"
-      className="space-y-4 rounded-xl border border-border bg-card p-5 lg:sticky lg:top-6"
+      className="space-y-4 rounded-xl border border-border bg-card p-5 lg:sticky lg:top-[calc(var(--shop-sticky-h)+1.5rem)]"
     >
       <h2
         id="cart-summary-heading"

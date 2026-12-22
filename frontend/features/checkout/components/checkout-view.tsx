@@ -721,7 +721,7 @@ export function CheckoutView({
             summary={summary}
             currency={currency}
             labels={labels}
-            className="min-w-0 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            className="min-w-0 lg:sticky lg:top-[calc(var(--shop-sticky-h)+1.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1"
           />
 
           <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-2">
