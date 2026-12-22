@@ -191,19 +191,15 @@ export function CartLineItem({
           {status === "quoteOnly" && (
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-foreground">
               <span>{labels.quoteOnly}</span>
-              <Button
-                variant="outline"
-                size="sm"
-                className="min-h-10 px-3 sm:min-h-8"
-                nativeButton={false}
-                render={
-                  <Link
-                    href={`/${locale}/quote-request?product=${item.productId}`}
-                  />
-                }
+              <Link
+                href={`/${locale}/quote-request?product=${item.productId}`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "min-h-10 px-3 sm:min-h-8",
+                )}
               >
                 {labels.requestQuote}
-              </Button>
+              </Link>
             </div>
           )}
 

@@ -1,9 +1,10 @@
+import { cn } from "cn";
 import { ChevronDownIcon, SlidersHorizontalIcon } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Currency } from "@/lib/format-price";
 
@@ -237,14 +238,15 @@ export function CatalogFilterForm({
             pendingLabel={labels.applyingFilters}
           />
           {activeCount > 0 && (
-            <Button
-              variant="outline"
-              className="min-h-10 w-full sm:min-h-9"
-              nativeButton={false}
-              render={<Link href={clearHref} />}
+            <Link
+              href={clearHref}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "min-h-10 w-full sm:min-h-9",
+              )}
             >
               {labels.clearAll}
-            </Button>
+            </Link>
           )}
         </div>
       </Form>

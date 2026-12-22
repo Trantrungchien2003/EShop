@@ -131,7 +131,7 @@ export async function ShopFooter() {
     <footer className="bg-[oklch(0.20_0.06_260)] text-white">
       <div className="page-width pt-12 pb-32 sm:pb-24 lg:pb-16">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-2 sm:col-span-2 lg:col-span-5">
+          <div className="space-y-2 sm:col-span-2 lg:col-span-4">
             <Link
               href={`/${locale}`}
               className="inline-flex min-h-10 items-center text-lg font-bold text-white focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:min-h-8"
@@ -146,7 +146,7 @@ export async function ShopFooter() {
             </Suspense>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Suspense
               fallback={
                 <FooterCategoriesSkeleton heading={footer.categoriesHeading} />
@@ -161,6 +161,48 @@ export async function ShopFooter() {
 
           <div className="space-y-3 lg:col-span-3">
             <h2 className="text-sm font-semibold text-white">
+              {footer.policiesHeading}
+            </h2>
+            <nav aria-label={footer.policiesHeading}>
+              <ul className="space-y-1">
+                <li>
+                  <Link
+                    href={`/${locale}/policies/warranty`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.warranty}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/policies/returns`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.returns}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/policies/shipping-payment`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.shippingPayment}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/policies/privacy`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.privacy}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div className="space-y-3 lg:col-span-2">
+            <h2 className="text-sm font-semibold text-white">
               {footer.linksHeading}
             </h2>
             <nav aria-label={footer.linksHeading}>
@@ -171,6 +213,22 @@ export async function ShopFooter() {
                     className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
                   >
                     {footer.home}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/about`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.about}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/contact`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.contact}
                   </Link>
                 </li>
                 <li>

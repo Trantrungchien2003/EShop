@@ -31,4 +31,7 @@ public interface ICatalogRepository
     /// <summary>At most 20 visible products matching the search term, with current prices, sales and stock.</summary>
     Task<IReadOnlyList<OrderProductOptionDto>> SearchOrderProductsAsync(
         string? search, Language language, CancellationToken cancellationToken);
+
+    /// <summary>Slugs of visible categories and products in both languages for the site map.</summary>
+    Task<SitemapDto> GetSitemapAsync(CancellationToken cancellationToken);
 }

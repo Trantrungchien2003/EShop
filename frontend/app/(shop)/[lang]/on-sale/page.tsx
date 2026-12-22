@@ -7,6 +7,7 @@ import { ProductCatalog } from "@/features/catalog/components/product-catalog";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
+import { buildSharedAlternates } from "@/lib/site-url";
 
 type OnSalePageProps = PageProps<"/[lang]/on-sale">;
 
@@ -19,13 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: onSale.heading,
     description: onSale.description,
-    alternates: {
-      canonical: `/${locale}/on-sale`,
-      languages: {
-        vi: "/vi/on-sale",
-        en: "/en/on-sale",
-      },
-    },
+    alternates: buildSharedAlternates(locale, "/on-sale"),
   };
 }
 

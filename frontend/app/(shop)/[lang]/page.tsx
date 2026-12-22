@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 
 import { FreshContent } from "@/components/fresh-content";
 import { HomeBestSellers } from "@/features/home/components/home-best-sellers";
@@ -19,7 +20,41 @@ import { getInternationalCountries } from "@/features/leads/countries";
 import type { LeadFormLabels } from "@/features/leads/types";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
+import { buildStoreJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { getRegion } from "@/lib/region/get-region";
+import { buildSharedAlternates, getSiteUrl } from "@/lib/site-url";
+import { getPublicStore } from "@/lib/store/get-public-store";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    alternates: buildSharedAlternates(locale),
+  };
+}
+
+async function HomeStoreJsonLd({
+  locale,
+  fallbackName,
+}: {
+  locale: Locale;
+  fallbackName: string;
+}) {
+  const store = await getPublicStore();
+  const jsonLd = buildStoreJsonLd({
+    fallbackName,
+    locale,
+    siteUrl: getSiteUrl(),
+    store,
+  });
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+    />
+  );
+}
 
 async function HomeConsultationForm({
   locale,
@@ -61,6 +96,10 @@ export default async function HomePage() {
         shopProductsLabel={home.shopProducts}
         onSaleLabel={site.onSale}
       />
+
+      <Suspense fallback={null}>
+        <HomeStoreJsonLd locale={locale} fallbackName={site.name} />
+      </Suspense>
 
       <Suspense fallback={<HomeCategoriesSkeleton />}>
         <HomeCategories

@@ -1,9 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/locales";
 
 import {
@@ -33,13 +34,16 @@ export function LanguageSwitcher({
   );
 
   return (
-    <Button
-      variant="ghost"
-      className="min-h-10 min-w-10 sm:min-h-8 sm:min-w-8"
-      nativeButton={false}
-      render={<Link href={href} hrefLang={otherLocale} aria-label={label} />}
+    <Link
+      href={href}
+      hrefLang={otherLocale}
+      aria-label={label}
+      className={cn(
+        buttonVariants({ variant: "ghost" }),
+        "min-h-10 min-w-10 sm:min-h-8 sm:min-w-8",
+      )}
     >
       {otherLocale.toUpperCase()}
-    </Button>
+    </Link>
   );
 }

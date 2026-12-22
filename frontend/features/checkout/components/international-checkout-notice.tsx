@@ -1,7 +1,8 @@
+import { cn } from "cn";
 import { GlobeIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -66,23 +67,24 @@ export function InternationalCheckoutNotice({
         </p>
 
         <div className="flex flex-col items-center justify-center gap-3 pt-1 sm:flex-row">
-          <Button
-            size="lg"
-            className="min-h-11 w-full px-6 text-base font-semibold sm:w-auto"
-            nativeButton={false}
-            render={<Link href={`/${locale}/quote-request`} />}
+          <Link
+            href={`/${locale}/quote-request`}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "min-h-11 w-full px-6 text-base font-semibold sm:w-auto",
+            )}
           >
             {labels.requestQuote}
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="min-h-11 w-full px-6 sm:w-auto"
-            nativeButton={false}
-            render={<Link href={`/${locale}/cart`} />}
+          </Link>
+          <Link
+            href={`/${locale}/cart`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "min-h-11 w-full px-6 sm:w-auto",
+            )}
           >
             {labels.backToCart}
-          </Button>
+          </Link>
         </div>
       </section>
     </div>

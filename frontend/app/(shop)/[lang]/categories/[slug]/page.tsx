@@ -13,6 +13,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
+import { buildLanguageAlternates } from "@/lib/site-url";
 
 type CategoryPageProps = PageProps<"/[lang]/categories/[slug]">;
 
@@ -33,13 +34,10 @@ export async function generateMetadata({
   return {
     title: name,
     description: dictionary.catalog.categoryDescription.replace("{name}", name),
-    alternates: {
-      canonical: `/${locale}/categories/${category[locale].slug}`,
-      languages: {
-        vi: `/vi/categories/${category.vi.slug}`,
-        en: `/en/categories/${category.en.slug}`,
-      },
-    },
+    alternates: buildLanguageAlternates(locale, {
+      vi: `/vi/categories/${category.vi.slug}`,
+      en: `/en/categories/${category.en.slug}`,
+    }),
   };
 }
 

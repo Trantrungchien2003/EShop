@@ -7,8 +7,10 @@ import { ProductDetailView } from "@/features/product-detail/components/product-
 import { getProductBySlug } from "@/features/product-detail/get-product";
 import { truncateMetaDescription } from "@/features/product-detail/product-detail-helpers";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
+import { buildProductJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
+import { buildLanguageAlternates, getSiteUrl } from "@/lib/site-url";
 
 type ProductPageProps = PageProps<"/[lang]/products/[slug]">;
 
@@ -25,13 +27,10 @@ export async function generateMetadata({
   return {
     title: text.name,
     ...(description ? { description } : {}),
-    alternates: {
-      canonical: `/${locale}/products/${text.slug}`,
-      languages: {
-        vi: `/vi/products/${product.vi.slug}`,
-        en: `/en/products/${product.en.slug}`,
-      },
-    },
+    alternates: buildLanguageAlternates(locale, {
+      vi: `/vi/products/${product.vi.slug}`,
+      en: `/en/products/${product.en.slug}`,
+    }),
   };
 }
 
@@ -51,14 +50,42 @@ async function ProductPageContent({ params }: ProductPageProps) {
   }
 
   const currency = getCurrency(region);
+  const text = product[locale];
+  const price = currency === "VND" ? product.priceVnd : product.priceUsd;
+  const salePrice = product.sale
+    ? currency === "VND"
+      ? product.sale.priceVnd
+      : product.sale.priceUsd
+    : null;
+  const jsonLd = buildProductJsonLd({
+    name: text.name,
+    sku: product.sku,
+    slug: text.slug,
+    locale,
+    description: text.description,
+    brand: product.brand,
+    imageUrls: product.imageUrls,
+    inStock: product.inStock,
+    isQuoteOnly: product.isQuoteOnly,
+    currency,
+    price,
+    salePrice,
+    siteUrl: getSiteUrl(),
+  });
 
   return (
-    <ProductDetailView
-      product={product}
-      locale={locale}
-      currency={currency}
-      dictionary={dictionary}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <ProductDetailView
+        product={product}
+        locale={locale}
+        currency={currency}
+        dictionary={dictionary}
+      />
+    </>
   );
 }
 

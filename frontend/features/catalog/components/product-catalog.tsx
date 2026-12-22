@@ -1,11 +1,12 @@
 import { Suspense, type ReactNode } from "react";
+import { cn } from "cn";
 import { XIcon } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { Pagination } from "@/components/pagination";
 import { ProductCard } from "@/components/product-card";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { getFromPublicApi } from "@/lib/api/public-api";
 import type { Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
@@ -228,14 +229,15 @@ async function CatalogResults({
               </div>
               {hasActiveFilters && (
                 <div>
-                  <Button
-                    variant="outline"
-                    className="min-h-10 sm:min-h-8"
-                    nativeButton={false}
-                    render={<Link href={clearHref} />}
+                  <Link
+                    href={clearHref}
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      "min-h-10 sm:min-h-8",
+                    )}
                   >
                     {catalog.clearFilters}
-                  </Button>
+                  </Link>
                 </div>
               )}
               {resolvedEmptyState.extra}

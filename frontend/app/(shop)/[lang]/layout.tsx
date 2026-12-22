@@ -8,6 +8,7 @@ import { ShopHeader } from "@/features/shop-layout/components/shop-header";
 import { inter } from "@/lib/fonts";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import { LOCALES } from "@/lib/i18n/locales";
+import { getSiteUrl } from "@/lib/site-url";
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -16,6 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getDictionary();
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: { default: site.name, template: `%s | ${site.name}` },
     description: site.description,
   };

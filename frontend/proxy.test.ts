@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
-import { proxy } from "./proxy";
+import { config, proxy } from "./proxy";
 
 function requestFor(path: string, headers: Record<string, string>) {
   return new NextRequest(`https://shop.test${path}`, { headers });
@@ -53,6 +53,30 @@ describe("proxy on admin pages", () => {
     "leaves a request with the cookie %s to the page",
     (cookie) => {
       expect(proxy(requestFor("/admin/orders", { cookie }))).toBeUndefined();
+    },
+  );
+});
+
+describe("proxy matcher", () => {
+  const pattern = new RegExp(`^${config.matcher[0]}$`);
+
+  it.each([
+    "/sitemap.xml",
+    "/robots.txt",
+    "/icon.svg",
+    "/icon",
+    "/apple-icon",
+    "/favicon.ico",
+    "/api/sitemap",
+    "/_next/static/chunk.js",
+  ])("skips %s", (path) => {
+    expect(pattern.test(path)).toBe(false);
+  });
+
+  it.each(["/", "/about", "/policies/warranty", "/admin", "/icons"])(
+    "matches %s",
+    (path) => {
+      expect(pattern.test(path)).toBe(true);
     },
   );
 });

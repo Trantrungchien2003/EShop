@@ -237,8 +237,10 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | POST /api/chat | Chat với AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
+| PUT /api/auth/password | Tự đổi mật khẩu |
+| GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
-| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
+| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
 
 ## 8. Quy tắc nghiệp vụ
 

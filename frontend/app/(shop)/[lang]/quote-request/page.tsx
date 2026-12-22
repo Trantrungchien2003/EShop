@@ -15,6 +15,7 @@ import {
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
+import { buildSharedAlternates } from "@/lib/site-url";
 
 type QuoteRequestPageProps = PageProps<"/[lang]/quote-request">;
 
@@ -41,13 +42,7 @@ export async function generateMetadata({
   return {
     title: quoteRequest.title,
     description: quoteRequest.description,
-    alternates: {
-      canonical: `/${locale}/quote-request`,
-      languages: {
-        vi: "/vi/quote-request",
-        en: "/en/quote-request",
-      },
-    },
+    alternates: buildSharedAlternates(locale, "/quote-request"),
   };
 }
 

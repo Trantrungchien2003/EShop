@@ -125,6 +125,27 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/vi/order-tracking");
   });
 
+  it("keeps path for about, contact, and policy pages", () => {
+    for (const subPath of [
+      "/about",
+      "/contact",
+      "/policies/warranty",
+      "/policies/returns",
+      "/policies/shipping-payment",
+      "/policies/privacy",
+    ]) {
+      expect(getSwitchLanguageHref(`/vi${subPath}`, "", "vi", CATEGORIES)).toBe(
+        `/en${subPath}`,
+      );
+      expect(
+        getSwitchLanguageHref(`/en${subPath}/`, "", "en", CATEGORIES),
+      ).toBe(`/vi${subPath}`);
+      expect(
+        getSwitchLanguageHref(`/vi${subPath}/extra`, "", "vi", CATEGORIES),
+      ).toBe("/en");
+    }
+  });
+
   it("maps product pages to the other language with the same slug and drops the query", () => {
     expect(
       getSwitchLanguageHref(

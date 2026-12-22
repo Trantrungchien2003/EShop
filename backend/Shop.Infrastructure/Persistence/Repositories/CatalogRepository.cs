@@ -314,6 +314,34 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return [.. rows.Select(ToOrderProductOptionDto)];
     }
 
+    public async Task<SitemapDto> GetSitemapAsync(CancellationToken cancellationToken)
+    {
+        var categoryRows = await context.Categories.AsNoTracking()
+            .Where(category => category.IsActive)
+            .OrderBy(category => category.SortOrder)
+            .ThenBy(category => category.Id)
+            .Select(category => new
+            {
+                Vi = category.Translations.Single(text => text.Language == Language.Vi).Slug,
+                En = category.Translations.Single(text => text.Language == Language.En).Slug,
+            })
+            .ToListAsync(cancellationToken);
+
+        var productRows = await context.Products.AsNoTracking()
+            .Where(product => product.IsActive)
+            .OrderByDescending(product => product.Id)
+            .Select(product => new
+            {
+                Vi = product.Translations.Single(text => text.Language == Language.Vi).Slug,
+                En = product.Translations.Single(text => text.Language == Language.En).Slug,
+            })
+            .ToListAsync(cancellationToken);
+
+        return new SitemapDto(
+            [.. categoryRows.Select(row => new SitemapSlugDto(row.Vi, row.En))],
+            [.. productRows.Select(row => new SitemapSlugDto(row.Vi, row.En))]);
+    }
+
     private static CatalogCategoryDto ToCategoryDto(Category category)
     {
         return new(category.Id, CategoryTextIn(category, Language.Vi), CategoryTextIn(category, Language.En));

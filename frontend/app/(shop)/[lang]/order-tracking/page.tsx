@@ -6,6 +6,7 @@ import { OrderTrackingSkeleton } from "@/features/orders/components/order-skelet
 import { OrderTrackingView } from "@/features/orders/components/order-tracking-view";
 import type { OrderTrackingLabels } from "@/features/orders/types";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
+import { buildSharedAlternates } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, { orderTracking }] = await Promise.all([
@@ -16,13 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: orderTracking.title,
     description: orderTracking.description,
-    alternates: {
-      canonical: `/${locale}/order-tracking`,
-      languages: {
-        vi: "/vi/order-tracking",
-        en: "/en/order-tracking",
-      },
-    },
+    alternates: buildSharedAlternates(locale, "/order-tracking"),
   };
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cn } from "cn";
 import {
   AlertTriangleIcon,
   CheckCircle2Icon,
@@ -9,7 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
 import {
@@ -160,23 +161,24 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
             </p>
           </div>
           <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
-            <Button
-              size="lg"
-              className="min-h-11 w-full px-6 text-base font-semibold sm:w-auto"
-              nativeButton={false}
-              render={<Link href={`/${locale}/order-tracking`} />}
+            <Link
+              href={`/${locale}/order-tracking`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-h-11 w-full px-6 text-base font-semibold sm:w-auto",
+              )}
             >
               {labels.trackOrder}
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="min-h-11 w-full px-6 sm:w-auto"
-              nativeButton={false}
-              render={<Link href={`/${locale}`} />}
+            </Link>
+            <Link
+              href={`/${locale}`}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "min-h-11 w-full px-6 sm:w-auto",
+              )}
             >
               {labels.continueShopping}
-            </Button>
+            </Link>
           </div>
         </section>
       )}
@@ -202,14 +204,15 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
             >
               {labels.retry}
             </Button>
-            <Button
-              variant="outline"
-              className="min-h-11 w-full px-6 sm:w-auto"
-              nativeButton={false}
-              render={<Link href={`/${locale}/order-tracking`} />}
+            <Link
+              href={`/${locale}/order-tracking`}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "min-h-11 w-full px-6 sm:w-auto",
+              )}
             >
               {labels.trackOrder}
-            </Button>
+            </Link>
           </div>
         </section>
       )}
@@ -279,23 +282,24 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
               {labels.trackHint}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button
-                size="lg"
-                className="min-h-11 w-full px-6 text-base font-semibold sm:w-auto"
-                nativeButton={false}
-                render={<Link href={`/${locale}/order-tracking`} />}
+              <Link
+                href={`/${locale}/order-tracking`}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "min-h-11 w-full px-6 text-base font-semibold sm:w-auto",
+                )}
               >
                 {labels.trackOrder}
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="min-h-11 w-full px-6 sm:w-auto"
-                nativeButton={false}
-                render={<Link href={`/${locale}`} />}
+              </Link>
+              <Link
+                href={`/${locale}`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "min-h-11 w-full px-6 sm:w-auto",
+                )}
               >
                 {labels.continueShopping}
-              </Button>
+              </Link>
             </div>
           </section>
         </div>

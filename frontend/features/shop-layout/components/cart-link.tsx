@@ -1,9 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import { ShoppingCartIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useCart } from "@/lib/cart/use-cart";
 import { formatTemplate } from "@/lib/format-template";
 import type { Locale } from "@/lib/i18n/locales";
@@ -31,11 +32,13 @@ export function CartLink({ locale, labels }: CartLinkProps) {
   const badgeText = totalQuantity > 99 ? "99+" : String(totalQuantity);
 
   return (
-    <Button
-      variant="ghost"
-      className="relative size-10 shrink-0 p-0 sm:size-8"
-      nativeButton={false}
-      render={<Link href={`/${locale}/cart`} aria-label={ariaLabel} />}
+    <Link
+      href={`/${locale}/cart`}
+      aria-label={ariaLabel}
+      className={cn(
+        buttonVariants({ variant: "ghost" }),
+        "relative size-10 shrink-0 p-0 sm:size-8",
+      )}
     >
       <ShoppingCartIcon className="size-5 sm:size-4" aria-hidden="true" />
       {totalQuantity > 0 && (
@@ -46,6 +49,6 @@ export function CartLink({ locale, labels }: CartLinkProps) {
           {badgeText}
         </span>
       )}
-    </Button>
+    </Link>
   );
 }

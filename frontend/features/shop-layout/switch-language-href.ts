@@ -13,6 +13,12 @@ const SHARED_PATHS = new Set([
   "/checkout",
   "/checkout/complete",
   "/order-tracking",
+  "/about",
+  "/contact",
+  "/policies/warranty",
+  "/policies/returns",
+  "/policies/shipping-payment",
+  "/policies/privacy",
 ]);
 
 function formatQuery(search: string): string {

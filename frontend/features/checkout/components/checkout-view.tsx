@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { cn } from "cn";
 import {
   AlertTriangleIcon,
   BanknoteIcon,
@@ -13,7 +14,7 @@ import { useRouter } from "next/navigation";
 import { SelectField } from "@/components/select-field";
 import { TextField } from "@/components/text-field";
 import { TextareaField } from "@/components/textarea-field";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
 import { removeCartItems, type CartItem } from "@/lib/cart/cart-storage";
 import { fetchCartSummary, type CartSummary } from "@/lib/cart/cart-summary";
@@ -417,14 +418,15 @@ export function CheckoutView({
             </p>
           </div>
           <div className="pt-2">
-            <Button
-              size="lg"
-              className="min-h-11 px-6 text-base font-semibold"
-              nativeButton={false}
-              render={<Link href={`/${locale}`} />}
+            <Link
+              href={`/${locale}`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-h-11 px-6 text-base font-semibold",
+              )}
             >
               {labels.continueShopping}
-            </Button>
+            </Link>
           </div>
         </section>
       ) : hasLoadError ? (
@@ -467,14 +469,15 @@ export function CheckoutView({
             </div>
           </div>
           <div>
-            <Button
-              size="lg"
-              className="min-h-11 px-6 text-base font-semibold"
-              nativeButton={false}
-              render={<Link href={`/${locale}/cart`} />}
+            <Link
+              href={`/${locale}/cart`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-h-11 px-6 text-base font-semibold",
+              )}
             >
               {labels.backToCart}
-            </Button>
+            </Link>
           </div>
         </section>
       ) : summary !== null ? (

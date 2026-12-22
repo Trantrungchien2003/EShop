@@ -1,0 +1,282 @@
+import type { SiteContentBundle } from "./types";
+
+const LAST_UPDATED_VI = "Cập nhật lần cuối: 22/12/2026";
+
+export const CONTENT_VI: SiteContentBundle = {
+  contactLabels: {
+    address: "Địa chỉ",
+    phone: "Điện thoại",
+    zalo: "Zalo",
+    whatsApp: "WhatsApp",
+    email: "Email",
+    taxCode: "Mã số thuế",
+    chatZalo: "Nhắn Zalo",
+    chatWhatsApp: "Nhắn WhatsApp",
+  },
+  policies: {
+    warranty: {
+      slug: "warranty",
+      title: "Chính sách bảo hành",
+      description:
+        "Thông tin về thời hạn bảo hành theo từng sản phẩm thiết bị POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại EShop.",
+      breadcrumb: "Chính sách bảo hành",
+      intro:
+        "Các sản phẩm máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại cửa hàng đều có thông tin bảo hành riêng theo từng mẫu máy.",
+      sections: [
+        {
+          heading: "Thời hạn bảo hành",
+          paragraphs: [
+            "Thời hạn bảo hành khác nhau tùy từng sản phẩm và được ghi rõ trên trang chi tiết của sản phẩm đó.",
+            "Thời hạn bảo hành bắt đầu tính từ ngày giao hàng.",
+          ],
+        },
+        {
+          heading: "Tiếp nhận yêu cầu bảo hành",
+          paragraphs: [
+            "Khi thiết bị phát sinh sự cố trong thời hạn bảo hành, quý khách vui lòng liên hệ với cửa hàng và cung cấp mã đơn hàng, số điện thoại đặt hàng cùng mô tả tình trạng thiết bị.",
+            "Nhân viên cửa hàng sẽ kiểm tra thông tin đơn hàng và hướng dẫn cụ thể các bước gửi kiểm tra, bảo hành.",
+          ],
+        },
+        {
+          heading: "Tra cứu thông tin đơn hàng",
+          paragraphs: [
+            "Quý khách có thể kiểm tra lại mã sản phẩm và trạng thái đơn hàng bất cứ lúc nào bằng mã đơn hàng và số điện thoại tại trang Tra cứu đơn hàng.",
+          ],
+        },
+      ],
+      relatedLinks: [
+        { subPath: "/order-tracking", label: "Tra cứu đơn hàng" },
+        { subPath: "/contact", label: "Liên hệ cửa hàng" },
+      ],
+      contactHeading: "Liên hệ hỗ trợ bảo hành",
+      contactIntro:
+        "Nếu cần hỗ trợ kiểm tra bảo hành, quý khách vui lòng liên hệ cửa hàng qua các kênh dưới đây.",
+      contactPageLinkLabel: "Mở trang liên hệ",
+      lastUpdated: LAST_UPDATED_VI,
+    },
+    returns: {
+      slug: "returns",
+      title: "Chính sách đổi trả",
+      description:
+        "Quy trình tiếp nhận và xác nhận điều kiện đổi trả sản phẩm khi khách hàng liên hệ với EShop.",
+      breadcrumb: "Chính sách đổi trả",
+      intro:
+        "Nếu sản phẩm nhận được gặp vấn đề hoặc quý khách có nhu cầu đổi trả, cửa hàng sẽ tiếp nhận và xem xét từng trường hợp cụ thể.",
+      sections: [
+        {
+          heading: "Xem xét từng yêu cầu",
+          paragraphs: [
+            "Cửa hàng kiểm tra từng yêu cầu đổi trả dựa trên tình trạng thực tế của sản phẩm và thông tin đơn hàng.",
+            "Điều kiện áp dụng cũng như phương án xử lý cụ thể sẽ được nhân viên xác nhận trực tiếp khi quý khách liên hệ với cửa hàng.",
+          ],
+        },
+        {
+          heading: "Cách gửi yêu cầu đổi trả",
+          paragraphs: [
+            "Để cửa hàng hỗ trợ nhanh, quý khách vui lòng chuẩn bị các thông tin sau khi liên hệ:",
+          ],
+          items: [
+            "Mã đơn hàng và số điện thoại đã dùng khi đặt hàng.",
+            "Tên hoặc mã sản phẩm (SKU) cần đổi trả.",
+            "Mô tả ngắn gọn tình trạng sản phẩm hoặc lý do yêu cầu.",
+          ],
+        },
+      ],
+      relatedLinks: [
+        { subPath: "/contact", label: "Gửi yêu cầu qua trang Liên hệ" },
+        { subPath: "/order-tracking", label: "Tra cứu đơn hàng" },
+      ],
+      contactHeading: "Thông tin liên hệ cửa hàng",
+      contactIntro:
+        "Quý khách có thể liên hệ trực tiếp với cửa hàng qua các kênh dưới đây hoặc gửi yêu cầu tại trang Liên hệ.",
+      contactPageLinkLabel: "Mở trang liên hệ",
+      lastUpdated: LAST_UPDATED_VI,
+    },
+    "shipping-payment": {
+      slug: "shipping-payment",
+      title: "Chính sách vận chuyển và thanh toán",
+      description:
+        "Quy định đặt hàng trực tuyến tại Việt Nam, phí vận chuyển, thanh toán COD/VietQR, báo giá quốc tế và tra cứu đơn hàng.",
+      breadcrumb: "Vận chuyển & thanh toán",
+      intro:
+        "Trang này giải thích cách đặt hàng trực tuyến, thanh toán, báo giá cho sản phẩm đặc thù hoặc đơn giao quốc tế, và cách theo dõi đơn hàng.",
+      sections: [
+        {
+          heading: "Đặt hàng trực tuyến tại Việt Nam",
+          paragraphs: [
+            "Đặt hàng trực tuyến trên website áp dụng cho các sản phẩm có giá niêm yết với địa chỉ giao hàng tại Việt Nam.",
+            "Sau khi quý khách đặt hàng, cửa hàng sẽ liên hệ để xác nhận đơn hàng trước khi gửi hàng.",
+          ],
+        },
+        {
+          heading: "Phí vận chuyển",
+          paragraphs: [
+            "Phí vận chuyển chưa bao gồm trong tạm tính trên giỏ hàng và sẽ được nhân viên thông báo khi cửa hàng liên hệ xác nhận đơn hàng.",
+          ],
+        },
+        {
+          heading: "Phương thức thanh toán",
+          paragraphs: [
+            "Khách hàng đặt hàng giao tại Việt Nam có thể chọn phương thức thanh toán phù hợp khi đặt hàng:",
+          ],
+          items: [
+            "Thanh toán khi nhận hàng (COD): thanh toán trực tiếp cho đơn vị giao hàng khi nhận kiện hàng.",
+            "Chuyển khoản ngân hàng qua mã QR (VietQR): quét mã QR hiển thị sau khi đặt hàng và giữ nguyên nội dung chuyển khoản; cửa hàng xác nhận thanh toán sau khi nhận được tiền.",
+          ],
+        },
+        {
+          heading: "Sản phẩm báo giá theo ngày và khách hàng ở nước ngoài",
+          paragraphs: [
+            "Một số sản phẩm có giá thay đổi theo ngày nên không đặt trực tiếp qua giỏ hàng. Quý khách gửi yêu cầu báo giá để nhân viên xác nhận mức giá tại thời điểm đặt mua.",
+            "Khách hàng có nhu cầu giao hàng ngoài Việt Nam vui lòng gửi yêu cầu báo giá để cửa hàng trao đổi phương án vận chuyển và chi phí phù hợp.",
+          ],
+        },
+        {
+          heading: "Tra cứu đơn hàng",
+          paragraphs: [
+            "Quý khách có thể theo dõi trạng thái xử lý, giao hàng và thông tin thanh toán bất cứ lúc nào bằng mã đơn hàng và số điện thoại tại trang Tra cứu đơn hàng.",
+          ],
+        },
+      ],
+      relatedLinks: [
+        { subPath: "/order-tracking", label: "Tra cứu đơn hàng" },
+        { subPath: "/quote-request", label: "Yêu cầu báo giá" },
+      ],
+      contactHeading: "Cần giải đáp về giao hàng hoặc thanh toán?",
+      contactIntro:
+        "Nếu cần hỗ trợ thêm về đơn hàng, phí vận chuyển hoặc phương thức thanh toán, quý khách vui lòng liên hệ cửa hàng.",
+      contactPageLinkLabel: "Mở trang liên hệ",
+      lastUpdated: LAST_UPDATED_VI,
+    },
+    privacy: {
+      slug: "privacy",
+      title: "Chính sách bảo mật thông tin",
+      description:
+        "Thông tin về việc thu thập, sử dụng, lưu trữ, bảo vệ dữ liệu cá nhân và quyền của khách hàng theo quy định bảo vệ dữ liệu cá nhân tại Việt Nam.",
+      breadcrumb: "Chính sách bảo mật",
+      intro:
+        "Chính sách này giải thích cách cửa hàng thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của khách hàng khi đặt hàng hoặc gửi yêu cầu tư vấn, báo giá trên website.",
+      sections: [
+        {
+          heading: "Dữ liệu cá nhân được thu thập",
+          paragraphs: [
+            "Khi quý khách đặt hàng trực tuyến, gửi yêu cầu báo giá hoặc gửi yêu cầu tư vấn, cửa hàng thu thập các thông tin do quý khách chủ động cung cấp trên biểu mẫu:",
+          ],
+          items: [
+            "Họ tên, số điện thoại và địa chỉ email.",
+            "Địa chỉ giao hàng (tỉnh/thành phố, địa chỉ chi tiết) hoặc quốc gia nhận hàng.",
+            "Ghi chú đơn hàng, nội dung yêu cầu tư vấn hoặc báo giá.",
+            "Danh sách sản phẩm và số lượng trong đơn hàng hoặc yêu cầu báo giá.",
+          ],
+        },
+        {
+          heading: "Mục đích thu thập và sử dụng dữ liệu",
+          paragraphs: [
+            "Cửa hàng chỉ sử dụng dữ liệu cá nhân cho các mục đích trực tiếp liên quan đến giao dịch và yêu cầu của quý khách:",
+          ],
+          items: [
+            "Xử lý, xác nhận và giao đơn hàng.",
+            "Lập báo giá, tư vấn lựa chọn thiết bị và liên hệ phản hồi yêu cầu của quý khách.",
+            "Hỗ trợ bảo hành, giải quyết thắc mắc sau bán hàng và thực hiện nghĩa vụ kế toán theo quy định.",
+          ],
+        },
+        {
+          heading: "Sự đồng ý của khách hàng",
+          paragraphs: [
+            "Trước khi gửi đơn hàng, yêu cầu báo giá hoặc yêu cầu tư vấn, hệ thống yêu cầu quý khách đánh dấu vào ô xác nhận đồng ý để cửa hàng lưu trữ và sử dụng thông tin cho mục đích xử lý đơn hàng hoặc liên hệ tư vấn.",
+          ],
+        },
+        {
+          heading: "Đối tượng được tiếp cận thông tin",
+          paragraphs: [
+            "Dữ liệu cá nhân của quý khách chỉ được tiếp cận bởi nhân viên cửa hàng có trách nhiệm xử lý đơn hàng, báo giá và hỗ trợ khách hàng.",
+            "Khi giao hàng, đơn vị vận chuyển chỉ nhận những thông tin cần thiết để thực hiện việc giao nhận (như tên người nhận, số điện thoại và địa chỉ giao hàng).",
+          ],
+        },
+        {
+          heading: "Thời gian lưu trữ dữ liệu",
+          paragraphs: [
+            "Thông tin đơn hàng và yêu cầu của khách hàng được lưu trữ trong thời gian cần thiết để hoàn tất đơn hàng, phục vụ nghĩa vụ bảo hành và đáp ứng yêu cầu lưu trữ chứng từ kế toán theo quy định pháp luật.",
+          ],
+        },
+        {
+          heading: "Cookie và lưu trữ trên trình duyệt",
+          paragraphs: [
+            "Website sử dụng cookie và bộ nhớ trình duyệt cho các chức năng thiết yếu sau:",
+          ],
+          items: [
+            "Ghi nhớ lựa chọn ngôn ngữ hiển thị và khu vực giao hàng (Việt Nam hoặc Quốc tế).",
+            "Lưu giỏ hàng ngay trên trình duyệt của khách hàng.",
+            "Duy trì phiên đăng nhập an toàn dành cho nhân viên quản trị hệ thống.",
+          ],
+        },
+        {
+          heading: "Quyền của khách hàng đối với dữ liệu cá nhân",
+          paragraphs: [
+            "Theo quy định về bảo vệ dữ liệu cá nhân tại Việt Nam, quý khách có quyền yêu cầu xem, chỉnh sửa, xóa dữ liệu cá nhân của mình hoặc rút lại sự đồng ý đã cấp.",
+            "Để thực hiện các quyền này, quý khách vui lòng liên hệ trực tiếp với cửa hàng theo thông tin liên hệ bên dưới.",
+          ],
+        },
+      ],
+      relatedLinks: [{ subPath: "/contact", label: "Liên hệ cửa hàng" }],
+      contactHeading: "Liên hệ về dữ liệu cá nhân",
+      contactIntro:
+        "Mọi yêu cầu xem, chỉnh sửa, xóa thông tin hoặc rút lại sự đồng ý, quý khách vui lòng liên hệ cửa hàng qua các kênh dưới đây.",
+      contactPageLinkLabel: "Mở trang liên hệ",
+      lastUpdated: LAST_UPDATED_VI,
+    },
+  },
+  about: {
+    title: "Giới thiệu",
+    description:
+      "Tìm hiểu về EShop — cửa hàng cung cấp máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền.",
+    breadcrumb: "Giới thiệu",
+    intro:
+      "EShop cung cấp thiết bị bán hàng cho quầy thu ngân, cửa hàng bán lẻ, nhà hàng và kho hàng.",
+    sections: [
+      {
+        heading: "Sản phẩm cửa hàng cung cấp",
+        paragraphs: [
+          "Cửa hàng tập trung vào các nhóm thiết bị phần cứng phục vụ vận hành bán hàng và quản lý kho:",
+        ],
+        items: [
+          "Máy POS cảm ứng, máy POS để bàn và thiết bị bán hàng.",
+          "Máy quét mã vạch có dây, không dây và để bàn.",
+          "Máy in nhiệt in hóa đơn và máy in tem nhãn.",
+          "Ngăn kéo đựng tiền và phụ kiện đi kèm.",
+        ],
+      },
+      {
+        heading: "Cách đặt mua và nhận tư vấn",
+        paragraphs: [
+          "Với các sản phẩm có giá niêm yết giao tại Việt Nam, quý khách có thể thêm vào giỏ hàng và đặt mua trực tiếp trên website, chọn thanh toán khi nhận hàng hoặc chuyển khoản qua mã QR. Phí vận chuyển sẽ được nhân viên thông báo khi xác nhận đơn hàng.",
+          "Với sản phẩm báo giá theo ngày hoặc đơn hàng giao ngoài Việt Nam, quý khách có thể gửi yêu cầu báo giá hoặc liên hệ trực tiếp để nhân viên kiểm tra cấu hình và báo giá phù hợp.",
+        ],
+      },
+    ],
+    categoriesHeading: "Danh mục sản phẩm",
+    categoriesDescription:
+      "Xem các dòng thiết bị đang có trên cửa hàng theo từng danh mục.",
+    categoriesNavLabel: "Xem theo danh mục",
+    contactHeading: "Cần tư vấn thiết bị cho cửa hàng của bạn?",
+    contactDescription:
+      "Cho chúng tôi biết mô hình kinh doanh hoặc danh sách thiết bị cần tìm để nhân viên hỗ trợ tư vấn.",
+    contactLinkLabel: "Liên hệ tư vấn",
+    quoteLinkLabel: "Yêu cầu báo giá",
+  },
+  contact: {
+    title: "Liên hệ",
+    description:
+      "Thông tin liên hệ cửa hàng EShop và biểu mẫu gửi yêu cầu tư vấn thiết bị bán hàng.",
+    breadcrumb: "Liên hệ",
+    intro:
+      "Liên hệ trực tiếp với cửa hàng qua các kênh bên dưới hoặc để lại thông tin để nhân viên tư vấn thiết bị phù hợp cho nhu cầu của bạn.",
+    detailsHeading: "Thông tin cửa hàng",
+    emptyStoreNotice:
+      "Quý khách có thể gửi yêu cầu qua biểu mẫu bên cạnh để nhân viên cửa hàng liên hệ lại.",
+    formHeading: "Gửi yêu cầu tư vấn",
+    formDescription:
+      "Để lại thông tin liên hệ và nhu cầu thiết bị, nhân viên cửa hàng sẽ xem và phản hồi lại cho bạn.",
+    quoteLinkLabel: "Cần báo giá cụ thể? Mở trang yêu cầu báo giá",
+  },
+};

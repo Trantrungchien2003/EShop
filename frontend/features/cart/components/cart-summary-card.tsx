@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { AlertTriangleIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -91,14 +91,15 @@ export function CartSummaryCard({
 
       <div className="space-y-2 pt-1">
         {canProceedToCheckout ? (
-          <Button
-            size="lg"
-            className="min-h-11 w-full text-base font-semibold"
-            nativeButton={false}
-            render={<Link href={`/${locale}/checkout`} />}
+          <Link
+            href={`/${locale}/checkout`}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "min-h-11 w-full text-base font-semibold",
+            )}
           >
             {labels.checkOut}
-          </Button>
+          </Link>
         ) : (
           <Button
             type="button"

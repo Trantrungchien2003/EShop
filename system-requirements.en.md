@@ -239,8 +239,10 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/chat | Chat with AI |
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
+| PUT /api/auth/password | Change one's own password |
+| GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
-| /api/admin/* | Administration; sign-in and correct role required. Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
+| /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
 
 ## 8. Business rules
 

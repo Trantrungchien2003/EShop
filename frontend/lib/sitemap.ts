@@ -1,0 +1,83 @@
+import type { MetadataRoute } from "next";
+
+import { normalizeSiteUrl } from "@/lib/site-url";
+
+export type SitemapSlugPair = {
+  vi: string;
+  en: string;
+};
+
+export type SitemapCatalogData = {
+  categories: readonly SitemapSlugPair[];
+  products: readonly SitemapSlugPair[];
+};
+
+export const STATIC_SITEMAP_PATHS = [
+  "",
+  "/on-sale",
+  "/quote-request",
+  "/about",
+  "/contact",
+  "/policies/warranty",
+  "/policies/returns",
+  "/policies/shipping-payment",
+  "/policies/privacy",
+] as const;
+
+function buildBilingualEntries(
+  baseUrl: string,
+  viPath: string,
+  enPath: string,
+): MetadataRoute.Sitemap {
+  const viUrl = `${baseUrl}${viPath}`;
+  const enUrl = `${baseUrl}${enPath}`;
+  const alternates = {
+    languages: {
+      vi: viUrl,
+      en: enUrl,
+      "x-default": viUrl,
+    },
+  };
+
+  return [
+    { url: viUrl, alternates },
+    { url: enUrl, alternates },
+  ];
+}
+
+/** Builds sitemap entries for static pages plus visible categories and products in both languages. */
+export function buildSitemapEntries(
+  siteUrl: string,
+  catalog: SitemapCatalogData | null,
+): MetadataRoute.Sitemap {
+  const baseUrl = normalizeSiteUrl(siteUrl);
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const path of STATIC_SITEMAP_PATHS) {
+    entries.push(...buildBilingualEntries(baseUrl, `/vi${path}`, `/en${path}`));
+  }
+
+  if (!catalog) return entries;
+
+  for (const category of catalog.categories) {
+    entries.push(
+      ...buildBilingualEntries(
+        baseUrl,
+        `/vi/categories/${encodeURIComponent(category.vi)}`,
+        `/en/categories/${encodeURIComponent(category.en)}`,
+      ),
+    );
+  }
+
+  for (const product of catalog.products) {
+    entries.push(
+      ...buildBilingualEntries(
+        baseUrl,
+        `/vi/products/${encodeURIComponent(product.vi)}`,
+        `/en/products/${encodeURIComponent(product.en)}`,
+      ),
+    );
+  }
+
+  return entries;
+}

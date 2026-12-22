@@ -38,6 +38,6 @@ function redirectToSignIn(request: NextRequest) {
 }
 
 export const config = {
-  // Skips the API, Next.js internals and files.
-  matcher: ["/((?!api(?:/|$)|_next/|.*\\.).*)"],
+  // Skips the API, Next.js internals, extensionless icon routes and files.
+  matcher: ["/((?!api(?:/|$)|_next/|icon(?:/|$)|apple-icon(?:/|$)|.*\\.).*)"],
 };

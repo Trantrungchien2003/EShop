@@ -222,18 +222,15 @@ export function ProductDetailView({
 
           <div className="pt-1">
             {isQuoteOnly ? (
-              <Button
-                size="lg"
-                className="min-h-11 w-full px-6 text-base font-semibold sm:w-auto"
-                nativeButton={false}
-                render={
-                  <Link
-                    href={`/${locale}/quote-request?product=${product.id}`}
-                  />
-                }
+              <Link
+                href={`/${locale}/quote-request?product=${product.id}`}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "min-h-11 w-full px-6 text-base font-semibold sm:w-auto",
+                )}
               >
                 {detail.requestQuote}
-              </Button>
+              </Link>
             ) : product.inStock ? (
               <AddToCartControls
                 key={product.id}

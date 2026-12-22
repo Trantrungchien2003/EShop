@@ -1,7 +1,8 @@
 import { Suspense } from "react";
+import { cn } from "cn";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
@@ -151,20 +152,17 @@ export async function ShopHeader() {
 
           <Suspense
             fallback={
-              <Button
-                variant="ghost"
-                className="min-h-10 min-w-10 sm:min-h-8 sm:min-w-8"
-                nativeButton={false}
-                render={
-                  <Link
-                    href={`/${otherLocale}`}
-                    hrefLang={otherLocale}
-                    aria-label={site.switchLanguage}
-                  />
-                }
+              <Link
+                href={`/${otherLocale}`}
+                hrefLang={otherLocale}
+                aria-label={site.switchLanguage}
+                className={cn(
+                  buttonVariants({ variant: "ghost" }),
+                  "min-h-10 min-w-10 sm:min-h-8 sm:min-w-8",
+                )}
               >
                 {otherLocale.toUpperCase()}
-              </Button>
+              </Link>
             }
           >
             <LanguageSwitcherServer

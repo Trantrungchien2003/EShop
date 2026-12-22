@@ -10,26 +10,33 @@ import { readSearchQuery } from "@/lib/catalog/search-query";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
+import { buildSharedAlternates } from "@/lib/site-url";
 
 type SearchPageProps = PageProps<"/[lang]/search">;
 
 export async function generateMetadata({
   searchParams,
 }: SearchPageProps): Promise<Metadata> {
-  const [resolvedSearchParams, { search }] = await Promise.all([
+  const [locale, resolvedSearchParams, { search }] = await Promise.all([
+    getLocale(),
     searchParams,
     getDictionary(),
   ]);
   const query = readSearchQuery(resolvedSearchParams);
 
+  if (query) {
+    return {
+      title: search.resultsHeading.replace("{query}", () => query),
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
   return {
-    title: query
-      ? search.resultsHeading.replace("{query}", () => query)
-      : search.emptyHeading,
-    robots: {
-      index: false,
-      follow: true,
-    },
+    title: search.emptyHeading,
+    alternates: buildSharedAlternates(locale, "/search"),
   };
 }
 

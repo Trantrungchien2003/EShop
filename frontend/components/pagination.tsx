@@ -1,6 +1,7 @@
+import { cn } from "cn";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export type PaginationLabels = {
   navigation: string;
@@ -46,15 +47,15 @@ export function Pagination({
           {labels.previous}
         </Button>
       ) : (
-        <Button
-          variant="outline"
-          size="sm"
-          className="min-h-10 sm:min-h-7"
-          nativeButton={false}
-          render={<Link href={getHref(page - 1)} />}
+        <Link
+          href={getHref(page - 1)}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "min-h-10 sm:min-h-7",
+          )}
         >
           {labels.previous}
-        </Button>
+        </Link>
       )}
 
       <span className="text-sm text-muted-foreground">
@@ -71,15 +72,15 @@ export function Pagination({
           {labels.next}
         </Button>
       ) : (
-        <Button
-          variant="outline"
-          size="sm"
-          className="min-h-10 sm:min-h-7"
-          nativeButton={false}
-          render={<Link href={getHref(page + 1)} />}
+        <Link
+          href={getHref(page + 1)}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "min-h-10 sm:min-h-7",
+          )}
         >
           {labels.next}
-        </Button>
+        </Link>
       )}
     </nav>
   );
