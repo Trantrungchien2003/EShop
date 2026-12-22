@@ -179,7 +179,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 - **AI-04:** creates a quote request when the customer agrees to leave contact details.
 - **AI-05:** hands over to staff on request, for complaints or discounts, or when it has no data.
 
-AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver documents the AI can read. The assistant runs on Claude (Anthropic) and stays off until the shop turns it on, because every message costs money. For AI-04 it fills the quote form with a summary of the conversation, and the customer sends it.
+AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver documents the AI can read. The assistant runs on Claude (Anthropic) or Gemini (Google), as chosen in the settings, and stays off until the shop turns it on. For AI-04 it fills the quote form with a summary of the conversation, and the customer sends it.
 
 ### Functions the AI can call
 

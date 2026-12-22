@@ -179,7 +179,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - **AI-04:** tạo yêu cầu báo giá khi khách đồng ý để lại thông tin.
 - **AI-05:** chuyển cho nhân viên khi khách yêu cầu, khiếu nại, xin giảm giá, hoặc AI không có dữ liệu.
 
-AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài liệu driver mà AI đọc được. Trợ lý chạy bằng Claude (Anthropic) và tắt cho đến khi cửa hàng bật lên, vì mỗi tin nhắn đều tốn tiền. Với AI-04, trợ lý điền sẵn form báo giá bằng phần tóm tắt cuộc trò chuyện, và khách tự gửi.
+AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài liệu driver mà AI đọc được. Trợ lý chạy bằng Claude (Anthropic) hoặc Gemini (Google) theo lựa chọn trong phần cài đặt và mặc định tắt cho đến khi cửa hàng bật lên. Với AI-04, trợ lý điền sẵn form báo giá bằng phần tóm tắt cuộc trò chuyện, và khách tự gửi.
 
 ### Hàm AI được gọi
 

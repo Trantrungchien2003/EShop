@@ -69,7 +69,7 @@ public static class DependencyInjection
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IChatRepository, ChatRepository>();
         services.Configure<AiOptions>(configuration.GetSection(AiOptions.SectionName));
-        services.AddSingleton<IChatClientProvider, AnthropicChatClientProvider>();
+        services.AddSingleton<IChatClientProvider, AiChatClientProvider>();
         services.AddScoped<IDiscountRepository, DiscountRepository>();
         services.AddScoped<ILeadRepository, LeadRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
