@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import { API_URL } from "./lib/api-url";
+import { getSecurityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -13,6 +14,14 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: getSecurityHeaders(process.env.NODE_ENV === "production"),
+      },
+    ];
   },
   async rewrites() {
     return [

@@ -143,6 +143,9 @@ Authentication is ASP.NET Core Identity with an HttpOnly, Secure, SameSite=Lax c
 - Staff cookies are checked against the database on every request (`StaffSessionValidator`): a changed role, a lock or a reset password ends the account's other sessions at once. Changing one's own password (`PUT /api/auth/password`) keeps the current session. Administrators manage accounts at `/api/admin/staff`; the last unlocked administrator cannot be locked or lose the role (409 `lastAdministrator`), and the check runs in a serializable transaction. The `staff-account` command also unlocks, as a way back in.
 - Sign-in (`/api/auth/sign-in`) never says why it failed. An account locks for 15 minutes after 5 wrong passwords, and each address gets 10 attempts per minute (`SignIn:AttemptsPerMinute`).
 - API tests use `ApiFixture`, which has one account for each role on a temporary database.
+- `AdminEndpointAccessTests` calls every mapped `/api/admin` route anonymously and with each role. A new route open to sales staff must also be added to its `_salesPrefixes`, or the test fails.
+- `lib/security-headers.ts` adds headers to every page through `next.config.ts`: no framing, `nosniff`, a referrer policy, and HSTS in production. Next.js does not add them to the answers it forwards from the API, so `UseSecurityHeaders` in the API sets its own. There is no script policy yet, because nonces would make every page dynamic.
+- Spam protection: every public form that saves has a rate limit; quote and consultation forms also have the hidden `website` field. Orders rely on the rate limit and on staff confirming each order.
 
 The AI assistant (phase 2) is called from .NET through Microsoft.Extensions.AI with function calling.
 

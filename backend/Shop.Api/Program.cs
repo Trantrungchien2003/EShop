@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Shop.Api.Errors;
 using Shop.Api.RateLimiting;
+using Shop.Api.Security;
 using Shop.Application;
 using Shop.Application.Users;
 using Shop.Infrastructure;
@@ -51,6 +52,7 @@ switch (args)
 }
 
 app.UseForwardedHeaders();
+app.UseSecurityHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseRouting();
