@@ -19,8 +19,16 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
 import { useCustomerSession } from "@/lib/account/use-customer-session";
 import { isValidVietnamPhone } from "@/lib/contact-validation";
-import { removeCartItems, type CartItem } from "@/lib/cart/cart-storage";
-import { fetchCartSummary, type CartSummary } from "@/lib/cart/cart-summary";
+import {
+  readCart,
+  removeCartItems,
+  type CartItem,
+} from "@/lib/cart/cart-storage";
+import {
+  fetchCartSummary,
+  prefetchCartSummary,
+  type CartSummary,
+} from "@/lib/cart/cart-summary";
 import { useCart } from "@/lib/cart/use-cart";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import { formatTemplate } from "@/lib/format-template";
@@ -90,6 +98,21 @@ export function CheckoutView({
   acceptsBankTransfer,
   labels,
 }: CheckoutViewProps) {
+  // Start POST /api/cart/summary on the first browser render without changing the hydrated skeleton.
+  useState(() => {
+    if (typeof window !== "undefined") {
+      const storedItems = readCart();
+      if (storedItems.length > 0) {
+        prefetchCartSummary({
+          language: locale,
+          currency: "VND",
+          items: storedItems,
+        });
+      }
+    }
+    return null;
+  });
+
   const router = useRouter();
   const { items, isLoaded } = useCart();
 
@@ -198,37 +221,43 @@ export function CheckoutView({
     fetchIdRef.current = fetchId;
     const requestItems = items;
 
-    fetchCartSummary({
-      language: locale,
-      currency: "VND",
-      items: requestItems,
-      signal: controller.signal,
-    })
-      .then((summary) => {
-        if (fetchId !== fetchIdRef.current || controller.signal.aborted) {
-          return;
-        }
-        setFetchState({
-          summary,
-          summaryKey: requestKey,
-          errorKey: null,
-        });
-        setPriceChange(null);
-        setUnavailableAfterSubmit(false);
+    queueMicrotask(() => {
+      if (fetchId !== fetchIdRef.current || controller.signal.aborted) {
+        return;
+      }
+
+      fetchCartSummary({
+        language: locale,
+        currency: "VND",
+        items: requestItems,
+        signal: controller.signal,
       })
-      .catch((error: unknown) => {
-        if (
-          fetchId !== fetchIdRef.current ||
-          controller.signal.aborted ||
-          isAbortError(error)
-        ) {
-          return;
-        }
-        setFetchState((previous) => ({
-          ...previous,
-          errorKey: requestKey,
-        }));
-      });
+        .then((summary) => {
+          if (fetchId !== fetchIdRef.current || controller.signal.aborted) {
+            return;
+          }
+          setFetchState({
+            summary,
+            summaryKey: requestKey,
+            errorKey: null,
+          });
+          setPriceChange(null);
+          setUnavailableAfterSubmit(false);
+        })
+        .catch((error: unknown) => {
+          if (
+            fetchId !== fetchIdRef.current ||
+            controller.signal.aborted ||
+            isAbortError(error)
+          ) {
+            return;
+          }
+          setFetchState((previous) => ({
+            ...previous,
+            errorKey: requestKey,
+          }));
+        });
+    });
 
     return () => {
       controller.abort();

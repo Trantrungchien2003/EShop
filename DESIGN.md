@@ -159,7 +159,7 @@ A pale sky ground, white tiles, one strong counter blue and navy ink; red and ye
 
 ## Typography
 
-**Display, body and label font:** Be Vietnam Pro (Google Fonts, Latin and Vietnamese subsets, weights 400 to 800), with the system sans-serif as fallback. It was drawn for Vietnamese, so stacked accents such as "ể" and "ặ" stay clear at heavy weights. The staff pages keep Inter.
+**Display, body and label font:** Be Vietnam Pro (Google Fonts, Latin and Vietnamese subsets, weights 400 to 800), with the system sans-serif as fallback. It was drawn for Vietnamese, so stacked accents such as "ể" and "ặ" stay clear at heavy weights. The staff pages keep Inter, declared in its own module (`frontend/lib/admin-font.ts`) so customer pages do not load it.
 
 ### Hierarchy
 - **Display** (800, 2.5rem on wide screens, 2.25rem from 640px and 1.9rem on phones, line height 1.12, tracking -0.02em): the one h1 in the hero banner, balanced across lines.

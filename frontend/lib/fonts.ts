@@ -1,9 +1,4 @@
-import { Be_Vietnam_Pro, Inter } from "next/font/google";
-
-export const inter = Inter({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-sans",
-});
+import { Be_Vietnam_Pro } from "next/font/google";
 
 /** The shop's face: drawn for Vietnamese, so stacked accents stay clear at every weight. */
 export const beVietnamPro = Be_Vietnam_Pro({

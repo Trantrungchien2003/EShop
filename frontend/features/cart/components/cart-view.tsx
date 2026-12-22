@@ -6,11 +6,16 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import {
+  readCart,
   removeFromCart,
   setCartQuantity,
   type CartItem,
 } from "@/lib/cart/cart-storage";
-import { fetchCartSummary, type CartSummary } from "@/lib/cart/cart-summary";
+import {
+  fetchCartSummary,
+  prefetchCartSummary,
+  type CartSummary,
+} from "@/lib/cart/cart-summary";
 import { useCart } from "@/lib/cart/use-cart";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import { formatTemplate } from "@/lib/format-template";
@@ -54,6 +59,21 @@ export function CartView({
   labels,
   emptyCategories,
 }: CartViewProps) {
+  // Start POST /api/cart/summary on the first browser render without changing the hydrated skeleton.
+  useState(() => {
+    if (typeof window !== "undefined") {
+      const storedItems = readCart();
+      if (storedItems.length > 0) {
+        prefetchCartSummary({
+          language: locale,
+          currency,
+          items: storedItems,
+        });
+      }
+    }
+    return null;
+  });
+
   const { items, totalQuantity, isLoaded } = useCart();
   const [refreshNonce, setRefreshNonce] = useState(0);
   const [pendingRequestId, setPendingRequestId] = useState(0);
@@ -118,8 +138,7 @@ export function CartView({
     requestIdRef.current = requestId;
     const requestItems = items;
 
-    const timerId = window.setTimeout(() => {
-      setPendingRequestId(requestId);
+    const runFetch = () => {
       fetchCartSummary({
         language: locale,
         currency,
@@ -151,6 +170,24 @@ export function CartView({
             settledRequestId: requestId,
           }));
         });
+    };
+
+    if (delay === 0) {
+      queueMicrotask(() => {
+        if (requestId !== requestIdRef.current || controller.signal.aborted) {
+          return;
+        }
+        setPendingRequestId(requestId);
+        runFetch();
+      });
+      return () => {
+        controller.abort();
+      };
+    }
+
+    const timerId = window.setTimeout(() => {
+      setPendingRequestId(requestId);
+      runFetch();
     }, delay);
 
     return () => {

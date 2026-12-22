@@ -36,6 +36,11 @@ function load(): void {
     .catch(() => setSession({ status: "guest" }));
 }
 
+// Start asking as soon as this module runs in the browser, without waiting for hydration to subscribe.
+if (typeof window !== "undefined" && typeof fetch === "function") {
+  load();
+}
+
 export function subscribeCustomerSession(listener: () => void): () => void {
   listeners.add(listener);
   load();

@@ -61,9 +61,12 @@ npm run typecheck
 npm test               # Vitest
 npx vitest run proxy.test.ts -t "redirects"   # single file or test
 npx shadcn@latest add <component>             # adds to components/ui
+npm run speed                                 # LCP of six customer pages on emulated 4G (--network slow-4g, --base)
+npm run browsers                              # the same pages and the cart-to-checkout flow in Chrome, Edge and WebKit
 ```
 
 - The admin area needs the API running too. `API_URL` (default `http://localhost:5180`) tells Next.js where it is; production needs it both when building and when running.
+- `npm run speed` and `npm run browsers` need the API with sample data and a production build (`npm run build`, `npm start`). They use the installed Chrome and Edge and Playwright's WebKit (`npx playwright-core install webkit`). `PERFORMANCE.md` holds the target (main content within 2.5 s on 4G) and the last results; measure again after large frontend changes.
 - Next.js 16 differs from older versions. Read the relevant guide in `frontend/node_modules/next/dist/docs/` before using an API; `frontend/AGENTS.md` is maintained by Next.js itself.
 - `frontend/eslint.config.mjs` fails on non-kebab-case files and folders, names such as `userID`, imports against the layering, and imports between features.
 
@@ -124,7 +127,7 @@ Customer pages:
 - The currency comes from `getRegion()` (cookie `region`, "Deliver to" in the header, Vietnam by default), never from the language.
 - Category, search and on-sale pages share `ProductCatalog`; its `scope` says which products it lists and must go into every link it builds, or the search text is lost.
 - `GET /api/products/{slug}` finds a slug in either language, so the language link keeps the slug and the product page redirects to the translated one. It says only whether a product is in stock, never how many.
-- `lib/cart/cart-storage.ts` keeps the cart in `localStorage` as product ids and quantities only; read it with `useCart()`, which follows changes in other tabs. Prices, totals and what cannot be ordered always come from `POST /api/cart/summary`. `CartCalculator` works them out and is the one place to do so, for orders too.
+- `lib/cart/cart-storage.ts` keeps the cart in `localStorage` as product ids and quantities only; read it with `useCart()`, which follows changes in other tabs. Prices, totals and what cannot be ordered always come from `POST /api/cart/summary`. `CartCalculator` works them out and is the one place to do so, for orders too. Cart and checkout start that request during their first browser render (`prefetchCartSummary`); the effect reuses it only for the same cart, language and currency within 5 seconds, and any other prefetch is aborted.
 - The bundle builder keeps its set in the address bar (`?items=12x1.15x2`, `features/bundles/bundle-items.ts`) and changes it with `window.history.replaceState`, which Next.js keeps in step with `useSearchParams` without loading the page again. `components/quote-pdf-download.tsx` is the PDF quote button of the cart and the builder.
 - Direct children of `<main>` get the page width from CSS; `data-full-bleed` lets one span the whole screen, with `page-width` on its content.
 - The header has a utility strip (from 768px; not sticky) above the sticky blue bar, which holds the logo, the "Categories" button (`components/category-mega-menu.tsx`: a dropdown on wide screens, a sheet on phones), delivery country, search, cart, account and language. `--shop-sticky-h` in `app/globals.css` is the bar's height: change it with the header. Anchors and focused fields scroll clear of it through `scroll-padding-top`, and a sticky side panel uses `lg:top-[calc(var(--shop-sticky-h)+1.5rem)]`.

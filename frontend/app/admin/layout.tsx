@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
-import { inter } from "@/lib/fonts";
+import { inter } from "@/lib/admin-font";
 
 export const metadata: Metadata = {
   title: { default: "Quản trị EShop", template: "%s | Quản trị EShop" },
