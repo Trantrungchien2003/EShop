@@ -46,7 +46,7 @@ Một website, một mã nguồn và một database phục vụ cả hai thị t
 | Đăng nhập | ASP.NET Core Identity, cookie HttpOnly |
 | Tác vụ nền | Hangfire: gửi email, thông báo đơn |
 | Trợ lý AI | Gọi từ .NET qua Microsoft.Extensions.AI, có function calling |
-| Tìm không dấu | Cột SearchName đã bỏ dấu, đổi cả đ thành d |
+| Tìm không dấu | Cột SearchName viết thường, đã bỏ dấu, đổi cả đ thành d |
 
 Luồng xử lý: trình duyệt → Next.js → ASP.NET Core API → SQL Server. Frontend không truy cập database trực tiếp.
 
@@ -122,10 +122,10 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 | Vai trò | Quyền |
 |---|---|
-| Khách vãng lai | Xem, tìm kiếm, chat AI, đặt hàng, gửi yêu cầu báo giá, tra cứu đơn |
-| Khách có tài khoản | Thêm thông tin đã lưu và lịch sử đơn; sau này có yêu thích, đánh giá, bảo hành |
-| Nhân viên bán hàng | Xử lý đơn, khách tiềm năng, hội thoại chuyển từ AI |
-| Nhân viên kho, kỹ thuật | Nhập xuất kho, serial, bảo hành |
+| Khách vãng lai | Xem, tìm kiếm, chat AI, đặt hàng, gửi yêu cầu báo giá, tra cứu đơn; tra bảo hành, gửi và theo dõi yêu cầu sửa chữa (đợt 3) |
+| Khách có tài khoản | Thêm thông tin đã lưu, lịch sử đơn và yêu thích; sau này có đánh giá |
+| Nhân viên bán hàng | Xử lý đơn, khách tiềm năng, hội thoại chuyển từ AI, xem đơn chờ serial và gán serial cho đơn, tra serial và phiếu sửa chữa |
+| Nhân viên kho, kỹ thuật | Nhập xuất kho, ngưỡng sắp hết hàng, xem đơn chờ serial và gán serial (không thấy thông tin khách), tra serial và phiếu sửa chữa |
 | Quản trị viên | Toàn quyền, gồm sản phẩm, giá, người dùng, cấu hình |
 
 ## 3. Chức năng phía khách
@@ -161,7 +161,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | QT-05 | Danh sách yêu cầu báo giá, gán nhân viên phụ trách; nhân viên tạo đơn từ yêu cầu sau khi thống nhất giá với khách | 1 |
 | QT-06 | Xem hội thoại AI, tiếp nhận khách được chuyển | 2 |
 | QT-07 | Kho: nhập, xuất, serial, cảnh báo sắp hết | 3 |
-| QT-08 | Phiếu bảo hành, sửa chữa; hóa đơn điện tử | 3 |
+| QT-08 | Phiếu bảo hành, sửa chữa; hóa đơn điện tử sau khi cửa hàng chọn nhà cung cấp (xem mục 11) | 3 |
 | QT-09 | Khuyến mãi, banner, bài viết | 4 |
 | QT-10 | Hồ sơ khách hàng, lịch chăm sóc | 4 |
 | QT-11 | Báo cáo doanh thu, sản phẩm bán chạy, tỷ lệ chuyển đổi (đã làm ngày 22/12/2026) | 4 |
@@ -189,7 +189,7 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 | get_product | slug sản phẩm | Giá, giảm giá, thông số, thiết bị tương thích, bảo hành, tài liệu, còn hàng hay hết |
 | list_categories | không có | Các danh mục đang hiện |
 | get_store_contact | không có | Tên cửa hàng, điện thoại, Zalo, email và địa chỉ |
-| request_staff | lý do, tóm tắt | Khách nhận form báo giá đã điền sẵn phần tóm tắt |
+| request_staff | lý do, tóm tắt | Khách nhận form báo giá đã điền sẵn phần tóm tắt; từ đợt 3, máy hỏng, bảo hành hoặc sửa chữa thì nhận form yêu cầu sửa chữa thay vào đó |
 
 ### Quy tắc
 
@@ -202,25 +202,30 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 
 ## 6. Dữ liệu
 
+Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
+
 | Bảng | Trường chính | Đợt |
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (chỉ nhân viên); khách có thêm FullName, ConsentAt | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId; TracksSerials (bật theo dõi serial) và LowStockLevel (ngưỡng sắp hết hàng, để trống là không cảnh báo) (đợt 3) | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (một dòng) | 1 |
 | Orders | Code, RequestId, UserId (có thể trống), CustomerName, Phone, Email (có thể trống), Province, Address, Note, Language, ConsentAt, ShippingFee (trống đến khi nhân viên xác nhận), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
-| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (số tháng bảo hành chép từ sản phẩm lúc đặt đơn, như giá; đơn cũ lấy theo sản phẩm hiện tại khi chuyển đổi dữ liệu) (đợt 3) | 1 |
 | OrderLogs | OrderId, Kind (trạng thái, phí vận chuyển, thanh toán hoặc ghi chú), Status, Amount, UserId, Note, CreatedAt | 1 |
-| Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId cho yêu cầu gửi từ khung chat AI (giai đoạn 2) | 1 |
+| Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId cho yêu cầu gửi từ khung chat AI (đợt 2) | 1 |
 | ChatSessions, ChatMessages | Number (số cho nhân viên; mã Id chỉ khách giữ), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; mỗi tin nhắn: SessionId, Role, Content, CreatedAt | 2 |
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | WishlistItems | UserId, ProductId (không trùng cặp), CreatedAt | 4 |
-| StockMovements, Serials | ProductId, Quantity hoặc SerialNumber, OrderItemId | 3 |
-| Warranties | SerialId, StartDate, EndDate, Status | 3 |
+| StockMovements | ProductId, Quantity (dương là nhập, âm là xuất), Kind (Opening, Receipt, Removal, Correction, OrderConfirmed, OrderCancelled), Reason (khi xuất: Damaged, Lost, ReturnedToSupplier, Other), Note, OrderId (với hai loại của đơn hàng), UserId, StockAfter (tồn sau lần này), CreatedAt | 3 |
+| Serials | ProductId, SerialNumber (duy nhất trong toàn bộ cửa hàng, lưu chữ in hoa và bỏ khoảng trắng hai đầu), Status (InStock, Sold, Removed), ReceiptMovementId, RemovalMovementId, OrderItemId, CreatedAt | 3 |
+| Warranties | SerialId (duy nhất), OrderItemId, StartDate, EndDate, CreatedAt | 3 |
+| RepairTickets | Code, RequestId, Language, SerialNumber (khách nhập), SerialId (khi tìm thấy), ProductId, ProductText (khách tự mô tả khi không có serial), Problem, CustomerName, Phone, Email (không bắt buộc), ConsentAt, Status, StaffNote, ChatSessionId (cho yêu cầu gửi từ khung chat AI), CreatedAt, UpdatedAt, Version | 3 |
+| RepairTicketLogs | TicketId, Status, Note, UserId, CreatedAt | 3 |
 | Coupons, Reviews, Posts | theo chức năng | 4 |
 
 ## 7. API chính
@@ -229,10 +234,10 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 |---|---|
 | GET /api/products | Danh sách, lọc, tìm kiếm |
 | GET /api/products/filters | Thương hiệu và thông số dùng để lọc, kèm số sản phẩm |
-| GET /api/categories/menu | Mọi danh mục đang hiện kèm bộ lọc, sản phẩm mới nhất và sản phẩm rẻ nhất, cho menu và trang chủ |
-| GET /api/products/compare | Tối đa 4 sản phẩm đang hiện đặt cạnh nhau: giá, giảm giá, còn hàng hay không, thương hiệu, danh mục, bảo hành và thông số |
 | GET /api/categories | Các danh mục đang hiển thị |
+| GET /api/categories/menu | Mọi danh mục đang hiện kèm bộ lọc, sản phẩm mới nhất và sản phẩm rẻ nhất, cho menu và trang chủ |
 | GET /api/products/best-sellers | Sản phẩm bán chạy đang hiển thị, cho trang chủ |
+| GET /api/products/compare | Tối đa 4 sản phẩm đang hiện đặt cạnh nhau: giá, giảm giá, còn hàng hay không, thương hiệu, danh mục, bảo hành và thông số |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
 | GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
 | POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng |
@@ -259,18 +264,29 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 | GET /api/account/wishlist, GET .../ids, PUT và DELETE .../{productId} | Danh sách yêu thích của khách đang đăng nhập |
 | GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
+| POST /api/warranty/lookup | Tra cứu bảo hành theo serial (dùng POST để serial không nằm trong địa chỉ và nhật ký; giới hạn số lần mỗi phút) |
+| POST /api/repairs | Gửi yêu cầu sửa chữa (dùng POST để serial và số điện thoại không nằm trong địa chỉ và nhật ký; giới hạn số lần mỗi phút) |
+| POST /api/repairs/lookup | Theo dõi phiếu sửa chữa bằng mã phiếu và số điện thoại (dùng POST để số điện thoại không nằm trong địa chỉ và nhật ký; giới hạn số lần mỗi phút) |
 | GET /api/admin/reports/sales | Báo cáo bán hàng theo khoảng thời gian, chỉ quản trị viên: doanh thu theo từng loại tiền, đơn theo trạng thái, yêu cầu báo giá và số đã thành đơn, số đơn theo ngày, sản phẩm bán chạy |
-| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu, và các cuộc trò chuyện với AI (`/api/admin/chats`) |
+| GET /api/admin/stock | Danh sách tồn kho, lọc sản phẩm sắp hết |
+| GET /api/admin/stock/{productId}/movements | Lịch sử nhập xuất của một sản phẩm |
+| POST /api/admin/stock/receipts, POST /api/admin/stock/removals | Nhập kho, xuất kho |
+| PUT /api/admin/stock/{productId}/low-stock-level | Đặt ngưỡng sắp hết hàng của sản phẩm |
+| GET /api/admin/stock/orders | Các đơn đã xác nhận còn thiếu serial cho sản phẩm có theo dõi serial; hiện mã đơn, sản phẩm, số lượng và serial đã gán, không bao giờ hiện tên, số điện thoại hay địa chỉ của khách |
+| PUT /api/admin/stock/orders/{orderId}/items/{itemId}/serials | Gán serial cho một dòng của đơn (dùng cho cả trang kho và trang đơn hàng của nhân viên bán hàng) |
+| GET /api/admin/serials/{serialNumber} | Tra một serial |
+| GET /api/admin/repairs, GET /api/admin/repairs/{id}, POST /api/admin/repairs/{id}/status, PUT /api/admin/repairs/{id}/note | Danh sách và chi tiết phiếu sửa chữa, đổi trạng thái và cập nhật ghi chú nội bộ |
+| /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên có toàn quyền, gồm sản phẩm (cả bật hoặc tắt theo dõi serial) và tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), hai route `/api/admin/stock/orders...` (đơn chờ serial và gán serial, dùng luôn từ trang đơn hàng), yêu cầu báo giá và tạo đơn từ yêu cầu, các cuộc trò chuyện với AI (`/api/admin/chats`), tra serial và phiếu sửa chữa. Nhân viên kho và kỹ thuật: mọi route `/api/admin/stock...` (danh sách tồn kho, lịch sử nhập xuất, nhập xuất kho, ngưỡng sắp hết hàng, đơn chờ serial không kèm thông tin khách và gán serial), tra serial và phiếu sửa chữa. Các route `/api/admin/stock...` ngoài `/api/admin/stock/orders...` chỉ mở cho nhân viên kho và quản trị viên |
 
 ## 8. Quy tắc nghiệp vụ
 
 - Trạng thái đơn: mới → đã xác nhận → đang giao → hoàn tất. Được hủy trước khi giao.
 - Server tự tính giá và tổng tiền, không nhận số tiền từ trình duyệt của khách. Ngoại lệ duy nhất là đơn giá đã thống nhất do nhân viên đã đăng nhập nhập cho sản phẩm chỉ báo giá; tổng tiền vẫn do server tính.
-- Đơn hàng giữ nguyên đơn giá, mã và tên sản phẩm tại lúc đặt, dù sản phẩm đổi sau đó.
+- Đơn hàng giữ nguyên đơn giá, mã và tên sản phẩm tại lúc đặt, và từ đợt 3 cả số tháng bảo hành, dù sản phẩm đổi sau đó.
 - Khách chỉ đặt hàng trực tuyến khi giao tại Việt Nam; nước khác thì gửi yêu cầu báo giá. Lúc đặt chưa có phí vận chuyển: nhân viên nhập phí khi xác nhận đơn.
 - Chuyển khoản: mã QR chứa số tiền còn phải trả và mã đơn. Nhân viên xác nhận đã nhận tiền thủ công.
 - VNPay (đơn bằng VND giao tại Việt Nam): khách chọn VNPay khi đặt hàng và trả toàn bộ số tiền còn phải trả sau khi nhân viên xác nhận đơn và phí vận chuyển. Mỗi link thanh toán dùng được 15 phút và đòi đúng số tiền còn phải trả lúc tạo link. Chỉ những kết quả có chữ ký bằng mã bí mật VNPay của cửa hàng mới được tính, và chỉ với đúng số tiền link đó đòi. Đơn được ghi đã thanh toán một lần, bởi thông báo nào đến trước: thông báo từ máy chủ VNPay hay lúc khách quay về trang cửa hàng.
-- Trợ lý AI: chỉ nêu thông tin lấy từ dữ liệu cửa hàng qua các hàm của nó, không bao giờ nói số lượng tồn kho, giá nhập hay dữ liệu của khách khác. Báo giá, giá sản phẩm chỉ báo giá, chiết khấu, đơn số lượng lớn, đơn quốc tế, khiếu nại và bảo hành đều được chuyển cho nhân viên qua form báo giá.
+- Trợ lý AI: chỉ nêu thông tin lấy từ dữ liệu cửa hàng qua các hàm của nó, không bao giờ nói số lượng tồn kho, giá nhập hay dữ liệu của khách khác. Báo giá, giá sản phẩm chỉ báo giá, chiết khấu, đơn số lượng lớn, đơn quốc tế, khiếu nại và bảo hành đều được chuyển cho nhân viên qua form báo giá; từ đợt 3, khi chuyển cho nhân viên vì máy hỏng, yêu cầu bảo hành hoặc sửa chữa, nút mở form yêu cầu sửa chữa kèm tóm tắt thay vì form báo giá.
 - Sản phẩm có giá thay đổi theo ngày được đánh dấu chỉ báo giá (`IsQuoteOnly`). Web hiện nút "Yêu cầu báo giá" thay cho giá, server từ chối đơn đặt trực tiếp, và AI tạo yêu cầu báo giá thay vì nêu giá.
 - Sản phẩm có giá cố định được đặt mua trực tiếp. Với sản phẩm chỉ báo giá: khách gửi yêu cầu → nhân viên trao đổi và thống nhất giá → nhân viên tạo đơn, gắn với yêu cầu qua `LeadId`. Khách không tự tạo được đơn loại này.
 - Sản phẩm giá cố định phải có cả giá VND và giá USD. Sản phẩm chỉ báo giá không lưu giá.
@@ -284,8 +300,22 @@ AI-01, AI-02, AI-04 và AI-05 đã làm ngày 22/12/2026; AI-03 chờ có tài l
 - Đợt giảm giá không được bắt đầu trong quá khứ. Đợt sắp diễn ra được sửa hoặc xóa; đợt đang chạy chỉ được đổi giờ kết thúc hoặc kết thúc sớm; đợt đã kết thúc được giữ làm lịch sử. Tạo một đợt cho nhiều sản phẩm thì lưu tất cả hoặc không lưu sản phẩm nào.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.
 - Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
-- Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
-- Bảo hành tính từ ngày giao hàng.
+- Tồn kho: tồn kho trừ khi xác nhận đơn và hoàn lại khi hủy đơn. Mọi thay đổi tồn kho, gồm cả xác nhận và hủy đơn, đều ghi một dòng `StockMovements` trong cùng giao dịch. Tồn kho luôn bằng tổng các lần nhập xuất và không bao giờ âm.
+- Chuyển sang đợt 3: mỗi sản phẩm đang có hàng nhận một dòng `Opening` bằng tồn hiện tại.
+- Nhập và xuất kho: nhập kho ghi số lượng và ghi chú. Xuất kho cần lý do; lý do `Other` cần ghi chú. Xuất nhiều hơn tồn bị từ chối.
+- Sửa tồn trên sản phẩm: quản trị viên vẫn sửa được tồn trong form sản phẩm và khi nhập từ Excel hoặc CSV; mỗi lần đổi ghi một dòng `Correction` với người sửa. Sản phẩm theo dõi serial không đổi tồn theo cách này, chỉ qua nhập và xuất kho.
+- Cảnh báo sắp hết hàng: ngưỡng sắp hết hàng được đặt ở trang kho, không nằm trong form sản phẩm. Mỗi sáng 07:00 giờ Việt Nam, hệ thống gửi email tới địa chỉ nhận thông báo của cửa hàng danh sách sản phẩm đang bán có tồn bằng hoặc dưới ngưỡng; danh sách trống thì không gửi.
+- Theo dõi serial: chỉ quản trị viên được bật hoặc tắt theo dõi serial của sản phẩm, và chỉ khi tồn bằng 0. Muốn bật cho hàng đang có, xuất kho với lý do `Other` kèm ghi chú, rồi nhập lại kèm serial.
+- Nhập và xuất serial: nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị; serial trùng nhau hoặc đã có trong cửa hàng làm cả lần nhập bị từ chối. Xuất kho chọn các serial đang trong kho.
+- Serial cho đơn hàng: đơn đã xác nhận trừ tồn như hiện nay. Trước khi chuyển sang đang giao, mỗi dòng có sản phẩm theo dõi serial phải được gán đủ serial đang trong kho của đúng sản phẩm đó; thiếu thì không chuyển được. Nhân viên kho xem các đơn đã xác nhận còn thiếu serial (mã đơn, sản phẩm, số lượng và serial đã gán) và gán serial mà không thấy tên, số điện thoại hay địa chỉ của khách; nhân viên bán hàng gán serial từ trang đơn hàng cũng qua cùng route đó. Hủy một đơn đã xác nhận trả các serial đã gán về kho.
+- Tra serial cho nhân viên: tra một serial cho nhân viên thấy sản phẩm, trạng thái, mã đơn (nếu đã bán) và bảo hành; không bao giờ hiện tên, số điện thoại hay địa chỉ của khách ở đây. Nhân viên bán hàng mở đơn từ mã đơn như thường.
+- Bảo hành: bảo hành bắt đầu từ ngày giao hàng — tức ngày đơn chuyển sang hoàn tất (giờ Việt Nam) — và kéo dài `WarrantyMonths` của dòng đơn. Lúc đó mỗi serial của đơn nhận một dòng `Warranties`. Còn bảo hành hay không chỉ tính theo ngày: hôm nay (theo giờ Việt Nam) nằm trong khoảng từ `StartDate` đến `EndDate`, tính cả hai ngày. Với sản phẩm không theo dõi serial, nhân viên tra bảo hành theo đơn hàng.
+- Tra bảo hành cho khách: tra theo serial chỉ hiện sản phẩm, ngày bắt đầu, ngày kết thúc và còn bảo hành hay không; không bao giờ hiện thông tin người mua hay mã đơn. Serial chưa bán hoặc không có hiện như không tìm thấy.
+- Yêu cầu sửa chữa: khách gửi serial (hoặc mô tả sản phẩm khi không có serial), mô tả lỗi, tên, số điện thoại (bắt buộc, để theo dõi phiếu), email nếu muốn, và đồng ý cho lưu dữ liệu. Form có trường ẩn `website` chống bot và `requestId` để gửi lại không tạo phiếu thứ hai, như yêu cầu báo giá. Phiếu chỉ giữ cuộc trò chuyện (`ChatSessionId`) khi cuộc trò chuyện đó đã chuyển cho nhân viên; khi cuộc trò chuyện bị xóa sau 90 ngày thì bỏ liên kết và vẫn giữ phiếu, như `Leads`.
+- Trạng thái phiếu sửa chữa: `Received` → `Checking` → `Repairing` → `Ready` → `Returned`; được chuyển sang `Rejected` hoặc `Cancelled` kèm ghi chú khi chưa trả máy. Mỗi lần đổi ghi một dòng `RepairTicketLogs` với người đổi, và khi cập nhật phải gửi lại `version` như đơn hàng (412 khi đã cũ).
+- Kiểm tra bảo hành khi sửa chữa: nhân viên thấy máy còn bảo hành hay không, tính từ dòng `Warranties` của serial.
+- Theo dõi phiếu sửa chữa: khách theo dõi phiếu bằng mã phiếu và số điện thoại, như đơn hàng; chỉ thấy trạng thái, ngày và còn bảo hành hay không, không thấy ghi chú nội bộ hay tên nhân viên.
+- Thông báo phiếu sửa chữa: phiếu mới gửi email cho nhân viên; khách có nhập email sẽ nhận email xác nhận.
 - So sánh: tối đa 4 sản phẩm một lần, lưu trong trình duyệt và trong địa chỉ trang để gửi cho người khác; chỉ cho biết còn hàng hay không, không bao giờ cho biết số lượng.
 - Yêu thích: chỉ cho khách đã đăng nhập, tối đa 100 sản phẩm, lưu theo tài khoản và bị xoá cùng tài khoản. Sản phẩm bị ẩn vẫn được lưu nhưng không hiện cho đến khi hiện lại.
 - Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Khách vẫn đặt hàng được mà không cần tài khoản. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
@@ -349,12 +379,26 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 
 Đã kiểm tra trên trình duyệt và bằng test API ngày 22/12/2026.
 
-**Đợt 3 và 4:** viết tiêu chí trước khi bắt đầu từng đợt.
+**Đợt 3**
+
+- [ ] Nhân viên kho nhập kho và xuất kho có lý do; mọi thay đổi tồn kho, gồm cả đơn hàng, đều hiện trong lịch sử của sản phẩm kèm người thực hiện và thời gian.
+- [ ] Tồn kho không bao giờ âm và luôn bằng tổng các lần nhập xuất.
+- [ ] Nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị, và một serial không bao giờ được nhập hai lần.
+- [ ] Đơn hàng không chuyển sang đang giao được cho tới khi mỗi dòng có sản phẩm theo dõi serial đã được gán đủ serial; nhân viên tra được sản phẩm và mã đơn của bất kỳ serial nào, không kèm thông tin khách.
+- [ ] Nhân viên thấy danh sách sản phẩm có tồn bằng hoặc dưới ngưỡng sắp hết, và email hằng ngày chỉ gửi danh sách này khi có ít nhất một sản phẩm.
+- [ ] Khách tra cứu serial thì thấy sản phẩm và thời hạn bảo hành, không bao giờ thấy thông tin người mua.
+- [ ] Khách gửi được yêu cầu sửa chữa và theo dõi bằng mã phiếu với số điện thoại; nhân viên thấy máy còn bảo hành hay không và mọi lần đổi trạng thái đều được ghi nhật ký.
+- [ ] Khi trợ lý AI chuyển khách cho nhân viên vì máy hỏng, yêu cầu bảo hành hoặc sửa chữa, nút chuyển mở form yêu cầu sửa chữa kèm tóm tắt thay vì form báo giá.
+- [ ] Nhân viên kho chỉ mở được các trang kho, serial và sửa chữa, và thấy danh sách đơn chờ serial mà không thấy tên, số điện thoại hay địa chỉ của khách; test phân quyền quản trị kiểm tra mọi đường dẫn mới.
+
+**Đợt 4:** viết tiêu chí trước khi bắt đầu đợt.
 
 ## 11. Cần chốt thêm
 
 - Đơn quốc tế giao tới những nước nào?
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
-- Khi có khách thật, trợ lý AI giữ gói miễn phí của Gemini hay chuyển sang gói trả phí (xem phần 9)?
-- Có cần đồng bộ kho với phần mềm đang dùng không?
+- Khi có khách thật, trợ lý AI giữ gói miễn phí của Gemini hay chuyển sang gói trả phí (xem mục 9)?
+- Có cần đồng bộ kho với phần mềm đang dùng không? Giả định tạm dùng cho tới khi cửa hàng xác nhận: EShop là nơi duy nhất ghi tồn kho; nếu sau này cần đồng bộ với phần mềm đang dùng, sẽ làm bằng cách nhập các lần nhập xuất.
+- Những sản phẩm nào có số serial? Giả định tạm dùng cho tới khi cửa hàng xác nhận: mỗi sản phẩm có cài đặt "theo dõi số serial" riêng, và cửa hàng sẽ cho biết sản phẩm nào cần.
+- Cửa hàng chọn nhà cung cấp hóa đơn điện tử nào? Giả định tạm dùng cho tới khi cửa hàng xác nhận: hóa đơn điện tử (phần còn lại của QT-08) chờ cửa hàng chọn nhà cung cấp và không nằm trong thiết kế đợt 3 này.
 - Giữ bản sao lưu bao nhiêu ngày, và bản để ngoài máy chủ đặt ở đâu?

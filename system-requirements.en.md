@@ -46,7 +46,7 @@ One website, one codebase and one database serve both markets.
 | Authentication | ASP.NET Core Identity, HttpOnly cookie |
 | Background jobs | Hangfire: email and order notifications |
 | AI assistant | Called from .NET through Microsoft.Extensions.AI, with function calling |
-| Search | SearchName column, lowercase with accents removed |
+| Search | SearchName column, lowercase with accents removed and đ mapped to d |
 
 Request flow: browser → Next.js → ASP.NET Core API → SQL Server. The frontend never accesses the database directly.
 
@@ -122,10 +122,10 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 
 | Role | Permissions |
 |---|---|
-| Guest | Browse, search, chat with AI, order, request a quote, track an order |
-| Registered customer | Plus saved details and order history; later wishlist, reviews and warranty |
-| Sales staff | Handle orders, leads and conversations handed over by AI |
-| Warehouse and technical staff | Stock in and out, serial numbers, warranty |
+| Guest | Browse, search, chat with AI, order, request a quote, track an order; look up warranty, submit and track repair requests (phase 3) |
+| Registered customer | Plus saved details, order history and wishlist; later reviews |
+| Sales staff | Handle orders, leads, conversations handed over by AI, view orders awaiting serials and assign serial numbers to orders, serial lookup and repair tickets |
+| Warehouse and technical staff | Stock in and out, low-stock levels, view orders awaiting serials and assign serial numbers (without customer details), serial lookup and repair tickets |
 | Administrator | Full access, including products, prices, users and settings |
 
 ## 3. Customer features
@@ -161,7 +161,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | AD-05 | Quote request list with assigned staff; staff create an order from a request after agreeing the price with the customer | 1 |
 | AD-06 | Review AI conversations, take over handed-off customers | 2 |
 | AD-07 | Inventory: stock in and out, serial numbers, low-stock alerts | 3 |
-| AD-08 | Warranty and repair tickets; e-invoices | 3 |
+| AD-08 | Warranty and repair tickets; e-invoices once the shop chooses a provider (see section 11) | 3 |
 | AD-09 | Promotions, banners, articles | 4 |
 | AD-10 | Customer profiles and follow-up schedule | 4 |
 | AD-11 | Reports: revenue, best sellers, conversion rate (built 2026-12-22) | 4 |
@@ -189,7 +189,7 @@ AI-01, AI-02, AI-04 and AI-05 were built on 2026-12-22; AI-03 waits for driver d
 | get_product | product slug | Price, sale, specs, compatible devices, warranty, documents, in stock or not |
 | list_categories | none | Visible categories |
 | get_store_contact | none | Store name, phone, Zalo, email and address |
-| request_staff | reason, summary | The customer gets the quote form, filled with the summary |
+| request_staff | reason, summary | The customer gets the quote form, filled with the summary; from phase 3, a faulty device, a warranty claim or a repair request gets the repair request form instead |
 
 ### Rules
 
@@ -208,21 +208,24 @@ All money columns are `decimal(18,2)` in VND or USD.
 |---|---|---|
 | Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (staff only); customers also FullName, ConsentAt | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
-| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
+| Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId; TracksSerials (turn serial tracking on) and LowStockLevel (low-stock level, empty for no alert) (phase 3) | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (one row) | 1 |
 | Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
-| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (copied from the product when ordered, like the price; existing orders take the product's current value on migration) (phase 3) | 1 |
 | OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId for a request sent from the AI chat (phase 2) | 1 |
 | ChatSessions, ChatMessages | Number (for staff; the id stays with the customer), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | WishlistItems | UserId, ProductId (unique together), CreatedAt | 4 |
-| StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |
-| Warranties | SerialId, StartDate, EndDate, Status | 3 |
+| StockMovements | ProductId, Quantity (positive in, negative out), Kind (Opening, Receipt, Removal, Correction, OrderConfirmed, OrderCancelled), Reason (for removals: Damaged, Lost, ReturnedToSupplier, Other), Note, OrderId (for the two order kinds), UserId, StockAfter (stock after this movement), CreatedAt | 3 |
+| Serials | ProductId, SerialNumber (unique across the store, stored uppercase and trimmed), Status (InStock, Sold, Removed), ReceiptMovementId, RemovalMovementId, OrderItemId, CreatedAt | 3 |
+| Warranties | SerialId (unique), OrderItemId, StartDate, EndDate, CreatedAt | 3 |
+| RepairTickets | Code, RequestId, Language, SerialNumber (entered by the customer), SerialId (when found), ProductId, ProductText (described by the customer when there is no serial), Problem, CustomerName, Phone, Email (optional), ConsentAt, Status, StaffNote, ChatSessionId (for a request sent from the AI chat), CreatedAt, UpdatedAt, Version | 3 |
+| RepairTicketLogs | TicketId, Status, Note, UserId, CreatedAt | 3 |
 | Coupons, Reviews, Posts | per feature | 4 |
 
 ## 7. Main API
@@ -261,18 +264,29 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/account/wishlist, GET .../ids, PUT and DELETE .../{productId} | The signed-in customer's wishlist |
 | GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
+| POST /api/warranty/lookup | Look up warranty by serial number (POST keeps the serial out of addresses and logs; rate limited per minute) |
+| POST /api/repairs | Send a repair request (POST keeps the serial and phone number out of addresses and logs; rate limited per minute) |
+| POST /api/repairs/lookup | Track a repair ticket by code and phone number (POST keeps the phone number out of addresses and logs; rate limited per minute) |
 | GET /api/admin/reports/sales | Sales report for a period, administrators only: sales by currency, orders by status, quote requests and how many became orders, orders by day, best sellers |
-| /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one, and AI conversations (`/api/admin/chats`) |
+| GET /api/admin/stock | Stock list, with a filter for low-stock products |
+| GET /api/admin/stock/{productId}/movements | Stock movement history of a product |
+| POST /api/admin/stock/receipts, POST /api/admin/stock/removals | Receive stock, remove stock |
+| PUT /api/admin/stock/{productId}/low-stock-level | Set a product's low-stock level |
+| GET /api/admin/stock/orders | Confirmed orders still missing serial numbers for serial-tracked products; shows order code, products, quantities and assigned serials, never the customer's name, phone number or address |
+| PUT /api/admin/stock/orders/{orderId}/items/{itemId}/serials | Assign serial numbers to an order item (used by both the stock page and the sales staff's order page) |
+| GET /api/admin/serials/{serialNumber} | Look up a serial number |
+| GET /api/admin/repairs, GET /api/admin/repairs/{id}, POST /api/admin/repairs/{id}/status, PUT /api/admin/repairs/{id}/note | List and view repair tickets, change status and update staff notes |
+| /api/admin/* | Administration; sign-in and correct role required. Administrators have full access, including products (and turning serial tracking on or off) and staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), the two `/api/admin/stock/orders...` routes (orders awaiting serials and assigning serials, also used from the order page), quote requests and creating an order from one, AI conversations (`/api/admin/chats`), serial lookup and repair tickets. Warehouse and technical staff: all `/api/admin/stock...` routes (stock list, movement history, receipts, removals, low-stock levels, orders awaiting serials without customer details and assigning serials), serial lookup and repair tickets. The `/api/admin/stock...` routes other than `/api/admin/stock/orders...` are open only to warehouse staff and administrators |
 
 ## 8. Business rules
 
 - Order status: new → confirmed → shipping → completed. Cancellation is allowed before shipping.
 - The server calculates prices and totals; it never accepts amounts from the customer's browser. The only exception is the agreed unit price that signed-in staff enter for a quote-only product; the server still calculates the total.
-- An order keeps the unit price, SKU and product name at the time of purchase.
+- An order keeps the unit price, SKU and product name at the time of purchase, and from phase 3 the number of warranty months, even if the product changes later.
 - Customers order online only for delivery in Vietnam; for other countries they request a quote. The shipping fee is not known when ordering: staff enter it when they confirm the order.
 - Bank transfer: the QR code contains the amount still to pay and the order code. Staff confirm the payment manually.
 - VNPay (orders in VND for delivery in Vietnam): the customer chooses VNPay when ordering and pays the whole amount due after staff confirm the order and its shipping fee. A payment link lasts 15 minutes and asks for the amount due at that moment. Only answers signed with the shop's VNPay secret count, and only for the amount their link asked for. The order is marked paid once, by whichever arrives first: VNPay's server notice or the customer's return to the shop.
-- AI assistant: it states facts only from the shop's data through its functions and never gives stock quantities, cost prices or other customers' data. It passes quotes, prices of quote-only products, discounts, bulk and international orders, complaints and warranty claims to staff through the quote form.
+- AI assistant: it states facts only from the shop's data through its functions and never gives stock quantities, cost prices or other customers' data. It passes quotes, prices of quote-only products, discounts, bulk and international orders, complaints and warranty claims to staff through the quote form; from phase 3, when handing over to staff for a faulty device, a warranty claim or a repair request, the button opens the repair request form pre-filled with the summary instead of the quote form.
 - Products whose price changes daily are marked quote-only (`IsQuoteOnly`). The site shows "Request a quote" instead of a price, the server rejects direct orders for them, and the AI creates a quote request instead of stating a price.
 - Fixed-price products can be ordered directly. For quote-only products: the customer requests a quote → staff discuss and agree the price → staff create the order, linked to the request through `LeadId`. Customers never create these orders themselves.
 - A fixed-price product needs both a VND and a USD price. A quote-only product stores no price.
@@ -286,8 +300,22 @@ All money columns are `decimal(18,2)` in VND or USD.
 - A sale cannot start in the past. An upcoming sale can be changed or deleted; a running sale can only change its end time or be ended early; an ended sale stays as history. Creating one sale for many products saves all of them or none.
 - Price filters and sorting use the sale price.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
-- Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
-- Warranty starts on the delivery date.
+- Stock: stock is deducted when an order is confirmed and restored on cancellation. Every stock change, order confirmations and cancellations included, writes a `StockMovements` row in the same transaction. Stock always equals the sum of its movements and is never negative.
+- Stock migration to phase 3: each product that already has stock receives an `Opening` movement equal to its current stock.
+- Receiving and removing stock: a receipt records the quantity and a note. A removal requires a reason, and the reason `Other` requires a note. Removing more than the current stock is refused.
+- Stock edits on products: administrators can still change stock in the product form and when importing from Excel or CSV; each change writes a `Correction` movement with the user who made it. Products that track serial numbers cannot change stock this way and change stock only through stock receipts and removals.
+- Low-stock alerts: a product's low-stock level is set on the stock page, not in the product form. Every day at 07:00 Vietnam time, an email is sent to the store's notification email listing active products whose stock is at or below their low-stock level; if the list is empty, no email is sent.
+- Serial tracking: only administrators can turn serial tracking on or off for a product, and only when its stock is 0. To turn it on for stock already on hand, remove the stock with the reason `Other` and a note, then receive it again with its serial numbers.
+- Receiving and removing serials: receiving a serial-tracked product requires exactly one serial number per unit; duplicate serials in the receipt or serials already in the store reject the whole receipt. Removing stock selects serials that are currently in stock.
+- Serials on orders: confirming an order deducts stock as before. Before an order moves to shipping, every item whose product tracks serial numbers must be assigned that many in-stock serials of the same product; without them, the order cannot ship. Warehouse staff see confirmed orders still missing serials (order code, products, quantities and assigned serials) and assign serials without seeing the customer's name, phone number or address; sales staff assign serials from the order page through the same route. Cancelling a confirmed order returns any assigned serials to stock.
+- Staff serial lookup: looking up a serial number shows staff the product, its status, the order code (if sold) and its warranty; it never shows the customer's name, phone number or address here. Sales staff open the order from the order code as usual.
+- Warranty: warranty starts on the delivery date — the date the order moves to completed (Vietnam time) — and lasts for the order item's `WarrantyMonths`. At that moment each serial on the order gets a `Warranties` row. Whether a device is still under warranty is calculated only from the dates: today (Vietnam time) falls between `StartDate` and `EndDate` inclusive. For products that do not track serial numbers, staff check warranty from the order.
+- Customer warranty lookup: looking up a serial shows only the product, start date, end date and whether it is still under warranty; it never shows the buyer's details or the order code. An unsold or unknown serial is shown as not found.
+- Repair requests: customers submit a serial number (or a product description when there is no serial), a description of the problem, their name, a required phone number (for tracking the ticket), an optional email and consent to store their data. The form uses a hidden `website` field against bots and a `requestId` so retrying does not create a second ticket, like quote requests. A ticket keeps the conversation (`ChatSessionId`) only when that conversation handed over to staff; deleting the conversation after 90 days clears the link and keeps the ticket, like `Leads`.
+- Repair ticket status: `Received` → `Checking` → `Repairing` → `Ready` → `Returned`; `Rejected` or `Cancelled` with a note is allowed before the device is returned. Every change writes a `RepairTicketLogs` row with the user who made it, and updates send back the ticket's `version` like orders (412 when outdated).
+- Repair warranty check: staff see whether the device is under warranty, calculated from the serial's `Warranties` record.
+- Repair tracking: customers track a repair ticket by its code and phone number, like orders; they see only the status, dates and whether it is under warranty, never internal notes or staff names.
+- Repair notifications: a new repair ticket sends an email to staff; a customer who entered an email receives a confirmation email.
 - Compare: up to 4 products at once, kept in the browser and in the page address so a comparison can be shared; it shows whether a product is in stock, never how many.
 - Wishlist: for signed-in customers only, at most 100 products, kept with the account and deleted with it. A hidden product stays saved but is not shown until it is visible again.
 - Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Guests can still order without an account. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
@@ -351,12 +379,26 @@ Checked in a browser and with API tests on 2026-12-22.
 
 Checked in a browser and with API tests on 2026-12-22.
 
-**Phases 3 and 4:** write the criteria before each phase starts.
+**Phase 3**
+
+- [ ] Warehouse staff receive and remove stock with a reason; every stock change, orders included, appears in the product's history with who made it and when.
+- [ ] Stock never goes negative and always equals the sum of its movements.
+- [ ] Receiving a product with serial numbers takes one serial per unit, and a serial is never entered twice.
+- [ ] An order cannot ship until each item with serial numbers has its serials; staff find the product and order code of any serial, without the customer's details.
+- [ ] Staff see the products at or below their low-stock level, and a daily email lists them only when there are some.
+- [ ] A customer looks up a serial and sees the product and warranty dates, never the buyer's details.
+- [ ] A customer sends a repair request and follows it with its code and phone number; staff see whether the device is under warranty and every status change is logged.
+- [ ] When the AI assistant hands a customer over to staff for a faulty device, warranty claim or repair request, the handoff button opens the repair request form pre-filled with the summary instead of the quote form.
+- [ ] Warehouse staff can open only the stock, serial and repair pages, and see the list of orders awaiting serials without the customer's name, phone number or address; the admin access test covers every new route.
+
+**Phase 4:** write the criteria before the phase starts.
 
 ## 11. Open questions
 
 - Which countries will international orders ship to?
 - How many products at launch, and are photos and specs ready?
 - Once real customers arrive, does the AI assistant stay on Gemini's free tier or move to the paid tier (see section 9)?
-- Must inventory sync with software already in use?
+- Must inventory sync with software already in use? Working assumption until the shop confirms: EShop is the single source of stock; if sync with existing software is needed later, it will be done by importing stock movements.
+- Which products need serial numbers? Working assumption until the shop confirms: each product has its own "track serial numbers" setting, and the shop will specify which products need it.
+- Which e-invoice provider will the shop use? Working assumption until the shop confirms: e-invoices (the rest of AD-08) wait on that choice and are not part of this phase 3 design.
 - How many days are backups kept, and where does the copy off the server go?
