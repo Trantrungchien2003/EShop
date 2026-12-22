@@ -25,7 +25,7 @@ public class AiOptionsTests
         configuration.GetSection(AiOptions.SectionName).Bind(options);
 
         Assert.Equal(AiProvider.Gemini, options.Provider);
-        Assert.Equal("gemini-flash-latest", options.EffectiveModel);
+        Assert.Equal("gemini-flash-lite-latest", options.EffectiveModel);
     }
 
     [Theory]

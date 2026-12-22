@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.AI;
 using Shop.Application.Common;
 using Shop.Application.Products;
@@ -94,15 +95,19 @@ public class ChatService(
             }
 
             reply = response.Text.Trim();
+            if (reply.Length == 0)
+            {
+                // Says in the log whether the model stopped without text or ran out of tool rounds.
+                throw new ChatUnavailableException(string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"The assistant gave an empty answer (finish reason {response.FinishReason?.Value ?? "none"}, {response.Messages.Count} messages)."));
+            }
         }
-        catch (Exception exception) when (exception is not (OperationCanceledException or ChatUnavailableException))
+        catch (Exception exception) when (exception is not ChatUnavailableException
+            && !(exception is OperationCanceledException && cancellationToken.IsCancellationRequested))
         {
+            // Only the browser leaving ends without an answer; a provider's own timeout is a failure like any other.
             throw new ChatUnavailableException("The assistant could not answer.", exception);
-        }
-
-        if (reply.Length == 0)
-        {
-            throw new ChatUnavailableException("The assistant gave an empty answer.");
         }
 
         session.UserMessageCount++;

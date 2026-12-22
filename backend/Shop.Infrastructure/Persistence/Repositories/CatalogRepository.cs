@@ -278,6 +278,22 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return rows.ToDictionary(row => row.Id, row => new ProductCardWithStockDto(ToCardDto(row), row.Stock));
     }
 
+    public async Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string[]>>> GetSpecsAsync(
+        IReadOnlyCollection<int> productIds, CancellationToken cancellationToken)
+    {
+        var ids = productIds.Distinct().ToArray();
+        if (ids.Length == 0)
+        {
+            return new Dictionary<int, IReadOnlyDictionary<string, string[]>>();
+        }
+
+        var rows = await context.Products.AsNoTracking()
+            .Where(product => product.IsActive && ids.Contains(product.Id))
+            .Select(product => new { product.Id, product.Specs })
+            .ToListAsync(cancellationToken);
+        return rows.ToDictionary(row => row.Id, row => (IReadOnlyDictionary<string, string[]>)row.Specs);
+    }
+
     public async Task<IReadOnlyList<ProductCardDto>> GetBestSellersAsync(
         Language language, int count, CancellationToken cancellationToken)
     {

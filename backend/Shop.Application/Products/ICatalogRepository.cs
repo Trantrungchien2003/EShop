@@ -27,6 +27,10 @@ public interface ICatalogRepository
     Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
         IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken);
 
+    /// <summary>The specs of the visible products among the given ids, by product id.</summary>
+    Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string[]>>> GetSpecsAsync(
+        IReadOnlyCollection<int> productIds, CancellationToken cancellationToken);
+
     /// <summary>Visible products ordered by total pieces sold in non-cancelled orders over the last 90 days.</summary>
     Task<IReadOnlyList<ProductCardDto>> GetBestSellersAsync(
         Language language, int count, CancellationToken cancellationToken);

@@ -22,6 +22,9 @@ public sealed class ChatTools(
 
     public const int MaxDescriptionLength = 3000;
 
+    /// <summary>Longest spec value the search passes on; real values such as "Bluetooth" are short.</summary>
+    public const int MaxSpecFilterLength = 50;
+
     private static readonly CultureInfo _vietnamese = CultureInfo.GetCultureInfo("vi-VN");
 
     private readonly List<int> _productIds = [];
@@ -36,8 +39,9 @@ public sealed class ChatTools(
     public IList<AITool> Functions =>
     [
         AIFunctionFactory.Create(SearchProductsAsync, "search_products",
-            "Searches the shop's visible products. Returns at most 8, each with its slug, current price in the " +
-            "conversation's currency, sale, whether it is in stock or quote-only, and its page path."),
+            "Searches the shop's visible products by words, category, price, connection, paper width or barcode " +
+            "type. Returns at most 8, each with its slug, current price in the conversation's currency, sale, " +
+            "whether it is in stock or quote-only, specs and page path."),
         AIFunctionFactory.Create(GetProductAsync, "get_product",
             "Gets one product by its slug: description, specs, compatibility, warranty, price, sale, stock and " +
             "the titles of its drivers and documents."),
@@ -46,18 +50,28 @@ public sealed class ChatTools(
         AIFunctionFactory.Create(GetStoreContactAsync, "get_store_contact",
             "Gets the shop's public contact details: name, phone, Zalo, WhatsApp, email and address."),
         AIFunctionFactory.Create(RequestStaff, "request_staff",
-            "Asks staff to take over. The chat window then shows a short form for the customer's name and phone. " +
-            "Use it for quotes, quote-only prices, discounts, large or international orders, complaints, " +
-            "warranty claims, a request for a person, or questions the tools cannot answer."),
+            "Hands the conversation to staff: the chat window then shows a button that opens a short request " +
+            "form with your summary. Call it, rather than only saying staff will help, for quotes, quote-only " +
+            "prices, discounts or better prices, many units or wholesale prices, delivery outside Vietnam, " +
+            "complaints, broken products, warranty claims or repairs, a request for a person, or questions the " +
+            "tools cannot answer."),
     ];
 
     public async Task<IReadOnlyList<ChatProductResult>> SearchProductsAsync(
-        [Description("Words to search for in product names, such as \"máy in 80mm\" or \"2D scanner\".")]
+        [Description("A few words that appear in product names, such as \"máy quét\", \"không dây\" or " +
+            "\"scanner\"; every word must match. Put a connection, paper width or barcode type (such as 2D) in " +
+            "its own parameter, never here.")]
         string? keyword,
         [Description("Optional category slug from list_categories.")] string? categorySlug,
         [Description("Optional highest price in the conversation's currency.")] decimal? maxPrice,
         [Description("True to list only products on sale now.")] bool onSaleOnly,
-        CancellationToken cancellationToken)
+        [Description("Optional connection the product must have: \"USB\", \"LAN\", \"RS232\", \"WiFi\", " +
+            "\"Bluetooth\", \"2.4G\" (wireless with a USB receiver), \"4G\" or \"NFC\". To find any wireless " +
+            "product, put \"không dây\" or \"wireless\" in keyword instead.")]
+        string? connectivity = null,
+        [Description("Optional paper width of a printer: \"58mm\", \"80mm\" or \"110mm\".")] string? paperWidth = null,
+        [Description("Optional barcode type a scanner must read: \"1D\" or \"2D\".")] string? barcodeType = null,
+        CancellationToken cancellationToken = default)
     {
         int? categoryId = null;
         if (!string.IsNullOrWhiteSpace(categorySlug))
@@ -84,18 +98,24 @@ public sealed class ChatTools(
                 MaxPrice = maxPrice is > 0 ? maxPrice : null,
                 Currency = currency,
                 OnSale = onSaleOnly,
+                Connectivity = SpecFilter(connectivity),
+                PaperWidth = SpecFilter(paperWidth),
+                BarcodeType = SpecFilter(barcodeType),
                 PageSize = MaxSearchResults,
             },
             cancellationToken);
 
         var ids = page.Items.Select(card => card.Id).ToArray();
         var stock = await catalog.GetCardsWithStockAsync(ids, language, cancellationToken);
+        var specs = await catalog.GetSpecsAsync(ids, cancellationToken);
         Remember(ids);
 
         return
         [
             .. page.Items.Select(card => ToResult(
-                card, stock.TryGetValue(card.Id, out var withStock) && withStock.Stock > 0)),
+                card,
+                stock.TryGetValue(card.Id, out var withStock) && withStock.Stock > 0,
+                specs.TryGetValue(card.Id, out var productSpecs) && productSpecs.Count > 0 ? productSpecs : null)),
         ];
     }
 
@@ -170,8 +190,16 @@ public sealed class ChatTools(
         HandoffSummary = trimmed.Length > ChatService.MaxSummaryLength
             ? trimmed[..ChatService.MaxSummaryLength]
             : trimmed;
-        return "The chat window now shows a form for the customer's name and phone number. Tell the customer " +
-            "that a staff member will contact them after they send it, and do not promise anything for staff.";
+        return "The chat window now shows a button that opens a short request form with your summary. Ask the " +
+            "customer to press it and send the form with a phone number or email. Staff receive nothing until " +
+            "then, so do not say that you sent or forwarded anything, and do not promise anything for staff.";
+    }
+
+    /// <summary>One spec value to filter by, as the catalog's filters take it, or none.</summary>
+    private static string[] SpecFilter(string? value)
+    {
+        var trimmed = value?.Trim();
+        return string.IsNullOrEmpty(trimmed) ? [] : [trimmed[..Math.Min(trimmed.Length, MaxSpecFilterLength)]];
     }
 
     private void Remember(IEnumerable<int> ids)
@@ -185,12 +213,14 @@ public sealed class ChatTools(
         }
     }
 
-    private ChatProductResult ToResult(ProductCardDto card, bool inStock)
+    private ChatProductResult ToResult(
+        ProductCardDto card, bool inStock, IReadOnlyDictionary<string, string[]>? specs = null)
     {
         var path = $"/{(language == Language.En ? "en" : "vi")}/products/{card.Slug}";
         if (card.IsQuoteOnly)
         {
-            return new ChatProductResult(card.Slug, card.Sku, card.Name, null, null, null, null, true, inStock, path);
+            return new ChatProductResult(
+                card.Slug, card.Sku, card.Name, null, null, null, null, true, inStock, path, specs);
         }
 
         var price = currency == CurrencyCode.Usd ? card.PriceUsd : card.PriceVnd;
@@ -206,7 +236,8 @@ public sealed class ChatTools(
             card.Sale?.EndAt,
             false,
             inStock,
-            path);
+            path,
+            specs);
     }
 
     private string? Format(decimal? amount) =>

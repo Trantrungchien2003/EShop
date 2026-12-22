@@ -105,6 +105,75 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
     }
 
     [Fact]
+    public async Task TheAssistantSearchesByConnectionAndPaperWidthAsync()
+    {
+        var category = await AddCategoryAsync();
+        var lan = await CreateProductAsync(
+            category.Id, category.BrandId, specs: new() { ["connectivity"] = ["USB", "LAN"], ["paperWidth"] = ["80mm"] });
+        await CreateProductAsync(
+            category.Id, category.BrandId, specs: new() { ["connectivity"] = ["USB"], ["paperWidth"] = ["80mm"] });
+        await CreateProductAsync(
+            category.Id, category.BrandId, specs: new() { ["connectivity"] = ["LAN"], ["paperWidth"] = ["58mm"] });
+        string? toolResult = null;
+        api.Chat.ThenCall("search_products", new()
+        {
+            ["keyword"] = null,
+            ["categorySlug"] = category.Slug,
+            ["maxPrice"] = null,
+            ["onSaleOnly"] = false,
+            ["connectivity"] = " LAN ",
+            ["paperWidth"] = "80mm",
+            ["barcodeType"] = null,
+        });
+        api.Chat.Then(messages =>
+        {
+            toolResult = JsonSerializer.Serialize(
+                messages.SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result);
+            return new ChatResponse(new ChatMessage(ChatRole.Assistant, "Có một máy in 80mm cổng LAN."));
+        });
+
+        var reply = await SendAsync(null, "Máy in 80mm nào có cổng LAN?");
+
+        using var results = JsonDocument.Parse(toolResult!);
+        var found = Assert.Single(results.RootElement.EnumerateArray());
+        Assert.Equal(lan.Sku, found.GetProperty("sku").GetString());
+        Assert.Equal(
+            ["USB", "LAN"],
+            found.GetProperty("specs").GetProperty("connectivity").EnumerateArray().Select(value => value.GetString()));
+        Assert.Equal([lan.Id], reply.Products.Select(card => card.Id));
+    }
+
+    [Fact]
+    public async Task TheAssistantSearchesByBarcodeTypeAsync()
+    {
+        var category = await AddCategoryAsync();
+        await CreateProductAsync(category.Id, category.BrandId, specs: new() { ["barcodeTypes"] = ["1D"] });
+        var twoD = await CreateProductAsync(category.Id, category.BrandId, specs: new() { ["barcodeTypes"] = ["1D", "2D"] });
+        string? toolResult = null;
+        api.Chat.ThenCall("search_products", new()
+        {
+            ["keyword"] = null,
+            ["categorySlug"] = category.Slug,
+            ["maxPrice"] = null,
+            ["onSaleOnly"] = false,
+            ["connectivity"] = null,
+            ["paperWidth"] = null,
+            ["barcodeType"] = "2D",
+        });
+        api.Chat.Then(messages =>
+        {
+            toolResult = JsonSerializer.Serialize(
+                messages.SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result);
+            return new ChatResponse(new ChatMessage(ChatRole.Assistant, "Có một máy quét 2D."));
+        });
+
+        await SendAsync(null, "Có máy quét 2D không?");
+
+        using var results = JsonDocument.Parse(toolResult!);
+        Assert.Equal(twoD.Sku, Assert.Single(results.RootElement.EnumerateArray()).GetProperty("sku").GetString());
+    }
+
+    [Fact]
     public async Task UsdConversationsQuoteDollarsAsync()
     {
         var category = await AddCategoryAsync();
@@ -220,6 +289,17 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
     }
 
     [Fact]
+    public async Task AProviderTimeoutOffersTheContactOptionsAsync()
+    {
+        // An SDK that gives up on its own reports a cancellation that the browser never asked for.
+        api.Chat.Then(_ => throw new TaskCanceledException("The request to the provider timed out."));
+
+        using var response = await PostAsync(null, "Xin chào");
+
+        await AssertUnavailableAsync(response);
+    }
+
+    [Fact]
     public async Task ATurnedOffAssistantAnswersUnavailableAsync()
     {
         api.ChatProvider.Enabled = false;
@@ -283,7 +363,8 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         return await scope.ServiceProvider.GetRequiredService<ShopDbContext>().ChatSessions.CountAsync();
     }
 
-    private async Task<ProductDto> CreateProductAsync(int categoryId, int brandId, bool isQuoteOnly = false)
+    private async Task<ProductDto> CreateProductAsync(
+        int categoryId, int brandId, bool isQuoteOnly = false, Dictionary<string, string[]>? specs = null)
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
@@ -296,7 +377,7 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
             true,
             isQuoteOnly ? null : 1_290_000m,
             isQuoteOnly ? null : 52m,
-            [],
+            specs ?? [],
             new($"Máy chat {number}", $"may-chat-{number}", "Mô tả"),
             new($"Chat device {number}", $"chat-device-{number}", "Description"));
         using var response = await _administrator.PostAsJsonAsync(

@@ -7,7 +7,11 @@ public sealed class AiOptions
 
     public const string DefaultAnthropicModel = "claude-opus-5-5";
 
-    public const string DefaultGeminiModel = "gemini-flash-latest";
+    /// <summary>
+    /// Flash-Lite, because on the free tier the larger Flash models were often too busy (503) or took longer than
+    /// a customer waits (<see cref="AiChatClientProvider.ReplyTimeout"/>); Flash-Lite answered in a few seconds.
+    /// </summary>
+    public const string DefaultGeminiModel = "gemini-flash-lite-latest";
 
     public bool Enabled { get; set; }
 
