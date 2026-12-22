@@ -1,21 +1,32 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  isValidChatId,
+  parseChatNumber,
   readChatFilters,
   toChatApiQueryString,
   toChatQueryString,
   type ChatFilters,
 } from "./chat-filters";
 
-describe("isValidChatId", () => {
-  it("accepts standard UUID strings and rejects invalid values", () => {
-    expect(isValidChatId("11111111-2222-4333-8444-555555555555")).toBe(true);
-    expect(isValidChatId("ABCDEF01-2345-6789-ABCD-EF0123456789")).toBe(true);
-    expect(isValidChatId("")).toBe(false);
-    expect(isValidChatId("123")).toBe(false);
-    expect(isValidChatId("not-a-guid")).toBe(false);
-    expect(isValidChatId("11111111-2222-4333-8444-55555555555z")).toBe(false);
+describe("parseChatNumber", () => {
+  it("parses trimmed positive 32-bit integers", () => {
+    expect(parseChatNumber("1")).toBe(1);
+    expect(parseChatNumber(" 42 ")).toBe(42);
+    expect(parseChatNumber("2147483647")).toBe(2147483647);
+  });
+
+  it("returns null for invalid, out-of-range, or GUID values", () => {
+    expect(parseChatNumber("")).toBeNull();
+    expect(parseChatNumber("   ")).toBeNull();
+    expect(parseChatNumber("0")).toBeNull();
+    expect(parseChatNumber("01")).toBeNull();
+    expect(parseChatNumber("-1")).toBeNull();
+    expect(parseChatNumber("+1")).toBeNull();
+    expect(parseChatNumber("1.5")).toBeNull();
+    expect(parseChatNumber("1e3")).toBeNull();
+    expect(parseChatNumber("2147483648")).toBeNull();
+    expect(parseChatNumber("99999999999")).toBeNull();
+    expect(parseChatNumber("11111111-2222-4333-8444-555555555555")).toBeNull();
   });
 });
 

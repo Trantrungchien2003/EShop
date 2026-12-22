@@ -165,8 +165,8 @@ public class ChatService(
         AdminChatQuery query, CancellationToken cancellationToken) =>
         chats.SearchAsync(query, cancellationToken);
 
-    public Task<AdminChatDetailDto?> GetDetailAsync(Guid id, CancellationToken cancellationToken) =>
-        chats.GetDetailAsync(id, cancellationToken);
+    public Task<AdminChatDetailDto?> GetDetailAsync(int number, CancellationToken cancellationToken) =>
+        chats.GetDetailAsync(number, cancellationToken);
 
     private static (Language Language, CurrencyCode Currency, string Text) Validate(SendChatMessageRequest request)
     {

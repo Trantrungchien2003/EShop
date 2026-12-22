@@ -1,6 +1,11 @@
 import type { CatalogProduct } from "@/lib/catalog/types";
 
-import type { ChatHandoff, ChatHandoffReason, ChatMessage } from "./types";
+import type {
+  ChatHandoff,
+  ChatHandoffReason,
+  ChatMessage,
+  ChatReply,
+} from "./types";
 
 export const CHAT_STORAGE_KEY = "eshop.chat";
 export const MAX_STORED_CHAT_MESSAGES = 60;
@@ -12,6 +17,11 @@ export type StoredChatState = {
   messages: ChatMessage[];
   remainingMessages: number | null;
   messageLimitReached: boolean;
+};
+
+export type ApplyChatReplyResult = {
+  state: StoredChatState;
+  restarted: boolean;
 };
 
 export type ChatStorageLike = Pick<
@@ -132,6 +142,34 @@ export function trimChatMessages(
     return [...messages];
   }
   return messages.slice(-MAX_STORED_CHAT_MESSAGES);
+}
+
+/**
+ * Builds the next stored chat state after a successful reply. When the server
+ * assigns a new session id for an existing conversation (for example after the
+ * old one expired), drops the previous messages and reports `restarted: true`.
+ */
+export function applyChatReply(
+  previous: StoredChatState,
+  userMessage: ChatMessage,
+  assistantMessage: ChatMessage,
+  reply: Pick<ChatReply, "sessionId" | "remainingMessages">,
+): ApplyChatReplyResult {
+  const restarted =
+    previous.sessionId !== null && previous.sessionId !== reply.sessionId;
+  const messages = restarted
+    ? [userMessage, assistantMessage]
+    : trimChatMessages([...previous.messages, userMessage, assistantMessage]);
+
+  return {
+    state: {
+      sessionId: reply.sessionId,
+      messages,
+      remainingMessages: reply.remainingMessages,
+      messageLimitReached: reply.remainingMessages === 0,
+    },
+    restarted,
+  };
 }
 
 /** Reads the saved chat session from sessionStorage, ignoring broken or invalid entries. */

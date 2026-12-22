@@ -4,12 +4,14 @@ using Shop.Domain.Leads;
 
 namespace Shop.Application.Leads;
 
+/// <param name="ChatNumber">The number of the AI conversation that handed the customer to staff, if any.</param>
 public sealed record AdminLeadDetailDto(
     int Id,
     byte[] Version,
     DateTimeOffset CreatedAt,
     DateTimeOffset ConsentAt,
     LeadSource Source,
+    int? ChatNumber,
     LeadStatus Status,
     Language Language,
     string Name,

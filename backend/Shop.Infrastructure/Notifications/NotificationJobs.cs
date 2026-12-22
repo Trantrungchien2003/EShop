@@ -312,6 +312,17 @@ public class NotificationJobs(
         }
 
         text.AppendLine(CultureInfo.InvariantCulture, $"Xem chi tiết: {adminUrl}");
+        var chatNumber = lead.ChatSessionId is { } chatSessionId
+            ? await context.ChatSessions
+                .Where(session => session.Id == chatSessionId)
+                .Select(session => (int?)session.Number)
+                .SingleOrDefaultAsync(cancellationToken)
+            : null;
+        var chatUrl = chatNumber is { } number ? BuildUrl($"/admin/chats/{number}") : null;
+        if (chatUrl is not null)
+        {
+            text.AppendLine(CultureInfo.InvariantCulture, $"Xem cuộc trò chuyện với trợ lý AI: {chatUrl}");
+        }
 
         var html = new StringBuilder();
         html.Append("<!DOCTYPE html><html><body>");
@@ -345,6 +356,10 @@ public class NotificationJobs(
         }
 
         html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(adminUrl)}\">{Encode(adminUrl)}</a></p>");
+        if (chatUrl is not null)
+        {
+            html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(chatUrl)}\">Xem cuộc trò chuyện với trợ lý AI</a></p>");
+        }
         html.Append("</body></html>");
 
         await emailSender.SendAsync(

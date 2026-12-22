@@ -20,6 +20,7 @@ import {
   type SendChatResult,
 } from "../chat-api";
 import {
+  applyChatReply,
   buildStaffHandoffSummary,
   clearChatState,
   EMPTY_CHAT_STATE,
@@ -61,6 +62,7 @@ export function ChatWidget({
   }));
   const [inputText, setInputText] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [conversationRestarted, setConversationRestarted] = useState(false);
   const [errorKind, setErrorKind] = useState<ChatPanelError>(null);
 
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -127,7 +129,10 @@ export function ChatWidget({
   function handleHandoff(explicitSummary?: string) {
     const summary =
       explicitSummary?.trim() || buildStaffHandoffSummary(chatState.messages);
-    saveLeadDraft({ message: summary });
+    saveLeadDraft({
+      message: summary,
+      chatSessionId: chatState.sessionId ?? undefined,
+    });
     setIsOpen(false);
     router.push(`/${locale}/quote-request?from=chat`);
   }
@@ -136,6 +141,7 @@ export function ChatWidget({
     if (sendingRef.current) return;
     clearChatState();
     setChatState({ ...EMPTY_CHAT_STATE, messages: [] });
+    setConversationRestarted(false);
     setErrorKind(null);
   }
 
@@ -208,13 +214,16 @@ export function ChatWidget({
           result.data.products.length > 0 ? result.data.products : undefined,
         handoff: result.data.handoff,
       };
-      const nextState: StoredChatState = {
-        sessionId: result.data.sessionId,
-        messages: trimChatMessages([...optimisticMessages, assistantMessage]),
-        remainingMessages: result.data.remainingMessages,
-        messageLimitReached: result.data.remainingMessages === 0,
-      };
+      const { state: nextState, restarted } = applyChatReply(
+        previousState,
+        userMessage,
+        assistantMessage,
+        result.data,
+      );
       setChatState(nextState);
+      if (restarted) {
+        setConversationRestarted(true);
+      }
       writeChatState(nextState);
       return;
     }
@@ -285,6 +294,7 @@ export function ChatWidget({
             messages={chatState.messages}
             inputText={inputText}
             isSending={isSending}
+            conversationRestarted={conversationRestarted}
             remainingMessages={chatState.remainingMessages}
             messageLimitReached={chatState.messageLimitReached}
             errorKind={errorKind}

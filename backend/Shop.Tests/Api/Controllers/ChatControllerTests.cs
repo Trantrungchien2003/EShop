@@ -7,11 +7,13 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Chats;
 using Shop.Application.Common;
+using Shop.Application.Leads;
 using Shop.Application.Products;
 using Shop.Application.Users;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
+using Shop.Domain.Leads;
 using Shop.Infrastructure.Persistence;
 using ChatHandoffReason = Shop.Domain.Chats.ChatHandoffReason;
 using StoredChatRole = Shop.Domain.Chats.ChatRole;
@@ -21,6 +23,8 @@ namespace Shop.Tests.Api.Controllers;
 public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IAsyncLifetime
 {
     private static readonly Uri _chatPath = new("/api/chat", UriKind.Relative);
+
+    private static readonly Uri _leadsPath = new("/api/leads", UriKind.Relative);
 
     private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -245,18 +249,99 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         Assert.Equal(new ChatHandoffDto(ChatHandoffReason.Discount, "Khách muốn giảm giá cho 20 máy in."), reply.Handoff);
 
         using var sales = await api.CreateSignedInClientAsync(RoleNames.Sales);
-        var list = await sales.GetFromJsonAsync<PagedResult<AdminChatSummaryDto>>(
-            new Uri("/api/admin/chats?handedOff=true", UriKind.Relative), _jsonOptions);
-        var summary = Assert.Single(list!.Items, item => item.Id == reply.SessionId);
+        var number = await FindChatNumberAsync(reply.SessionId);
+        var list = await ReadAdminResponseAsync<PagedResult<AdminChatSummaryDto>>(
+            sales, "/api/admin/chats?handedOff=true", reply.SessionId);
+        var summary = Assert.Single(list.Items, item => item.Number == number);
         Assert.Equal(ChatHandoffReason.Discount, summary.HandoffReason);
         Assert.Equal("Mua 20 máy có giảm giá không?", summary.FirstMessage);
 
-        var detail = await sales.GetFromJsonAsync<AdminChatDetailDto>(
-            new Uri($"/api/admin/chats/{reply.SessionId}", UriKind.Relative), _jsonOptions);
+        var detail = await ReadAdminResponseAsync<AdminChatDetailDto>(
+            sales, $"/api/admin/chats/{number}", reply.SessionId);
+        Assert.Equal(number, detail.Number);
         Assert.Equal("Khách muốn giảm giá cho 20 máy in.", detail!.HandoffSummary);
         Assert.Equal(
             [(StoredChatRole.User, "Mua 20 máy có giảm giá không?"), (StoredChatRole.Assistant, "Nhân viên sẽ liên hệ bạn.")],
             detail.Messages.Select(message => (message.Role, message.Content)));
+        Assert.Empty(detail.LeadIds);
+    }
+
+    [Fact]
+    public async Task AQuoteRequestFromTheChatIsLinkedToItsConversationAsync()
+    {
+        var reply = await HandOverAsync("Lấy 5 máy in có giá sỉ không?");
+
+        var leadId = await SubmitLeadAsync(reply.SessionId, LeadSource.Chat);
+
+        using var sales = await api.CreateSignedInClientAsync(RoleNames.Sales);
+        var number = await FindChatNumberAsync(reply.SessionId);
+        var lead = await ReadAdminResponseAsync<AdminLeadDetailDto>(
+            sales, $"/api/admin/leads/{leadId}", reply.SessionId);
+        Assert.Equal(number, lead.ChatNumber);
+
+        var list = await ReadAdminResponseAsync<PagedResult<AdminChatSummaryDto>>(
+            sales, "/api/admin/chats?handedOff=true", reply.SessionId);
+        Assert.Equal(leadId, Assert.Single(list.Items, item => item.Number == number).LeadId);
+
+        var detail = await ReadAdminResponseAsync<AdminChatDetailDto>(
+            sales, $"/api/admin/chats/{number}", reply.SessionId);
+        Assert.Equal(number, detail.Number);
+        Assert.Equal(leadId, Assert.Single(detail.LeadIds));
+    }
+
+    [Fact]
+    public async Task NoAdminAddressTakesAConversationIdAsync()
+    {
+        var reply = await SendAsync(null, "Hello");
+        // An administrator may open every admin page, so only a missing route can answer 404 (sales staff get the
+        // fallback policy's 403 for any address no route takes).
+        using var administrator = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+
+        using var response = await administrator.GetAsync(
+            new Uri($"/api/admin/chats/{reply.SessionId}", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ConversationsGetDifferentNumbersAsync()
+    {
+        var first = await SendAsync(null, "Hello");
+        var second = await SendAsync(null, "Hi");
+
+        Assert.NotEqual(await FindChatNumberAsync(first.SessionId), await FindChatNumberAsync(second.SessionId));
+    }
+
+    [Fact]
+    public async Task OnlyAConversationThatHandedOverIsLinkedToARequestAsync()
+    {
+        var plain = await SendAsync(null, "Xin chào");
+        var handedOver = await HandOverAsync("Giảm giá cho tôi được không?");
+
+        var withoutHandoff = await SubmitLeadAsync(plain.SessionId, LeadSource.Chat);
+        var unknownSession = await SubmitLeadAsync(Guid.NewGuid(), LeadSource.Chat);
+        var fromQuoteForm = await SubmitLeadAsync(handedOver.SessionId, LeadSource.QuoteForm);
+
+        Assert.Null(await FindChatSessionIdAsync(withoutHandoff));
+        Assert.Null(await FindChatSessionIdAsync(unknownSession));
+        Assert.Null(await FindChatSessionIdAsync(fromQuoteForm));
+    }
+
+    [Fact]
+    public async Task DeletingAConversationKeepsItsRequestAsync()
+    {
+        var reply = await HandOverAsync("Máy in tôi mua bị hỏng.");
+        var leadId = await SubmitLeadAsync(reply.SessionId, LeadSource.Chat);
+        Assert.Equal(reply.SessionId, await FindChatSessionIdAsync(leadId));
+
+        await using (var scope = api.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ShopDbContext>().ChatSessions
+                .Where(session => session.Id == reply.SessionId)
+                .ExecuteDeleteAsync();
+        }
+
+        Assert.Null(await FindChatSessionIdAsync(leadId));
     }
 
     [Fact]
@@ -355,6 +440,73 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         using var response = await PostAsync(sessionId, message, language, currency);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<ChatReplyDto>(_jsonOptions))!;
+    }
+
+    /// <summary>Starts a conversation in which the assistant hands the customer to staff.</summary>
+    private async Task<ChatReplyDto> HandOverAsync(string message)
+    {
+        api.Chat.ThenCall("request_staff", new()
+        {
+            ["reason"] = nameof(ChatHandoffReason.BulkOrder),
+            ["summary"] = message,
+        });
+        api.Chat.ThenAnswer("Mời anh/chị bấm nút ngay bên dưới câu trả lời này.");
+        var reply = await SendAsync(null, message);
+        Assert.NotNull(reply.Handoff);
+        return reply;
+    }
+
+    /// <summary>Sends the quote form as the customer would after a handoff and returns the new request's id.</summary>
+    private async Task<int> SubmitLeadAsync(Guid chatSessionId, LeadSource source)
+    {
+        var requestId = Guid.NewGuid();
+        var request = new SubmitLeadRequest(
+            requestId,
+            Language.Vi,
+            source,
+            $"Chat Buyer {NextNumber()}",
+            "0912345678",
+            null,
+            "VN",
+            null,
+            5,
+            "Khách muốn mua 5 máy in.",
+            HasConsented: true,
+            Website: null,
+            ChatSessionId: chatSessionId);
+        using var response = await _customer.PostAsJsonAsync(_leadsPath, request, _jsonOptions);
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+        await using var scope = api.Services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<ShopDbContext>().Leads
+            .Where(lead => lead.RequestId == requestId)
+            .Select(lead => lead.Id)
+            .SingleAsync();
+    }
+
+    private static async Task<T> ReadAdminResponseAsync<T>(HttpClient sales, string path, Guid sessionId)
+    {
+        var json = await sales.GetStringAsync(new Uri(path, UriKind.Relative));
+        Assert.DoesNotContain(sessionId.ToString(), json, StringComparison.OrdinalIgnoreCase);
+        return JsonSerializer.Deserialize<T>(json, _jsonOptions)!;
+    }
+
+    private async Task<int> FindChatNumberAsync(Guid sessionId)
+    {
+        await using var scope = api.Services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<ShopDbContext>().ChatSessions
+            .Where(session => session.Id == sessionId)
+            .Select(session => session.Number)
+            .SingleAsync();
+    }
+
+    private async Task<Guid?> FindChatSessionIdAsync(int leadId)
+    {
+        await using var scope = api.Services.CreateAsyncScope();
+        return await scope.ServiceProvider.GetRequiredService<ShopDbContext>().Leads
+            .Where(lead => lead.Id == leadId)
+            .Select(lead => lead.ChatSessionId)
+            .SingleAsync();
     }
 
     private async Task<int> CountSessionsAsync()

@@ -16,6 +16,7 @@ using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
+using Shop.Domain.Chats;
 using Shop.Domain.Common;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
@@ -238,6 +239,58 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         Assert.Equal("en-customer@example.com", enCustomer.To);
         Assert.Contains("https://shop.example/en/order-tracking", enCustomer.HtmlBody, StringComparison.Ordinal);
         Assert.Contains("shipping fee", enCustomer.TextBody, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task TheStaffEmailForARequestFromTheChatLinksTheConversationAsync()
+    {
+        var sessionId = Guid.NewGuid();
+        int number;
+        int leadId;
+        await using (var scope = api.Services.CreateAsyncScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+            var now = DateTimeOffset.UtcNow;
+            var session = new ChatSession
+            {
+                Id = sessionId,
+                Language = Language.Vi,
+                Currency = CurrencyCode.Vnd,
+                HandoffReason = ChatHandoffReason.BulkOrder,
+                HandoffSummary = "Khách muốn mua 5 máy in.",
+                CreatedAt = now,
+                UpdatedAt = now,
+            };
+            context.ChatSessions.Add(session);
+            var lead = new Lead
+            {
+                RequestId = Guid.NewGuid(),
+                Language = Language.Vi,
+                Source = LeadSource.Chat,
+                ChatSessionId = sessionId,
+                Name = "Chat Buyer",
+                Phone = "0912345678",
+                CountryCode = "VN",
+                Message = "Khách muốn mua 5 máy in.",
+                ConsentAt = now,
+                CreatedAt = now,
+            };
+            context.Leads.Add(lead);
+            await context.SaveChangesAsync();
+            leadId = lead.Id;
+            number = session.Number;
+        }
+
+        await SaveStoreEmailsAsync(notificationEmail: "alerts@example.com", email: null);
+        api.SentEmails.Clear();
+        await RunJobsAsync(jobs => jobs.SendLeadNotificationToStaffAsync(leadId, CancellationToken.None));
+
+        var email = Assert.Single(api.SentEmails.Messages);
+        Assert.Contains("trợ lý AI", email.Subject, StringComparison.Ordinal);
+        Assert.Contains($"https://shop.example/admin/chats/{number}", email.TextBody, StringComparison.Ordinal);
+        Assert.DoesNotContain(sessionId.ToString(), email.TextBody, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains($"https://shop.example/admin/chats/{number}", email.HtmlBody, StringComparison.Ordinal);
+        Assert.DoesNotContain(sessionId.ToString(), email.HtmlBody, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

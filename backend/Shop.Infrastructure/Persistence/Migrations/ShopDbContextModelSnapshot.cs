@@ -338,6 +338,12 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasColumnType("char(2)")
                         .IsFixedLength();
 
+                    b.Property<int>("Number")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Number"));
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
 
@@ -345,6 +351,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Number")
+                        .IsUnique();
 
                     b.HasIndex("UpdatedAt");
 
@@ -363,6 +372,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
 
                     b.Property<int?>("AssignedToId")
                         .HasColumnType("int");
+
+                    b.Property<Guid?>("ChatSessionId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("ConsentAt")
                         .HasColumnType("datetimeoffset");
@@ -443,6 +455,8 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AssignedToId");
+
+                    b.HasIndex("ChatSessionId");
 
                     b.HasIndex("ProductId");
 
@@ -1328,6 +1342,11 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("AssignedToId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shop.Domain.Chats.ChatSession", null)
+                        .WithMany()
+                        .HasForeignKey("ChatSessionId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Shop.Domain.Products.Product", "Product")
                         .WithMany()

@@ -18,6 +18,10 @@ public class LeadRepository(ShopDbContext context, IUserLookupRepository users) 
         context.Products.AsNoTracking()
             .AnyAsync(product => product.Id == productId && product.IsActive, cancellationToken);
 
+    public Task<bool> IsChatHandoffAsync(Guid chatSessionId, CancellationToken cancellationToken) =>
+        context.ChatSessions.AsNoTracking()
+            .AnyAsync(session => session.Id == chatSessionId && session.HandoffReason != null, cancellationToken);
+
     public async Task<bool> TryAddAsync(Lead lead, CancellationToken cancellationToken)
     {
         context.Leads.Add(lead);
@@ -129,6 +133,10 @@ public class LeadRepository(ShopDbContext context, IUserLookupRepository users) 
                 CreatedAt = lead.CreatedAt,
                 ConsentAt = lead.ConsentAt,
                 Source = lead.Source,
+                ChatNumber = context.ChatSessions
+                    .Where(session => session.Id == lead.ChatSessionId)
+                    .Select(session => (int?)session.Number)
+                    .FirstOrDefault(),
                 Status = lead.Status,
                 Language = lead.Language,
                 Name = lead.Name,
@@ -180,6 +188,7 @@ public class LeadRepository(ShopDbContext context, IUserLookupRepository users) 
             row.CreatedAt,
             row.ConsentAt,
             row.Source,
+            row.ChatNumber,
             row.Status,
             row.Language,
             row.Name,
@@ -299,6 +308,8 @@ public class LeadRepository(ShopDbContext context, IUserLookupRepository users) 
         public DateTimeOffset ConsentAt { get; init; }
 
         public LeadSource Source { get; init; }
+
+        public int? ChatNumber { get; init; }
 
         public LeadStatus Status { get; init; }
 

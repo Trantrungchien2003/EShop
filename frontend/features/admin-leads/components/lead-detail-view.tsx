@@ -50,7 +50,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
         </Link>
 
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-heading text-2xl font-semibold break-words">
                 {lead.name}
@@ -61,6 +61,14 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
               Gửi lúc {formatVietnamTime(lead.createdAt)} · Nguồn:{" "}
               {getLeadSourceLabel(lead.source)}
             </p>
+            {lead.chatNumber !== null && (
+              <Link
+                href={`/admin/chats/${lead.chatNumber}`}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline sm:min-h-0"
+              >
+                Xem cuộc trò chuyện #{lead.chatNumber} với trợ lý AI
+              </Link>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

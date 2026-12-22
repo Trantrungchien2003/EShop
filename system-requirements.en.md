@@ -217,8 +217,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
 | OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice | 1 |
 | OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
-| Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version | 1 |
-| ChatSessions, ChatMessages | Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
+| Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId for a request sent from the AI chat (phase 2) | 1 |
+| ChatSessions, ChatMessages | Number (for staff; the id stays with the customer), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | WishlistItems | UserId, ProductId (unique together), CreatedAt | 4 |
 | StockMovements, Serials | ProductId, Quantity or SerialNumber, OrderItemId | 3 |

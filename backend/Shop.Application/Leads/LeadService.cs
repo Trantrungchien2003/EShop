@@ -39,12 +39,18 @@ public class LeadService(
         }
 
         var validated = await ValidateSubmitAsync(request, cancellationToken);
+        var chatSessionId = validated.Source == LeadSource.Chat
+            && request.ChatSessionId is { } sessionId
+            && await leads.IsChatHandoffAsync(sessionId, cancellationToken)
+                ? sessionId
+                : (Guid?)null;
         var now = timeProvider.GetUtcNow();
         var lead = new Lead
         {
             RequestId = request.RequestId,
             Language = validated.Language,
             Source = validated.Source,
+            ChatSessionId = chatSessionId,
             Name = validated.Name,
             Phone = validated.Phone,
             Email = validated.Email,

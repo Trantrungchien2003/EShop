@@ -38,8 +38,8 @@ export function ChatDetailView({ chat }: ChatDetailViewProps) {
 
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-heading text-2xl font-semibold">
-              Chi tiết cuộc trò chuyện
+            <h1 className="font-heading text-2xl font-semibold tabular-nums">
+              Cuộc trò chuyện #{chat.number}
             </h1>
             {chat.handoffReason && (
               <Badge
@@ -77,6 +77,20 @@ export function ChatDetailView({ chat }: ChatDetailViewProps) {
               </dd>
             </div>
           </dl>
+          {chat.leadIds.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {chat.leadIds.map((id) => (
+                <li key={id}>
+                  <Link
+                    href={`/admin/leads/${id}`}
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Yêu cầu báo giá #{id}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 

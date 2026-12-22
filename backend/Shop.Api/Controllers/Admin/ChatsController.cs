@@ -17,7 +17,7 @@ public class ChatsController(ChatService chats) : ControllerBase
         [FromQuery] AdminChatQuery query, CancellationToken cancellationToken) =>
         chats.SearchAsync(query, cancellationToken);
 
-    [HttpGet("{id:guid}")]
-    public async Task<ActionResult<AdminChatDetailDto>> GetAsync(Guid id, CancellationToken cancellationToken) =>
-        await chats.GetDetailAsync(id, cancellationToken) is { } chat ? chat : NotFound();
+    [HttpGet("{number:int}")]
+    public async Task<ActionResult<AdminChatDetailDto>> GetAsync(int number, CancellationToken cancellationToken) =>
+        await chats.GetDetailAsync(number, cancellationToken) is { } chat ? chat : NotFound();
 }

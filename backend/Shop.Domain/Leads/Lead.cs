@@ -35,6 +35,12 @@ public class Lead
 
     public required LeadSource Source { get; init; }
 
+    /// <summary>
+    /// The AI conversation that handed the customer to staff, for requests sent from the chat. Cleared when the
+    /// conversation is deleted.
+    /// </summary>
+    public Guid? ChatSessionId { get; set; }
+
     public LeadStatus Status { get; set; } = LeadStatus.New;
 
     public string? StaffNote { get; set; }

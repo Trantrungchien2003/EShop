@@ -3,7 +3,21 @@ export const MAX_LEAD_DRAFT_LENGTH = 1000;
 
 export type LeadDraft = {
   message: string;
+  chatSessionId?: string;
 };
+
+const GUID_PATTERN = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+
+function normalizeDraft(
+  message: string,
+  chatSessionId: unknown,
+): LeadDraft | null {
+  const trimmed = truncateLeadDraftMessage(message);
+  if (!trimmed) return null;
+  return typeof chatSessionId === "string" && GUID_PATTERN.test(chatSessionId)
+    ? { message: trimmed, chatSessionId }
+    : { message: trimmed };
+}
 
 export type LeadDraftStorage = Pick<
   Storage,
@@ -11,6 +25,7 @@ export type LeadDraftStorage = Pick<
 >;
 
 let draftInMemory: LeadDraft | null = null;
+let memoryOverridesStorage = false;
 const listeners = new Set<() => void>();
 
 function notifyListeners(): void {
@@ -51,13 +66,12 @@ export function saveLeadDraft(
   draft: LeadDraft,
   storage?: LeadDraftStorage | null,
 ): boolean {
-  const message = truncateLeadDraftMessage(draft.message);
-  if (!message) {
+  const normalized = normalizeDraft(draft.message, draft.chatSessionId);
+  if (!normalized) {
     clearLeadDraft(storage);
     return false;
   }
 
-  const normalized: LeadDraft = { message };
   if (storage === undefined) {
     draftInMemory = normalized;
   }
@@ -68,8 +82,14 @@ export function saveLeadDraft(
     try {
       target.setItem(LEAD_DRAFT_STORAGE_KEY, JSON.stringify(normalized));
       saved = true;
+      if (storage === undefined) {
+        memoryOverridesStorage = false;
+      }
     } catch {
       saved = false;
+      if (storage === undefined) {
+        memoryOverridesStorage = true;
+      }
     }
   }
 
@@ -84,6 +104,10 @@ export function saveLeadDraft(
 export function readLeadDraft(
   storage?: LeadDraftStorage | null,
 ): LeadDraft | null {
+  if (storage === undefined && memoryOverridesStorage) {
+    return draftInMemory;
+  }
+
   const target = resolveStorage(storage);
   if (target) {
     try {
@@ -97,8 +121,8 @@ export function readLeadDraft(
         ) {
           const record = parsed as Record<string, unknown>;
           if (typeof record.message === "string") {
-            const message = truncateLeadDraftMessage(record.message);
-            if (message) return { message };
+            const draft = normalizeDraft(record.message, record.chatSessionId);
+            if (draft) return draft;
           }
         }
       }
@@ -120,9 +144,16 @@ export function clearLeadDraft(storage?: LeadDraftStorage | null): void {
   if (target) {
     try {
       target.removeItem(LEAD_DRAFT_STORAGE_KEY);
+      if (storage === undefined) {
+        memoryOverridesStorage = false;
+      }
     } catch {
-      // Ignore storage errors when clearing.
+      if (storage === undefined) {
+        memoryOverridesStorage = true;
+      }
     }
+  } else if (storage === undefined) {
+    memoryOverridesStorage = false;
   }
 
   if (storage === undefined) {
@@ -141,6 +172,10 @@ export function subscribeLeadDraft(onStoreChange: () => void): () => void {
 /** Primitive snapshot for useSyncExternalStore on the client. */
 export function getLeadDraftMessageSnapshot(): string | null {
   return readLeadDraft()?.message ?? null;
+}
+
+export function getLeadDraftSessionIdSnapshot(): string | null {
+  return readLeadDraft()?.chatSessionId ?? null;
 }
 
 /** Server snapshot for useSyncExternalStore (always null during SSR). */

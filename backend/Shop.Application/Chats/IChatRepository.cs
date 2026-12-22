@@ -19,5 +19,5 @@ public interface IChatRepository
 
     Task<PagedResult<AdminChatSummaryDto>> SearchAsync(AdminChatQuery query, CancellationToken cancellationToken);
 
-    Task<AdminChatDetailDto?> GetDetailAsync(Guid id, CancellationToken cancellationToken);
+    Task<AdminChatDetailDto?> GetDetailAsync(int number, CancellationToken cancellationToken);
 }

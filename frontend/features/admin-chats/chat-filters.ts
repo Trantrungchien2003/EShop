@@ -8,12 +8,15 @@ export type ChatFilters = {
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_CHAT_NUMBER = 2147483647;
+const CHAT_NUMBER_PATTERN = /^[1-9]\d{0,9}$/;
 
-/** Checks whether a route parameter is a valid chat session UUID. */
-export function isValidChatId(value: string): boolean {
-  return UUID_PATTERN.test(value.trim());
+/** Parses a positive 32-bit integer chat number from a route parameter. */
+export function parseChatNumber(value: string): number | null {
+  const trimmed = value.trim();
+  if (!CHAT_NUMBER_PATTERN.test(trimmed)) return null;
+  const parsed = Number(trimmed);
+  return parsed <= MAX_CHAT_NUMBER ? parsed : null;
 }
 
 /** Reads chat list filters from the address bar, ignoring invalid or repeated values. */

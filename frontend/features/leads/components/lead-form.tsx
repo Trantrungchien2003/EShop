@@ -21,6 +21,7 @@ import {
   clearLeadDraft,
   getLeadDraftMessageSnapshot,
   getLeadDraftServerSnapshot,
+  getLeadDraftSessionIdSnapshot,
   subscribeLeadDraft,
 } from "@/lib/leads/lead-draft";
 import type { Region } from "@/lib/region/region";
@@ -81,6 +82,11 @@ export function LeadForm({
   const chatDraftMessage = useSyncExternalStore(
     subscribeLeadDraft,
     getLeadDraftMessageSnapshot,
+    getLeadDraftServerSnapshot,
+  );
+  const chatSessionId = useSyncExternalStore(
+    subscribeLeadDraft,
+    getLeadDraftSessionIdSnapshot,
     getLeadDraftServerSnapshot,
   );
   const [appliedDraft, setAppliedDraft] = useState<string | null>(null);
@@ -250,6 +256,7 @@ export function LeadForm({
       locale,
       region,
       source: effectiveSource,
+      chatSessionId: usingChatDraft ? chatSessionId : null,
       productId: hasProduct ? productId : null,
     });
     const nextRequestIdState = resolveLeadRequestId(

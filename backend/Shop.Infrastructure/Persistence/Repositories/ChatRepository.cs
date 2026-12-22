@@ -52,7 +52,7 @@ public class ChatRepository(ShopDbContext context) : IChatRepository
             .Skip((query.Page - 1) * query.PageSize)
             .Take(query.PageSize)
             .Select(session => new AdminChatSummaryDto(
-                session.Id,
+                session.Number,
                 session.Language,
                 session.Currency,
                 session.UserMessageCount,
@@ -63,27 +63,37 @@ public class ChatRepository(ShopDbContext context) : IChatRepository
                     .Select(message => message.Content.Substring(0, FirstMessagePreviewLength))
                     .FirstOrDefault(),
                 session.CreatedAt,
-                session.UpdatedAt))
+                session.UpdatedAt,
+                context.Leads
+                    .Where(lead => lead.ChatSessionId == session.Id)
+                    .OrderByDescending(lead => lead.Id)
+                    .Select(lead => (int?)lead.Id)
+                    .FirstOrDefault()))
             .ToListAsync(cancellationToken);
         return new PagedResult<AdminChatSummaryDto>(items, totalCount, query.Page, query.PageSize);
     }
 
-    public async Task<AdminChatDetailDto?> GetDetailAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<AdminChatDetailDto?> GetDetailAsync(int number, CancellationToken cancellationToken)
     {
         var session = await context.ChatSessions.AsNoTracking()
-            .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+            .SingleOrDefaultAsync(item => item.Number == number, cancellationToken);
         if (session is null)
         {
             return null;
         }
 
         var messages = await context.ChatMessages.AsNoTracking()
-            .Where(message => message.SessionId == id)
+            .Where(message => message.SessionId == session.Id)
             .OrderBy(message => message.Id)
             .Select(message => new AdminChatMessageDto(message.Role, message.Content, message.CreatedAt))
             .ToListAsync(cancellationToken);
+        var leadIds = await context.Leads.AsNoTracking()
+            .Where(lead => lead.ChatSessionId == session.Id)
+            .OrderByDescending(lead => lead.Id)
+            .Select(lead => lead.Id)
+            .ToListAsync(cancellationToken);
         return new AdminChatDetailDto(
-            session.Id, session.Language, session.Currency, session.HandoffReason, session.HandoffSummary,
-            session.CreatedAt, messages);
+            session.Number, session.Language, session.Currency, session.HandoffReason, session.HandoffSummary,
+            session.CreatedAt, messages, leadIds);
     }
 }

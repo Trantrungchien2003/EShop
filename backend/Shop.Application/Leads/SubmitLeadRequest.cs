@@ -5,6 +5,10 @@ namespace Shop.Application.Leads;
 
 /// <summary>What a customer submits on the quote or consultation form.</summary>
 /// <param name="Website">Honeypot trap field: when filled, the API answers 204 and saves nothing.</param>
+/// <param name="ChatSessionId">
+/// The conversation a request from the chat came from. It is kept only when that conversation handed over to
+/// staff; otherwise it is ignored.
+/// </param>
 public sealed record SubmitLeadRequest(
     Guid RequestId,
     Language? Language,
@@ -17,4 +21,5 @@ public sealed record SubmitLeadRequest(
     int? Quantity,
     string? Message,
     bool HasConsented,
-    string? Website);
+    string? Website,
+    Guid? ChatSessionId = null);

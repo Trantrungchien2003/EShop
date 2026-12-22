@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain.Chats;
 using Shop.Domain.Leads;
 
 namespace Shop.Infrastructure.Persistence.Configurations;
@@ -25,5 +26,7 @@ public class LeadConfiguration : IEntityTypeConfiguration<Lead>
 
         builder.HasOne(lead => lead.Product).WithMany()
             .HasForeignKey(lead => lead.ProductId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<ChatSession>().WithMany()
+            .HasForeignKey(lead => lead.ChatSessionId).OnDelete(DeleteBehavior.SetNull);
     }
 }

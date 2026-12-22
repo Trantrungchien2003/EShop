@@ -276,6 +276,7 @@ describe("buildLeadSubmitPayload and resolveLeadRequestId", () => {
     expect(payload).toEqual({
       language: "vi",
       source: "quoteForm",
+      chatSessionId: null,
       name: "Nguyễn Văn A",
       phone: "0912 345 678",
       email: null,
@@ -299,6 +300,7 @@ describe("buildLeadSubmitPayload and resolveLeadRequestId", () => {
     expect(payload).toEqual({
       language: "en",
       source: "consultationForm",
+      chatSessionId: null,
       name: "Alex Smith",
       phone: null,
       email: "alex@example.com",
@@ -332,6 +334,42 @@ describe("buildLeadSubmitPayload and resolveLeadRequestId", () => {
     expect(payload.source).toBe("chat");
     expect(payload.email).toBe("khach@example.com");
     expect(payload.message).toBe("Cần báo giá gấp");
+  });
+
+  it("links only chat payloads and distinguishes sessions on retry", () => {
+    const options = {
+      locale: "vi",
+      region: "vn",
+      source: "chat",
+      productId: null,
+    } as const;
+    const chatSessionId = "01234567-89ab-cdef-0123-456789abcdef";
+    const payload = buildLeadSubmitPayload(BASE_VN_QUOTE_VALUES, {
+      ...options,
+      chatSessionId,
+    });
+    expect(payload.chatSessionId).toBe(chatSessionId);
+    expect(
+      buildLeadSubmitPayload(BASE_VN_QUOTE_VALUES, options).chatSessionId,
+    ).toBeNull();
+    expect(
+      buildLeadSubmitPayload(BASE_VN_QUOTE_VALUES, {
+        ...options,
+        source: "quoteForm",
+        chatSessionId,
+      }).chatSessionId,
+    ).toBeNull();
+    const first = resolveLeadRequestId(null, payload, () => "first");
+    expect(
+      resolveLeadRequestId(first, { ...payload }, () => "retry").requestId,
+    ).toBe("first");
+    expect(
+      resolveLeadRequestId(
+        first,
+        { ...payload, chatSessionId: "11234567-89ab-cdef-0123-456789abcdef" },
+        () => "second",
+      ).requestId,
+    ).toBe("second");
   });
 
   it("reuses requestId on identical retry and mints a new id on any change", () => {

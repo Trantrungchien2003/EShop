@@ -684,6 +684,7 @@
     "remainingPlural": "{count} messages left in this conversation.",
     "handoffHeading": "This question needs our staff",
     "handoffAction": "Send request to staff",
+    "conversationRestarted": "Your earlier conversation had expired, so the assistant started a new one.",
     "limitReached": "This conversation has reached its message limit. You can send a request to our staff or start a new conversation.",
     "rateLimited": "You are sending messages too quickly. Please try again in a minute.",
     "unavailable": "The assistant is busy right now. You can send a request or contact our staff directly.",

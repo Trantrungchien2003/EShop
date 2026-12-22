@@ -7,6 +7,12 @@ public class ChatSession
 {
     public Guid Id { get; set; }
 
+    /// <summary>
+    /// The database assigns this number for staff pages, the admin API and emails
+    /// so the id stays between the server and the customer's browser.
+    /// </summary>
+    public int Number { get; set; }
+
     public Language Language { get; set; }
 
     public CurrencyCode Currency { get; set; }

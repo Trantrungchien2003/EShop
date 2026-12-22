@@ -45,6 +45,7 @@ type ChatPanelProps = {
   messages: readonly ChatMessage[];
   inputText: string;
   isSending: boolean;
+  conversationRestarted: boolean;
   remainingMessages: number | null;
   messageLimitReached: boolean;
   errorKind: ChatPanelError;
@@ -106,6 +107,7 @@ export function ChatPanel({
   messages,
   inputText,
   isSending,
+  conversationRestarted,
   remainingMessages,
   messageLimitReached,
   errorKind,
@@ -312,6 +314,12 @@ export function ChatPanel({
         aria-relevant="additions"
         className="min-h-0 flex-1 space-y-3.5 overflow-x-hidden overflow-y-auto bg-[#f7fbff] px-3.5 py-4"
       >
+        {conversationRestarted && messages.length > 0 && (
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            {labels.conversationRestarted}
+          </p>
+        )}
+
         {messages.length === 0 ? (
           <div className="space-y-3.5">
             <div className="max-w-[92%] rounded-[14px] rounded-bl-[4px] border border-border bg-white px-3.5 py-2.5 text-sm leading-relaxed text-foreground">

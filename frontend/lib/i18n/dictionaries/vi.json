@@ -684,6 +684,7 @@
     "remainingPlural": "Còn {count} tin nhắn trong cuộc trò chuyện này.",
     "handoffHeading": "Câu hỏi này cần nhân viên tư vấn",
     "handoffAction": "Gửi yêu cầu cho nhân viên",
+    "conversationRestarted": "Cuộc trò chuyện trước đã hết hạn, trợ lý bắt đầu cuộc trò chuyện mới.",
     "limitReached": "Cuộc trò chuyện này đã đạt giới hạn tin nhắn. Bạn có thể gửi yêu cầu cho nhân viên hoặc bắt đầu cuộc trò chuyện mới.",
     "rateLimited": "Bạn gửi hơi nhanh, thử lại sau một phút.",
     "unavailable": "Trợ lý đang bận. Bạn có thể gửi yêu cầu hoặc nhắn Zalo cho nhân viên.",

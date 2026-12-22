@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  applyChatReply,
   buildStaffHandoffSummary,
   CHAT_STORAGE_KEY,
   clearChatState,
+  EMPTY_CHAT_STATE,
   MAX_STORED_CHAT_MESSAGES,
   readChatState,
   writeChatState,
   type ChatStorageLike,
+  type StoredChatState,
 } from "./chat-storage";
 import type { ChatMessage } from "./types";
 
@@ -167,5 +170,104 @@ describe("buildStaffHandoffSummary", () => {
       1000,
     );
     expect(longSummary).toBe("y".repeat(600));
+  });
+});
+
+describe("applyChatReply", () => {
+  const oldUser: ChatMessage = { id: "u-1", role: "user", content: "Old Q" };
+  const oldAssistant: ChatMessage = {
+    id: "a-1",
+    role: "assistant",
+    content: "Old A",
+    handoff: { reason: "quote", summary: "Old summary" },
+  };
+  const newUser: ChatMessage = { id: "u-2", role: "user", content: "New Q" };
+  const newAssistant: ChatMessage = {
+    id: "a-2",
+    role: "assistant",
+    content: "New A",
+  };
+
+  it("appends both messages when the session id stays the same", () => {
+    const previous: StoredChatState = {
+      sessionId: "session-1",
+      messages: [oldUser, oldAssistant],
+      remainingMessages: 5,
+      messageLimitReached: false,
+    };
+
+    const result = applyChatReply(previous, newUser, newAssistant, {
+      sessionId: "session-1",
+      remainingMessages: 4,
+    });
+
+    expect(result).toEqual({
+      restarted: false,
+      state: {
+        sessionId: "session-1",
+        messages: [oldUser, oldAssistant, newUser, newAssistant],
+        remainingMessages: 4,
+        messageLimitReached: false,
+      },
+    });
+  });
+
+  it("keeps only the new exchange and reports restarted when the session id changes", () => {
+    const previous: StoredChatState = {
+      sessionId: "session-expired",
+      messages: [oldUser, oldAssistant],
+      remainingMessages: 5,
+      messageLimitReached: false,
+    };
+
+    const result = applyChatReply(previous, newUser, newAssistant, {
+      sessionId: "session-fresh",
+      remainingMessages: 29,
+    });
+
+    expect(result).toEqual({
+      restarted: true,
+      state: {
+        sessionId: "session-fresh",
+        messages: [newUser, newAssistant],
+        remainingMessages: 29,
+        messageLimitReached: false,
+      },
+    });
+  });
+
+  it("appends without reporting restarted when previous session id is null", () => {
+    const result = applyChatReply(EMPTY_CHAT_STATE, newUser, newAssistant, {
+      sessionId: "session-first",
+      remainingMessages: 29,
+    });
+
+    expect(result).toEqual({
+      restarted: false,
+      state: {
+        sessionId: "session-first",
+        messages: [newUser, newAssistant],
+        remainingMessages: 29,
+        messageLimitReached: false,
+      },
+    });
+  });
+
+  it("sets messageLimitReached when remainingMessages is 0", () => {
+    const previous: StoredChatState = {
+      sessionId: "session-1",
+      messages: [oldUser, oldAssistant],
+      remainingMessages: 1,
+      messageLimitReached: false,
+    };
+
+    const result = applyChatReply(previous, newUser, newAssistant, {
+      sessionId: "session-1",
+      remainingMessages: 0,
+    });
+
+    expect(result.restarted).toBe(false);
+    expect(result.state.remainingMessages).toBe(0);
+    expect(result.state.messageLimitReached).toBe(true);
   });
 });

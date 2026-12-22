@@ -9,6 +9,9 @@ public interface ILeadRepository
 
     Task<bool> IsProductVisibleAsync(int productId, CancellationToken cancellationToken);
 
+    /// <summary>Whether the conversation exists and the assistant handed it over to staff.</summary>
+    Task<bool> IsChatHandoffAsync(Guid chatSessionId, CancellationToken cancellationToken);
+
     /// <summary>Saves the lead, or detaches it and returns false when the request id already exists.</summary>
     Task<bool> TryAddAsync(Lead lead, CancellationToken cancellationToken);
 

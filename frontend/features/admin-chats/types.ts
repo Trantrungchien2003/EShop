@@ -10,12 +10,13 @@ export type AdminChatHandoffReason =
   | "other";
 
 export type AdminChatSummary = {
-  id: string;
+  number: number;
   language: string;
   currency: ApiCurrency | (string & {});
   userMessageCount: number;
   handoffReason: AdminChatHandoffReason | null;
   firstMessage: string | null;
+  leadId: number | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -36,11 +37,12 @@ export type AdminChatMessage = {
 };
 
 export type AdminChatDetail = {
-  id: string;
+  number: number;
   language: string;
   currency: ApiCurrency | (string & {});
   handoffReason: AdminChatHandoffReason | null;
   handoffSummary: string | null;
+  leadIds: number[];
   createdAt: string;
   messages: AdminChatMessage[];
 };

@@ -57,6 +57,7 @@ export type LeadDetail = {
   version: string;
   createdAt: string;
   consentAt: string | null;
+  chatNumber: number | null;
   source: string;
   status: LeadStatus;
   language: string;

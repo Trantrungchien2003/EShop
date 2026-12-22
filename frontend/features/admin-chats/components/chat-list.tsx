@@ -28,6 +28,18 @@ type ChatListProps = {
   filters: ChatFilters;
 };
 
+function LinkedLead({ leadId }: { leadId: number | null }) {
+  if (leadId === null) return null;
+  return (
+    <Link
+      href={`/admin/leads/${leadId}`}
+      className="mt-1 flex min-h-11 w-fit items-center text-xs font-medium whitespace-normal text-primary underline-offset-4 hover:underline md:min-h-0"
+    >
+      Đã gửi yêu cầu #{leadId}
+    </Link>
+  );
+}
+
 export function ChatList({ chats, filters }: ChatListProps) {
   const pageCount =
     chats.pageSize > 0 ? Math.ceil(chats.totalCount / chats.pageSize) : 0;
@@ -88,15 +100,20 @@ export function ChatList({ chats, filters }: ChatListProps) {
           <div className="space-y-3 md:hidden">
             {chats.items.map((chat) => {
               const reasonLabel = getHandoffReasonLabel(chat.handoffReason);
-              const detailHref = `${CHATS_PATH}/${encodeURIComponent(chat.id)}`;
+              const detailHref = `${CHATS_PATH}/${chat.number}`;
 
               return (
-                <Card key={chat.id} size="sm">
+                <Card key={chat.number} size="sm">
                   <CardContent className="min-w-0 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-sm font-medium tabular-nums">
-                          {formatVietnamTime(chat.updatedAt)}
+                        <p className="flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
+                          <span className="text-muted-foreground">
+                            #{chat.number}
+                          </span>
+                          <span className="font-medium">
+                            {formatVietnamTime(chat.updatedAt)}
+                          </span>
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {getChatLanguageLabel(chat.language)} ·{" "}
@@ -119,6 +136,7 @@ export function ChatList({ chats, filters }: ChatListProps) {
                       {chat.firstMessage?.trim() || "—"}
                     </p>
 
+                    <LinkedLead leadId={chat.leadId} />
                     <div className="flex justify-end border-t border-border pt-2">
                       <Link
                         href={detailHref}
@@ -140,6 +158,7 @@ export function ChatList({ chats, filters }: ChatListProps) {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>Số</TableHead>
                   <TableHead>Thời gian cập nhật</TableHead>
                   <TableHead>Ngôn ngữ</TableHead>
                   <TableHead className="text-right">Số tin nhắn</TableHead>
@@ -153,10 +172,13 @@ export function ChatList({ chats, filters }: ChatListProps) {
               <TableBody>
                 {chats.items.map((chat) => {
                   const reasonLabel = getHandoffReasonLabel(chat.handoffReason);
-                  const detailHref = `${CHATS_PATH}/${encodeURIComponent(chat.id)}`;
+                  const detailHref = `${CHATS_PATH}/${chat.number}`;
 
                   return (
-                    <TableRow key={chat.id}>
+                    <TableRow key={chat.number}>
+                      <TableCell className="text-muted-foreground tabular-nums">
+                        #{chat.number}
+                      </TableCell>
                       <TableCell className="text-muted-foreground tabular-nums">
                         {formatVietnamTime(chat.updatedAt)}
                       </TableCell>
@@ -177,6 +199,7 @@ export function ChatList({ chats, filters }: ChatListProps) {
                         ) : (
                           <span className="text-muted-foreground">—</span>
                         )}
+                        <LinkedLead leadId={chat.leadId} />
                       </TableCell>
                       <TableCell className="max-w-xs lg:max-w-md">
                         <p className="truncate">
@@ -186,7 +209,7 @@ export function ChatList({ chats, filters }: ChatListProps) {
                       <TableCell className="text-right">
                         <Link
                           href={detailHref}
-                          aria-label={`Xem cuộc trò chuyện lúc ${formatVietnamTime(chat.updatedAt)}`}
+                          aria-label={`Xem cuộc trò chuyện #${chat.number}`}
                           className={cn(
                             buttonVariants({ variant: "outline", size: "sm" }),
                           )}

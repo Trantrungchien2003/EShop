@@ -67,6 +67,7 @@ export type LeadFieldErrors = Partial<Record<LeadFieldName, string>>;
 export type LeadSubmitPayloadWithoutRequestId = {
   language: Locale;
   source: LeadSource;
+  chatSessionId: string | null;
   name: string;
   phone: string | null;
   email: string | null;
@@ -247,6 +248,7 @@ export type BuildLeadPayloadOptions = {
   locale: Locale;
   region: Region;
   source: LeadSource;
+  chatSessionId?: string | null;
   productId: number | null;
 };
 
@@ -271,6 +273,8 @@ export function buildLeadSubmitPayload(
   return {
     language: options.locale,
     source: options.source,
+    chatSessionId:
+      options.source === "chat" ? (options.chatSessionId ?? null) : null,
     name: values.name.trim(),
     phone: trimmedPhone.length > 0 ? trimmedPhone : null,
     email: trimmedEmail.length > 0 ? trimmedEmail : null,
@@ -295,6 +299,7 @@ export function resolveLeadRequestId(
   const payloadKey = JSON.stringify({
     language: payload.language,
     source: payload.source,
+    chatSessionId: payload.chatSessionId,
     name: payload.name,
     phone: payload.phone,
     email: payload.email,
