@@ -497,6 +497,47 @@ html:has(> body.shop-theme) {
 }
 
 /*
+ * The hero banner's chosen slide pushes the old one out sideways, like a strip
+ * of posters: the next one comes in from the right, the previous one from the
+ * left. Reduced motion fades the new one in over the old one.
+ */
+@keyframes hero-slide-in {
+  from {
+    translate: var(--slide-from) 0;
+  }
+}
+
+@keyframes hero-slide-out {
+  to {
+    translate: var(--slide-to) 0;
+  }
+}
+
+.hero-slide[data-slide] {
+  --slide-from: 100%;
+  --slide-to: -100%;
+  animation: hero-slide-in 500ms cubic-bezier(0.65, 0, 0.35, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade-in 150ms linear both;
+  }
+}
+
+.hero-slide[data-dir="prev"] {
+  --slide-from: -100%;
+  --slide-to: 100%;
+}
+
+.hero-slide[data-slide="out"] {
+  animation-name: hero-slide-out;
+
+  /* The old slide stays put under the new one, so the banner is never empty. */
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
  * A changed countdown value rolls like an odometer: the old one leaves below as
  * the new one comes in from above, so the box is never empty. Reduced motion
  * cross-fades them in place.

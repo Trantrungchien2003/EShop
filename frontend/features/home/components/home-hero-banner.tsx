@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type AnimationEvent,
+  type KeyboardEvent,
+} from "react";
 import { cn } from "cn";
 import {
   ArrowRightIcon,
@@ -17,6 +23,11 @@ import type { Locale } from "@/lib/i18n/locales";
 import type { HeroSlide } from "../hero-slides";
 import { HeroStage } from "./hero-stage";
 import { SaleCountdown, type SaleCountdownLabels } from "./sale-countdown";
+
+type SlideDirection = "next" | "prev";
+
+/** The slide that is leaving while the chosen one slides in. */
+type SlideChange = { from: number; direction: SlideDirection };
 
 type HomeHeroBannerProps = {
   locale: Locale;
@@ -215,8 +226,9 @@ function SlideBody({
 }
 
 /**
- * Center hero banner: labelled tabs above a crossfade slide stage (desktop)
- * or scroll-snap swipe strip (phones). Strictly no autoplay (Stillness rule).
+ * Center hero banner: labelled tabs above a sliding stage (desktop) or a
+ * scroll-snap swipe strip (phones). The chosen slide pushes the old one out
+ * sideways. Strictly no autoplay (Stillness rule).
  */
 export function HomeHeroBanner({
   locale,
@@ -230,6 +242,7 @@ export function HomeHeroBanner({
 }: HomeHeroBannerProps) {
   const baseId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [change, setChange] = useState<SlideChange | null>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
 
   if (slides.length === 0) {
@@ -266,9 +279,13 @@ export function HomeHeroBanner({
 
   const safeIndex = Math.min(activeIndex, slides.length - 1);
 
-  function goToSlide(nextIndex: number) {
+  function goToSlide(
+    nextIndex: number,
+    direction: SlideDirection = nextIndex < safeIndex ? "prev" : "next",
+  ) {
     const wrapped =
       ((nextIndex % slides.length) + slides.length) % slides.length;
+    if (wrapped !== safeIndex) setChange({ from: safeIndex, direction });
     setActiveIndex(wrapped);
 
     const track = mobileTrackRef.current;
@@ -285,16 +302,26 @@ export function HomeHeroBanner({
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     let target: number | null = null;
-    if (event.key === "ArrowRight") target = (safeIndex + 1) % slides.length;
-    else if (event.key === "ArrowLeft")
+    let direction: SlideDirection | undefined;
+    if (event.key === "ArrowRight") {
+      target = (safeIndex + 1) % slides.length;
+      direction = "next";
+    } else if (event.key === "ArrowLeft") {
       target = (safeIndex - 1 + slides.length) % slides.length;
-    else if (event.key === "Home") target = 0;
+      direction = "prev";
+    } else if (event.key === "Home") target = 0;
     else if (event.key === "End") target = slides.length - 1;
     else return;
 
     event.preventDefault();
-    goToSlide(target);
+    goToSlide(target, direction);
     document.getElementById(`${baseId}-tab-${target}`)?.focus();
+  }
+
+  // Once the new slide has arrived, drop the animation so that nothing replays
+  // when Next.js shows the kept home page again.
+  function handleSlideArrived(event: AnimationEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) setChange(null);
   }
 
   function handleMobileScroll() {
@@ -360,12 +387,20 @@ export function HomeHeroBanner({
         })}
       </div>
 
-      {/* Slide viewport: crossfade on md+, scroll-snap swipe on phones. */}
+      {/* Slide viewport: sliding stage on md+, scroll-snap swipe on phones. */}
       <div className="relative flex-1">
-        {/* Desktop & tablet crossfade stage */}
-        <div className="relative hidden h-full md:grid">
+        {/* Desktop & tablet sliding stage */}
+        <div className="relative hidden h-full overflow-hidden md:grid">
           {slides.map((slide, index) => {
             const isSelected = index === safeIndex;
+            const isLeaving = !isSelected && change?.from === index;
+            const slideState = !change
+              ? undefined
+              : isSelected
+                ? "in"
+                : isLeaving
+                  ? "out"
+                  : undefined;
             return (
               <div
                 key={slide.id}
@@ -373,11 +408,16 @@ export function HomeHeroBanner({
                 role="tabpanel"
                 aria-labelledby={`${baseId}-tab-${index}`}
                 aria-hidden={!isSelected}
+                data-slide={slideState}
+                data-dir={slideState && change?.direction}
+                onAnimationEnd={isSelected ? handleSlideArrived : undefined}
                 className={cn(
-                  "col-start-1 row-start-1 h-full transition-opacity duration-200 motion-reduce:transition-none",
+                  "hero-slide col-start-1 row-start-1 h-full",
                   isSelected
-                    ? "visible z-10 opacity-100"
-                    : "pointer-events-none invisible z-0 opacity-0",
+                    ? "visible z-10"
+                    : isLeaving
+                      ? "pointer-events-none visible z-0"
+                      : "pointer-events-none invisible z-0",
                 )}
               >
                 <SlideBody
@@ -414,7 +454,7 @@ export function HomeHeroBanner({
             <button
               type="button"
               aria-label={labels.previousSlide}
-              onClick={() => goToSlide(safeIndex - 1)}
+              onClick={() => goToSlide(safeIndex - 1, "prev")}
               className="absolute top-1/2 left-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
             >
               <ChevronLeftIcon className="size-5" aria-hidden="true" />
@@ -422,7 +462,7 @@ export function HomeHeroBanner({
             <button
               type="button"
               aria-label={labels.nextSlide}
-              onClick={() => goToSlide(safeIndex + 1)}
+              onClick={() => goToSlide(safeIndex + 1, "next")}
               className="absolute top-1/2 right-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
             >
               <ChevronRightIcon className="size-5" aria-hidden="true" />
