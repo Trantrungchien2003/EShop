@@ -34,6 +34,7 @@ dotnet run --project backend/Shop.Api -- staff-account <email> <Administrator|Sa
 dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-project backend/Shop.Api --output-dir Persistence/Migrations
 ```
 
+- Secrets (`Ai:ApiKey`, `VnPay:HashSecret`, `Email:Password`) go in user secrets, which the API reads in Development: `dotnet user-secrets set "Ai:ApiKey" "<key>" --project backend/Shop.Api`. Elsewhere use environment variables (`Ai__ApiKey`).
 - While the API is running, its files are locked and `dotnet build` and `dotnet test` fail. Set `UseArtifactsOutput=true` and `ArtifactsPath=<absolute path of backend/artifacts>` as environment variables (folder ignored by Git) to build beside it; this also works for `dotnet ef`.
 - `dotnet test` needs SQL Server: it migrates a temporary `EShopTests_*` database and drops it. `SHOP_TEST_SERVER` overrides the connection string.
 - A test fails when the model has changes without a migration. Never edit a migration that has been pushed; add a new one.
