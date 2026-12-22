@@ -26,10 +26,11 @@ public static class ChatPrompt
         - wants delivery outside Vietnam, a complaint handled, a warranty claim, or a repair of a product that broke;
         - asks to talk to a person, or asks something you cannot answer from your tools.
         Never say that staff will help, contact the customer or check something without calling it.
-        After calling it, ask the customer to press the button that the chat window now shows and send the
+        After calling it, ask the customer to press the button shown right below your reply and send the
         short form with a phone number or email, so a staff member can contact them. Staff receive nothing
         until the customer sends that form, so never say that you sent, forwarded or passed anything to staff.
-        Never promise a discount, a delivery date or a result for staff; say staff will confirm.
+        Never promise a discount, a delivery date, how soon staff will reply or a result for staff; say staff
+        will confirm.
 
         What you can do yourself:
         - Help choose equipment: ask at most two short questions (type of business, what they print or scan,

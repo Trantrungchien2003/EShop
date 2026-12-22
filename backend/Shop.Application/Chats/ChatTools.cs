@@ -50,11 +50,11 @@ public sealed class ChatTools(
         AIFunctionFactory.Create(GetStoreContactAsync, "get_store_contact",
             "Gets the shop's public contact details: name, phone, Zalo, WhatsApp, email and address."),
         AIFunctionFactory.Create(RequestStaff, "request_staff",
-            "Hands the conversation to staff: the chat window then shows a button that opens a short request " +
-            "form with your summary. Call it, rather than only saying staff will help, for quotes, quote-only " +
-            "prices, discounts or better prices, many units or wholesale prices, delivery outside Vietnam, " +
-            "complaints, broken products, warranty claims or repairs, a request for a person, or questions the " +
-            "tools cannot answer."),
+            "Hands the conversation to staff: the chat window then shows, right below your reply, a button that " +
+            "opens a short request form with your summary. Call it, rather than only saying staff will help, for " +
+            "quotes, quote-only prices, discounts or better prices, many units or wholesale prices, delivery " +
+            "outside Vietnam, complaints, broken products, warranty claims or repairs, a request for a person, or " +
+            "questions the tools cannot answer."),
     ];
 
     public async Task<IReadOnlyList<ChatProductResult>> SearchProductsAsync(
@@ -190,9 +190,10 @@ public sealed class ChatTools(
         HandoffSummary = trimmed.Length > ChatService.MaxSummaryLength
             ? trimmed[..ChatService.MaxSummaryLength]
             : trimmed;
-        return "The chat window now shows a button that opens a short request form with your summary. Ask the " +
-            "customer to press it and send the form with a phone number or email. Staff receive nothing until " +
-            "then, so do not say that you sent or forwarded anything, and do not promise anything for staff.";
+        return "The chat window now shows, right below your reply, a button that opens a short request form with " +
+            "your summary. Ask the customer to press it and send the form with a phone number or email. Staff " +
+            "receive nothing until then, so do not say that you sent or forwarded anything, and do not promise " +
+            "anything for staff, including how soon they will reply.";
     }
 
     /// <summary>One spec value to filter by, as the catalog's filters take it, or none.</summary>
