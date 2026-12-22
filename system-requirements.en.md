@@ -123,7 +123,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | Role | Permissions |
 |---|---|
 | Guest | Browse, search, chat with AI, order, request a quote, track an order |
-| Registered customer | Plus order history, wishlist, reviews, warranty |
+| Registered customer | Plus saved details and order history; later wishlist, reviews and warranty |
 | Sales staff | Handle orders, leads and conversations handed over by AI |
 | Warehouse and technical staff | Stock in and out, serial numbers, warranty |
 | Administrator | Full access, including products, prices, users and settings |
@@ -143,7 +143,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | CU-09 | Policy, about and contact pages | 1 |
 | CU-10 | VND: VNPay or MoMo, GHN or GHTK fees. USD: PayPal or card gateway, DHL or FedEx fees | 2 |
 | CU-11 | Bundle builder and PDF quotes | 2 |
-| CU-12 | Customer account, order history and status | 3 |
+| CU-12 | Customer account, order history and status (brought forward from phase 3 on 2026-12-22) | 1 |
 | CU-13 | Warranty lookup by serial number, repair requests | 3 |
 | CU-14 | Compare, wishlist, reviews, questions and answers | 4 |
 | CU-15 | Discount codes, volume pricing, reseller pricing | 4 |
@@ -204,7 +204,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 
 | Table | Main fields | Phase |
 |---|---|---|
-| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
+| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (staff only); customers also FullName, ConsentAt | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
@@ -240,6 +240,12 @@ All money columns are `decimal(18,2)` in VND or USD.
 | POST /api/auth/sign-in, /api/auth/sign-out | Sign in, sign out |
 | GET /api/auth/me | Current user and roles |
 | PUT /api/auth/password | Change one's own password |
+| POST /api/account/register, /api/account/sign-in, /api/account/sign-out | Customer registration, sign-in and sign-out, with a cookie separate from staff |
+| GET /api/account/me | The signed-in customer; an empty answer (204) for a guest |
+| PUT /api/account/profile, /api/account/password | Change one's name and phone, or password |
+| POST /api/account/forgot-password, /api/account/reset-password | Email a link to set a new password; set it |
+| POST /api/account/delete | Delete one's own account after entering the password |
+| GET /api/account/orders, /api/account/orders/{code} | The signed-in customer's own orders |
 | GET /api/sitemap | Slugs of visible categories and products in both languages, for the sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Uploaded images and drivers |
 | /api/admin/* | Administration; sign-in and correct role required. Administrators also manage staff accounts (`/api/admin/staff`: create, role, lock, reset password). Sales staff: orders (status, shipping fee, payment, notes), quote requests and creating an order from one |
@@ -266,13 +272,16 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
 - Stock is deducted when an order is confirmed, restored on cancellation, and never negative.
 - Warranty starts on the delivery date.
+- Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Guests can still order without an account. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
+- Forgotten password: the reset link is sent by email and works for 60 minutes; setting a new password signs the account out everywhere. The form answers the same whether or not the email has an account.
+- Deleting an account removes the customer's name, email, phone and password. Orders stay for the shop's records and warranty, no longer linked to any account; they still hold the delivery details given when ordering.
 
 ## 9. Non-functional requirements
 
 - **Interface:** mobile first; works on Chrome, Safari and Edge.
 - **Speed (proposed):** main content visible within 2.5 seconds on 4G.
 - **Security:** HTTPS, hashed passwords, input validation, protection against spam and password guessing.
-- **Personal data:** ask for consent before saving, state the purpose, allow deletion requests.
+- **Personal data:** ask for consent before saving, state the purpose, allow deletion requests; customers delete their own account from the account page.
 - **Backup:** daily, with tested restores. Covers both the database and the folder of uploaded files.
 - **SEO:** clean URLs, titles, descriptions, sitemap, Product structured data.
 - **Legal:** check promotion rules (including the maximum discount), the E-Commerce Law, Decree 248/2026/ND-CP, personal data rules and foreign-currency rules before launch.
@@ -287,6 +296,15 @@ All money columns are `decimal(18,2)` in VND or USD.
 - [x] Users who are not signed in cannot call admin APIs.
 
 Checked in a browser on 2026-12-22. Before launch: HTTPS web server, daily backups with a tested restore, and the legal checks in section 9.
+
+**Customer accounts (CU-12, brought forward to phase 1)**
+
+- [x] A customer can register, sign in and out, change their details and password, and see the orders placed while signed in with their status.
+- [x] A customer cannot open another customer's order; staff and customer accounts cannot sign in on each other's side.
+- [x] A forgotten password can be reset through the emailed link, which ends the other sessions.
+- [x] A customer can delete their account; their orders stay for the shop.
+
+Checked in a browser and with API tests on 2026-12-22. The reset email reaches customers only once the SMTP settings are entered.
 
 **Phase 2**
 

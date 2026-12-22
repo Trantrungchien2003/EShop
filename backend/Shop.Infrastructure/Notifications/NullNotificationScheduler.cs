@@ -1,4 +1,5 @@
 using Shop.Application.Notifications;
+using Shop.Domain.Common;
 
 namespace Shop.Infrastructure.Notifications;
 
@@ -10,6 +11,10 @@ public sealed class NullNotificationScheduler : INotificationScheduler
     }
 
     public void LeadReceived(int leadId)
+    {
+    }
+
+    public void PasswordResetRequested(string email, Language language)
     {
     }
 }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Shop.Application.Customers;
 using Shop.Application.Orders;
 
 namespace Shop.Api.Controllers;
@@ -8,7 +9,7 @@ namespace Shop.Api.Controllers;
 [ApiController]
 [Route("api/orders")]
 [AllowAnonymous]
-public class OrdersController(OrderService orders) : ControllerBase
+public class OrdersController(OrderService orders, ICustomerAccountService customers) : ControllerBase
 {
     public const string PlaceOrderRateLimit = "PlaceOrder";
 
@@ -19,7 +20,9 @@ public class OrdersController(OrderService orders) : ControllerBase
     public async Task<ActionResult<OrderTrackingDto>> PlaceAsync(
         [FromBody] PlaceOrderRequest request, CancellationToken cancellationToken)
     {
-        var result = await orders.PlaceAsync(request, cancellationToken);
+        // A signed-in customer finds the order in their account; guests track it with its code and phone number.
+        var customerId = await customers.GetCurrentIdAsync();
+        var result = await orders.PlaceAsync(request, customerId, cancellationToken);
         return result.Created
             ? StatusCode(StatusCodes.Status201Created, result.Order)
             : Ok(result.Order);

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Application.Customers;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Infrastructure.Users;
@@ -12,6 +13,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
     {
         builder.ToTable("Users");
         builder.Property(user => user.PhoneNumber).HasMaxLength(20).IsUnicode(false);
+        builder.Property(user => user.FullName).HasMaxLength(CustomerFields.MaxFullNameLength);
 
         // Here because the Domain entities cannot refer to User.
         builder.HasMany<Order>().WithOne()

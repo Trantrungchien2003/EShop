@@ -125,6 +125,41 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/vi/order-tracking");
   });
 
+  it("keeps the account and sign-in pages, with the page to come back to", () => {
+    expect(
+      getSwitchLanguageHref(
+        "/vi/sign-in",
+        "returnUrl=%2Fvi%2Fcheckout",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/sign-in?returnUrl=%2Fvi%2Fcheckout");
+    for (const page of [
+      "register",
+      "forgot-password",
+      "reset-password",
+      "account",
+    ]) {
+      expect(getSwitchLanguageHref(`/en/${page}`, "", "en", CATEGORIES)).toBe(
+        `/vi/${page}`,
+      );
+    }
+    expect(
+      getSwitchLanguageHref(
+        "/vi/account/orders/ES261221K7QF2",
+        "",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/account/orders/ES261221K7QF2");
+    expect(
+      getSwitchLanguageHref("/en/account/orders/", "", "en", CATEGORIES),
+    ).toBe("/vi");
+    expect(
+      getSwitchLanguageHref("/en/account/orders/A/B", "", "en", CATEGORIES),
+    ).toBe("/vi");
+  });
+
   it("keeps path for about, contact, and policy pages", () => {
     for (const subPath of [
       "/about",

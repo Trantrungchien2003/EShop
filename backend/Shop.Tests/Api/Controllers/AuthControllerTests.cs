@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Customers;
 using Shop.Application.Users;
 using Shop.Infrastructure;
 using Shop.Infrastructure.Users;
@@ -235,7 +236,7 @@ public class AuthControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
             Assert.Equal(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode);
         }
 
-        // A signed-in customer (no staff role) is forbidden.
+        // A customer account cannot sign in here, and its own session does not count as staff.
         const string CustomerEmail = "customer-change-pw@example.com";
         const string CustomerPassword = "customer-password-1234";
         await using (var scope = api.Services.CreateAsyncScope())
@@ -250,13 +251,20 @@ public class AuthControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         using (var customerSignIn = await customerClient.PostAsJsonAsync(
             _signIn, new SignInRequest(CustomerEmail, CustomerPassword)))
         {
-            Assert.Equal(HttpStatusCode.OK, customerSignIn.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, customerSignIn.StatusCode);
+        }
+
+        using (var shopSignIn = await customerClient.PostAsJsonAsync(
+            new Uri("/api/account/sign-in", UriKind.Relative),
+            new CustomerSignInRequest(CustomerEmail, CustomerPassword, RememberMe: false)))
+        {
+            Assert.Equal(HttpStatusCode.OK, shopSignIn.StatusCode);
         }
 
         using (var customerResponse = await customerClient.PutAsJsonAsync(
             _password, new ChangePasswordRequest(CustomerPassword, "another-password-1234")))
         {
-            Assert.Equal(HttpStatusCode.Forbidden, customerResponse.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, customerResponse.StatusCode);
         }
 
         // Rate limiting enforces the configured per-minute limit.

@@ -1,5 +1,6 @@
 using Hangfire;
 using Shop.Application.Notifications;
+using Shop.Domain.Common;
 
 namespace Shop.Infrastructure.Notifications;
 
@@ -14,4 +15,7 @@ public class HangfireNotificationScheduler(IBackgroundJobClient jobs) : INotific
 
     public void LeadReceived(int leadId) =>
         jobs.Enqueue<NotificationJobs>(job => job.SendLeadNotificationToStaffAsync(leadId, CancellationToken.None));
+
+    public void PasswordResetRequested(string email, Language language) =>
+        jobs.Enqueue<NotificationJobs>(job => job.SendPasswordResetAsync(email, language, CancellationToken.None));
 }

@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Shop.Application.Notifications;
+using Shop.Domain.Common;
 
 namespace Shop.Tests.Api;
 
@@ -10,17 +11,24 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
 
     private readonly ConcurrentQueue<int> _leadReceivedIds = new();
 
+    private readonly ConcurrentQueue<(string Email, Language Language)> _passwordResets = new();
+
     public IReadOnlyList<int> OrderPlacedIds => [.. _orderPlacedIds];
 
     public IReadOnlyList<int> LeadReceivedIds => [.. _leadReceivedIds];
+
+    public IReadOnlyList<(string Email, Language Language)> PasswordResets => [.. _passwordResets];
 
     public void OrderPlaced(int orderId) => _orderPlacedIds.Enqueue(orderId);
 
     public void LeadReceived(int leadId) => _leadReceivedIds.Enqueue(leadId);
 
+    public void PasswordResetRequested(string email, Language language) => _passwordResets.Enqueue((email, language));
+
     public void Clear()
     {
         _orderPlacedIds.Clear();
         _leadReceivedIds.Clear();
+        _passwordResets.Clear();
     }
 }

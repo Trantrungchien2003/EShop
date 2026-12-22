@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
         "/en/checkout",
         "/vi/order-tracking",
         "/en/order-tracking",
+        "/vi/account",
+        "/en/account",
       ],
     },
     sitemap: `${siteUrl}/sitemap.xml`,

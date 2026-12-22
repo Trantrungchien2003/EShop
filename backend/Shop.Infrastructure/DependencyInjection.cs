@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
+using Shop.Application.Customers;
 using Shop.Application.Discounts;
 using Shop.Application.Files;
 using Shop.Application.Leads;
@@ -128,7 +129,11 @@ public static class DependencyInjection
     {
         // Also registers the two-factor cookies: Identity clears them when it ends a session.
         services.AddAuthentication(IdentityConstants.ApplicationScheme)
-            .AddIdentityCookies(cookies => cookies.ApplicationCookie!.Configure(ConfigureCookie));
+            .AddIdentityCookies(cookies => cookies.ApplicationCookie!.Configure(ConfigureStaffCookie));
+
+        // Customers have their own cookie, which only the endpoints for customers read.
+        services.AddAuthentication()
+            .AddCookie(CustomerAuthentication.Scheme, ConfigureCustomerCookie);
         services.AddIdentityCore<User>(options =>
             {
                 options.User.RequireUniqueEmail = true;
@@ -151,26 +156,41 @@ public static class DependencyInjection
         // How long a changed password or role can keep an old session alive.
         services.Configure<SecurityStampValidatorOptions>(
             options => options.ValidationInterval = TimeSpan.FromMinutes(1));
+        services.Configure<DataProtectionTokenProviderOptions>(
+            options => options.TokenLifespan = CustomerAccountService.ResetLinkLifetime);
 
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<ICustomerAccountService, CustomerAccountService>();
         services.AddScoped<IStaffAccountService, StaffAccountService>();
         services.AddScoped<StaffAccountManager>();
         return services;
     }
 
-    private static void ConfigureCookie(CookieAuthenticationOptions options)
+    private static void ConfigureStaffCookie(CookieAuthenticationOptions options) =>
+        ConfigureCookie(options, "EShop.Session", TimeSpan.FromHours(8), StaffSessionValidator.ValidatePrincipalAsync);
+
+    // Shoppers expect to stay signed in, like on other shops; "Remember me" decides whether the cookie outlives
+    // the browser.
+    private static void ConfigureCustomerCookie(CookieAuthenticationOptions options) =>
+        ConfigureCookie(options, "EShop.Customer", TimeSpan.FromDays(30), CustomerSessionValidator.ValidatePrincipalAsync);
+
+    private static void ConfigureCookie(
+        CookieAuthenticationOptions options,
+        string name,
+        TimeSpan lifetime,
+        Func<CookieValidatePrincipalContext, Task> validatePrincipal)
     {
-        options.Cookie.Name = "EShop.Session";
+        options.Cookie.Name = name;
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
 
         // Lax stops other sites from sending the cookie with a POST, PUT or DELETE, so GET must never change data.
         options.Cookie.SameSite = SameSiteMode.Lax;
-        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.ExpireTimeSpan = lifetime;
         options.SlidingExpiration = true;
         options.Events = new CookieAuthenticationEvents
         {
-            OnValidatePrincipal = StaffSessionValidator.ValidatePrincipalAsync,
+            OnValidatePrincipal = validatePrincipal,
 
             // The API has no pages to redirect to.
             OnRedirectToLogin = context => SetStatus(context, StatusCodes.Status401Unauthorized),

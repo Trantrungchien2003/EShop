@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useOptimistic, useTransition, type ChangeEvent } from "react";
+import { ChevronDownIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import {
@@ -48,19 +49,32 @@ export function RegionSelect({ region, labels }: RegionSelectProps) {
       >
         {labels.deliverTo}
       </label>
-      <NativeSelect
-        id={id}
-        value={selectedRegion}
-        onChange={handleChange}
-        disabled={isPending}
-        aria-busy={isPending}
-        className="w-auto max-w-36 sm:max-w-none [&_select]:[field-sizing:content] [&_select]:h-10 [&_select]:truncate [&_select]:border-white/40 [&_select]:bg-transparent [&_select]:pr-6 [&_select]:pl-2 [&_select]:text-xs [&_select]:font-medium [&_select]:text-white [&_select]:hover:border-white [&_select]:focus-visible:border-white [&_select]:focus-visible:ring-white/50 sm:[&_select]:pr-8 sm:[&_select]:pl-2.5 sm:[&_select]:text-sm [&_svg]:right-1.5 [&_svg]:text-white/85 sm:[&_svg]:right-2.5"
-      >
-        <NativeSelectOption value="vn">{labels.vn}</NativeSelectOption>
-        <NativeSelectOption value="international">
-          {labels.international}
-        </NativeSelectOption>
-      </NativeSelect>
+      {/*
+        Phones show only the currency, which leaves room for the account link. The select lies invisibly on top,
+        so the list it opens still names the country.
+      */}
+      <div className="group/region relative rounded-lg max-sm:has-[select:focus-visible]:ring-2 max-sm:has-[select:focus-visible]:ring-white/70">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none flex h-10 items-center gap-1 rounded-lg border border-white/40 pr-1.5 pl-2 text-xs font-semibold text-white group-hover/region:border-white sm:hidden"
+        >
+          {selectedRegion === "international" ? "USD" : "VND"}
+          <ChevronDownIcon className="size-4 text-white/85" />
+        </span>
+        <NativeSelect
+          id={id}
+          value={selectedRegion}
+          onChange={handleChange}
+          disabled={isPending}
+          aria-busy={isPending}
+          className="max-sm:absolute max-sm:inset-0 max-sm:w-full max-sm:opacity-0 [&_select]:h-10 [&_select]:truncate [&_select]:border-white/40 [&_select]:bg-transparent [&_select]:pr-8 [&_select]:pl-2.5 [&_select]:text-sm [&_select]:font-medium [&_select]:text-white [&_select]:hover:border-white [&_select]:focus-visible:border-white [&_select]:focus-visible:ring-white/50 max-sm:[&_select]:w-full max-sm:[&_select]:text-base sm:[&_select]:[field-sizing:content] [&_svg]:right-2.5 [&_svg]:text-white/85"
+        >
+          <NativeSelectOption value="vn">{labels.vn}</NativeSelectOption>
+          <NativeSelectOption value="international">
+            {labels.international}
+          </NativeSelectOption>
+        </NativeSelect>
+      </div>
     </div>
   );
 }

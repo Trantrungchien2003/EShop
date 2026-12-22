@@ -9,6 +9,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { getRegion } from "@/lib/region/get-region";
 
+import { AccountLink } from "./account-link";
 import { CartLink } from "./cart-link";
 import { CategoryNav } from "./category-nav";
 import { LanguageSwitcher } from "./language-switcher";
@@ -23,7 +24,7 @@ async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
 function RegionSelectSkeleton() {
   return (
     <div
-      className="h-10 w-32 animate-pulse rounded-lg bg-white/15 sm:w-40"
+      className="h-10 w-16 animate-pulse rounded-lg bg-white/15 motion-reduce:animate-none sm:w-40"
       aria-hidden="true"
     />
   );
@@ -88,10 +89,14 @@ function CategoryNavSkeleton({
       >
         {onSaleLabel}
       </Link>
-      <div className="flex items-center gap-2" aria-hidden="true">
-        <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />
-        <div className="h-7 w-28 animate-pulse rounded-md bg-muted" />
-        <div className="h-7 w-20 animate-pulse rounded-md bg-muted" />
+      {/* Clipped, so that the placeholders never make a phone screen scroll sideways. */}
+      <div
+        className="flex min-w-0 items-center gap-2 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="h-7 w-24 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
+        <div className="h-7 w-28 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
+        <div className="h-7 w-20 shrink-0 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
       </div>
     </nav>
   );
@@ -177,6 +182,16 @@ export async function ShopHeader() {
                 {footer.orderTracking}
               </span>
             </Link>
+
+            <AccountLink
+              locale={locale}
+              labels={{
+                signIn: site.signIn,
+                register: site.register,
+                account: site.account,
+                signInOrRegister: site.signInOrRegister,
+              }}
+            />
 
             <CartLink
               locale={locale}

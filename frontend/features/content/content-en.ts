@@ -155,18 +155,19 @@ export const CONTENT_EN: SiteContentBundle = {
         "How EShop collects, uses, stores, and protects personal data, and how you can exercise your data rights under Vietnamese personal data protection rules.",
       breadcrumb: "Privacy policy",
       intro:
-        "This policy explains what personal data we collect when you place an order or submit a quote or consultation request, how we use and store it, and how you can exercise your rights.",
+        "This policy explains what personal data we collect when you create an account, place an order or submit a quote or consultation request, how we use and store it, and how you can exercise your rights.",
       sections: [
         {
           heading: "Personal data we collect",
           paragraphs: [
-            "When you place an order or submit a quote or consultation request, we collect only the details you provide on the form:",
+            "When you create an account, place an order or submit a quote or consultation request, we collect only the details you provide on the form:",
           ],
           items: [
             "Full name, phone number, and email address.",
             "Delivery address (province/city and street address) or delivery country.",
             "Order notes and consultation or quote request messages.",
             "Products and quantities included in your order or quote request.",
+            "Your password, if you create an account. It is stored only in a one-way encrypted form that store staff cannot read either.",
           ],
         },
         {
@@ -178,12 +179,13 @@ export const CONTENT_EN: SiteContentBundle = {
             "To process, confirm, and deliver your order.",
             "To prepare quotes, recommend suitable equipment, and contact you about your request.",
             "To provide warranty support and meet accounting record obligations.",
+            "To run your account: showing the orders you placed while signed in and filling in your details when you order.",
           ],
         },
         {
           heading: "Your consent",
           paragraphs: [
-            "Before submitting an order, quote request, or consultation form, you confirm your consent via the consent checkbox so the store may save and use your details to handle the order or contact you.",
+            "Before creating an account or submitting an order, quote request, or consultation form, you confirm your consent via the consent checkbox so the store may save and use your details to run your account, handle the order or contact you.",
           ],
         },
         {
@@ -197,6 +199,7 @@ export const CONTENT_EN: SiteContentBundle = {
           heading: "How long we keep your data",
           paragraphs: [
             "We retain personal data for as long as needed to complete your order, fulfill warranty obligations, and meet accounting requirements.",
+            "Account details are kept until you delete your account.",
           ],
         },
         {
@@ -207,14 +210,15 @@ export const CONTENT_EN: SiteContentBundle = {
           items: [
             "Remembering your language and delivery region choice (Vietnam or International).",
             "Storing your shopping cart locally in your browser.",
-            "Maintaining secure sign-in sessions for store staff.",
+            "Maintaining secure sign-in sessions for customers with an account and for store staff.",
           ],
         },
         {
           heading: "Your personal data rights",
           paragraphs: [
             "Under Vietnamese personal data protection rules, you have the right to request access to, correction of, or deletion of your personal data, and to withdraw consent you previously gave.",
-            "To exercise any of these rights, please contact the store using the details below.",
+            "If you have an account, you can change your name and phone number and delete the account yourself on the My account page. Deleting the account removes its name, email, phone number and password; orders you placed stay, with the delivery details given when ordering, for the warranty and record-keeping purposes above.",
+            "To exercise your other rights, please contact the store using the details below.",
           ],
         },
       ],

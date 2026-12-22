@@ -992,6 +992,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(max)")
                         .UseCollation("Latin1_General_100_CI_AS");
 
+                    b.Property<DateTimeOffset?>("ConsentAt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
@@ -999,6 +1002,11 @@ namespace Shop.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<string>("FullName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("Latin1_General_100_CI_AS");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");

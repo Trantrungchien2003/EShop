@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Shop.Application.Notifications;
@@ -9,15 +10,17 @@ using Shop.Domain.Common;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Infrastructure.Persistence;
+using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure.Notifications;
 
-/// <summary>Loads order and lead data and builds notification emails for staff and customers.</summary>
+/// <summary>Loads order, lead and account data and builds notification emails for staff and customers.</summary>
 public class NotificationJobs(
     ShopDbContext context,
     IStoreSettingsRepository storeSettings,
     IEmailSender emailSender,
-    IOptions<SiteOptions> siteOptions)
+    IOptions<SiteOptions> siteOptions,
+    UserManager<User> userManager)
 {
     public async Task SendOrderNotificationToStaffAsync(int orderId, CancellationToken cancellationToken)
     {
@@ -180,6 +183,73 @@ public class NotificationJobs(
 
         await emailSender.SendAsync(
             new EmailMessage(order.Email, subject, text.ToString(), html.ToString()),
+            cancellationToken);
+    }
+
+    /// <summary>
+    /// Sends a password reset link when the email belongs to a customer account. The token is made here, when the
+    /// email is sent, so it is never stored with the queued job. Staff accounts are reset by an administrator.
+    /// </summary>
+    public async Task SendPasswordResetAsync(string email, Language language, CancellationToken cancellationToken)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        if (user?.Email is null || (await userManager.GetRolesAsync(user)).Count > 0)
+        {
+            return;
+        }
+
+        var token = await userManager.GeneratePasswordResetTokenAsync(user);
+        var isEnglish = language == Language.En;
+
+        // The details follow # so that browsers never send them to a server, not even in the Referer header.
+        var resetUrl = BuildUrl(string.Concat(
+            isEnglish ? "/en/reset-password#email=" : "/vi/reset-password#email=",
+            Uri.EscapeDataString(user.Email),
+            "&token=",
+            Uri.EscapeDataString(token)));
+        var minutes = (int)CustomerAccountService.ResetLinkLifetime.TotalMinutes;
+        var name = string.IsNullOrWhiteSpace(user.FullName) ? null : user.FullName;
+        var subject = isEnglish ? "Reset your password" : "Đặt lại mật khẩu";
+
+        string[] lines = isEnglish
+            ?
+            [
+                name is null ? "Hello," : $"Hello {name},",
+                $"We received a request to reset the password of the account {user.Email}.",
+                $"Open this link within {minutes} minutes to choose a new password:",
+            ]
+            :
+            [
+                name is null ? "Xin chào," : $"Xin chào {name},",
+                $"Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản {user.Email}.",
+                $"Mở liên kết sau trong vòng {minutes} phút để đặt mật khẩu mới:",
+            ];
+        var ignore = isEnglish
+            ? "If you did not ask for this, ignore this email: your password stays the same."
+            : "Nếu bạn không yêu cầu, hãy bỏ qua email này: mật khẩu của bạn vẫn giữ nguyên.";
+
+        var text = new StringBuilder();
+        foreach (var line in lines)
+        {
+            text.AppendLine(line);
+        }
+
+        text.AppendLine(resetUrl);
+        text.AppendLine(ignore);
+
+        var html = new StringBuilder();
+        html.Append("<!DOCTYPE html><html><body>");
+        foreach (var line in lines)
+        {
+            html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(line)}</p>");
+        }
+
+        html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(resetUrl)}\">{Encode(resetUrl)}</a></p>");
+        html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(ignore)}</p>");
+        html.Append("</body></html>");
+
+        await emailSender.SendAsync(
+            new EmailMessage(user.Email, subject, text.ToString(), html.ToString()),
             cancellationToken);
     }
 

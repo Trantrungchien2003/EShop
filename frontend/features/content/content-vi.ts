@@ -155,18 +155,19 @@ export const CONTENT_VI: SiteContentBundle = {
         "Thông tin về việc thu thập, sử dụng, lưu trữ, bảo vệ dữ liệu cá nhân và quyền của khách hàng theo quy định bảo vệ dữ liệu cá nhân tại Việt Nam.",
       breadcrumb: "Chính sách bảo mật",
       intro:
-        "Chính sách này giải thích cách cửa hàng thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của khách hàng khi đặt hàng hoặc gửi yêu cầu tư vấn, báo giá trên website.",
+        "Chính sách này giải thích cách cửa hàng thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân của khách hàng khi tạo tài khoản, đặt hàng hoặc gửi yêu cầu tư vấn, báo giá trên website.",
       sections: [
         {
           heading: "Dữ liệu cá nhân được thu thập",
           paragraphs: [
-            "Khi quý khách đặt hàng trực tuyến, gửi yêu cầu báo giá hoặc gửi yêu cầu tư vấn, cửa hàng thu thập các thông tin do quý khách chủ động cung cấp trên biểu mẫu:",
+            "Khi quý khách tạo tài khoản, đặt hàng trực tuyến, gửi yêu cầu báo giá hoặc gửi yêu cầu tư vấn, cửa hàng thu thập các thông tin do quý khách chủ động cung cấp trên biểu mẫu:",
           ],
           items: [
             "Họ tên, số điện thoại và địa chỉ email.",
             "Địa chỉ giao hàng (tỉnh/thành phố, địa chỉ chi tiết) hoặc quốc gia nhận hàng.",
             "Ghi chú đơn hàng, nội dung yêu cầu tư vấn hoặc báo giá.",
             "Danh sách sản phẩm và số lượng trong đơn hàng hoặc yêu cầu báo giá.",
+            "Mật khẩu đăng nhập, nếu quý khách tạo tài khoản. Mật khẩu chỉ được lưu ở dạng mã hóa một chiều, nhân viên cửa hàng cũng không xem được.",
           ],
         },
         {
@@ -178,12 +179,13 @@ export const CONTENT_VI: SiteContentBundle = {
             "Xử lý, xác nhận và giao đơn hàng.",
             "Lập báo giá, tư vấn lựa chọn thiết bị và liên hệ phản hồi yêu cầu của quý khách.",
             "Hỗ trợ bảo hành, giải quyết thắc mắc sau bán hàng và thực hiện nghĩa vụ kế toán theo quy định.",
+            "Quản lý tài khoản: cho quý khách xem lại các đơn đã đặt khi đăng nhập và điền sẵn thông tin khi đặt hàng.",
           ],
         },
         {
           heading: "Sự đồng ý của khách hàng",
           paragraphs: [
-            "Trước khi gửi đơn hàng, yêu cầu báo giá hoặc yêu cầu tư vấn, hệ thống yêu cầu quý khách đánh dấu vào ô xác nhận đồng ý để cửa hàng lưu trữ và sử dụng thông tin cho mục đích xử lý đơn hàng hoặc liên hệ tư vấn.",
+            "Trước khi tạo tài khoản, gửi đơn hàng, yêu cầu báo giá hoặc yêu cầu tư vấn, hệ thống yêu cầu quý khách đánh dấu vào ô xác nhận đồng ý để cửa hàng lưu trữ và sử dụng thông tin cho mục đích quản lý tài khoản, xử lý đơn hàng hoặc liên hệ tư vấn.",
           ],
         },
         {
@@ -197,6 +199,7 @@ export const CONTENT_VI: SiteContentBundle = {
           heading: "Thời gian lưu trữ dữ liệu",
           paragraphs: [
             "Thông tin đơn hàng và yêu cầu của khách hàng được lưu trữ trong thời gian cần thiết để hoàn tất đơn hàng, phục vụ nghĩa vụ bảo hành và đáp ứng yêu cầu lưu trữ chứng từ kế toán theo quy định pháp luật.",
+            "Thông tin tài khoản được lưu cho đến khi quý khách xóa tài khoản.",
           ],
         },
         {
@@ -207,14 +210,15 @@ export const CONTENT_VI: SiteContentBundle = {
           items: [
             "Ghi nhớ lựa chọn ngôn ngữ hiển thị và khu vực giao hàng (Việt Nam hoặc Quốc tế).",
             "Lưu giỏ hàng ngay trên trình duyệt của khách hàng.",
-            "Duy trì phiên đăng nhập an toàn dành cho nhân viên quản trị hệ thống.",
+            "Duy trì phiên đăng nhập an toàn cho khách hàng có tài khoản và cho nhân viên quản trị hệ thống.",
           ],
         },
         {
           heading: "Quyền của khách hàng đối với dữ liệu cá nhân",
           paragraphs: [
             "Theo quy định về bảo vệ dữ liệu cá nhân tại Việt Nam, quý khách có quyền yêu cầu xem, chỉnh sửa, xóa dữ liệu cá nhân của mình hoặc rút lại sự đồng ý đã cấp.",
-            "Để thực hiện các quyền này, quý khách vui lòng liên hệ trực tiếp với cửa hàng theo thông tin liên hệ bên dưới.",
+            "Khách hàng có tài khoản có thể tự sửa họ tên, số điện thoại và tự xóa tài khoản trong trang Tài khoản của tôi. Khi xóa tài khoản, cửa hàng xóa họ tên, email, số điện thoại và mật khẩu của tài khoản; các đơn hàng đã đặt vẫn được giữ, cùng thông tin giao hàng đã nhập lúc đặt, cho mục đích bảo hành và lưu trữ chứng từ nêu trên.",
+            "Để thực hiện các quyền khác, quý khách vui lòng liên hệ trực tiếp với cửa hàng theo thông tin liên hệ bên dưới.",
           ],
         },
       ],

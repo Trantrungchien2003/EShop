@@ -207,7 +207,7 @@ Corners are generous and consistent: 14px for tiles, cards and buttons, 18px for
 Raised blocks that sink when pressed. Primary: Counter Blue, white bold text (15px, 14px on phones), 48px tall (44px on phones), 24px side padding (20px on phones), 14px corners, Pressable edge; hover #1864ab; pressed drops 3px over 120ms. Secondary: white with a Shelf Edge border and Counter Blue text, same size. Focus shows a 3px blue ring with a 2px offset.
 
 ### Header
-A Counter Blue bar, 68px tall on wide screens, with the cube logo, a white search field with a yellow search button, the delivery country select, order tracking, the cart with a yellow count badge that pops when a product is added, and the language link, all in white. Below it a white category bar with the sale link in Sale Red. Below 1024px the search takes its own row; below 640px order tracking leaves the bar and stays in the footer. The blue bar stays at the top of the screen while the page scrolls, and from 1024px the category bar stays under it; a soft shadow under the lowest one separates them from the page. Nothing else sticks to the top, and side panels that follow the scroll (cart and checkout totals) sit below them.
+A Counter Blue bar, 68px tall on wide screens, with the cube logo, a white search field with a yellow search button, the delivery country select, order tracking, the account link, the cart with a yellow count badge that pops when a product is added, and the language link, all in white. Below it a white category bar with the sale link in Sale Red. Below 1024px the search takes its own row; below 640px order tracking leaves the bar and stays in the footer, and the delivery country shows only its currency (VND or USD). The account link is a person icon that reads "Đăng nhập" from 1024px and "Đăng nhập / Đăng ký" from 1280px; once the customer is signed in it becomes a person in a circle that reads "Tài khoản". It stays invisible, keeping its place, until the browser knows who is signed in. The blue bar stays at the top of the screen while the page scrolls, and from 1024px the category bar stays under it; a soft shadow under the lowest one separates them from the page. Nothing else sticks to the top, and side panels that follow the scroll (cart and checkout totals) sit below them.
 
 ### Product card
 A white tile with the photo in a white-to-mist panel, the name clamped to two lines, and the price at the bottom. A sale shows a red pill badge with the percentage on the photo, the sale price in red and the original struck through. A quote-only product shows "Liên hệ báo giá" in a dashed blue pill. The whole card is one link and tilts toward the pointer.
@@ -230,6 +230,9 @@ Raised tab buttons; the selected tab is Counter Blue and pressed in, and its col
 ### Consultation band
 A full-width band from white to light sky with the heading, three benefits and the quote link on the left and the form tile on the right.
 
+### Account pages
+Signing in, registering and setting a password use one white tile, 448px wide and centred under the breadcrumb; sign-in and register are two tabs at its top, the chosen one Counter Blue. The account page lists the orders on the left and stacks the profile, password and account deletion tiles on the right from 1024px. Each order is one white tile that links to its details, with the status in a grey pill. The button that deletes the account is red, because it cannot be undone.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -241,7 +244,7 @@ A full-width band from white to light sky with the heading, three benefits and t
 - **Do** show products with the shared product card so tilt, badges and quote-only labels stay consistent.
 
 ### Don't:
-- **Don't** use red for anything but a sale or an error message.
+- **Don't** use red for anything but a sale, an error message or the button that deletes an account.
 - **Don't** put a card inside a card; a band or a banner may hold a card, a card holds only content.
 - **Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.
 - **Don't** draw decorative grid backgrounds behind the 3D stage or any section.

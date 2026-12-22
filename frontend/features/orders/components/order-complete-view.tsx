@@ -22,6 +22,7 @@ import { formatVietnamTimeForLocale } from "@/lib/vietnam-time";
 
 import { lookupOrder } from "../lookup-order";
 import type { OrderCompleteLabels } from "../types";
+import { AccountOrderNotice } from "./account-order-notice";
 import { BankTransferCard } from "./bank-transfer-card";
 import { CopyButton } from "./copy-button";
 import { OrderDetailsCard } from "./order-details-card";
@@ -278,6 +279,11 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
           />
 
           <section className="space-y-4 rounded-xl border border-border bg-muted/30 p-5">
+            <AccountOrderNotice
+              locale={locale}
+              code={state.order.code}
+              labels={labels.account}
+            />
             <p className="text-sm leading-relaxed text-foreground">
               {labels.trackHint}
             </p>

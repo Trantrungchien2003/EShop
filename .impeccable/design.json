@@ -530,7 +530,7 @@
       "**Do** show products with the shared product card so tilt, badges and quote-only labels stay consistent."
     ],
     "donts": [
-      "**Don't** use red for anything but a sale or an error message.",
+      "**Don't** use red for anything but a sale, an error message or the button that deletes an account.",
       "**Don't** put a card inside a card; a band or a banner may hold a card, a card holds only content.",
       "**Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.",
       "**Don't** draw decorative grid backgrounds behind the 3D stage or any section.",

@@ -16,6 +16,8 @@ import { TextField } from "@/components/text-field";
 import { TextareaField } from "@/components/textarea-field";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
+import { useCustomerSession } from "@/lib/account/use-customer-session";
+import { isValidVietnamPhone } from "@/lib/contact-validation";
 import { removeCartItems, type CartItem } from "@/lib/cart/cart-storage";
 import { fetchCartSummary, type CartSummary } from "@/lib/cart/cart-summary";
 import { useCart } from "@/lib/cart/use-cart";
@@ -40,6 +42,7 @@ import {
 } from "../checkout-request";
 import type { CheckoutLabels } from "../types";
 import { VIETNAM_PROVINCES } from "../vietnam-provinces";
+import { CheckoutAccountHint } from "./checkout-account-hint";
 import { CheckoutPageSkeleton } from "./checkout-skeleton";
 import { CheckoutSummary } from "./checkout-summary";
 
@@ -93,6 +96,8 @@ export function CheckoutView({
   const consentErrorId = useId();
 
   const [values, setValues] = useState<CheckoutFormValues>(INITIAL_FORM_VALUES);
+  const session = useCustomerSession();
+  const [hasPrefilled, setHasPrefilled] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<CheckoutFieldErrors>({});
   const [generalError, setGeneralError] = useState<string | null>(null);
   const [priceChange, setPriceChange] = useState<PriceChangeNotice | null>(
@@ -121,6 +126,23 @@ export function CheckoutView({
   const noteRef = useRef<HTMLTextAreaElement>(null);
   const paymentRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
+
+  // Fill in the signed-in customer's details once, keeping anything already typed. Delivery is in Vietnam only, so a
+  // foreign phone number from the account is left out rather than shown and then refused.
+  if (session.status === "signedIn" && !hasPrefilled) {
+    const { customer } = session;
+    const phone =
+      customer.phone && isValidVietnamPhone(customer.phone)
+        ? customer.phone
+        : "";
+    setHasPrefilled(true);
+    setValues((previous) => ({
+      ...previous,
+      customerName: previous.customerName || customer.fullName,
+      phone: previous.phone || phone,
+      email: previous.email || customer.email,
+    }));
+  }
 
   const cartKey = serializeCartItems(items);
   const requestKey = `${locale}:VND:${cartKey}#${refreshNonce}`;
@@ -492,6 +514,12 @@ export function CheckoutView({
               <legend className="px-1 text-base font-semibold text-foreground">
                 {labels.contactSection}
               </legend>
+
+              <CheckoutAccountHint
+                locale={locale}
+                session={session}
+                labels={labels.account}
+              />
 
               <TextField
                 ref={customerNameRef}

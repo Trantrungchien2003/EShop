@@ -21,12 +21,16 @@ public static class ShopDbContextExtensions
         {
             await context.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException exception) when (exception.InnerException is SqlException
-        {
-            Number: DuplicateKeyInIndex or DuplicateKeyInConstraint
-        })
+        catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
             throw new DuplicateValueException("A value that must be unique was just saved by someone else.", exception);
         }
+    }
+
+    /// <summary>True when the database refused the save because a unique value already exists.</summary>
+    public static bool IsUniqueViolation(this DbUpdateException exception)
+    {
+        ArgumentNullException.ThrowIfNull(exception);
+        return exception.InnerException is SqlException { Number: DuplicateKeyInIndex or DuplicateKeyInConstraint };
     }
 }

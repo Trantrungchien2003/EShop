@@ -31,3 +31,20 @@ export function OrderTrackingSkeleton() {
     </div>
   );
 }
+
+export function AccountOrderSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy="true">
+      <div className="h-4 w-56 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      <div className="space-y-2">
+        <div className="h-8 w-64 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="h-4 w-48 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      </div>
+      <div className="h-36 animate-pulse rounded-xl border border-border bg-card motion-reduce:animate-none" />
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <div className="h-48 animate-pulse rounded-xl border border-border bg-card motion-reduce:animate-none" />
+        <div className="h-48 animate-pulse rounded-xl border border-border bg-card motion-reduce:animate-none" />
+      </div>
+    </div>
+  );
+}

@@ -11,6 +11,12 @@ public interface IOrderRepository
 
     Task<Order?> FindByCodeAndPhoneAsync(string code, string phone, CancellationToken cancellationToken);
 
+    Task<Order?> FindByCodeForCustomerAsync(string code, int customerId, CancellationToken cancellationToken);
+
+    /// <summary>The customer's orders, newest first.</summary>
+    Task<IReadOnlyList<CustomerOrderSummaryDto>> ListForCustomerAsync(
+        int customerId, int limit, CancellationToken cancellationToken);
+
     /// <summary>Saves the order, or detaches its entities and returns false when a unique key already exists.</summary>
     Task<bool> TryAddAsync(Order order, CancellationToken cancellationToken);
 

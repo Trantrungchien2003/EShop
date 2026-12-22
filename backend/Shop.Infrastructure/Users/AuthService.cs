@@ -11,7 +11,11 @@ internal sealed class AuthService(SignInManager<User> signInManager) : IAuthServ
     public async Task<CurrentUserDto?> SignInAsync(SignInRequest request)
     {
         var user = await _userManager.FindByEmailAsync(request.Email);
-        if (user is null || await _userManager.IsLockedOutAsync(user))
+
+        // Customer accounts sign in on the shop, never here.
+        if (user is null
+            || (await _userManager.GetRolesAsync(user)).Count == 0
+            || await _userManager.IsLockedOutAsync(user))
         {
             // Takes as long as checking a real password, so the response time does not reveal which emails exist.
             _userManager.PasswordHasher.HashPassword(new User(), request.Password);
@@ -50,7 +54,7 @@ internal sealed class AuthService(SignInManager<User> signInManager) : IAuthServ
         var result = await _userManager.ChangePasswordAsync(user, request.CurrentPassword, request.NewPassword);
         if (!result.Succeeded)
         {
-            throw new InvalidValueException(MapPasswordErrors(result));
+            throw new InvalidValueException(IdentityErrors.MapPasswordErrors(result, "newPassword"));
         }
 
         await signInManager.RefreshSignInAsync(user);
@@ -59,31 +63,4 @@ internal sealed class AuthService(SignInManager<User> signInManager) : IAuthServ
 
     private async Task<CurrentUserDto> CreateDtoAsync(User user) =>
         new(user.Id, user.Email!, [.. await _userManager.GetRolesAsync(user)]);
-
-    private static Dictionary<string, string[]> MapPasswordErrors(IdentityResult result)
-    {
-        var errors = new Dictionary<string, List<string>>();
-        foreach (var error in result.Errors)
-        {
-            var (field, code) = error.Code switch
-            {
-                "PasswordMismatch" => ("currentPassword", "wrongPassword"),
-                "PasswordTooShort" => ("newPassword", "tooShort"),
-                _ => ("newPassword", "tooWeak"),
-            };
-
-            if (!errors.TryGetValue(field, out var list))
-            {
-                list = [];
-                errors[field] = list;
-            }
-
-            if (!list.Contains(code))
-            {
-                list.Add(code);
-            }
-        }
-
-        return errors.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray());
-    }
 }

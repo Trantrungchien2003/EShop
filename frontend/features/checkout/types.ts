@@ -7,4 +7,8 @@ export type CheckoutLabels = Dictionary["checkout"] & {
   originalPrice: string;
   deliverTo: string;
   regionVn: string;
+  account: Pick<
+    Dictionary["account"],
+    "checkoutSignedIn" | "checkoutGuest" | "checkoutSignInLink"
+  >;
 };

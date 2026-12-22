@@ -389,6 +389,9 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         public void OrderPlaced(int orderId) => throw new InvalidOperationException("Queue unavailable.");
 
         public void LeadReceived(int leadId) => throw new InvalidOperationException("Queue unavailable.");
+
+        public void PasswordResetRequested(string email, Language language) =>
+            throw new InvalidOperationException("Queue unavailable.");
     }
 
     private sealed class CapturingLogger<T> : ILogger<T>

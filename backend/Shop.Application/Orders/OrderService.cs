@@ -29,8 +29,12 @@ public class OrderService(
 
     private const int MaxCodeAttempts = 3;
 
+    /// <summary>More than any customer of this shop places; the history page shows them all on one page.</summary>
+    private const int MaxCustomerOrders = 200;
+
+    /// <param name="customerId">The signed-in customer's account, which keeps the order in its history. Null for guests.</param>
     public async Task<PlaceOrderResult> PlaceAsync(
-        PlaceOrderRequest request, CancellationToken cancellationToken)
+        PlaceOrderRequest request, int? customerId, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
 
@@ -66,6 +70,7 @@ public class OrderService(
                 currency,
                 lines,
                 leadId: null,
+                customerId,
                 consentAt: now,
                 createdAt: now,
                 createdByUserId: null);
@@ -194,6 +199,7 @@ public class OrderService(
                 currency,
                 lines,
                 leadId: lead.Id,
+                customerId: null,
                 consentAt: lead.ConsentAt,
                 createdAt: now,
                 createdByUserId: userId);
@@ -228,6 +234,24 @@ public class OrderService(
         }
 
         var order = await orders.FindByCodeAndPhoneAsync(code, phone, cancellationToken);
+        return order is null ? null : await ToTrackingDtoAsync(order, cancellationToken);
+    }
+
+    public Task<IReadOnlyList<CustomerOrderSummaryDto>> ListCustomerOrdersAsync(
+        int customerId, CancellationToken cancellationToken) =>
+        orders.ListForCustomerAsync(customerId, MaxCustomerOrders, cancellationToken);
+
+    /// <returns>Null when the order does not exist or belongs to someone else.</returns>
+    public async Task<OrderTrackingDto?> GetCustomerOrderAsync(
+        int customerId, string code, CancellationToken cancellationToken)
+    {
+        var normalized = OrderCode.Normalize(code);
+        if (normalized.Length == 0)
+        {
+            return null;
+        }
+
+        var order = await orders.FindByCodeForCustomerAsync(normalized, customerId, cancellationToken);
         return order is null ? null : await ToTrackingDtoAsync(order, cancellationToken);
     }
 
@@ -500,6 +524,7 @@ public class OrderService(
         CurrencyCode currency,
         IReadOnlyList<OrderItemSnapshot> lines,
         int? leadId,
+        int? customerId,
         DateTimeOffset consentAt,
         DateTimeOffset createdAt,
         int? createdByUserId)
@@ -519,6 +544,7 @@ public class OrderService(
             CurrencyCode = currency,
             PaymentMethod = validated.PaymentMethod,
             LeadId = leadId,
+            UserId = customerId,
             ConsentAt = consentAt,
             CreatedAt = createdAt,
         };

@@ -6,6 +6,7 @@ using Shop.Api.Errors;
 using Shop.Api.RateLimiting;
 using Shop.Api.Security;
 using Shop.Application;
+using Shop.Application.Customers;
 using Shop.Application.Users;
 using Shop.Infrastructure;
 
@@ -18,6 +19,7 @@ builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = InvalidModelResponse.Create);
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(enumConverter));
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<AbortedRequestHandler>();
 builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
@@ -27,8 +29,13 @@ builder.Services.AddInfrastructure(
     builder.Configuration, builder.Environment.ContentRootPath, enableBackgroundJobs: !isCommandLineAction);
 
 // An endpoint without its own rule is for administrators only, so a forgotten attribute never opens it.
+// Customer endpoints read only the customer cookie, so a staff session never counts as a customer and the other
+// way round.
 builder.Services.AddAuthorizationBuilder()
-    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireRole(RoleNames.Administrator).Build());
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireRole(RoleNames.Administrator).Build())
+    .AddPolicy(CustomerAuthentication.Policy, policy => policy
+        .AddAuthenticationSchemes(CustomerAuthentication.Scheme)
+        .RequireAuthenticatedUser());
 
 builder.Services.AddShopRateLimiting(builder.Configuration);
 

@@ -11,4 +11,5 @@ export type OrderCompleteLabels = Dictionary["orderComplete"] & {
   breadcrumbNav: string;
   originalPrice: string;
   tracking: Dictionary["orderTracking"];
+  account: Pick<Dictionary["account"], "orderSaved" | "viewInAccount">;
 };

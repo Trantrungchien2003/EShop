@@ -19,6 +19,11 @@ const SHARED_PATHS = new Set([
   "/policies/returns",
   "/policies/shipping-payment",
   "/policies/privacy",
+  "/sign-in",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/account",
 ]);
 
 function formatQuery(search: string): string {
@@ -31,8 +36,9 @@ function formatQuery(search: string): string {
  * translated slug and query string; product pages keep the slug and drop the query
  * so the destination page can redirect to the translated slug; shared customer paths
  * (/search, /on-sale, /quote-request, /cart, /checkout, /checkout/complete,
- * /order-tracking) keep their path and query string; other pages go to the
- * other language's home.
+ * /order-tracking, the account and sign-in pages) keep their path and query
+ * string, and so does an order in the account; other pages go to the other
+ * language's home.
  */
 export function getSwitchLanguageHref(
   pathname: string,
@@ -68,6 +74,14 @@ export function getSwitchLanguageHref(
       if (matched) {
         return `/${otherLocale}/categories/${matched[otherLocale]}${formatQuery(search)}`;
       }
+    }
+  }
+
+  const accountOrderPrefix = `/${currentLocale}/account/orders/`;
+  if (normalizedPath.startsWith(accountOrderPrefix)) {
+    const code = normalizedPath.slice(accountOrderPrefix.length);
+    if (code && !code.includes("/")) {
+      return `/${otherLocale}/account/orders/${code}`;
     }
   }
 

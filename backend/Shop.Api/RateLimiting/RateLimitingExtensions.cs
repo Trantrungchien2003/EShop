@@ -4,7 +4,7 @@ using Shop.Api.Controllers;
 
 namespace Shop.Api.RateLimiting;
 
-/// <summary>Configures per-IP rate limiting policies for sign-in, order placement and order lookups.</summary>
+/// <summary>Configures per-IP rate limiting policies for the public forms that sign in, save or look something up.</summary>
 public static class RateLimitingExtensions
 {
     public static IServiceCollection AddShopRateLimiting(
@@ -16,6 +16,8 @@ public static class RateLimitingExtensions
         var ordersPerMinute = configuration.GetValue("RateLimits:OrdersPerMinute", 10);
         var lookupsPerMinute = configuration.GetValue("RateLimits:LookupsPerMinute", 10);
         var leadsPerMinute = configuration.GetValue("RateLimits:LeadsPerMinute", 5);
+        var registrationsPerMinute = configuration.GetValue("RateLimits:RegistrationsPerMinute", 5);
+        var passwordResetsPerMinute = configuration.GetValue("RateLimits:PasswordResetsPerMinute", 5);
 
         return services.AddRateLimiter(options =>
         {
@@ -25,6 +27,8 @@ public static class RateLimitingExtensions
             AddPerAddressLimit(options, OrdersController.PlaceOrderRateLimit, ordersPerMinute);
             AddPerAddressLimit(options, OrdersController.LookUpOrderRateLimit, lookupsPerMinute);
             AddPerAddressLimit(options, LeadsController.SubmitLeadRateLimit, leadsPerMinute);
+            AddPerAddressLimit(options, AccountController.RegisterRateLimit, registrationsPerMinute);
+            AddPerAddressLimit(options, AccountController.PasswordResetRateLimit, passwordResetsPerMinute);
         });
     }
 

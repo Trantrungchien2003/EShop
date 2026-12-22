@@ -31,6 +31,10 @@ async function OrderCompletePageContent() {
     breadcrumbNav: dictionary.catalog.breadcrumb,
     originalPrice: dictionary.product.originalPrice,
     tracking: dictionary.orderTracking,
+    account: {
+      orderSaved: dictionary.account.orderSaved,
+      viewInAccount: dictionary.account.viewInAccount,
+    },
   };
 
   return (

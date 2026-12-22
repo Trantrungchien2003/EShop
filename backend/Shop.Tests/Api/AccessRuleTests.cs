@@ -14,6 +14,8 @@ public class AccessRuleTests(ApiFixture api) : IClassFixture<ApiFixture>
     [InlineData("/api/admin/probe/forgotten")]
     [InlineData("/api/admin/does-not-exist")]
     [InlineData("/api/auth/me")]
+    [InlineData("/api/account/orders")]
+    [InlineData("/api/account/orders/DH0001")]
     public async Task CallsWithoutSignInAreRejectedAsync(string path)
     {
         using var client = api.CreateHttpsClient();

@@ -123,7 +123,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | Vai trò | Quyền |
 |---|---|
 | Khách vãng lai | Xem, tìm kiếm, chat AI, đặt hàng, gửi yêu cầu báo giá, tra cứu đơn |
-| Khách có tài khoản | Thêm lịch sử đơn, yêu thích, đánh giá, bảo hành |
+| Khách có tài khoản | Thêm thông tin đã lưu và lịch sử đơn; sau này có yêu thích, đánh giá, bảo hành |
 | Nhân viên bán hàng | Xử lý đơn, khách tiềm năng, hội thoại chuyển từ AI |
 | Nhân viên kho, kỹ thuật | Nhập xuất kho, serial, bảo hành |
 | Quản trị viên | Toàn quyền, gồm sản phẩm, giá, người dùng, cấu hình |
@@ -143,7 +143,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | KH-09 | Trang chính sách, giới thiệu, liên hệ | 1 |
 | KH-10 | VND: VNPay hoặc MoMo, phí GHN hoặc GHTK. USD: PayPal hoặc cổng thẻ, phí DHL hoặc FedEx | 2 |
 | KH-11 | Ghép combo thiết bị, xuất báo giá PDF | 2 |
-| KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng | 3 |
+| KH-12 | Tài khoản, lịch sử và trạng thái đơn hàng (đưa từ đợt 3 lên ngày 22/12/2026) | 1 |
 | KH-13 | Tra cứu bảo hành theo serial, gửi yêu cầu sửa chữa | 3 |
 | KH-14 | So sánh, yêu thích, đánh giá, hỏi đáp | 4 |
 | KH-15 | Mã giảm giá, giá theo số lượng và giá đại lý | 4 |
@@ -202,7 +202,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 | Bảng | Trường chính | Đợt |
 |---|---|---|
-| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role | 1 |
+| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (chỉ nhân viên); khách có thêm FullName, ConsentAt | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories có thêm SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
@@ -238,6 +238,12 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | POST /api/auth/sign-in, /api/auth/sign-out | Đăng nhập, đăng xuất |
 | GET /api/auth/me | Người dùng hiện tại và vai trò |
 | PUT /api/auth/password | Tự đổi mật khẩu |
+| POST /api/account/register, /api/account/sign-in, /api/account/sign-out | Khách đăng ký, đăng nhập, đăng xuất, bằng cookie riêng với nhân viên |
+| GET /api/account/me | Khách đang đăng nhập; trả về rỗng (204) với khách vãng lai |
+| PUT /api/account/profile, /api/account/password | Đổi họ tên và số điện thoại, hoặc mật khẩu |
+| POST /api/account/forgot-password, /api/account/reset-password | Gửi email link đặt mật khẩu mới; đặt mật khẩu mới |
+| POST /api/account/delete | Tự xóa tài khoản sau khi nhập mật khẩu |
+| GET /api/account/orders, /api/account/orders/{code} | Đơn hàng của chính khách đang đăng nhập |
 | GET /api/sitemap | Slug của danh mục và sản phẩm đang hiển thị ở cả hai ngôn ngữ, cho sitemap |
 | GET /api/files/images/{name}, /api/files/downloads/{name} | Ảnh và driver đã tải lên |
 | /api/admin/* | Quản trị, bắt buộc đăng nhập và đúng quyền. Quản trị viên quản lý thêm tài khoản nhân viên (`/api/admin/staff`: tạo, đổi vai trò, khóa, đặt lại mật khẩu). Nhân viên bán hàng: đơn hàng (trạng thái, phí vận chuyển, thanh toán, ghi chú), yêu cầu báo giá và tạo đơn từ yêu cầu |
@@ -264,13 +270,16 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
 - Tồn kho trừ khi xác nhận đơn, hoàn lại khi hủy, không được âm.
 - Bảo hành tính từ ngày giao hàng.
+- Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Khách vẫn đặt hàng được mà không cần tài khoản. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
+- Quên mật khẩu: link đặt lại được gửi qua email và dùng được trong 60 phút; đặt mật khẩu mới thì tài khoản bị đăng xuất ở mọi nơi. Form trả lời giống nhau dù email có tài khoản hay không.
+- Xóa tài khoản sẽ xóa họ tên, email, số điện thoại và mật khẩu của khách. Đơn hàng vẫn được giữ cho sổ sách và bảo hành của cửa hàng, không còn gắn với tài khoản nào; đơn vẫn chứa thông tin giao hàng khách đã nhập lúc đặt.
 
 ## 9. Yêu cầu phi chức năng
 
 - **Giao diện:** ưu tiên điện thoại, chạy tốt trên Chrome, Safari, Edge.
 - **Tốc độ (đề xuất):** nội dung chính hiện trong 2,5 giây trên 4G.
 - **Bảo mật:** HTTPS, mật khẩu được băm, kiểm tra dữ liệu đầu vào, chống spam và thử mật khẩu liên tục.
-- **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa.
+- **Dữ liệu cá nhân:** xin đồng ý trước khi lưu, nêu rõ mục đích, cho phép yêu cầu xóa; khách tự xóa tài khoản trong trang tài khoản.
 - **Sao lưu:** hằng ngày, có thử khôi phục. Gồm cả database và thư mục tệp tải lên.
 - **SEO:** đường dẫn thân thiện, tiêu đề, mô tả, sitemap, dữ liệu cấu trúc Product.
 - **Pháp lý:** đối chiếu quy định về khuyến mãi (gồm mức giảm tối đa), Luật Thương mại điện tử, Nghị định 248/2026/NĐ-CP và quy định bảo vệ dữ liệu cá nhân trước khi chạy chính thức.
@@ -285,6 +294,15 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 - [x] Người chưa đăng nhập không gọi được API quản trị.
 
 Đã kiểm tra trên trình duyệt ngày 22/12/2026. Trước khi chạy thật: máy chủ web HTTPS, sao lưu hằng ngày có thử khôi phục, và các kiểm tra pháp lý ở mục 9.
+
+**Tài khoản khách (KH-12, đưa lên đợt 1)**
+
+- [x] Khách đăng ký, đăng nhập, đăng xuất, sửa thông tin, đổi mật khẩu và xem được các đơn đã đặt khi đăng nhập cùng trạng thái.
+- [x] Khách không mở được đơn của người khác; tài khoản nhân viên và tài khoản khách không đăng nhập được ở phía của nhau.
+- [x] Quên mật khẩu thì đặt lại được qua link trong email, và các phiên đăng nhập khác kết thúc.
+- [x] Khách xóa được tài khoản; đơn hàng của khách vẫn còn cho cửa hàng.
+
+Đã kiểm tra trên trình duyệt và bằng test API ngày 22/12/2026. Email đặt lại mật khẩu chỉ đến được khách sau khi nhập cấu hình SMTP.
 
 **Đợt 2**
 

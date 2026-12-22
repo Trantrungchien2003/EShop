@@ -37,6 +37,11 @@ async function CheckoutPageContent() {
     originalPrice: dictionary.product.originalPrice,
     deliverTo: dictionary.site.deliverTo,
     regionVn: dictionary.site.regionVn,
+    account: {
+      checkoutSignedIn: dictionary.account.checkoutSignedIn,
+      checkoutGuest: dictionary.account.checkoutGuest,
+      checkoutSignInLink: dictionary.account.checkoutSignInLink,
+    },
   };
 
   if (region === "international") {

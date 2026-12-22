@@ -19,6 +19,50 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
         QueryWithDetails()
             .SingleOrDefaultAsync(order => order.Code == code && order.Phone == phone, cancellationToken);
 
+    public Task<Order?> FindByCodeForCustomerAsync(
+        string code, int customerId, CancellationToken cancellationToken) =>
+        QueryWithDetails()
+            .SingleOrDefaultAsync(order => order.Code == code && order.UserId == customerId, cancellationToken);
+
+    public async Task<IReadOnlyList<CustomerOrderSummaryDto>> ListForCustomerAsync(
+        int customerId, int limit, CancellationToken cancellationToken)
+    {
+        var orders = await context.Orders
+            .AsNoTracking()
+            .Where(order => order.UserId == customerId)
+            .OrderByDescending(order => order.CreatedAt)
+            .ThenByDescending(order => order.Id)
+            .Take(limit)
+            .Select(order => new
+            {
+                order.Code,
+                order.CreatedAt,
+                order.Status,
+                order.PaymentStatus,
+                order.CurrencyCode,
+                order.Total,
+                Items = order.Items
+                    .OrderBy(item => item.Id)
+                    .Select(item => new { item.ProductName, item.Quantity })
+                    .ToList(),
+            })
+            .AsSplitQuery()
+            .ToListAsync(cancellationToken);
+
+        return
+        [
+            .. orders.Select(order => new CustomerOrderSummaryDto(
+                order.Code,
+                order.CreatedAt,
+                order.Status,
+                order.PaymentStatus,
+                order.CurrencyCode,
+                order.Total,
+                order.Items.Sum(item => item.Quantity),
+                [.. order.Items.Select(item => item.ProductName)])),
+        ];
+    }
+
     public async Task<bool> TryAddAsync(Order order, CancellationToken cancellationToken)
     {
         context.Orders.Add(order);
