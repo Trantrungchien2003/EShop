@@ -123,6 +123,15 @@ export function formatOrderHistoryEntry(
     };
   }
 
+  if (entry.kind === "serials") {
+    return {
+      who,
+      when,
+      summary: noteText ? `Serial: ${noteText}` : "Serial: Cập nhật số serial.",
+      note: null,
+    };
+  }
+
   return {
     who,
     when,

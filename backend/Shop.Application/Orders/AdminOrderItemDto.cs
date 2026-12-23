@@ -10,4 +10,7 @@ public sealed record AdminOrderItemDto(
     int DiscountPercent,
     decimal UnitPrice,
     decimal LineTotal,
-    int Stock);
+    int Stock,
+    int Id,
+    bool TracksSerials,
+    IReadOnlyList<string> SerialNumbers);

@@ -39,6 +39,7 @@ public static class DependencyInjection
             .AddScoped<ProductValidator>()
             .AddScoped<QuoteService>()
             .AddScoped<ReportService>()
+            .AddScoped<SerialAssignmentService>()
             .AddScoped<StockService>()
             .AddScoped<StoreSettingsService>()
             .AddScoped<WishlistService>();

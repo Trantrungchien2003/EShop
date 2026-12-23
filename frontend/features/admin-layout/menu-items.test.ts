@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { canOpen, getMenuItems, MENU_ITEMS } from "./menu-items";
+import {
+  canOpen,
+  getActiveMenuHref,
+  getMenuItems,
+  MENU_ITEMS,
+} from "./menu-items";
 
 const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 13 items to Administrator", () => {
+  it("shows all 15 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -14,6 +19,8 @@ describe("getMenuItems", () => {
       "Trợ lý AI",
       "Sản phẩm",
       "Kho hàng",
+      "Đơn chờ serial",
+      "Tra cứu serial",
       "Danh mục",
       "Thương hiệu",
       "Khuyến mãi",
@@ -24,12 +31,14 @@ describe("getMenuItems", () => {
     ]);
   });
 
-  it("shows dashboard, orders, leads, chats, and account to Sales", () => {
+  it("shows dashboard, orders, leads, chats, serial menus, and account to Sales", () => {
     expect(labelsFor(["Sales"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
       "Yêu cầu báo giá",
       "Trợ lý AI",
+      "Đơn chờ serial",
+      "Tra cứu serial",
       "Tài khoản của tôi",
     ]);
     expect(getMenuItems(["Sales"]).map((item) => item.href)).toEqual([
@@ -37,19 +46,25 @@ describe("getMenuItems", () => {
       "/admin/orders",
       "/admin/leads",
       "/admin/chats",
+      "/admin/stock/orders",
+      "/admin/serials",
       "/admin/account",
     ]);
   });
 
-  it("shows dashboard, stock, and account to Warehouse", () => {
+  it("shows dashboard, stock, serial menus, and account to Warehouse", () => {
     expect(labelsFor(["Warehouse"])).toEqual([
       "Tổng quan",
       "Kho hàng",
+      "Đơn chờ serial",
+      "Tra cứu serial",
       "Tài khoản của tôi",
     ]);
     expect(getMenuItems(["Warehouse"]).map((item) => item.href)).toEqual([
       "/admin",
       "/admin/stock",
+      "/admin/stock/orders",
+      "/admin/serials",
       "/admin/account",
     ]);
   });
@@ -65,15 +80,21 @@ describe("getMenuItems", () => {
       "Yêu cầu báo giá",
       "Trợ lý AI",
       "Kho hàng",
+      "Đơn chờ serial",
+      "Tra cứu serial",
       "Tài khoản của tôi",
     ]);
   });
 
-  it("checks access to orders, leads, chats, stock, reports, staff, and account via canOpen", () => {
+  it("checks access to orders, leads, chats, stock, serials, reports, staff, and account via canOpen", () => {
     const orders = MENU_ITEMS.find((item) => item.href === "/admin/orders");
     const leads = MENU_ITEMS.find((item) => item.href === "/admin/leads");
     const chats = MENU_ITEMS.find((item) => item.href === "/admin/chats");
     const stock = MENU_ITEMS.find((item) => item.href === "/admin/stock");
+    const stockOrders = MENU_ITEMS.find(
+      (item) => item.href === "/admin/stock/orders",
+    );
+    const serials = MENU_ITEMS.find((item) => item.href === "/admin/serials");
     const reports = MENU_ITEMS.find((item) => item.href === "/admin/reports");
     const staff = MENU_ITEMS.find((item) => item.href === "/admin/staff");
     const account = MENU_ITEMS.find((item) => item.href === "/admin/account");
@@ -81,6 +102,8 @@ describe("getMenuItems", () => {
     expect(leads).toBeDefined();
     expect(chats).toBeDefined();
     expect(stock).toBeDefined();
+    expect(stockOrders).toBeDefined();
+    expect(serials).toBeDefined();
     expect(reports).toBeDefined();
     expect(staff).toBeDefined();
     expect(account).toBeDefined();
@@ -89,6 +112,8 @@ describe("getMenuItems", () => {
       !leads ||
       !chats ||
       !stock ||
+      !stockOrders ||
+      !serials ||
       !reports ||
       !staff ||
       !account
@@ -113,6 +138,16 @@ describe("getMenuItems", () => {
     expect(canOpen(stock, ["Sales"])).toBe(false);
     expect(canOpen(stock, [])).toBe(false);
 
+    expect(canOpen(stockOrders, ["Sales"])).toBe(true);
+    expect(canOpen(stockOrders, ["Warehouse"])).toBe(true);
+    expect(canOpen(stockOrders, ["Administrator"])).toBe(true);
+    expect(canOpen(stockOrders, [])).toBe(false);
+
+    expect(canOpen(serials, ["Sales"])).toBe(true);
+    expect(canOpen(serials, ["Warehouse"])).toBe(true);
+    expect(canOpen(serials, ["Administrator"])).toBe(true);
+    expect(canOpen(serials, [])).toBe(false);
+
     expect(canOpen(reports, ["Administrator"])).toBe(true);
     expect(canOpen(reports, ["Sales"])).toBe(false);
     expect(canOpen(reports, ["Warehouse"])).toBe(false);
@@ -125,5 +160,47 @@ describe("getMenuItems", () => {
     expect(canOpen(account, ["Sales"])).toBe(true);
     expect(canOpen(account, ["Warehouse"])).toBe(true);
     expect(canOpen(account, [])).toBe(false);
+  });
+});
+
+describe("getActiveMenuHref", () => {
+  it("highlights only /admin/stock/orders when on the pending serial orders route", () => {
+    const adminItems = getMenuItems(["Administrator"]);
+    const warehouseItems = getMenuItems(["Warehouse"]);
+    const salesItems = getMenuItems(["Sales"]);
+
+    expect(getActiveMenuHref("/admin/stock/orders", adminItems)).toBe(
+      "/admin/stock/orders",
+    );
+    expect(getActiveMenuHref("/admin/stock/orders/", warehouseItems)).toBe(
+      "/admin/stock/orders",
+    );
+    expect(getActiveMenuHref("/admin/stock/orders", salesItems)).toBe(
+      "/admin/stock/orders",
+    );
+  });
+
+  it("highlights /admin/stock on the stock list and product stock history routes", () => {
+    const warehouseItems = getMenuItems(["Warehouse"]);
+
+    expect(getActiveMenuHref("/admin/stock", warehouseItems)).toBe(
+      "/admin/stock",
+    );
+    expect(getActiveMenuHref("/admin/stock/42", warehouseItems)).toBe(
+      "/admin/stock",
+    );
+  });
+
+  it("highlights /admin/serials and exact /admin routes accurately", () => {
+    const adminItems = getMenuItems(["Administrator"]);
+
+    expect(getActiveMenuHref("/admin", adminItems)).toBe("/admin");
+    expect(getActiveMenuHref("/admin/serials", adminItems)).toBe(
+      "/admin/serials",
+    );
+    expect(getActiveMenuHref("/admin/orders/15", adminItems)).toBe(
+      "/admin/orders",
+    );
+    expect(getActiveMenuHref("/admin/unknown", adminItems)).toBeNull();
   });
 });

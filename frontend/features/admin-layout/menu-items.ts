@@ -1,12 +1,14 @@
 import {
   BarChart3,
   Bot,
+  ClipboardList,
   FolderTree,
   KeyRound,
   LayoutDashboard,
   MessageSquareQuote,
   Package,
   Percent,
+  ScanBarcode,
   ShoppingCart,
   Store,
   Tag,
@@ -58,6 +60,18 @@ export const MENU_ITEMS: MenuItem[] = [
     allowed: ["Warehouse"],
   },
   {
+    href: "/admin/stock/orders",
+    label: "Đơn chờ serial",
+    icon: ClipboardList,
+    allowed: ["Sales", "Warehouse"],
+  },
+  {
+    href: "/admin/serials",
+    label: "Tra cứu serial",
+    icon: ScanBarcode,
+    allowed: ["Sales", "Warehouse"],
+  },
+  {
     href: "/admin/categories",
     label: "Danh mục",
     icon: FolderTree,
@@ -89,4 +103,34 @@ export function canOpen(item: MenuItem, roles: Role[]): boolean {
 
 export function getMenuItems(roles: Role[]): MenuItem[] {
   return MENU_ITEMS.filter((item) => canOpen(item, roles));
+}
+
+function normalizePathname(pathname: string): string {
+  return pathname.length > 1 && pathname.endsWith("/")
+    ? pathname.slice(0, -1)
+    : pathname;
+}
+
+/**
+ * Picks the single most specific matching menu href for the current pathname so
+ * nested items such as /admin/stock/orders do not also highlight /admin/stock.
+ */
+export function getActiveMenuHref(
+  pathname: string,
+  items: readonly MenuItem[] = MENU_ITEMS,
+): string | null {
+  const normalized = normalizePathname(pathname);
+  let activeHref: string | null = null;
+
+  for (const item of items) {
+    const matches =
+      item.href === "/admin"
+        ? normalized === "/admin"
+        : normalized === item.href || normalized.startsWith(`${item.href}/`);
+    if (matches && (!activeHref || item.href.length > activeHref.length)) {
+      activeHref = item.href;
+    }
+  }
+
+  return activeHref;
 }

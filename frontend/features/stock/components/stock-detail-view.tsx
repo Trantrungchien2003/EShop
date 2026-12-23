@@ -2,6 +2,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 
 import { Pagination } from "@/components/pagination";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
@@ -22,6 +23,7 @@ import {
   getRemovalReasonLabel,
 } from "../stock-labels";
 import type { StockMovementsPage } from "../types";
+import { MovementSerialsCell } from "./movement-serials-cell";
 import { StockMovementForms } from "./stock-movement-forms";
 
 type StockDetailViewProps = {
@@ -29,8 +31,11 @@ type StockDetailViewProps = {
 };
 
 export function StockDetailView({ data }: StockDetailViewProps) {
-  const { product, items, total, page, pageSize } = data;
+  const { product, inStockSerials, items, total, page, pageSize } = data;
   const pageCount = pageSize > 0 ? Math.ceil(total / pageSize) : 0;
+  const showSerialsColumn =
+    product.tracksSerials ||
+    items.some((movement) => movement.serialNumbers.length > 0);
 
   return (
     <div className="min-w-0 space-y-6">
@@ -48,9 +53,12 @@ export function StockDetailView({ data }: StockDetailViewProps) {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 space-y-1">
-            <h1 className="font-heading text-2xl font-semibold break-words">
-              {product.name}
-            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-heading text-2xl font-semibold break-words">
+                {product.name}
+              </h1>
+              {product.tracksSerials && <Badge variant="outline">Serial</Badge>}
+            </div>
             <p className="text-sm text-muted-foreground">
               SKU:{" "}
               <span className="font-mono font-medium text-foreground">
@@ -68,7 +76,11 @@ export function StockDetailView({ data }: StockDetailViewProps) {
         </div>
       </div>
 
-      <StockMovementForms productId={product.productId} />
+      <StockMovementForms
+        productId={product.productId}
+        tracksSerials={product.tracksSerials}
+        inStockSerials={inStockSerials}
+      />
 
       <section className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -91,6 +103,7 @@ export function StockDetailView({ data }: StockDetailViewProps) {
                 <TableHead>Loại</TableHead>
                 <TableHead className="text-right">Số lượng</TableHead>
                 <TableHead className="text-right">Tồn sau</TableHead>
+                {showSerialsColumn && <TableHead>Số serial</TableHead>}
                 <TableHead>Lý do</TableHead>
                 <TableHead>Ghi chú</TableHead>
                 <TableHead>Mã đơn</TableHead>
@@ -112,6 +125,13 @@ export function StockDetailView({ data }: StockDetailViewProps) {
                   <TableCell className="text-right tabular-nums">
                     {movement.stockAfter}
                   </TableCell>
+                  {showSerialsColumn && (
+                    <TableCell className="max-w-xs min-w-44 whitespace-normal">
+                      <MovementSerialsCell
+                        serialNumbers={movement.serialNumbers}
+                      />
+                    </TableCell>
+                  )}
                   <TableCell className="text-muted-foreground">
                     {getRemovalReasonLabel(movement.reason)}
                   </TableCell>

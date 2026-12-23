@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -36,9 +37,13 @@ import { OrderStatusBadge, PaymentStatusBadge } from "./order-status-badge";
 
 type OrderDetailViewProps = {
   order: OrderDetail;
+  serialsSection?: ReactNode;
 };
 
-export function OrderDetailView({ order }: OrderDetailViewProps) {
+export function OrderDetailView({
+  order,
+  serialsSection,
+}: OrderDetailViewProps) {
   const fullAddress = formatFullAddress(
     order.address,
     order.province,
@@ -162,9 +167,11 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                 {order.items.map((item) => {
                   const lowStock =
                     order.status === "new" && item.stock < item.quantity;
+                  const showSerials =
+                    item.tracksSerials || item.serialNumbers.length > 0;
                   return (
                     <div
-                      key={`${item.productId}-${item.sku}`}
+                      key={item.id}
                       className="space-y-2 py-3 first:pt-0 last:pb-0"
                     >
                       <div className="flex items-start gap-3">
@@ -183,7 +190,14 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                           />
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium break-words">{item.name}</p>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p className="font-medium break-words">
+                              {item.name}
+                            </p>
+                            {item.tracksSerials && (
+                              <Badge variant="outline">Serial</Badge>
+                            )}
+                          </div>
                           <p className="text-xs text-muted-foreground">
                             {item.sku}
                           </p>
@@ -245,6 +259,31 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                           </span>
                         </p>
                       )}
+
+                      {showSerials && (
+                        <div className="space-y-1.5 rounded-md border border-border bg-muted/30 p-2.5 text-xs">
+                          <p className="font-medium text-muted-foreground">
+                            Số serial đã gán ({item.serialNumbers.length}/
+                            {item.quantity})
+                          </p>
+                          {item.serialNumbers.length > 0 ? (
+                            <div className="flex flex-wrap gap-1">
+                              {item.serialNumbers.map((serial) => (
+                                <span
+                                  key={serial}
+                                  className="rounded bg-background px-1.5 py-0.5 font-mono"
+                                >
+                                  {serial}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-muted-foreground">
+                              Chưa gán số serial nào.
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -265,10 +304,12 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                     {order.items.map((item) => {
                       const lowStock =
                         order.status === "new" && item.stock < item.quantity;
+                      const showSerials =
+                        item.tracksSerials || item.serialNumbers.length > 0;
                       return (
-                        <TableRow key={`${item.productId}-${item.sku}`}>
+                        <TableRow key={item.id}>
                           <TableCell className="min-w-52 whitespace-normal">
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-start gap-3">
                               {item.imageUrl ? (
                                 <Image
                                   src={item.imageUrl}
@@ -283,9 +324,14 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                                   aria-hidden="true"
                                 />
                               )}
-                              <div className="min-w-0 space-y-0.5">
-                                <div className="font-medium break-words">
-                                  {item.name}
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="font-medium break-words">
+                                    {item.name}
+                                  </span>
+                                  {item.tracksSerials && (
+                                    <Badge variant="outline">Serial</Badge>
+                                  )}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
                                   {item.sku}
@@ -297,6 +343,26 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
                                       aria-hidden="true"
                                     />
                                     <span>Không đủ tồn kho</span>
+                                  </div>
+                                )}
+                                {showSerials && (
+                                  <div className="space-y-1 pt-1">
+                                    <p className="text-xs text-muted-foreground">
+                                      Đã gán {item.serialNumbers.length}/
+                                      {item.quantity} serial
+                                    </p>
+                                    {item.serialNumbers.length > 0 && (
+                                      <div className="flex flex-wrap gap-1">
+                                        {item.serialNumbers.map((serial) => (
+                                          <span
+                                            key={serial}
+                                            className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs"
+                                          >
+                                            {serial}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
                                   </div>
                                 )}
                               </div>
@@ -407,6 +473,8 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
               </div>
             </CardContent>
           </Card>
+
+          {serialsSection}
 
           <Card>
             <CardHeader>

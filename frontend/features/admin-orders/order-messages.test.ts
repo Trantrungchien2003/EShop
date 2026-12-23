@@ -11,6 +11,7 @@ describe("readOrderActionErrors", () => {
       general: null,
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     });
   });
@@ -20,6 +21,7 @@ describe("readOrderActionErrors", () => {
       general: `${ORDER_OUTDATED_MESSAGE}.`,
       outdated: true,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     });
   });
@@ -39,6 +41,27 @@ describe("readOrderActionErrors", () => {
       general: "Không đủ tồn kho để xác nhận đơn hàng.",
       outdated: false,
       insufficientStock: items,
+      missingSerials: [],
+      fields: {},
+    });
+  });
+
+  it("returns missing serial items on 409 missingSerials", () => {
+    const items = [
+      {
+        itemId: 12,
+        sku: "XP-Q200",
+        name: "Máy in hóa đơn",
+        quantity: 3,
+        assigned: 1,
+      },
+    ];
+
+    expect(readOrderActionErrors({ status: "missingSerials", items })).toEqual({
+      general: "Chưa gán đủ số serial để bắt đầu giao hàng.",
+      outdated: false,
+      insufficientStock: [],
+      missingSerials: items,
       fields: {},
     });
   });

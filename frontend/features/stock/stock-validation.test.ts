@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { MAX_SERIAL_BATCH } from "@/lib/serial-numbers";
+
 import {
   MAX_STOCK_NOTE_LENGTH,
   MAX_STOCK_QUANTITY,
   readStockMutationErrors,
+  validateSerialStockReceipt,
+  validateSerialStockRemoval,
   validateStockReceipt,
   validateStockRemoval,
 } from "./stock-validation";
@@ -193,5 +197,196 @@ describe("readStockMutationErrors", () => {
     expect(readStockMutationErrors({ status: "signedOut" }).general).toContain(
       "Phiên đăng nhập",
     );
+  });
+
+  it("formats 409 serialsTaken and serialsNotInStock conflicts with serial lists", () => {
+    expect(
+      readStockMutationErrors({
+        status: "conflict",
+        reason: "serialsTaken",
+        data: {
+          reason: "serialsTaken",
+          serialNumbers: ["sn-001", "SN-002"],
+        },
+      }),
+    ).toEqual({
+      general: null,
+      fields: {
+        serialNumbers:
+          "Các số serial sau đã có trong cửa hàng: SN-001, SN-002.",
+      },
+    });
+
+    const notInStock = readStockMutationErrors({
+      status: "conflict",
+      reason: "serialsNotInStock",
+      data: {
+        reason: "serialsNotInStock",
+        serialNumbers: ["SN-009"],
+      },
+    });
+    expect(notInStock.general).toBeNull();
+    expect(notInStock.fields.serialNumbers).toContain("SN-009");
+    expect(notInStock.fields.serialNumbers).toContain("không còn trong kho");
+  });
+
+  it("maps 400 serialNumbers validation errors", () => {
+    const result = readStockMutationErrors({
+      status: "invalid",
+      fields: ["serialNumbers"],
+      errors: { serialNumbers: ["Invalid serials"] },
+    });
+    expect(result.general).toBeNull();
+    expect(result.fields.serialNumbers).toContain("500");
+  });
+
+  it("maps 409 notEnoughStock and 400 quantity errors onto serialNumbers when tracksSerials is true", () => {
+    expect(
+      readStockMutationErrors(
+        {
+          status: "conflict",
+          reason: "notEnoughStock",
+          data: { reason: "notEnoughStock", stock: 2 },
+        },
+        { tracksSerials: true },
+      ),
+    ).toEqual({
+      general: null,
+      fields: {
+        serialNumbers:
+          "Chỉ còn 2 sản phẩm trong kho. Một số serial đang được giữ cho đơn đã xác nhận nhưng chưa gán.",
+      },
+    });
+
+    expect(
+      readStockMutationErrors(
+        {
+          status: "conflict",
+          reason: "notEnoughStock",
+          data: { reason: "notEnoughStock" },
+        },
+        { tracksSerials: true },
+      ),
+    ).toEqual({
+      general: null,
+      fields: {
+        serialNumbers:
+          "Không đủ tồn kho để xuất. Một số serial đang được giữ cho đơn đã xác nhận nhưng chưa gán.",
+      },
+    });
+
+    const maxStockError = readStockMutationErrors(
+      {
+        status: "invalid",
+        fields: ["quantity"],
+        errors: { quantity: ["Stock cannot exceed 1,000,000."] },
+      },
+      { tracksSerials: true },
+    );
+    expect(maxStockError.general).toBeNull();
+    expect(maxStockError.fields.quantity).toBeUndefined();
+    expect(maxStockError.fields.serialNumbers).toContain("1.000.000");
+
+    const combined = readStockMutationErrors(
+      {
+        status: "invalid",
+        fields: ["quantity", "serialNumbers"],
+        errors: {
+          quantity: ["Stock cannot exceed 1,000,000."],
+          serialNumbers: ["Invalid serials"],
+        },
+      },
+      { tracksSerials: true },
+    );
+    expect(combined.fields.serialNumbers).toContain("500");
+    expect(combined.general).toContain("1.000.000");
+  });
+});
+
+describe("validateSerialStockReceipt", () => {
+  it("normalizes valid lines and counts quantity automatically", () => {
+    expect(
+      validateSerialStockReceipt({
+        serialText: "\n  sn-001 \r\n\nSN-002\n",
+        note: "  Lô đầu tháng  ",
+      }),
+    ).toEqual({
+      ok: true,
+      value: {
+        quantity: 2,
+        serialNumbers: ["SN-001", "SN-002"],
+        note: "Lô đầu tháng",
+      },
+    });
+  });
+
+  it("rejects empty, invalid, duplicate, and over-limit serial batches", () => {
+    expect(
+      validateSerialStockReceipt({ serialText: "   \n ", note: "" }).ok,
+    ).toBe(false);
+
+    const invalid = validateSerialStockReceipt({
+      serialText: "SN-001\n-BAD\nSN@2",
+      note: "",
+    });
+    expect(invalid.ok).toBe(false);
+    if (!invalid.ok) {
+      expect(invalid.errors.serialNumbers).toContain("-BAD");
+      expect(invalid.errors.serialNumbers).toContain("SN@2");
+    }
+
+    const duplicate = validateSerialStockReceipt({
+      serialText: "sn-001\nSN-002\nSN-001",
+      note: "",
+    });
+    expect(duplicate.ok).toBe(false);
+    if (!duplicate.ok) {
+      expect(duplicate.errors.serialNumbers).toContain("SN-001");
+    }
+
+    const tooMany = validateSerialStockReceipt({
+      serialText: Array.from(
+        { length: MAX_SERIAL_BATCH + 1 },
+        (_, index) => `SN-${index + 1}`,
+      ).join("\n"),
+      note: "",
+    });
+    expect(tooMany.ok).toBe(false);
+    if (!tooMany.ok) {
+      expect(tooMany.errors.serialNumbers).toContain(String(MAX_SERIAL_BATCH));
+    }
+  });
+});
+
+describe("validateSerialStockRemoval", () => {
+  it("accepts selected serials with valid reason and note", () => {
+    expect(
+      validateSerialStockRemoval({
+        selectedSerials: ["sn-001", "SN-002", "SN-001"],
+        reason: "damaged",
+        note: "  ",
+      }),
+    ).toEqual({
+      ok: true,
+      value: {
+        quantity: 2,
+        serialNumbers: ["SN-001", "SN-002"],
+        reason: "damaged",
+        note: null,
+      },
+    });
+  });
+
+  it("rejects empty selection, missing reason, or missing note for other", () => {
+    const empty = validateSerialStockRemoval({
+      selectedSerials: [],
+      reason: "other",
+      note: "",
+    });
+    expect(empty.ok).toBe(false);
+    if (!empty.ok) {
+      expect(empty.errors.serialNumbers).toBeDefined();
+      expect(empty.errors.note).toBeDefined();
+    }
   });
 });

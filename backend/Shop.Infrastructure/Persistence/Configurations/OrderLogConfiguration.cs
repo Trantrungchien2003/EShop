@@ -8,6 +8,7 @@ public class OrderLogConfiguration : IEntityTypeConfiguration<OrderLog>
 {
     public void Configure(EntityTypeBuilder<OrderLog> builder)
     {
-        builder.Property(log => log.Note).HasMaxLength(1000);
+        // A serial assignment logs the entire order line in one entry. Staff notes still use Order.MaxNoteLength.
+        builder.Property(log => log.Note).HasColumnType("nvarchar(max)");
     }
 }

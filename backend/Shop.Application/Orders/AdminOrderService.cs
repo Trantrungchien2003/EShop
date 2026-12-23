@@ -55,7 +55,9 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                 orders.ClearTrackedChanges();
             }
 
-            var order = await orders.FindForUpdateAsync(id, cancellationToken);
+            var order = nextStatus is OrderStatus.Shipping or OrderStatus.Cancelled
+                ? await orders.FindForSerialUpdateAsync(id, cancellationToken)
+                : await orders.FindForUpdateAsync(id, cancellationToken);
             if (order is null)
             {
                 return false;
@@ -72,6 +74,20 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
             var deductsStock = previousStatus == OrderStatus.New && nextStatus == OrderStatus.Confirmed;
             var restoresStock = previousStatus == OrderStatus.Confirmed && nextStatus == OrderStatus.Cancelled;
 
+            if (nextStatus == OrderStatus.Shipping)
+            {
+                var missing = order.Items
+                    .Where(item => item.Product!.TracksSerials && item.Serials.Count < item.Quantity)
+                    .OrderBy(item => item.Id)
+                    .Select(item => new MissingSerialsItemDto(
+                        item.Id, item.Sku, item.ProductName, item.Quantity, item.Serials.Count))
+                    .ToArray();
+                if (missing.Length > 0)
+                {
+                    throw new MissingSerialsException(missing);
+                }
+            }
+
             if (deductsStock || restoresStock)
             {
                 var lineTotals = order.Items
@@ -86,8 +102,9 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                     .ToArray();
 
                 var productIds = lineTotals.Select(item => item.ProductId).ToArray();
-                var products = await orders.FindProductsForUpdateAsync(productIds, cancellationToken);
-                var productsById = products.ToDictionary(product => product.Id);
+                var productsById = restoresStock
+                    ? lineTotals.ToDictionary(line => line.ProductId, line => line.FirstItem.Product!)
+                    : (await orders.FindProductsForUpdateAsync(productIds, cancellationToken)).ToDictionary(product => product.Id);
 
                 if (deductsStock)
                 {
@@ -125,6 +142,10 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                     else
                     {
                         product.RestoreStock(line.Quantity, order.Id, userId, now);
+                        foreach (var serial in line.Serials)
+                        {
+                            serial.ReturnToStock();
+                        }
                     }
                 }
             }

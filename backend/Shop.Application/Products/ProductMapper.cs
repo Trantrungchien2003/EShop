@@ -12,6 +12,7 @@ internal static class ProductMapper
         product.CategoryId = request.CategoryId;
         product.BrandId = request.BrandId;
         product.CorrectStock(request.Stock, userId, now);
+        product.TracksSerials = request.TracksSerials ?? product.TracksSerials;
         product.WarrantyMonths = request.WarrantyMonths;
         product.IsQuoteOnly = request.IsQuoteOnly;
         product.IsActive = request.IsActive;

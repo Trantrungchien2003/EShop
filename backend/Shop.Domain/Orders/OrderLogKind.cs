@@ -6,4 +6,5 @@ public enum OrderLogKind
     ShippingFee,
     Payment,
     Note,
+    Serials,
 }

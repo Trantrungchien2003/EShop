@@ -5,6 +5,7 @@ using Shop.Application.Common;
 using Shop.Application.Leads;
 using Shop.Application.Orders;
 using Shop.Application.Payments;
+using Shop.Application.Stock;
 using Shop.Application.Users;
 using Shop.Application.Wishlists;
 
@@ -38,6 +39,21 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                     ["reason"] = FormatRejectionReason(rejected.Reason),
                     ["cart"] = rejected.Cart,
                 },
+            },
+            MissingSerialsException missing => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = "missingSerials", ["items"] = missing.Items },
+            },
+            SerialConflictException conflict => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = conflict.Reason, ["serialNumbers"] = conflict.SerialNumbers },
+            },
+            OrderNotConfirmedException => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = "orderNotConfirmed" },
             },
             InsufficientStockException insufficientStock => new()
             {

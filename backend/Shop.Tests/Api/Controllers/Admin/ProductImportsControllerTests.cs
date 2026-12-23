@@ -112,6 +112,8 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
         }
 
         Assert.Equal(1, (await ImportAsync(update)).UnchangedCount);
+        Assert.Equal(1, (await ImportAsync($"SKU,Mô tả tiếng Việt\n{sku},New description")).UpdatedCount);
+        Assert.True((await FindAsync(sku))!.TracksSerials);
         var movements = await context.StockMovements.Where(item => item.ProductId == product.Id)
             .OrderBy(item => item.Id).ToListAsync();
         var email = ApiFixture.EmailFor(RoleNames.Administrator);

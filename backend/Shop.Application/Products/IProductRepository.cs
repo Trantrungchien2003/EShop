@@ -40,6 +40,8 @@ public interface IProductRepository
 
     Task<bool> HasSaleEndingAfterAsync(int id, DateTimeOffset time, CancellationToken cancellationToken);
 
+    Task<bool> HasSerialTrackingDependenciesAsync(int id, CancellationToken cancellationToken);
+
     /// <returns>Null when no product has a download at this address.</returns>
     Task<string?> FindDownloadFileNameAsync(string url, CancellationToken cancellationToken);
 

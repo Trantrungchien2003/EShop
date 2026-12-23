@@ -11,4 +11,5 @@ public sealed record StockMovementDto(
     string? OrderCode,
     string? UserEmail,
     int StockAfter,
-    DateTimeOffset CreatedAt);
+    DateTimeOffset CreatedAt,
+    IReadOnlyList<string> SerialNumbers);

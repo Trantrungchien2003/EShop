@@ -5,23 +5,19 @@ import { usePathname } from "next/navigation";
 
 import type { Role } from "@/lib/auth/roles";
 
-import { getMenuItems } from "../menu-items";
-
-function isCurrent(pathname: string, href: string): boolean {
-  if (href === "/admin") return pathname === "/admin";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+import { getActiveMenuHref, getMenuItems } from "../menu-items";
 
 export function AdminMenu({ roles }: { roles: Role[] }) {
   const pathname = usePathname();
   const items = getMenuItems(roles);
+  const activeHref = getActiveMenuHref(pathname, items);
 
   return (
     <nav aria-label="Menu quản trị">
       <ul className="flex flex-row gap-1 md:flex-col">
         {items.map((item) => {
           const Icon = item.icon;
-          const current = isCurrent(pathname, item.href);
+          const current = item.href === activeHref;
 
           return (
             <li key={item.href} className="shrink-0">

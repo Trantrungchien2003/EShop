@@ -700,8 +700,7 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.Property<string>("Note")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnType("nvarchar(max)")
                         .UseCollation("Latin1_General_100_CI_AS");
 
                     b.Property<int>("OrderId")
@@ -1070,6 +1069,63 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ProductTranslations");
+                });
+
+            modelBuilder.Entity("Shop.Domain.Stock.Serial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int?>("OrderItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReceiptMovementId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RemovalMovementId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SerialNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderItemId");
+
+                    b.HasIndex("ReceiptMovementId");
+
+                    b.HasIndex("RemovalMovementId");
+
+                    b.HasIndex("SerialNumber")
+                        .IsUnique();
+
+                    b.HasIndex("ProductId", "Status");
+
+                    b.ToTable("Serials");
                 });
 
             modelBuilder.Entity("Shop.Domain.Stock.StockMovement", b =>
@@ -1555,6 +1611,35 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shop.Domain.Stock.Serial", b =>
+                {
+                    b.HasOne("Shop.Domain.Orders.OrderItem", null)
+                        .WithMany("Serials")
+                        .HasForeignKey("OrderItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shop.Domain.Products.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shop.Domain.Stock.StockMovement", "ReceiptMovement")
+                        .WithMany()
+                        .HasForeignKey("ReceiptMovementId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shop.Domain.Stock.StockMovement", "RemovalMovement")
+                        .WithMany()
+                        .HasForeignKey("RemovalMovementId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ReceiptMovement");
+
+                    b.Navigation("RemovalMovement");
+                });
+
             modelBuilder.Entity("Shop.Domain.Stock.StockMovement", b =>
                 {
                     b.HasOne("Shop.Domain.Orders.Order", null)
@@ -1606,6 +1691,11 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Navigation("Items");
 
                     b.Navigation("Logs");
+                });
+
+            modelBuilder.Entity("Shop.Domain.Orders.OrderItem", b =>
+                {
+                    b.Navigation("Serials");
                 });
 
             modelBuilder.Entity("Shop.Domain.Products.Product", b =>

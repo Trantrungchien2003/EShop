@@ -101,6 +101,9 @@ export function StockList({ stock, filters }: StockListProps) {
                 <TableCell className="min-w-56 whitespace-normal">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium break-words">{item.name}</span>
+                    {item.tracksSerials && (
+                      <Badge variant="outline">Serial</Badge>
+                    )}
                     {!item.isActive && (
                       <Badge variant="secondary">Đang ẩn</Badge>
                     )}

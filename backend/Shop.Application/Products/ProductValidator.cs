@@ -50,6 +50,13 @@ public class ProductValidator(
             errors["brandId"] = ["The brand does not exist."];
         }
 
+        var changesTracking = request.TracksSerials is { } tracks && tracks != (product?.TracksSerials ?? false);
+        if (changesTracking && (request.Stock != 0 || product is { Stock: not 0 }
+            || (product is not null && await products.HasSerialTrackingDependenciesAsync(product.Id, cancellationToken))))
+        {
+            errors["tracksSerials"] = ["Changing serial tracking requires zero stock, no in-stock serials and no confirmed orders."];
+        }
+
         if (product is not null)
         {
             if (!product.CanCorrectStock(request.Stock))

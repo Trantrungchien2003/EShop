@@ -48,6 +48,7 @@ const EMPTY_ERROR_STATE: OrderActionErrorState = {
   general: null,
   outdated: false,
   insufficientStock: [],
+  missingSerials: [],
   fields: {},
 };
 
@@ -397,6 +398,16 @@ export function OrderActions({ order }: OrderActionsProps) {
                   ))}
                 </ul>
               )}
+              {errorState.missingSerials.length > 0 && (
+                <ul className="list-disc space-y-1 pl-5">
+                  {errorState.missingSerials.map((item) => (
+                    <li key={item.itemId}>
+                      <span className="font-mono font-medium">{item.sku}</span>{" "}
+                      — {item.name}: đã gán {item.assigned}/{item.quantity}.
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 
@@ -695,7 +706,12 @@ export function OrderActions({ order }: OrderActionsProps) {
                 <h3 className="font-medium text-destructive">Hủy đơn hàng</h3>
                 {order.status === "confirmed" && (
                   <p className="text-sm text-muted-foreground">
-                    Tồn kho đã trừ khi xác nhận sẽ được hoàn lại kho.
+                    {order.items.some(
+                      (item) =>
+                        item.tracksSerials && item.serialNumbers.length > 0,
+                    )
+                      ? "Tồn kho và các số serial đã gán sẽ được hoàn lại kho."
+                      : "Tồn kho đã trừ khi xác nhận sẽ được hoàn lại kho."}
                   </p>
                 )}
               </div>

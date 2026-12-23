@@ -24,6 +24,8 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
         "api/admin/orders",
         "api/admin/leads",
         "api/admin/order-products",
+        "api/admin/stock/orders",
+        "api/admin/serials",
     ];
 
     [Fact]
@@ -92,6 +94,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     }
 
     private static bool IsForWarehouse(string route) =>
+        route.StartsWith("api/admin/serials/", StringComparison.Ordinal) ||
         route == "api/admin/stock" || route.StartsWith("api/admin/stock/", StringComparison.Ordinal);
 
     private static bool IsForSales(string route) =>

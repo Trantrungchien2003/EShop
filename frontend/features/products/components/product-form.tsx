@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 
 import { NameSlugFields } from "@/components/name-slug-fields";
 import { SaveBar } from "@/components/save-bar";
@@ -13,6 +13,7 @@ import { NativeSelectOption } from "@/components/ui/native-select";
 import { VisibleField } from "@/components/visible-field";
 import { getSaveErrorMessage, saveToApi } from "@/lib/api/save-to-api";
 
+import { readProductFieldErrors } from "../product-errors";
 import { PRODUCTS_PATH } from "../product-filters";
 import { toSpecRows, toSpecs, type SpecRow } from "../spec-rows";
 import type { Option, Product } from "../types";
@@ -34,11 +35,25 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
   const quoteOnlyId = useId();
   const quoteOnlyHintId = `${quoteOnlyId}-hint`;
   const quoteOnlyErrorId = `${quoteOnlyId}-error`;
+  const tracksSerialsId = useId();
+  const tracksSerialsHintId = `${tracksSerialsId}-hint`;
+  const tracksSerialsErrorId = `${tracksSerialsId}-error`;
+
+  const stockRef = useRef<HTMLInputElement>(null);
+  const tracksSerialsRef = useRef<HTMLInputElement>(null);
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [duplicateFields, setDuplicateFields] = useState<string[]>([]);
   const [invalidFields, setInvalidFields] = useState<string[]>([]);
+  const [stock, setStock] = useState(String(product?.stock ?? 0));
+  const [tracksSerials, setTracksSerials] = useState(
+    product?.tracksSerials ?? false,
+  );
+  const [stockError, setStockError] = useState<string | null>(null);
+  const [tracksSerialsError, setTracksSerialsError] = useState<string | null>(
+    null,
+  );
   const [isQuoteOnly, setIsQuoteOnly] = useState(product?.isQuoteOnly ?? false);
   const [priceVnd, setPriceVnd] = useState(
     product?.priceVnd != null ? String(product.priceVnd) : "",
@@ -65,6 +80,23 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
   function handleSkuChange() {
     if (duplicateFields.includes("sku")) {
       setDuplicateFields((fields) => fields.filter((field) => field !== "sku"));
+    }
+  }
+
+  function handleStockChange(value: string) {
+    if (tracksSerials) return;
+    setStock(value);
+    if (stockError) setStockError(null);
+  }
+
+  function handleTracksSerialsChange(checked: boolean) {
+    setTracksSerials(checked);
+    if (checked && !product) {
+      setStock("0");
+      setStockError(null);
+    }
+    if (tracksSerialsError) {
+      setTracksSerialsError(null);
     }
   }
 
@@ -100,6 +132,8 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
     setError(null);
     setDuplicateFields([]);
     setInvalidFields([]);
+    setStockError(null);
+    setTracksSerialsError(null);
 
     const formData = new FormData(event.currentTarget);
     const quoteOnly = formData.has("isQuoteOnly");
@@ -107,7 +141,8 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       sku: String(formData.get("sku") ?? ""),
       categoryId: Number(formData.get("categoryId")),
       brandId: Number(formData.get("brandId")),
-      stock: Number(formData.get("stock")),
+      stock: Number(stock),
+      tracksSerials,
       warrantyMonths: Number(formData.get("warrantyMonths")),
       isQuoteOnly: quoteOnly,
       isActive: formData.has("isActive"),
@@ -153,7 +188,18 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       setDuplicateFields(result.fields);
     }
     if (result.status === "invalid") {
-      setInvalidFields(result.fields);
+      const mapped = readProductFieldErrors(result.errors, {
+        isNew: !product,
+        tracksSerials,
+      });
+      setInvalidFields(mapped.fields);
+      setStockError(mapped.stock);
+      setTracksSerialsError(mapped.tracksSerials);
+      if (mapped.stock) {
+        stockRef.current?.focus();
+      } else if (mapped.tracksSerials) {
+        tracksSerialsRef.current?.focus();
+      }
     }
     setSaving(false);
   }
@@ -213,14 +259,25 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField
+              ref={stockRef}
               label="Tồn kho"
               name="stock"
               type="number"
-              defaultValue={product?.stock ?? 0}
+              value={stock}
+              readOnly={tracksSerials}
+              aria-readonly={tracksSerials || undefined}
               min={0}
               max={1000000}
               step={1}
               required
+              hint={
+                tracksSerials ? "Đổi tồn kho qua trang Kho hàng" : undefined
+              }
+              error={stockError}
+              className={
+                tracksSerials ? "bg-muted text-muted-foreground" : undefined
+              }
+              onChange={(event) => handleStockChange(event.target.value)}
             />
             <TextField
               label="Bảo hành (tháng)"
@@ -232,6 +289,45 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
               step={1}
               required
             />
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <input
+                ref={tracksSerialsRef}
+                id={tracksSerialsId}
+                type="checkbox"
+                name="tracksSerials"
+                checked={tracksSerials}
+                disabled={saving}
+                aria-describedby={
+                  tracksSerialsError
+                    ? `${tracksSerialsHintId} ${tracksSerialsErrorId}`
+                    : tracksSerialsHintId
+                }
+                aria-invalid={tracksSerialsError ? true : undefined}
+                onChange={(event) =>
+                  handleTracksSerialsChange(event.target.checked)
+                }
+                className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              />
+              <Label htmlFor={tracksSerialsId}>Theo dõi số serial</Label>
+            </div>
+            <p
+              id={tracksSerialsHintId}
+              className="text-sm text-muted-foreground"
+            >
+              Chỉ bật hoặc tắt được khi tồn kho bằng 0. Hàng có serial nhập và
+              xuất qua trang Kho hàng.
+            </p>
+            {tracksSerialsError && (
+              <p
+                id={tracksSerialsErrorId}
+                role="alert"
+                className="text-sm text-destructive"
+              >
+                {tracksSerialsError}
+              </p>
+            )}
           </div>
           <TextField
             label="Video YouTube"

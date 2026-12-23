@@ -4,6 +4,7 @@ export type StockItem = {
   name: string;
   stock: number;
   isActive: boolean;
+  tracksSerials: boolean;
 };
 
 export type StockPage = {
@@ -29,6 +30,7 @@ export type StockMovementProduct = {
   sku: string;
   name: string;
   stock: number;
+  tracksSerials: boolean;
 };
 
 export type StockMovement = {
@@ -41,10 +43,12 @@ export type StockMovement = {
   userEmail: string | null;
   stockAfter: number;
   createdAt: string;
+  serialNumbers: string[];
 };
 
 export type StockMovementsPage = {
   product: StockMovementProduct;
+  inStockSerials: string[];
   items: StockMovement[];
   total: number;
   page: number;

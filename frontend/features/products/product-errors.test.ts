@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+
+import { readProductFieldErrors } from "./product-errors";
+
+describe("readProductFieldErrors", () => {
+  it("maps tracksSerials error for new and existing products", () => {
+    const onNew = readProductFieldErrors(
+      { tracksSerials: ["Stock must be 0"] },
+      { isNew: true, tracksSerials: true },
+    );
+    expect(onNew.tracksSerials).toContain("tồn kho ban đầu bằng 0");
+    expect(onNew.stock).toBeNull();
+
+    const onEdit = readProductFieldErrors(
+      { TracksSerials: ["Cannot toggle"] },
+      { isNew: false, tracksSerials: true },
+    );
+    expect(onEdit.tracksSerials).toContain("đơn hàng đã xác nhận");
+    expect(onEdit.fields).toContain("tracksSerials");
+  });
+
+  it("maps stock error for serial-tracked and normal products", () => {
+    const tracked = readProductFieldErrors(
+      { stock: ["Use stock page"] },
+      { isNew: false, tracksSerials: true },
+    );
+    expect(tracked.stock).toContain("Kho hàng");
+
+    const normal = readProductFieldErrors(
+      { Stock: ["Out of range"] },
+      { isNew: false, tracksSerials: false },
+    );
+    expect(normal.stock).toContain("0 đến 1.000.000");
+  });
+
+  it("preserves other normalized field keys such as specs and videoUrl", () => {
+    const result = readProductFieldErrors(
+      {
+        VideoUrl: ["Invalid"],
+        "specs.connectivity": ["Too many"],
+      },
+      { isNew: false, tracksSerials: false },
+    );
+    expect(result.fields).toEqual(["videoUrl", "specs.connectivity"]);
+    expect(result.tracksSerials).toBeNull();
+    expect(result.stock).toBeNull();
+  });
+});

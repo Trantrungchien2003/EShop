@@ -76,18 +76,50 @@ public class StockServiceTests
         Assert.Equal(0, repository.Attempts);
     }
 
+    [Fact]
+    public async Task TrackedReceiptValidatesBatchAndUsesOneMovementAsync()
+    {
+        var repository = new StockRepositoryStub(0) { TracksSerials = true };
+        var service = new StockService(repository, TimeProvider.System);
+        var numbers = Enumerable.Range(1, 501).Select(i => $" sn-{i} ").ToArray();
+        var error = await Assert.ThrowsAsync<InvalidValueException>(() =>
+            service.ReceiveAsync(new(1, 501, SerialNumbers: numbers), 7, CancellationToken.None));
+        Assert.Contains("serialNumbers", error.Errors.Keys);
+        Assert.Empty(repository.Received);
+        Assert.Equal(0, repository.Attempts);
+
+        await service.ReceiveAsync(new(1, 500, SerialNumbers: numbers[..500]), 7, CancellationToken.None);
+        var movement = Assert.Single(repository.Product.StockMovements);
+        Assert.Equal(500, repository.Received.Count);
+        Assert.All(repository.Received, serial => Assert.Same(movement, serial.ReceiptMovement));
+        Assert.Equal(Enumerable.Range(1, 500).Select(i => $"SN-{i}").Order(StringComparer.Ordinal),
+            repository.Received.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal));
+    }
+
     private sealed class StockRepositoryStub(params int[] balances) : IStockRepository
     {
         public Product Product { get; private set; } = null!;
+
+        public bool TracksSerials { get; init; }
 
         public int Attempts { get; private set; }
 
         public Task<Product?> FindForUpdateAsync(int productId, CancellationToken cancellationToken)
         {
-            Product = new Product { Sku = "A" };
-            Product.OpenStock(balances[Attempts], DateTimeOffset.UtcNow);
+            Product = new Product { Sku = "A", TracksSerials = TracksSerials };
+            if (balances[Attempts] > 0)
+            {
+                Product.OpenStock(balances[Attempts], DateTimeOffset.UtcNow);
+            }
             return Task.FromResult<Product?>(Product);
         }
+
+        public Task<List<Serial>> FindSerialsAsync(string[] numbers, CancellationToken cancellationToken) =>
+            Task.FromResult(new List<Serial>());
+
+        public void AddSerials(IEnumerable<Serial> serials) => Received.AddRange(serials);
+
+        public List<Serial> Received { get; } = [];
 
         public Task<bool> TrySaveAsync(CancellationToken cancellationToken) =>
             Task.FromResult(++Attempts == balances.Length);

@@ -9,6 +9,7 @@ public sealed record ProductDto(
     int CategoryId,
     int BrandId,
     int Stock,
+    bool TracksSerials,
     int WarrantyMonths,
     bool IsQuoteOnly,
     bool IsActive,

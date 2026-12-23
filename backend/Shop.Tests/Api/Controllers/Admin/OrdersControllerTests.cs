@@ -116,11 +116,12 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
 
         var history = await _warehouse.GetFromJsonAsync<JsonElement>(
             new Uri($"/api/admin/stock/{product.Id}/movements", UriKind.Relative));
-        Assert.Equal(["items", "page", "pageSize", "product", "total"],
+        Assert.Equal(["inStockSerials", "items", "page", "pageSize", "product", "total"],
             history.EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
-        Assert.Equal(["name", "productId", "sku", "stock"],
+        Assert.Equal(["name", "productId", "sku", "stock", "tracksSerials"],
             history.GetProperty("product").EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
         Assert.Equal(3, history.GetProperty("total").GetInt32());
+        Assert.Empty(history.GetProperty("inStockSerials").EnumerateArray());
         var entries = history.GetProperty("items").EnumerateArray().ToArray();
         Assert.Equal(["orderCancelled", "orderConfirmed", "correction"],
             entries.Select(item => item.GetProperty("kind").GetString()));
@@ -132,7 +133,8 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             Assert.Equal(ApiFixture.EmailFor(RoleNames.Sales), item.GetProperty("userEmail").GetString());
             Assert.Null(item.GetProperty("note").GetString());
             Assert.Null(item.GetProperty("reason").GetString());
-            Assert.Equal(["createdAt", "id", "kind", "note", "orderCode", "quantity", "reason", "stockAfter", "userEmail"],
+            Assert.Empty(item.GetProperty("serialNumbers").EnumerateArray());
+            Assert.Equal(["createdAt", "id", "kind", "note", "orderCode", "quantity", "reason", "serialNumbers", "stockAfter", "userEmail"],
                 item.EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
         });
         var json = history.GetRawText();

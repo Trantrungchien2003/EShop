@@ -2,12 +2,19 @@ using Microsoft.EntityFrameworkCore;
 using Shop.Application.Common;
 using Shop.Application.Products;
 using Shop.Domain.Common;
+using Shop.Domain.Orders;
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 
 namespace Shop.Infrastructure.Persistence.Repositories;
 
 public class ProductRepository(ShopDbContext context) : IProductRepository
 {
+    public async Task<bool> HasSerialTrackingDependenciesAsync(int id, CancellationToken cancellationToken) =>
+        await context.Serials.AnyAsync(serial => serial.ProductId == id && serial.Status == SerialStatus.InStock, cancellationToken)
+        || await context.Orders.AnyAsync(order => order.Status == OrderStatus.Confirmed
+            && order.Items.Any(item => item.ProductId == id), cancellationToken);
+
     public async Task<PagedResult<ProductSummaryDto>> SearchAsync(
         ProductQuery query, CancellationToken cancellationToken)
     {

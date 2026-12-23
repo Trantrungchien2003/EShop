@@ -81,6 +81,7 @@ public static class DependencyInjection
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IReportRepository, ReportRepository>();
         services.AddSingleton<IQuotePdfRenderer, MigraDocQuotePdfRenderer>();
+        services.AddScoped<ISerialRepository, SerialRepository>();
         services.AddScoped<IStockRepository, StockRepository>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<IUserLookupRepository, UserLookupRepository>();

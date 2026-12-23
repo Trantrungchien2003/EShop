@@ -1,5 +1,6 @@
 import type {
   InsufficientStockItem,
+  MissingSerialsItem,
   OrderMutationResult,
   OrderStatus,
 } from "./types";
@@ -34,12 +35,22 @@ async function sendOrderMutation(
     if (response.status === 409) {
       const payload = (await response.json().catch(() => ({}))) as {
         reason?: string;
-        items?: InsufficientStockItem[];
+        items?: InsufficientStockItem[] | MissingSerialsItem[];
       };
       if (payload.reason === "notEnoughStock") {
         return {
           status: "notEnoughStock",
-          items: Array.isArray(payload.items) ? payload.items : [],
+          items: Array.isArray(payload.items)
+            ? (payload.items as InsufficientStockItem[])
+            : [],
+        };
+      }
+      if (payload.reason === "missingSerials") {
+        return {
+          status: "missingSerials",
+          items: Array.isArray(payload.items)
+            ? (payload.items as MissingSerialsItem[])
+            : [],
         };
       }
       return { status: "conflict" };

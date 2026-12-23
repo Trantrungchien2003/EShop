@@ -222,7 +222,7 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 | OnlinePayments | OrderId, Provider, Reference, Amount, CurrencyCode, Status, ResponseCode, TransactionNo, BankCode, CreatedAt, CompletedAt, Version | 2 |
 | WishlistItems | UserId, ProductId (không trùng cặp), CreatedAt | 4 |
 | StockMovements | ProductId, Quantity (dương là nhập, âm là xuất), Kind (Opening, Receipt, Removal, Correction, OrderConfirmed, OrderCancelled), Reason (khi xuất: Damaged, Lost, ReturnedToSupplier, Other), Note, OrderId (với hai loại của đơn hàng), UserId, StockAfter (tồn sau lần này), CreatedAt | 3 |
-| Serials | ProductId, SerialNumber (duy nhất trong toàn bộ cửa hàng, lưu chữ in hoa và bỏ khoảng trắng hai đầu), Status (InStock, Sold, Removed), ReceiptMovementId, RemovalMovementId, OrderItemId, CreatedAt | 3 |
+| Serials | ProductId, SerialNumber (duy nhất trong toàn bộ cửa hàng, lưu chữ in hoa và bỏ khoảng trắng hai đầu), Status (InStock, Sold, Removed), ReceiptMovementId, RemovalMovementId, OrderItemId, CreatedAt, Version (row version, để hai đơn không bao giờ lấy cùng một serial) | 3 |
 | Warranties | SerialId (duy nhất), OrderItemId, StartDate, EndDate, CreatedAt | 3 |
 | RepairTickets | Code, RequestId, Language, SerialNumber (khách nhập), SerialId (khi tìm thấy), ProductId, ProductText (khách tự mô tả khi không có serial), Problem, CustomerName, Phone, Email (không bắt buộc), ConsentAt, Status, StaffNote, ChatSessionId (cho yêu cầu gửi từ khung chat AI), CreatedAt, UpdatedAt, Version | 3 |
 | RepairTicketLogs | TicketId, Status, Note, UserId, CreatedAt | 3 |
@@ -305,8 +305,8 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 - Nhập và xuất kho: nhập kho ghi số lượng và ghi chú. Xuất kho cần lý do; lý do `Other` cần ghi chú. Xuất nhiều hơn tồn bị từ chối.
 - Sửa tồn trên sản phẩm: quản trị viên vẫn sửa được tồn trong form sản phẩm và khi nhập từ Excel hoặc CSV; mỗi lần đổi ghi một dòng `Correction` với người sửa. Sản phẩm theo dõi serial không đổi tồn theo cách này, chỉ qua nhập và xuất kho.
 - Cảnh báo sắp hết hàng: ngưỡng sắp hết hàng được đặt ở trang kho, không nằm trong form sản phẩm. Mỗi sáng 07:00 giờ Việt Nam, hệ thống gửi email tới địa chỉ nhận thông báo của cửa hàng danh sách sản phẩm đang bán có tồn bằng hoặc dưới ngưỡng; danh sách trống thì không gửi.
-- Theo dõi serial: chỉ quản trị viên được bật hoặc tắt theo dõi serial của sản phẩm, và chỉ khi tồn bằng 0. Muốn bật cho hàng đang có, xuất kho với lý do `Other` kèm ghi chú, rồi nhập lại kèm serial.
-- Nhập và xuất serial: nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị; serial trùng nhau hoặc đã có trong cửa hàng làm cả lần nhập bị từ chối. Xuất kho chọn các serial đang trong kho.
+- Theo dõi serial: chỉ quản trị viên được bật hoặc tắt theo dõi serial của sản phẩm, và chỉ khi tồn bằng 0, không còn serial nào trong kho và không có đơn đã xác nhận nào chứa sản phẩm đó. Muốn bật cho hàng đang có, xuất kho với lý do `Other` kèm ghi chú, rồi nhập lại kèm serial.
+- Nhập và xuất serial: nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị; serial trùng nhau hoặc đã có trong cửa hàng làm cả lần nhập bị từ chối. Xuất kho chọn các serial đang trong kho. Mỗi lần nhập hoặc xuất có tối đa 500 serial; một dòng đơn nhận tối đa bằng số lượng của nó, lưu dần được, và mỗi lần lưu thay toàn bộ danh sách cũ.
 - Serial cho đơn hàng: đơn đã xác nhận trừ tồn như hiện nay. Trước khi chuyển sang đang giao, mỗi dòng có sản phẩm theo dõi serial phải được gán đủ serial đang trong kho của đúng sản phẩm đó; thiếu thì không chuyển được. Nhân viên kho xem các đơn đã xác nhận còn thiếu serial (mã đơn, sản phẩm, số lượng và serial đã gán) và gán serial mà không thấy tên, số điện thoại hay địa chỉ của khách; nhân viên bán hàng gán serial từ trang đơn hàng cũng qua cùng route đó. Hủy một đơn đã xác nhận trả các serial đã gán về kho.
 - Tra serial cho nhân viên: tra một serial cho nhân viên thấy sản phẩm, trạng thái, mã đơn (nếu đã bán) và bảo hành; không bao giờ hiện tên, số điện thoại hay địa chỉ của khách ở đây. Nhân viên bán hàng mở đơn từ mã đơn như thường.
 - Bảo hành: bảo hành bắt đầu từ ngày giao hàng — tức ngày đơn chuyển sang hoàn tất (giờ Việt Nam) — và kéo dài `WarrantyMonths` của dòng đơn. Lúc đó mỗi serial của đơn nhận một dòng `Warranties`. Còn bảo hành hay không chỉ tính theo ngày: hôm nay (theo giờ Việt Nam) nằm trong khoảng từ `StartDate` đến `EndDate`, tính cả hai ngày. Với sản phẩm không theo dõi serial, nhân viên tra bảo hành theo đơn hàng.
@@ -383,8 +383,8 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 
 - [x] Nhân viên kho nhập kho và xuất kho có lý do; mọi thay đổi tồn kho, gồm cả đơn hàng, đều hiện trong lịch sử của sản phẩm kèm người thực hiện và thời gian.
 - [x] Tồn kho không bao giờ âm và luôn bằng tổng các lần nhập xuất.
-- [ ] Nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị, và một serial không bao giờ được nhập hai lần.
-- [ ] Đơn hàng không chuyển sang đang giao được cho tới khi mỗi dòng có sản phẩm theo dõi serial đã được gán đủ serial; nhân viên tra được sản phẩm và mã đơn của bất kỳ serial nào, không kèm thông tin khách.
+- [x] Nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị, và một serial không bao giờ được nhập hai lần.
+- [x] Đơn hàng không chuyển sang đang giao được cho tới khi mỗi dòng có sản phẩm theo dõi serial đã được gán đủ serial; nhân viên tra được sản phẩm và mã đơn của bất kỳ serial nào, không kèm thông tin khách.
 - [ ] Nhân viên thấy danh sách sản phẩm có tồn bằng hoặc dưới ngưỡng sắp hết, và email hằng ngày chỉ gửi danh sách này khi có ít nhất một sản phẩm.
 - [ ] Khách tra cứu serial thì thấy sản phẩm và thời hạn bảo hành, không bao giờ thấy thông tin người mua.
 - [ ] Khách gửi được yêu cầu sửa chữa và theo dõi bằng mã phiếu với số điện thoại; nhân viên thấy máy còn bảo hành hay không và mọi lần đổi trạng thái đều được ghi nhật ký.

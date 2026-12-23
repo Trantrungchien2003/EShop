@@ -176,6 +176,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
     public async Task<AdminOrderDetailDto?> GetDetailAsync(int id, CancellationToken cancellationToken)
     {
         var order = await QueryWithDetails()
+            .Include(order => order.Items).ThenInclude(item => item.Serials)
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (order is null)
         {
@@ -192,6 +193,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                 {
                     Id = product.Id,
                     Stock = product.Stock,
+                    TracksSerials = product.TracksSerials,
                     ImageUrl = product.Images
                         .OrderBy(image => image.SortOrder)
                         .ThenBy(image => image.Id)
@@ -224,7 +226,10 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                         item.DiscountPercent,
                         item.UnitPrice,
                         item.LineTotal,
-                        info?.Stock ?? 0);
+                        info?.Stock ?? 0,
+                        item.Id,
+                        info?.TracksSerials ?? false,
+                        [.. item.Serials.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal)]);
                 }),
         ];
 
@@ -273,6 +278,13 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
     public Task<Order?> FindForUpdateAsync(int id, CancellationToken cancellationToken) =>
         context.Orders
             .Include(order => order.Items)
+            .SingleOrDefaultAsync(order => order.Id == id, cancellationToken);
+
+    public Task<Order?> FindForSerialUpdateAsync(int id, CancellationToken cancellationToken) =>
+        context.Orders
+            .Include(order => order.Items).ThenInclude(item => item.Product)
+            .Include(order => order.Items).ThenInclude(item => item.Serials)
+            .AsSingleQuery()
             .SingleOrDefaultAsync(order => order.Id == id, cancellationToken);
 
     public async Task<IReadOnlyList<Product>> FindProductsForUpdateAsync(
@@ -394,6 +406,8 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
         public int Id { get; init; }
 
         public int Stock { get; init; }
+
+        public bool TracksSerials { get; init; }
 
         public string? ImageUrl { get; init; }
     }

@@ -7,7 +7,8 @@ export type PaymentMethod = "cashOnDelivery" | "bankTransfer" | "vnPay";
 
 export type PaymentStatus = "unpaid" | "paid";
 
-export type OrderHistoryKind = "status" | "shippingFee" | "payment" | "note";
+export type OrderHistoryKind =
+  "status" | "shippingFee" | "payment" | "note" | "serials";
 
 export type OrderListItem = {
   id: number;
@@ -41,6 +42,7 @@ export type OrderCounts = {
 };
 
 export type OrderDetailItem = {
+  id: number;
   productId: number;
   sku: string;
   name: string;
@@ -51,6 +53,8 @@ export type OrderDetailItem = {
   unitPrice: number;
   lineTotal: number;
   stock: number;
+  tracksSerials: boolean;
+  serialNumbers: string[];
 };
 
 export type OrderHistoryEntry = {
@@ -98,10 +102,19 @@ export type InsufficientStockItem = {
   stock: number;
 };
 
+export type MissingSerialsItem = {
+  itemId: number;
+  sku: string;
+  name: string;
+  quantity: number;
+  assigned: number;
+};
+
 export type OrderMutationResult =
   | { status: "saved" }
   | { status: "invalid"; errors: Record<string, string[]> }
   | { status: "notEnoughStock"; items: InsufficientStockItem[] }
+  | { status: "missingSerials"; items: MissingSerialsItem[] }
   | { status: "conflict" }
   | {
       status: "signedOut" | "forbidden" | "notFound" | "outdated" | "failed";

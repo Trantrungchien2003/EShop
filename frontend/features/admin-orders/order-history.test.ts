@@ -191,4 +191,39 @@ describe("formatOrderHistoryEntry", () => {
       note: null,
     });
   });
+
+  it("formats serial assignment history entries", () => {
+    expect(
+      formatOrderHistoryEntry(
+        {
+          kind: "serials",
+          status: "confirmed",
+          note: "XP-Q200: SN-001, SN-002",
+          amount: null,
+          userEmail: "warehouse@example.com",
+          at: AT,
+        },
+        "VND",
+      ),
+    ).toEqual({
+      who: "warehouse@example.com",
+      when: "14:05 21/12/2026",
+      summary: "Serial: XP-Q200: SN-001, SN-002",
+      note: null,
+    });
+
+    expect(
+      formatOrderHistoryEntry(
+        {
+          kind: "serials",
+          status: "confirmed",
+          note: null,
+          amount: null,
+          userEmail: "sales@example.com",
+          at: AT,
+        },
+        "VND",
+      ).summary,
+    ).toBe("Serial: Cập nhật số serial.");
+  });
 });

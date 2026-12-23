@@ -13,6 +13,7 @@ export type Product = {
   categoryId: number;
   brandId: number;
   stock: number;
+  tracksSerials: boolean;
   warrantyMonths: number;
   isQuoteOnly: boolean;
   isActive: boolean;

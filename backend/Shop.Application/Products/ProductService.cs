@@ -87,6 +87,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
             product.CategoryId,
             product.BrandId,
             product.Stock,
+            product.TracksSerials,
             product.WarrantyMonths,
             product.IsQuoteOnly,
             product.IsActive,

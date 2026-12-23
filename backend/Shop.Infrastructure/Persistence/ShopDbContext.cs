@@ -58,6 +58,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
 
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
 
+    public DbSet<Serial> Serials => Set<Serial>();
+
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();

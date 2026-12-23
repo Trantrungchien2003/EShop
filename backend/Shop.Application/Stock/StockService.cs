@@ -16,7 +16,7 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
 
     public Task<StockChangeResult?> ReceiveAsync(
         ReceiveStockRequest request, int userId, CancellationToken cancellationToken) =>
-        ChangeAsync(request.ProductId, request.Quantity, null, request.Note, userId, cancellationToken);
+        ChangeAsync(request.ProductId, request.Quantity, null, request.Note, request.SerialNumbers, userId, cancellationToken);
 
     public Task<StockChangeResult?> RemoveAsync(
         RemoveStockRequest request, int userId, CancellationToken cancellationToken)
@@ -34,11 +34,12 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
             throw Invalid("note", "Enter a note for other removals.");
         }
 
-        return ChangeAsync(request.ProductId, request.Quantity, reason, request.Note, userId, cancellationToken);
+        return ChangeAsync(request.ProductId, request.Quantity, reason, request.Note, request.SerialNumbers, userId, cancellationToken);
     }
 
     private async Task<StockChangeResult?> ChangeAsync(
-        int productId, int quantity, RemovalReason? reason, string? note, int userId, CancellationToken cancellationToken)
+        int productId, int quantity, RemovalReason? reason, string? note, string[]? serialNumbers,
+        int userId, CancellationToken cancellationToken)
     {
         for (var attempt = 0; attempt < MaxAttempts; attempt++)
         {
@@ -48,6 +49,8 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
                 return null;
             }
 
+            var numbers = SerialNumbers.ValidateStockChange(serialNumbers ?? [], product.TracksSerials ? quantity : 0);
+
             if (reason is { } removalReason)
             {
                 if (quantity > product.Stock)
@@ -55,7 +58,13 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
                     return new(productId, product.Stock, NotEnoughStock: true);
                 }
 
-                product.RemoveStock(quantity, removalReason, note, userId, timeProvider.GetUtcNow());
+                List<Serial> serials = numbers.Length == 0 ? [] : await stock.FindSerialsAsync(numbers, cancellationToken);
+                SerialNumbers.RequireAvailable(numbers, serials, productId);
+                var removal = product.RemoveStock(quantity, removalReason, note, userId, timeProvider.GetUtcNow());
+                foreach (var serial in serials)
+                {
+                    serial.Remove(removal);
+                }
             }
             else
             {
@@ -64,7 +73,20 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
                     throw Invalid("quantity", $"Stock after a receipt cannot exceed {Product.MaxStock}.");
                 }
 
-                product.ReceiveStock(quantity, note, userId, timeProvider.GetUtcNow());
+                if (numbers.Length > 0)
+                {
+                    var existing = await stock.FindSerialsAsync(numbers, cancellationToken);
+                    if (existing.Count > 0)
+                    {
+                        throw new SerialConflictException("serialsTaken", [.. existing.Select(serial => serial.SerialNumber)]);
+                    }
+                }
+
+                var receipt = product.ReceiveStock(quantity, note, userId, timeProvider.GetUtcNow());
+                if (numbers.Length > 0)
+                {
+                    stock.AddSerials(numbers.Order(StringComparer.Ordinal).Select(number => Serial.Receive(number, receipt)));
+                }
             }
 
             if (await stock.TrySaveAsync(cancellationToken))

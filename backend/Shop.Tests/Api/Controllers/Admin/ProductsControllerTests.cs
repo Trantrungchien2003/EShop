@@ -425,6 +425,48 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.All([read, created, edited], item => Assert.Equal(HttpStatusCode.Forbidden, item.StatusCode));
     }
 
+    [Fact]
+    public async Task TrackingCanOnlyChangeAtZeroAndIsPreservedWhenOmittedAsync()
+    {
+        using var invalid = await _client.PostAsJsonAsync(_path, NewRequest() with { TracksSerials = true });
+        Assert.Contains("tracksSerials", await ReadErrorFieldsAsync(invalid));
+
+        var product = await CreateAsync(NewRequest());
+        Assert.False(product.TracksSerials);
+        using var edit = await _client.PutAsJsonAsync(PathOf(product.Id),
+            ToRequest(product) with { TracksSerials = true, Stock = 0 });
+        Assert.Contains("tracksSerials", await ReadErrorFieldsAsync(edit));
+        product = await UpdateAsync(product.Id, ToRequest(product) with { Stock = 0 });
+        product = await UpdateAsync(product.Id, ToRequest(product) with { TracksSerials = true });
+        Assert.True(product.TracksSerials);
+        product = await UpdateAsync(product.Id, ToRequest(product));
+        Assert.True((await _client.GetFromJsonAsync<ProductDto>(PathOf(product.Id)))!.TracksSerials);
+        using var correction = await _client.PutAsJsonAsync(PathOf(product.Id), ToRequest(product) with { Stock = 1 });
+        Assert.Contains("stock", await ReadErrorFieldsAsync(correction));
+        product = await UpdateAsync(product.Id, ToRequest(product) with { TracksSerials = false });
+        Assert.False(product.TracksSerials);
+    }
+
+    [Fact]
+    public async Task AnInStockSerialAloneBlocksTogglingEvenIfTheBalanceIsZeroAsync()
+    {
+        var created = await CreateAsync(NewRequest() with { Stock = 0, TracksSerials = true });
+        await using var context = CreateContext();
+        var product = await context.Products.SingleAsync(item => item.Id == created.Id);
+        var admin = ApiFixture.EmailFor(RoleNames.Administrator);
+        var userId = await context.Users.Where(user => user.Email == admin).Select(user => user.Id).SingleAsync();
+        var receipt = product.ReceiveStock(1, null, userId, DateTimeOffset.UtcNow);
+        context.Serials.Add(Serial.Receive("IN-STOCK", receipt));
+        await context.SaveChangesAsync();
+
+        // Simulate an inconsistent balance to exercise the serial guard independently of confirmed orders.
+        await context.Products.Where(item => item.Id == created.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(item => item.Stock, 0));
+        var current = (await _client.GetFromJsonAsync<ProductDto>(PathOf(created.Id)))!;
+        using var response = await _client.PutAsJsonAsync(PathOf(created.Id), ToRequest(current) with { TracksSerials = false });
+        Assert.Contains("tracksSerials", await ReadErrorFieldsAsync(response));
+    }
+
     private static Uri PathOf(int id) => new($"/api/admin/products/{id}", UriKind.Relative);
 
     private static SaveProductRequest ToRequest(ProductDto product) => new(

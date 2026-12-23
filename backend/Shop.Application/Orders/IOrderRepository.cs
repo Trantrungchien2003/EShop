@@ -40,6 +40,9 @@ public interface IOrderRepository
     /// <summary>Loads the tracked order with its items for status, fee, payment or note updates.</summary>
     Task<Order?> FindForUpdateAsync(int id, CancellationToken cancellationToken);
 
+    /// <summary>Also load each line's product and assigned serials for assignment, shipping and cancellation.</summary>
+    Task<Order?> FindForSerialUpdateAsync(int id, CancellationToken cancellationToken);
+
     /// <summary>Loads tracked products for the given ids, ordered ascending by id.</summary>
     Task<IReadOnlyList<Product>> FindProductsForUpdateAsync(
         IReadOnlyCollection<int> productIds, CancellationToken cancellationToken);

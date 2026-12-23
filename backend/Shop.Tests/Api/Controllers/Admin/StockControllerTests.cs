@@ -1,7 +1,10 @@
+using System.Data;
+using System.Data.Common;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Stock;
 using Shop.Application.Users;
@@ -9,7 +12,9 @@ using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 using Shop.Infrastructure.Persistence;
+using Shop.Infrastructure.Persistence.Repositories;
 
 namespace Shop.Tests.Api.Controllers.Admin;
 
@@ -188,6 +193,128 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         Assert.Equal(stock, body.GetProperty("stock").GetInt32());
     }
 
+    [Fact]
+    public async Task SerialValidationIsAtomicAndHistoryKeepsBothMovementLinksAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
+        var product = await AddProductAsync("TRACK", 0, tracksSerials: true);
+        var other = await AddProductAsync("OTHER", 0, tracksSerials: true);
+        var plain = await AddProductAsync("PLAIN", 1);
+        var productId = product.Id;
+        foreach (var path in new[] { _receipts, _removals })
+        {
+            foreach (var serialNumbers in new string[]?[] { null, ["A"], ["A", " a "], ["A", "-B"], ["A", null!] })
+            {
+                using var invalid = await client.PostAsJsonAsync(path, new { productId, quantity = 2, reason = "lost", serialNumbers });
+                await AssertInvalidSerialsAsync(invalid);
+            }
+
+            using var untracked = await client.PostAsJsonAsync(path,
+                new RemoveStockRequest(plain.Id, 1, "lost", SerialNumbers: ["X"]));
+            await AssertInvalidSerialsAsync(untracked);
+        }
+
+        using var receipt = await client.PostAsJsonAsync(_receipts,
+            new ReceiveStockRequest(productId, 3, SerialNumbers: [" c ", " a/1 ", "b"]));
+        await AssertStockAsync(receipt, productId, 3);
+        var list = await client.GetFromJsonAsync<StockListDto>(PathOf("?search=stk-track"));
+        Assert.True(Assert.Single(list!.Items).TracksSerials);
+        using var removal = await client.PostAsJsonAsync(_removals,
+            new RemoveStockRequest(productId, 1, "lost", SerialNumbers: [" b "]));
+        await AssertStockAsync(removal, productId, 2);
+        using var repeated = await client.PostAsJsonAsync(_removals,
+            new RemoveStockRequest(productId, 2, "lost", SerialNumbers: ["C", "b"]));
+        await AssertConflictAsync(repeated, "serialsNotInStock", "B");
+        using var taken = await client.PostAsJsonAsync(_receipts,
+            new ReceiveStockRequest(other.Id, 3, SerialNumbers: ["a/1", " B ", "NEW"]));
+        await AssertConflictAsync(taken, "serialsTaken", "A/1", "B");
+        await CheckBalanceAsync(other.Id, 0);
+
+        using var shortage = await client.PostAsJsonAsync(_removals,
+            new RemoveStockRequest(productId, 3, "lost", SerialNumbers: ["A/1", "B", "C"]));
+        Assert.Equal(HttpStatusCode.Conflict, shortage.StatusCode);
+        Assert.Equal("notEnoughStock", (await shortage.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("reason").GetString());
+
+        var history = await client.GetFromJsonAsync<JsonElement>(PathOf($"/{productId}/movements"));
+        Assert.True(history.GetProperty("product").GetProperty("tracksSerials").GetBoolean());
+        Assert.Equal(["A/1", "C"], history.GetProperty("inStockSerials").Deserialize<string[]>()!);
+        var items = history.GetProperty("items");
+        Assert.Equal(2, items.GetArrayLength());
+        Assert.Equal(["B"], items[0].GetProperty("serialNumbers").Deserialize<string[]>()!);
+        Assert.Equal(["A/1", "B", "C"], items[1].GetProperty("serialNumbers").Deserialize<string[]>()!);
+        await CheckBalanceAsync(productId, 2);
+        var lookup = await client.GetFromJsonAsync<JsonElement>(new Uri("/api/admin/serials/%20a%2F1%20", UriKind.Relative));
+        Assert.Equal("inStock", lookup.GetProperty("status").GetString());
+        Assert.Null(lookup.GetProperty("orderCode").GetString());
+        var removed = await client.GetFromJsonAsync<JsonElement>(new Uri("/api/admin/serials/b", UriKind.Relative));
+        Assert.Equal("removed", removed.GetProperty("status").GetString());
+        using var missing = await client.GetAsync(new Uri("/api/admin/serials/NEW", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+    }
+
+    [Fact]
+    public async Task HistoryReadsStockMovementsAndSerialsInOneRepeatableReadTransactionAsync()
+    {
+        var product = await AddProductAsync("CONSISTENT", 0, tracksSerials: true);
+        await using var scope = api.Services.CreateAsyncScope();
+        var options = scope.ServiceProvider.GetRequiredService<DbContextOptions<ShopDbContext>>();
+        List<DbTransaction> transactions = [];
+        var builder = new DbContextOptionsBuilder<ShopDbContext>(options)
+            .LogTo((id, _) => id == RelationalEventId.CommandExecuting, data =>
+            {
+                var transaction = ((CommandEventData)data).Command.Transaction;
+                Assert.NotNull(transaction);
+                Assert.Equal(IsolationLevel.RepeatableRead, transaction.IsolationLevel);
+                transactions.Add(transaction);
+            });
+        await using var context = new ShopDbContext(builder.Options);
+
+        var history = await new StockRepository(context).GetHistoryAsync(product.Id, new(), CancellationToken.None);
+
+        Assert.NotNull(history);
+        Assert.Single(transactions.Distinct());
+        Assert.Null(context.Database.CurrentTransaction);
+    }
+
+    [Fact]
+    public async Task ConcurrentReceiptsCannotShareASerialAcrossProductsAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
+        var left = await AddProductAsync("LEFT", 0, tracksSerials: true);
+        var right = await AddProductAsync("RIGHT", 0, tracksSerials: true);
+        var responses = await Task.WhenAll(new[] { left, right }.Select(product => client.PostAsJsonAsync(_receipts,
+            new ReceiveStockRequest(product.Id, 2, SerialNumbers: ["shared", product.Sku]))));
+        using var success = Assert.Single(responses, response => response.IsSuccessStatusCode);
+        using var failure = Assert.Single(responses, response => !response.IsSuccessStatusCode);
+        await AssertConflictAsync(failure, "serialsTaken", "SHARED");
+
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var winner = (await success.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("productId").GetInt32();
+        foreach (var product in new[] { left, right })
+        {
+            var expected = product.Id == winner ? 2 : 0;
+            await CheckBalanceAsync(product.Id, expected);
+            Assert.Equal(expected, await context.Serials.CountAsync(serial =>
+                serial.ProductId == product.Id && serial.Status == SerialStatus.InStock));
+        }
+    }
+
+    private static async Task AssertInvalidSerialsAsync(HttpResponseMessage response)
+    {
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.NotEmpty(json.GetProperty("errors").GetProperty("serialNumbers").EnumerateArray());
+    }
+
+    private static async Task AssertConflictAsync(HttpResponseMessage response, string reason, params string[] expected)
+    {
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(reason, json.GetProperty("reason").GetString());
+        Assert.Equal(expected, json.GetProperty("serialNumbers").Deserialize<string[]>()!);
+    }
+
     private async Task<byte[]> CheckBalanceAsync(int productId, int expected)
     {
         await using var scope = api.Services.CreateAsyncScope();
@@ -198,7 +325,7 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         return product.Version;
     }
 
-    private async Task<Product> AddProductAsync(string key, int stock, bool active = true)
+    private async Task<Product> AddProductAsync(string key, int stock, bool active = true, bool tracksSerials = false)
     {
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
@@ -206,6 +333,7 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         {
             Sku = $"STK-{key}",
             IsActive = active,
+            TracksSerials = tracksSerials,
             Brand = new Brand { Name = key, Slug = key },
             Category = new Category(),
             Translations =

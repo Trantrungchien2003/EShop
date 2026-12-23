@@ -1,4 +1,5 @@
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 
 namespace Shop.Domain.Orders;
 
@@ -8,6 +9,8 @@ public class OrderItem
     public int Id { get; private set; }
 
     public int OrderId { get; private set; }
+
+    public ICollection<Serial> Serials { get; } = [];
 
     public int ProductId { get; set; }
 

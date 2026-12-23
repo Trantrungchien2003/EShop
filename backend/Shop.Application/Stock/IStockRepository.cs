@@ -1,4 +1,5 @@
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 
 namespace Shop.Application.Stock;
 
@@ -10,6 +11,10 @@ public interface IStockRepository
 
     Task<Product?> FindForUpdateAsync(int productId, CancellationToken cancellationToken);
 
-    /// <summary>Save stock and its movement together. On a version conflict discard both and return false.</summary>
+    Task<List<Serial>> FindSerialsAsync(string[] numbers, CancellationToken cancellationToken);
+
+    void AddSerials(IEnumerable<Serial> serials);
+
+    /// <summary>Save stock, movement and serials together. Discard changes and return false on version conflicts.</summary>
     Task<bool> TrySaveAsync(CancellationToken cancellationToken);
 }

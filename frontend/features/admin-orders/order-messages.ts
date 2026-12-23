@@ -1,4 +1,8 @@
-import type { InsufficientStockItem, OrderMutationResult } from "./types";
+import type {
+  InsufficientStockItem,
+  MissingSerialsItem,
+  OrderMutationResult,
+} from "./types";
 
 export const ORDER_OUTDATED_MESSAGE = "Đơn hàng vừa được người khác thay đổi";
 
@@ -6,6 +10,7 @@ export type OrderActionErrorState = {
   general: string | null;
   outdated: boolean;
   insufficientStock: InsufficientStockItem[];
+  missingSerials: MissingSerialsItem[];
   fields: {
     status?: string;
     shippingFee?: string;
@@ -36,6 +41,7 @@ export function readOrderActionErrors(
       general: null,
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -45,6 +51,7 @@ export function readOrderActionErrors(
       general: `${ORDER_OUTDATED_MESSAGE}.`,
       outdated: true,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -54,6 +61,17 @@ export function readOrderActionErrors(
       general: "Không đủ tồn kho để xác nhận đơn hàng.",
       outdated: false,
       insufficientStock: result.items,
+      missingSerials: [],
+      fields: {},
+    };
+  }
+
+  if (result.status === "missingSerials") {
+    return {
+      general: "Chưa gán đủ số serial để bắt đầu giao hàng.",
+      outdated: false,
+      insufficientStock: [],
+      missingSerials: result.items,
       fields: {},
     };
   }
@@ -63,6 +81,7 @@ export function readOrderActionErrors(
       general: "Phiên đăng nhập đã hết. Hãy mở tab mới, đăng nhập rồi thử lại.",
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -72,6 +91,7 @@ export function readOrderActionErrors(
       general: "Bạn không có quyền thực hiện thao tác này.",
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -81,6 +101,7 @@ export function readOrderActionErrors(
       general: "Đơn hàng này không còn tồn tại.",
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -91,6 +112,7 @@ export function readOrderActionErrors(
         "Không thể thực hiện thao tác do xung đột dữ liệu. Hãy tải lại trang.",
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -100,6 +122,7 @@ export function readOrderActionErrors(
       general: "Chưa thực hiện được. Vui lòng thử lại sau.",
       outdated: false,
       insufficientStock: [],
+      missingSerials: [],
       fields: {},
     };
   }
@@ -126,6 +149,7 @@ export function readOrderActionErrors(
     general,
     outdated: false,
     insufficientStock: [],
+    missingSerials: [],
     fields,
   };
 }
