@@ -51,10 +51,10 @@ export type ContactLinks = {
  * - mailto: when email is present
  */
 export function buildContactLinks(
-  phone: string,
+  phone: string | null,
   email: string | null,
 ): ContactLinks {
-  const trimmedPhone = phone.trim();
+  const trimmedPhone = phone?.trim() ?? "";
   const digitsOnly = trimmedPhone.replace(/\D/g, "");
   const telDigits = trimmedPhone.replace(/[^+\d]/g, "");
 

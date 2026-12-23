@@ -85,7 +85,7 @@ export function LeadOrderForm({
   const initialCountry = normalizeCountryCode(lead.countryCode);
 
   const [customerName, setCustomerName] = useState(lead.name);
-  const [phone, setPhone] = useState(lead.phone);
+  const [phone, setPhone] = useState(lead.phone ?? "");
   const [email, setEmail] = useState(lead.email ?? "");
   const [countryCode, setCountryCode] = useState(initialCountry);
   const [province, setProvince] = useState("");

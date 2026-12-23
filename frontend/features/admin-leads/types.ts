@@ -62,7 +62,7 @@ export type LeadDetail = {
   status: LeadStatus;
   language: string;
   name: string;
-  phone: string;
+  phone: string | null;
   email: string | null;
   countryCode: string;
   product: LeadDetailProduct | null;

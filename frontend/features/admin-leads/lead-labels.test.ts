@@ -13,6 +13,15 @@ describe("buildContactLinks", () => {
     });
   });
 
+  it("builds only the mailto link for a request without a phone number", () => {
+    expect(buildContactLinks(null, "khach@example.com")).toEqual({
+      telHref: null,
+      mailtoHref: "mailto:khach@example.com",
+      zaloHref: null,
+      whatsAppHref: null,
+    });
+  });
+
   it("builds tel and WhatsApp link for international +... phone numbers", () => {
     expect(buildContactLinks("+1 (415) 555-0199", null)).toEqual({
       telHref: "tel:+14155550199",
