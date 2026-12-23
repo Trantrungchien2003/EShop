@@ -1,6 +1,7 @@
 namespace Shop.Application.Products;
 
-/// <summary>Visible category and product slugs in both languages for the site map.</summary>
+/// <summary>Public slugs in both languages for the site map.</summary>
 public sealed record SitemapDto(
     IReadOnlyList<SitemapSlugDto> Categories,
-    IReadOnlyList<SitemapSlugDto> Products);
+    IReadOnlyList<SitemapSlugDto> Products,
+    IReadOnlyList<SitemapSlugDto> Articles);

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Shop.Domain.Articles;
 using Shop.Domain.Banners;
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
@@ -29,6 +30,10 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     // Do not use a Vietnamese collation: it treats "th" or "nh" as one letter,
     // so LIKE '%may in t%' would not find "may in thermal".
     private const string Collation = "Latin1_General_100_CI_AS";
+
+    public DbSet<Article> Articles => Set<Article>();
+    public DbSet<ArticleTranslation> ArticleTranslations => Set<ArticleTranslation>();
+    public DbSet<ArticleImage> ArticleImages => Set<ArticleImage>();
 
     public DbSet<Banner> Banners => Set<Banner>();
 

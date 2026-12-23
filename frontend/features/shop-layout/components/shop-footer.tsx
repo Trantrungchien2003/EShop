@@ -227,6 +227,14 @@ export async function ShopFooter() {
                 </li>
                 <li>
                   <Link
+                    href={`/${locale}/articles`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.articles}
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href={`/${locale}/contact`}
                     className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
                   >

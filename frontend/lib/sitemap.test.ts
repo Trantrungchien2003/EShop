@@ -55,11 +55,17 @@ describe("buildSitemapEntries", () => {
 
   it("includes categories and products with their translated slugs and alternates", () => {
     const entries = buildSitemapEntries("https://shop.example", {
+      articles: [{ vi: "bai", en: "post" }],
       categories: [{ vi: "may-in-nhiet", en: "thermal-printers" }],
       products: [{ vi: "may-in-ocpp-80a", en: "ocpp-80a-printer" }],
     });
 
-    expect(entries).toHaveLength((STATIC_SITEMAP_PATHS.length + 2) * 2);
+    expect(entries).toHaveLength((STATIC_SITEMAP_PATHS.length + 3) * 2);
+    expect(STATIC_SITEMAP_PATHS).toContain("/articles");
+    expect(
+      entries.find((e) => e.url === "https://shop.example/vi/articles/bai")
+        ?.alternates?.languages?.en,
+    ).toBe("https://shop.example/en/articles/post");
 
     expect(entries).toContainEqual({
       url: "https://shop.example/vi/categories/may-in-nhiet",

@@ -11,6 +11,9 @@ type NameSlugFieldsProps = {
   defaultName?: string;
   defaultSlug?: string;
   nameMaxLength?: number;
+  slugMaxLength?: number;
+  nameError?: string;
+  slugError?: string;
   isSlugTaken?: boolean;
 };
 
@@ -22,6 +25,9 @@ export function NameSlugFields({
   defaultName = "",
   defaultSlug = "",
   nameMaxLength,
+  slugMaxLength = SLUG_MAX_LENGTH,
+  nameError,
+  slugError: validationError,
   isSlugTaken = false,
 }: NameSlugFieldsProps) {
   const canFollowName = defaultSlug === "";
@@ -43,7 +49,7 @@ export function NameSlugFields({
 
   function handleNameChange(nextName: string) {
     if (!followName) return;
-    setSlug(createSlug(nextName));
+    setSlug(createSlug(nextName, slugMaxLength));
     if (isSlugTaken) setDismissedSlugError(true);
   }
 
@@ -60,6 +66,7 @@ export function NameSlugFields({
         name={`${prefix}name`}
         defaultValue={defaultName}
         maxLength={nameMaxLength}
+        error={nameError}
         required
         onChange={(event) => handleNameChange(event.target.value)}
       />
@@ -69,10 +76,10 @@ export function NameSlugFields({
         value={slug}
         required
         pattern={SLUG_PATTERN}
-        maxLength={SLUG_MAX_LENGTH}
+        maxLength={slugMaxLength}
         title={SLUG_RULE}
         hint={slugHint}
-        error={slugError}
+        error={slugError ?? validationError}
         onChange={(event) => handleSlugChange(event.target.value)}
       />
     </div>

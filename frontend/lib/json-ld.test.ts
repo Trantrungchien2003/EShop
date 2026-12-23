@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { PublicStoreInfo } from "@/lib/store/types";
 
 import {
+  buildArticleJsonLd,
   buildProductJsonLd,
   buildStoreJsonLd,
   serializeJsonLd,
@@ -224,4 +225,34 @@ it("limits structured reviews to five and omits empty ratings", () => {
   });
   expect(empty).not.toHaveProperty("review");
   expect(empty).not.toHaveProperty("aggregateRating");
+});
+it("identifies a translated article and its publisher", () => {
+  const org = {
+    "@type": "Organization",
+    name: "ACHOEN",
+    url: "https://shop.example",
+  };
+  expect(
+    buildArticleJsonLd({
+      siteUrl: org.url + "/",
+      locale: "vi",
+      slug: "chon-may",
+      title: "Chọn máy",
+      summary: "Mẹo",
+      coverImageUrl: "/cover.jpg",
+      publishedAt: "2026-01-01",
+      updatedAt: "2026-02-01",
+    }),
+  ).toMatchObject({
+    "@type": "Article",
+    headline: "Chọn máy",
+    description: "Mẹo",
+    image: org.url + "/cover.jpg",
+    inLanguage: "vi",
+    mainEntityOfPage: org.url + "/vi/articles/chon-may",
+    author: org,
+    publisher: org,
+    datePublished: "2026-01-01",
+    dateModified: "2026-02-01",
+  });
 });

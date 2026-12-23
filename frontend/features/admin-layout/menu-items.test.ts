@@ -29,6 +29,7 @@ describe("getMenuItems", () => {
       "Khuyến mãi",
       "Mã giảm giá",
       "Banner",
+      "Bài viết",
       "Đại lý",
       "Báo cáo",
       "Nhân viên",

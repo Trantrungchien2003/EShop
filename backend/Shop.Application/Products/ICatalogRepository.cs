@@ -7,6 +7,8 @@ namespace Shop.Application.Products;
 /// <summary>Reads what customers may see. Hidden products are never returned.</summary>
 public interface ICatalogRepository
 {
+    Task<IReadOnlyList<ProductCardDto>> GetCardsBySkusAsync(string[] skus, Language language, CancellationToken cancellationToken);
+
     Task<PagedResult<ProductCardDto>> SearchAsync(CatalogQuery query, CancellationToken cancellationToken);
 
     Task<string?> GetSlugBySkuAsync(string sku, Language language, CancellationToken cancellationToken);

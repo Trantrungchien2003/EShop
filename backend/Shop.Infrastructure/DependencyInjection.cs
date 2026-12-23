@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Shop.Application.Articles;
 using Shop.Application.Banners;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
@@ -72,6 +73,7 @@ public static class DependencyInjection
             provider.GetRequiredService<ILogger<LocalFileStorage>>()));
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
+        services.AddScoped<IArticleRepository, ArticleRepository>();
         services.AddScoped<IBannerRepository, BannerRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IDiscountCodeRepository, DiscountCodeRepository>();

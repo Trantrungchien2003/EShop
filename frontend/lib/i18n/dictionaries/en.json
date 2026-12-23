@@ -213,7 +213,18 @@
       }
     }
   },
+  "articles": {
+    "title": "Articles",
+    "all": "All",
+    "news": "News",
+    "guide": "Buying guides",
+    "empty": "No articles yet.",
+    "updated": "Updated",
+    "previous": "Previous",
+    "next": "Next"
+  },
   "footer": {
+    "articles": "Articles",
     "categoriesHeading": "Categories",
     "policiesHeading": "Policies",
     "warranty": "Warranty policy",

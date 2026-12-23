@@ -156,3 +156,31 @@ export function buildStoreJsonLd(
 
   return data;
 }
+export function buildArticleJsonLd(input: {
+  title: string;
+  summary: string;
+  slug: string;
+  coverImageUrl: string | null;
+  publishedAt: string;
+  updatedAt: string;
+  locale: Locale;
+  siteUrl: string;
+}) {
+  const url = normalizeSiteUrl(input.siteUrl);
+  const organization = { "@type": "Organization", name: "ACHOEN", url };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.title,
+    description: input.summary,
+    ...(input.coverImageUrl
+      ? { image: toAbsoluteUrl(input.coverImageUrl, url) }
+      : {}),
+    datePublished: input.publishedAt,
+    dateModified: input.updatedAt,
+    inLanguage: input.locale,
+    mainEntityOfPage: `${url}/${input.locale}/articles/${encodeURIComponent(input.slug)}`,
+    author: organization,
+    publisher: organization,
+  };
+}

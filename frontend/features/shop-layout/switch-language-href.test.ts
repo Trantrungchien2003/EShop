@@ -355,3 +355,11 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/en");
   });
 });
+it("keeps article list filters and forwards a detail slug without query", () => {
+  expect(
+    getSwitchLanguageHref("/vi/articles", "kind=news&page=2", "vi", []),
+  ).toBe("/en/articles?kind=news&page=2");
+  expect(getSwitchLanguageHref("/en/articles/sample", "page=2", "en", [])).toBe(
+    "/vi/articles/sample",
+  );
+});

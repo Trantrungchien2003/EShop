@@ -401,6 +401,13 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return [.. rows.Select(ToOrderProductOptionDto)];
     }
 
+    public async Task<IReadOnlyList<ProductCardDto>> GetCardsBySkusAsync(string[] skus, Language language, CancellationToken cancellationToken)
+    {
+        if (skus.Length == 0) return [];
+        var products = context.Products.AsNoTracking().Where(p => p.IsActive && skus.Contains(p.Sku));
+        return await ProjectCardsAsync(products, language, timeProvider.GetUtcNow(), cancellationToken);
+    }
+
     public async Task<SitemapDto> GetSitemapAsync(CancellationToken cancellationToken)
     {
         var categoryRows = await context.Categories.AsNoTracking()
@@ -424,9 +431,15 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             })
             .ToListAsync(cancellationToken);
 
+        var articles = await context.Articles.Where(a => a.IsPublished).OrderByDescending(a => a.Id)
+            .Select(a => new SitemapSlugDto(
+                a.Translations.Single(t => t.Language == Language.Vi).Slug,
+                a.Translations.Single(t => t.Language == Language.En).Slug))
+            .ToListAsync(cancellationToken);
+
         return new SitemapDto(
             [.. categoryRows.Select(row => new SitemapSlugDto(row.Vi, row.En))],
-            [.. productRows.Select(row => new SitemapSlugDto(row.Vi, row.En))]);
+            [.. productRows.Select(row => new SitemapSlugDto(row.Vi, row.En))], articles);
     }
 
     private static CatalogCategoryDto ToCategoryDto(Category category)

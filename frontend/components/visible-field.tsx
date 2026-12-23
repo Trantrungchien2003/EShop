@@ -5,9 +5,14 @@ import { Label } from "@/components/ui/label";
 type VisibleFieldProps = {
   defaultChecked: boolean;
   hint: string;
+  label?: string;
 };
 
-export function VisibleField({ defaultChecked, hint }: VisibleFieldProps) {
+export function VisibleField({
+  defaultChecked,
+  hint,
+  label = "Hiển thị trên website",
+}: VisibleFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
 
@@ -22,7 +27,7 @@ export function VisibleField({ defaultChecked, hint }: VisibleFieldProps) {
           aria-describedby={hintId}
           className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         />
-        <Label htmlFor={id}>Hiển thị trên website</Label>
+        <Label htmlFor={id}>{label}</Label>
       </div>
       <p id={hintId} className="text-sm text-muted-foreground">
         {hint}

@@ -9,6 +9,7 @@ export type SitemapSlugPair = {
 
 export type SitemapCatalogData = {
   categories: readonly SitemapSlugPair[];
+  articles: readonly SitemapSlugPair[];
   products: readonly SitemapSlugPair[];
 };
 
@@ -19,6 +20,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/quote-request",
   "/warranty-check",
   "/repair-request",
+  "/articles",
   "/about",
   "/contact",
   "/policies/warranty",
@@ -82,5 +84,14 @@ export function buildSitemapEntries(
     );
   }
 
+  for (const article of catalog.articles) {
+    entries.push(
+      ...buildBilingualEntries(
+        baseUrl,
+        `/vi/articles/${encodeURIComponent(article.vi)}`,
+        `/en/articles/${encodeURIComponent(article.en)}`,
+      ),
+    );
+  }
   return entries;
 }

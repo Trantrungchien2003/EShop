@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Shop.Application.Articles;
 using Shop.Application.Chats;
 using Shop.Application.Common;
 using Shop.Application.Leads;
@@ -21,6 +22,11 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
     {
         ProblemDetails? problem = exception switch
         {
+            ArticleImageConflictException conflict => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = conflict.Reason },
+            },
             InvalidValueException invalid => new()
             {
                 Status = StatusCodes.Status400BadRequest,

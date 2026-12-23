@@ -213,7 +213,18 @@
       }
     }
   },
+  "articles": {
+    "title": "Bài viết",
+    "all": "Tất cả",
+    "news": "Tin tức",
+    "guide": "Hướng dẫn mua hàng",
+    "empty": "Chưa có bài viết nào.",
+    "updated": "Cập nhật",
+    "previous": "Trang trước",
+    "next": "Trang sau"
+  },
   "footer": {
+    "articles": "Bài viết",
     "categoriesHeading": "Danh mục sản phẩm",
     "policiesHeading": "Chính sách",
     "warranty": "Chính sách bảo hành",

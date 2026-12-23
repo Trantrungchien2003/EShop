@@ -19,6 +19,7 @@ const SHARED_PATHS = new Set([
   "/warranty-check",
   "/repair-request",
   "/repair-tracking",
+  "/articles",
   "/about",
   "/contact",
   "/policies/warranty",
@@ -92,11 +93,12 @@ export function getSwitchLanguageHref(
     }
   }
 
-  const productPrefix = `/${currentLocale}/products/`;
-  if (pathname.startsWith(productPrefix)) {
-    const rawSlug = pathname.slice(productPrefix.length).replace(/\/+$/, "");
+  for (const section of ["products", "articles"]) {
+    const prefix = `/${currentLocale}/${section}/`;
+    if (!normalizedPath.startsWith(prefix)) continue;
+    const rawSlug = normalizedPath.slice(prefix.length);
     if (rawSlug && !rawSlug.includes("/")) {
-      return `/${otherLocale}/products/${rawSlug}`;
+      return `/${otherLocale}/${section}/${rawSlug}`;
     }
   }
 
