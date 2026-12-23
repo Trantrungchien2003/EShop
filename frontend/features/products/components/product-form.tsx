@@ -1,4 +1,5 @@
 "use client";
+import { resellerInputs, filledPrices } from "../reseller-prices";
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent } from "react";
@@ -68,6 +69,10 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       price: String(tier.price),
     })),
   );
+  const [resellerRows, setResellerRows] = useState(() =>
+    resellerInputs(product?.resellerPrices ?? []),
+  );
+  const resellerPrices = filledPrices(resellerRows);
   const nextTierId = useRef(tiers.length);
   const [priceUsd, setPriceUsd] = useState(
     product?.priceUsd != null ? String(product.priceUsd) : "",
@@ -158,6 +163,7 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       isQuoteOnly: quoteOnly,
       isActive: formData.has("isActive"),
       priceVnd: quoteOnly ? null : Number(formData.get("priceVnd")),
+      resellerPrices: quoteOnly ? [] : resellerPrices,
       priceTiers: quoteOnly
         ? []
         : tiers.map(({ currencyCode, minQuantity, price }) => ({
@@ -539,6 +545,57 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
                 >
                   Thêm mức giá
                 </Button>
+              </fieldset>
+              <fieldset className="space-y-3">
+                <legend className="font-medium">Giá đại lý</legend>
+                <p className="text-sm text-muted-foreground">
+                  Để trống nếu không áp dụng giá riêng cho cấp này.
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  {resellerRows.map((row, index) => {
+                    const position = resellerPrices.findIndex(
+                      (price) =>
+                        price.level === row.level &&
+                        price.currencyCode === row.currencyCode,
+                    );
+                    const name = "resellerPrices[" + position + "].";
+                    return (
+                      <TextField
+                        key={index}
+                        label={
+                          "Cấp " +
+                          row.level +
+                          " · " +
+                          row.currencyCode.toUpperCase()
+                        }
+                        name={"reseller-" + row.level + row.currencyCode}
+                        type="number"
+                        min={row.currencyCode === "vnd" ? 1 : 0.01}
+                        step={row.currencyCode === "vnd" ? 1 : 0.01}
+                        value={row.price}
+                        onChange={(event) => {
+                          setResellerRows(
+                            resellerRows.map((input) =>
+                              input === row
+                                ? { ...input, price: event.target.value }
+                                : input,
+                            ),
+                          );
+                          setInvalidFields(
+                            invalidFields.filter(
+                              (key) => !key.startsWith("resellerPrices["),
+                            ),
+                          );
+                        }}
+                        error={
+                          invalidFields.some((key) => key.startsWith(name))
+                            ? "Nhập giá hợp lệ, lớn hơn 0 và thấp hơn giá bán."
+                            : null
+                        }
+                      />
+                    );
+                  })}
+                </div>
               </fieldset>
             </div>
           )}

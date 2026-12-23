@@ -4,11 +4,14 @@ using Shop.Application.Users;
 namespace Shop.Application.Customers;
 
 /// <summary>
-/// Customer accounts: registering, signing in and out, the profile, the password and deleting the account. Every
-/// method acts for the customer of the current HTTP request.
+/// Customer accounts: registering, signing in and out, the profile, the password and deleting the account.
 /// </summary>
 public interface ICustomerAccountService
 {
+    Task<int?> GetCurrentResellerLevelAsync();
+
+    Task<int?> GetResellerLevelAsync(int customerId);
+
     /// <summary>Creates the account and signs the customer in.</summary>
     /// <exception cref="DuplicateValueException">The email already has an account (<c>email</c>).</exception>
     /// <exception cref="InvalidValueException">A field breaks a rule.</exception>

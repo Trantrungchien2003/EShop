@@ -27,7 +27,7 @@ public interface ICatalogRepository
 
     /// <summary>Reads visible products and their stock for the given ids in one query.</summary>
     Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
-        IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken);
+        IReadOnlyCollection<int> productIds, Language language, int? resellerLevel, CancellationToken cancellationToken);
 
     /// <summary>The specs of the visible products among the given ids, by product id.</summary>
     Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string[]>>> GetSpecsAsync(

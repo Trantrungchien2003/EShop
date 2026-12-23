@@ -8,6 +8,8 @@ namespace Shop.Infrastructure.Users;
 /// </summary>
 public class User : IdentityUser<int>
 {
+    public int? ResellerLevel { get; set; }
+
     /// <summary>The customer's name. Empty for staff.</summary>
     public string? FullName { get; set; }
 

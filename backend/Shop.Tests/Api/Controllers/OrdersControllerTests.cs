@@ -4,12 +4,16 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Carts;
+using Shop.Application.Customers;
 using Shop.Application.Orders;
 using Shop.Application.Payments;
 using Shop.Application.Products;
+using Shop.Application.Quotes;
 using Shop.Application.Stores;
 using Shop.Application.Users;
 using Shop.Domain.Brands;
@@ -51,6 +55,112 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         _customer.Dispose();
         _administrator.Dispose();
         return Task.CompletedTask;
+    }
+
+    private sealed class QuoteRecorder : IQuotePdfRenderer
+    {
+        public decimal? Total { get; private set; }
+        public byte[] Render(QuoteDocument quote)
+        {
+            Total = quote.Total;
+            return [1];
+        }
+    }
+
+    [Fact]
+    public async Task ResellerPricingIsPrivateAndRecheckedForEachRequestAsync()
+    {
+        var key = $"dealer{NextNumber()}";
+        ProductResellerPriceDto[] prices = [new(CurrencyCode.Vnd, 1, 678921), new(CurrencyCode.Usd, 3, 31.25m)];
+        var product = await CreateProductAsync(await AddCategoryAsync(key), await AddBrandAsync(key), prices: [prices[1], prices[0]]);
+        var saved = await _administrator.GetFromJsonAsync<ProductDto>(new Uri($"/api/admin/products/{product.Id}", UriKind.Relative), _jsonOptions);
+        Assert.Equal(prices, saved!.ResellerPrices);
+        var pricePath = new Uri($"/api/account/reseller-prices?ids={product.Id}&currency=vnd", UriKind.Relative);
+        using var anonymous = await _customer.GetAsync(pricePath);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+
+        var request = CreateValidRequest(Guid.NewGuid(), [new(product.Id, 1)], 678921);
+        async Task<CartSummaryItemDto> LineAsync()
+        {
+            using var summary = await _customer.PostAsJsonAsync(new Uri("/api/cart/summary", UriKind.Relative),
+                new CartSummaryRequest(Language.Vi, CurrencyCode.Vnd, request.Items), _jsonOptions);
+            return Assert.Single((await summary.Content.ReadFromJsonAsync<CartSummaryDto>(_jsonOptions))!.Items);
+        }
+        Assert.Equal(1000000m, (await LineAsync()).UnitPrice);
+        var email = CustomerApiFixture.NewEmail();
+        using var registration = await CustomerApiFixture.RegisterAsync(_customer, email);
+        registration.EnsureSuccessStatusCode();
+        var page = await _administrator.GetFromJsonAsync<ResellerPage>(new Uri($"/api/admin/resellers?search={email}", UriKind.Relative));
+        var userId = Assert.Single(page!.Items).UserId;
+        var listPath = new Uri("/api/admin/resellers", UriKind.Relative);
+        Assert.DoesNotContain((await _administrator.GetFromJsonAsync<ResellerPage>(listPath))!.Items, item => item.UserId == userId);
+        async Task SetAsync(int id, int? level, HttpStatusCode expected)
+        {
+            using var response = await _administrator.PutAsJsonAsync(new Uri($"/api/admin/resellers/{id}", UriKind.Relative), new { resellerLevel = level });
+            Assert.Equal(expected, response.StatusCode);
+            if (expected == HttpStatusCode.BadRequest)
+            {
+                Assert.True((await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("errors").TryGetProperty("resellerLevel", out _));
+            }
+        }
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var staff = await context.UserRoles.Select(role => role.UserId).FirstAsync();
+        await SetAsync(staff, 1, HttpStatusCode.NotFound);
+        await SetAsync(int.MaxValue, 1, HttpStatusCode.NotFound);
+        await SetAsync(userId, 4, HttpStatusCode.BadRequest);
+        using var tooMany = await _customer.GetAsync(new Uri($"/api/account/reseller-prices?ids={string.Join('.', Enumerable.Range(1, 51))}&currency=vnd", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.BadRequest, tooMany.StatusCode);
+        await SetAsync(userId, 2, HttpStatusCode.NoContent);
+        Assert.Empty((await _customer.GetFromJsonAsync<ResellerPricesDto>(pricePath))!.Items);
+        Assert.Equal(1000000m, (await LineAsync()).UnitPrice);
+        await SetAsync(userId, 1, HttpStatusCode.NoContent);
+        Assert.Contains((await _administrator.GetFromJsonAsync<ResellerPage>(listPath))!.Items, item => item.UserId == userId && item.ResellerLevel == 1);
+        Assert.Equal(1, (await _customer.GetFromJsonAsync<CustomerDto>(new Uri("/api/account/me", UriKind.Relative)))!.ResellerLevel);
+        using var response = await _customer.GetAsync(pricePath);
+        Assert.True(response.Headers.CacheControl!.NoStore);
+        Assert.True(response.Headers.CacheControl.Private);
+        Assert.Equal(678921m, Assert.Single((await response.Content.ReadFromJsonAsync<ResellerPricesDto>())!.Items).Price);
+        foreach (var path in new[] { $"/api/products/{product.Vi.Slug}", $"/api/products?language=vi&currency=vnd&search={product.Sku}", $"/api/products/compare?id={product.Id}", "/api/products/best-sellers", "/api/products/filters?language=vi&currency=vnd", "/api/categories/menu", "/api/sitemap" })
+        {
+            var json = await _customer.GetStringAsync(new Uri(path, UriKind.Relative));
+            Assert.DoesNotContain("resellerPrices", json, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("678921", json, StringComparison.Ordinal);
+        }
+        var line = await LineAsync();
+        Assert.Equal(1, line.ResellerLevel);
+        Assert.Equal(678921m, line.UnitPrice);
+        using var placed = await _customer.PostAsJsonAsync(_ordersPath, request, _jsonOptions);
+        Assert.Equal(HttpStatusCode.Created, placed.StatusCode);
+        var orderItem = Assert.Single((await placed.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions))!.Items);
+        Assert.Equal(1, orderItem.ResellerLevel);
+        Assert.Equal(678921m, orderItem.UnitPrice);
+        Assert.Equal(1, (await context.OrderItems.SingleAsync(item => item.ProductId == product.Id)).ResellerLevel);
+        await SetAsync(userId, null, HttpStatusCode.NoContent);
+        Assert.Null((await _customer.GetFromJsonAsync<ResellerPricesDto>(pricePath))!.Level);
+        Assert.Equal(1000000m, (await LineAsync()).UnitPrice);
+    }
+
+    [Fact]
+    public async Task SignedInResellersPdfUsesPublicPriceAsync()
+    {
+        var key = $"pdf{NextNumber()}";
+        var product = await CreateProductAsync(await AddCategoryAsync(key), await AddBrandAsync(key), prices: [new(CurrencyCode.Vnd, 1, 678921)]);
+        var recorder = new QuoteRecorder();
+        await using var factory = api.WithWebHostBuilder(builder => builder.ConfigureTestServices(services => services.AddSingleton<IQuotePdfRenderer>(recorder)));
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        var email = CustomerApiFixture.NewEmail();
+        using var registration = await CustomerApiFixture.RegisterAsync(client, email);
+        registration.EnsureSuccessStatusCode();
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        (await context.Users.SingleAsync(user => user.Email == email)).ResellerLevel = 1;
+        await context.SaveChangesAsync();
+        Assert.Equal(1, (await client.GetFromJsonAsync<CustomerDto>(new Uri("/api/account/me", UriKind.Relative)))!.ResellerLevel);
+        using var response = await client.PostAsJsonAsync(new Uri("/api/quotes/pdf", UriKind.Relative),
+            new QuoteRequest(Language.Vi, CurrencyCode.Vnd, [new(product.Id, 1)]), _jsonOptions);
+        response.EnsureSuccessStatusCode();
+        Assert.Equal(1000000m, recorder.Total);
     }
 
     [Fact]
@@ -729,7 +839,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         decimal priceVnd = 1_000_000m,
         decimal priceUsd = 40m,
         string? viName = null,
-        string? enName = null, ProductPriceTierDto[]? tiers = null)
+        string? enName = null, ProductPriceTierDto[]? tiers = null, ProductResellerPriceDto[]? prices = null)
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
@@ -744,7 +854,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             isQuoteOnly ? null : priceUsd,
             [],
             new(viName ?? $"Sản phẩm đơn {number}", $"san-pham-don-{number}", string.Empty),
-            new(enName ?? $"Order product {number}", $"order-product-{number}", string.Empty), PriceTiers: tiers);
+            new(enName ?? $"Order product {number}", $"order-product-{number}", string.Empty), PriceTiers: tiers, ResellerPrices: prices);
         using var response = await _administrator.PostAsJsonAsync(
             new Uri("/api/admin/products", UriKind.Relative), request, _jsonOptions);
         response.EnsureSuccessStatusCode();

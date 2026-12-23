@@ -221,6 +221,7 @@
   },
   "product": {
     "quoteOnly": "Liên hệ báo giá",
+    "resellerNote": "Giá đại lý",
     "tierNote": "Giá khi mua từ {n}",
     "originalPrice": "Giá gốc",
     "outOfStock": "Hết hàng",
@@ -245,6 +246,7 @@
     "warranty": "Bảo hành {months} tháng",
     "savings": "Tiết kiệm {amount}",
     "saleEnds": "Giảm giá đến {time}",
+    "resellerPrice": "Giá đại lý: {price}",
     "tierPrice": "Mua từ {n}: {price}/cái",
     "quoteOnlyPrice": "Liên hệ báo giá",
     "quoteOnlyNote": "Giá sản phẩm thay đổi theo ngày. Nhân viên sẽ báo giá cụ thể khi nhận yêu cầu của bạn.",

@@ -30,6 +30,8 @@ public class OrderItem
 
     public int? TierMinQuantity { get; set; }
 
+    public int? ResellerLevel { get; set; }
+
     /// <summary>Zero when the product was not on sale.</summary>
     public int DiscountPercent { get; set; }
 

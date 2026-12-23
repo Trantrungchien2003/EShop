@@ -186,6 +186,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ICustomerAccountService, CustomerAccountService>();
+        services.AddScoped<IResellerService, ResellerService>();
         services.AddScoped<IStaffAccountService, StaffAccountService>();
         services.AddScoped<StaffAccountManager>();
         return services;

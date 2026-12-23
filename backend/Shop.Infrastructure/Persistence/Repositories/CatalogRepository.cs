@@ -273,7 +273,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
     }
 
     public async Task<IReadOnlyDictionary<int, ProductCardWithStockDto>> GetCardsWithStockAsync(
-        IReadOnlyCollection<int> productIds, Language language, CancellationToken cancellationToken)
+        IReadOnlyCollection<int> productIds, Language language, int? resellerLevel, CancellationToken cancellationToken)
     {
         var ids = productIds.Distinct().ToArray();
         if (ids.Length == 0)
@@ -285,9 +285,12 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         var products = context.Products.AsNoTracking()
             .Where(product => product.IsActive && ids.Contains(product.Id));
         var rows = await ProductsWithCards(products, language, now)
+            .AsSplitQuery()
             .Select(row => new
             {
                 row.Card,
+                ResellerPrices = row.Product.ResellerPrices.Where(price => price.Level == resellerLevel)
+                    .Select(price => new ProductResellerPriceDto(price.CurrencyCode, price.Level, price.Price)).ToArray(),
                 Tiers = row.Product.PriceTiers
                     .Select(t => new ProductPriceTierDto(t.CurrencyCode, t.MinQuantity, t.Price)).ToArray()
             })
@@ -295,6 +298,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         return rows.ToDictionary(row => row.Card.Id,
             row => new ProductCardWithStockDto(ToCardDto(row.Card), row.Card.Stock, row.Card.WarrantyMonths)
             {
+                ResellerPrices = row.ResellerPrices,
                 PriceTiers = row.Tiers
             });
     }

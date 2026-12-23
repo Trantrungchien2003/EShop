@@ -25,6 +25,7 @@ describe("serializeJsonLd", () => {
 describe("buildProductJsonLd", () => {
   it("builds a complete Product object with sale price and absolute image URLs", () => {
     const jsonLd = buildProductJsonLd({
+      ...{ resellerPrices: [{ level: 1, currencyCode: "vnd", price: 678921 }] },
       name: "Máy in hóa đơn OCPP-80A",
       sku: "OCPP-80A",
       slug: "may-in-hoa-don-ocpp-80a",

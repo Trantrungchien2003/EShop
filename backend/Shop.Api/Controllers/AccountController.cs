@@ -1,17 +1,19 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.RateLimiting;
 using Shop.Api.Authorization;
 using Shop.Application.Customers;
 using Shop.Application.Orders;
 using Shop.Application.Users;
+using Shop.Domain.Common;
 
 namespace Shop.Api.Controllers;
 
 /// <summary>Customer accounts. Staff accounts cannot sign in here, and customer accounts cannot sign in to admin.</summary>
 [ApiController]
 [Route("api/account")]
-public class AccountController(ICustomerAccountService customers, OrderService orders) : ControllerBase
+public class AccountController(ICustomerAccountService customers, OrderService orders, IResellerService resellers) : ControllerBase
 {
     public const string RegisterRateLimit = "Register";
 
@@ -49,6 +51,14 @@ public class AccountController(ICustomerAccountService customers, OrderService o
     [AllowAnonymous]
     public async Task<ActionResult<CustomerDto>> GetCurrentAsync() =>
         await customers.GetCurrentAsync() is { } customer ? customer : NoContent();
+
+    [CustomerOnly]
+    [HttpGet("reseller-prices")]
+    public Task<ResellerPricesDto> GetResellerPricesAsync(string ids, [BindRequired] CurrencyCode currency, CancellationToken cancellationToken)
+    {
+        Response.Headers.CacheControl = "no-store, private";
+        return resellers.GetPricesAsync(ids, currency, cancellationToken);
+    }
 
     [HttpPut("profile")]
     [CustomerOnly]

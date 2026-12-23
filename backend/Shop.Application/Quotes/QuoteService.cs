@@ -26,7 +26,7 @@ public partial class QuoteService(
         var currency = request.Currency!.Value;
 
         var productIds = request.Items.Select(item => item.ProductId).ToArray();
-        var productsById = await catalog.GetCardsWithStockAsync(productIds, language, cancellationToken);
+        var productsById = await catalog.GetCardsWithStockAsync(productIds, language, null, cancellationToken);
         var settings = await storeSettings.FindAsync(cancellationToken);
 
         var store = settings is null

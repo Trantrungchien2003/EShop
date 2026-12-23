@@ -12,7 +12,7 @@ public class WishlistService(IWishlistRepository wishlists, ICatalogRepository c
         int userId, Language language, CancellationToken cancellationToken)
     {
         var ids = await GetIdsAsync(userId, cancellationToken);
-        var cards = await catalog.GetCardsWithStockAsync(ids, language, cancellationToken);
+        var cards = await catalog.GetCardsWithStockAsync(ids, language, null, cancellationToken);
         return [.. ids.Where(cards.ContainsKey).Select(id => cards[id].Card)];
     }
 

@@ -119,6 +119,11 @@ export function CheckoutSummary({
                       count: item.quantity,
                     })}
                   </p>
+                  {item.resellerLevel != null && (
+                    <p className="text-xs text-muted-foreground">
+                      {labels.resellerNote}
+                    </p>
+                  )}
                   {item.tierMinQuantity !== null && (
                     <p className="text-xs text-muted-foreground">
                       {formatTemplate(labels.tierNote, {

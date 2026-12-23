@@ -11,6 +11,26 @@ public class CartCalculatorTests
     private static readonly DateTimeOffset _saleEnd = new(2030, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
     [Theory]
+    [InlineData(1, 16, 16, 20, null, null)]
+    [InlineData(1, 15, 15, 0, null, 1)]
+    [InlineData(3, 14, 14, 0, 3, null)]
+    [InlineData(3, 15, 14, 0, 3, null)]
+    [InlineData(3, 13, 13, 0, null, 1)]
+    public void ResellerWinsOnlyBelowSaleAndTier(int quantity, int offer, int expected, int percent, int? tier, int? level)
+    {
+        var product = Product(1, 10, 100000, 20, salePercent: 20) with
+        {
+            PriceTiers = [new(CurrencyCode.Usd, 3, 14)],
+            ResellerPrices = [new(CurrencyCode.Usd, 1, offer), new(CurrencyCode.Vnd, 1, 1)]
+        };
+        var price = CartCalculator.PriceFixedProduct(CurrencyCode.Usd, product, quantity, 1)!.Value;
+        Assert.Equal(expected, price.UnitPrice);
+        Assert.Equal(percent, price.DiscountPercent);
+        Assert.Equal(tier, price.TierMinQuantity);
+        Assert.Equal(level, price.ResellerLevel);
+    }
+
+    [Theory]
     [InlineData(1, 16, null)]
     [InlineData(2, 16, null)]
     [InlineData(4, 14, 4)]
@@ -52,6 +72,31 @@ public class CartCalculatorTests
         Assert.Equal(total, cart.Total);
         Assert.Equal(minimum, Assert.Single(cart.Items).TierMinQuantity);
         Assert.Equal(minimum.HasValue, cart.DiscountCodeError?.Reason == DiscountCodeError.NotBetter);
+    }
+
+    [Theory]
+    [InlineData(20, 42, 1)]
+    [InlineData(40, 36, null)]
+    public void CodeCompetesWithResellerAtOriginalPrice(int percent, int total, int? level)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var code = new DiscountCode
+        {
+            Code = "SAVE",
+            Kind = DiscountCodeKind.Percent,
+            Percent = percent,
+            StartAt = now,
+            EndAt = now.AddHours(1),
+            IsActive = true
+        };
+        var products = new Dictionary<int, ProductCardWithStockDto>
+        {
+            [1] = Product(1, 10, 100000, 20) with { ResellerPrices = [new(CurrencyCode.Usd, 1, 14)] }
+        };
+        var cart = CartCalculator.Calculate(CurrencyCode.Usd, [new(1, 3)], products, code.Code, code, now, 1);
+        Assert.Equal(total, cart.Total);
+        Assert.Equal(level, Assert.Single(cart.Items).ResellerLevel);
+        Assert.Equal(level.HasValue, cart.DiscountCodeError?.Reason == DiscountCodeError.NotBetter);
     }
 
     [Fact]

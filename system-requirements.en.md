@@ -206,17 +206,18 @@ All money columns are `decimal(18,2)` in VND or USD.
 
 | Table | Main fields | Phase |
 |---|---|---|
-| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (staff only); customers also FullName, ConsentAt | 1 |
+| Users (ASP.NET Core Identity) | Email, PhoneNumber, PasswordHash, Role (staff only); customers also FullName, ConsentAt; ResellerLevel (1-3 for a reseller, empty for other customers) (phase 4) | 1 |
 | Categories, Brands | Name, Slug, IsActive; Categories also SortOrder | 1 |
 | Products | Sku, CategoryId, BrandId, Stock, Specs (json), WarrantyMonths, IsQuoteOnly, IsActive, Version, YouTubeVideoId; TracksSerials (turn serial tracking on) and LowStockLevel (low-stock level, empty for no alert) (phase 3) | 1 |
 | ProductDiscounts | ProductId, Percent, StartAt, EndAt | 1 |
 | ProductPriceTiers | ProductId, CurrencyCode, MinQuantity, Price (a lower unit price from a quantity upwards, per currency) | 4 |
+| ProductResellerPrices | ProductId, Level, CurrencyCode, Price (the unit price for resellers of level 1, 2 or 3, per currency) | 4 |
 | ProductImages | ProductId, Url, SortOrder | 1 |
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (one row) | 1 |
 | Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional); from phase 4 DiscountCodeId, DiscountCode (the text as entered, kept if the code is deleted) and DiscountAmount (what the code took off) | 1 |
-| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (copied from the product when ordered, like the price; existing orders take the product's current value on migration) (phase 3); CodeDiscount (what the discount code took off this line, 0 when the product's own price was lower) and TierMinQuantity (the quantity price used, if any) (phase 4) | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (copied from the product when ordered, like the price; existing orders take the product's current value on migration) (phase 3); CodeDiscount (what the discount code took off this line, 0 when the product's own price was lower) TierMinQuantity (the quantity price used, if any) and ResellerLevel (the reseller price used, if any) (phase 4) | 1 |
 | OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId for a request sent from the AI chat (phase 2) | 1 |
 | ChatSessions, ChatMessages | Number (for staff; the id stays with the customer), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
@@ -244,6 +245,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products/{id}/accessories | Visible accessories of a product |
 | POST /api/cart/summary | Current prices, totals and availability for the products in a cart; from phase 4 with an optional discount code, answered with what it takes off or why it does not apply (rate limited per minute) |
 | POST /api/orders | Create an order, with an optional discount code from phase 4 |
+| GET /api/admin/resellers; PUT /api/admin/resellers/{userId} | Resellers (administrators): find customer accounts by email or name, list resellers, give an account level 1, 2 or 3 or take it away (phase 4) |
+| GET /api/account/reseller-prices | The signed-in reseller's prices for the given products and currency, never stored by a cache (phase 4) |
 | GET, POST /api/admin/discount-codes; GET, PUT, DELETE /api/admin/discount-codes/{id} | Discount codes (administrators): list with their uses, create, change, delete one that was never used (phase 4) |
 | POST /api/orders/lookup | Track an order by code and phone number (POST keeps the phone number out of addresses and logs) |
 | GET /api/store | Contact details of the store |
@@ -303,6 +306,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - A sale cannot start in the past. An upcoming sale can be changed or deleted; a running sale can only change its end time or be ended early; an ended sale stays as history. Creating one sale for many products saves all of them or none.
 - Price filters and sorting use the sale price.
 - Combining price reductions (decided by the shop on 2026-12-23): reductions never add up on the same product; the customer always gets the one that is best for them. A product's own price is the lowest of its sale price, from phase 4 its price for the quantity in the cart and, for a signed-in reseller, its reseller price. A discount code is weighed against the own price line by line: a percent code takes its percent off each line's original price; an amount code is shared over the lines in proportion to their value at original prices, the last line taking the rounding. Each line then pays the lower of its own price and its original price minus its share of the code. What the code saves beyond the own prices is its amount on the order; when it saves nothing, the code is refused because the current prices are already better.
+- Reseller prices (phase 4): administrators make a customer account a reseller of level 1, 2 or 3 and enter, in the product form, an optional unit price per level and currency for each fixed-price product, below the product's price. A signed-in reseller sees the price of their level on the product page and pays it in the cart and orders, when it is lower than the product's other prices. Reseller prices are read only by the signed-in reseller's browser, so they never appear in pages that are kept and served to others, the sitemap, structured data, the AI assistant or PDF quotes (which a reseller may pass on to their own customers). Orders that staff create from a quote request use the agreed or public prices.
 - Prices by quantity (phase 4): administrators give a fixed-price product up to 5 lower unit prices per currency, each from a quantity of 2 to 9,999, in the product form; a larger quantity has a lower price, and each is below the product's price. Tiers are entered separately for VND and USD and never converted. The product page lists them, and the cart, orders, PDF quotes and the bundle builder use the tier for the quantity of each line. Price filters and sorting keep using the sale price.
 - Discount codes (phase 4): administrators create a code with a percent (1 to 90, for both currencies) or an amount in VND and/or USD (never converted), a start and an end, an optional minimum order per currency and an optional number of uses. Codes are case-insensitive, 3 to 30 letters, digits, "-" or "_", and unique. One code per order. The minimum is compared with the cart at its own prices, shipping excluded. A code is refused with its reason: not found or switched off, not started, ended, used up, below the minimum (with the minimum), not for this currency, or not better than the current prices. Placing the order checks the code again and uses it once; when it no longer applies the order is not saved and the customer sees the new total and why. Cancelling an order gives its use back. A used code cannot be deleted, only switched off or ended; changing a code never changes orders already placed. Codes apply to fixed-price products ordered by customers, not to quotes, PDF quotes or orders staff create from a quote request. The AI assistant never reveals or invents codes.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
@@ -405,9 +409,9 @@ Order of work (decided by the shop on 2026-12-23): discount codes first.
 
 - [x] A valid discount code lowers the total by its rule; an invalid, ended, used-up or below-minimum one says why (#58).
 - [x] The order keeps the code and the amount it took off, and cancelling the order gives the use back (#58).
-- [ ] A code, a sale, a quantity price and a reseller price never add up on the same product; the customer pays the lowest (#58, #59, #60).
+- [x] A code, a sale, a quantity price and a reseller price never add up on the same product; the customer pays the lowest (#58, #59, #60).
 - [x] The server applies the quantity price for the quantity in the cart and the order, and the product page shows the tiers (#59).
-- [ ] A signed-in reseller sees and pays reseller prices; nobody else sees them, and they never appear in cached pages, the sitemap or structured data (#60).
+- [x] A signed-in reseller sees and pays reseller prices; nobody else sees them, and they never appear in cached pages, the sitemap or structured data (#60).
 - [ ] Only a customer who received a product can review it, once; the product page shows the reviews and the average, and staff can hide a review (#56).
 - [ ] Customers ask questions on a product page with consent and a rate limit; only answered questions appear (#57).
 - [ ] Administrators write, preview, publish and hide articles in both languages, found in the sitemap with structured data (#61).

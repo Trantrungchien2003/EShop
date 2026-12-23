@@ -91,6 +91,7 @@ public class ProductValidator(
         CheckPrice("priceVnd", CurrencyCode.Vnd, request.PriceVnd);
         CheckPrice("priceUsd", CurrencyCode.Usd, request.PriceUsd);
         CheckTiers(request, errors);
+        CheckResellerPrices(request, errors);
         CheckSpecs(request.Specs, errors);
         return errors;
 
@@ -110,6 +111,31 @@ public class ProductValidator(
             else if (!Money.IsValidPrice(currency, price.Value))
             {
                 errors[field] = ["The price must be above zero, with no decimals in VND and at most two in USD."];
+            }
+        }
+    }
+
+    private static void CheckResellerPrices(SaveProductRequest request, Dictionary<string, string[]> errors)
+    {
+        var prices = request.ResellerPrices ?? [];
+        HashSet<(int, CurrencyCode)> seen = [];
+        for (var index = 0; index < prices.Length; index++)
+        {
+            var price = prices[index];
+            var field = $"resellerPrices[{index}]";
+            if (price is null || !Enum.IsDefined(price.CurrencyCode))
+            {
+                errors[$"{field}.currencyCode"] = ["Choose VND or USD."];
+                continue;
+            }
+            if (price.Level is < 1 or > 3 || !seen.Add((price.Level, price.CurrencyCode)))
+            {
+                errors[$"{field}.level"] = ["Choose a distinct level from 1 to 3 per currency."];
+            }
+            var original = price.CurrencyCode == CurrencyCode.Vnd ? request.PriceVnd : request.PriceUsd;
+            if (request.IsQuoteOnly || original is null || price.Price >= original || !Money.IsValidPrice(price.CurrencyCode, price.Price))
+            {
+                errors[$"{field}.price"] = ["Enter a valid unit price below the product price."];
             }
         }
     }

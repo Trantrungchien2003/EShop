@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Customer } from "./types";
 
 const SAMPLE_CUSTOMER: Customer = {
+  resellerLevel: null,
   fullName: "Nguyễn Văn A",
   email: "customer@example.com",
   phone: "0912345678",

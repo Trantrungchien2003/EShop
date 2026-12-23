@@ -6,6 +6,7 @@ export type CheckoutLabels = Dictionary["checkout"] & {
   breadcrumbNav: string;
   originalPrice: string;
   tierNote: string;
+  resellerNote: string;
   deliverTo: string;
   regionVn: string;
   account: Pick<

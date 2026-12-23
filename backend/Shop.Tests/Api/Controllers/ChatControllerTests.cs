@@ -92,6 +92,9 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         Assert.Null(reply.Handoff);
         Assert.Equal([printer.Id, quoteOnly.Id], reply.Products.Select(card => card.Id).Order());
         Assert.NotNull(toolResult);
+        Assert.DoesNotContain("resellerPrices", toolResult, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("678921", toolResult, StringComparison.Ordinal);
+        Assert.DoesNotContain("678.921", toolResult, StringComparison.Ordinal);
         using var results = JsonDocument.Parse(toolResult);
         var priced = results.RootElement.EnumerateArray()
             .Single(item => item.GetProperty("sku").GetString() == printer.Sku);
@@ -223,6 +226,11 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
         api.Chat.ThenCall("get_product", new() { ["slug"] = $"  {key}  " });
         api.Chat.ThenAnswer(product.Sku);
         Assert.Equal(product.Id, Assert.Single((await SendAsync(null, key)).Products).Id);
+        var detail = JsonSerializer.Serialize(api.Chat.Calls[^1].SelectMany(message => message.Contents)
+            .OfType<FunctionResultContent>().Single().Result);
+        Assert.DoesNotContain("resellerPrices", detail, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("678921", detail, StringComparison.Ordinal);
+        Assert.DoesNotContain("678.921", detail, StringComparison.Ordinal);
 
         foreach (var missing in new[] { hidden.Sku, "unknown-slug" })
         {
@@ -650,11 +658,12 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
             isQuoteOnly ? null : 52m,
             specs ?? [],
             new($"Máy chat {number}", $"may-chat-{number}", "Mô tả"),
-            new($"Chat device {number}", $"chat-device-{number}", "Description"));
+            new($"Chat device {number}", $"chat-device-{number}", "Description"),
+            ResellerPrices: isQuoteOnly ? [] : [new(CurrencyCode.Vnd, 1, 678921)]);
         using var response = await _administrator.PostAsJsonAsync(
-            new Uri("/api/admin/products", UriKind.Relative), request);
+            new Uri("/api/admin/products", UriKind.Relative), request, _jsonOptions);
         response.EnsureSuccessStatusCode();
-        return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
+        return (await response.Content.ReadFromJsonAsync<ProductDto>(_jsonOptions))!;
     }
 
     private async Task<(int Id, int BrandId, string Slug)> AddCategoryAsync()

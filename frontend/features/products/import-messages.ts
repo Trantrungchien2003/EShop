@@ -14,6 +14,8 @@ export const FILE_PROBLEM_MESSAGES: Record<ImportFileProblem, string> = {
 export const ROW_ERROR_MESSAGES: Record<ImportErrorCode, string> = {
   required: "bắt buộc nhập",
   invalidNumber: "không phải số hợp lệ",
+  resellerPriceConflict:
+    "Giá mới không phù hợp với giá đại lý. Hãy kiểm tra giá đại lý trong trang sửa sản phẩm.",
   priceTierConflict:
     "giá mới không phù hợp với các mức giá theo số lượng hiện có",
   invalidPrice: "giá phải lớn hơn 0, VND không có số lẻ, USD tối đa hai số lẻ",

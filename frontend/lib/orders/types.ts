@@ -13,6 +13,7 @@ export type OrderTrackingItem = {
   name: string;
   quantity: number;
   tierMinQuantity: number | null;
+  resellerLevel: number | null;
   originalUnitPrice: number;
   discountPercent: number | null;
   unitPrice: number;

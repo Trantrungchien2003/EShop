@@ -287,6 +287,11 @@ public class ProductImportService(
         {
             foreach (var field in ProductValidator.FindPriceAndSpecErrors(request).Keys)
             {
+                if (field.StartsWith("resellerPrices[", StringComparison.Ordinal))
+                {
+                    errors.TryAdd(ProductImportColumns.SkuField, ProductImportErrorCode.ResellerPriceConflict);
+                    continue;
+                }
                 if (field.StartsWith("priceTiers[", StringComparison.Ordinal))
                 {
                     errors.TryAdd(ProductImportColumns.SkuField, ProductImportErrorCode.PriceTierConflict);

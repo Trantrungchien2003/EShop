@@ -10,4 +10,4 @@ public sealed record OrderTrackingItemDto(
     decimal UnitPrice,
     decimal LineTotal,
     decimal CodeDiscount,
-    int? TierMinQuantity = null);
+    int? TierMinQuantity = null, int? ResellerLevel = null);

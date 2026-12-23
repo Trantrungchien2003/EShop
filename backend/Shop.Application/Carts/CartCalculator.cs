@@ -13,7 +13,7 @@ public static class CartCalculator
         CurrencyCode currency,
         IReadOnlyList<CartItemRequest> items,
         IReadOnlyDictionary<int, ProductCardWithStockDto> productsById,
-        string? requestedCode = null, DiscountCode? code = null, DateTimeOffset now = default)
+        string? requestedCode = null, DiscountCode? code = null, DateTimeOffset now = default, int? resellerLevel = null)
     {
         List<CartSummaryItemDto> lines = new(items.Count);
         var subtotal = 0m;
@@ -22,7 +22,7 @@ public static class CartCalculator
 
         foreach (var item in items)
         {
-            var line = CalculateLine(currency, item, productsById);
+            var line = CalculateLine(currency, item, productsById, resellerLevel);
             lines.Add(line);
 
             if (line.Status == CartItemStatus.Available)
@@ -70,6 +70,7 @@ public static class CartCalculator
                 UnitPrice = price.UnitPrice,
                 CodeDiscount = price.CodeDiscount,
                 TierMinQuantity = price.CodeDiscount > 0 ? null : line.TierMinQuantity,
+                ResellerLevel = price.CodeDiscount > 0 ? null : line.ResellerLevel,
                 LineTotal = total,
                 LineSavings = line.OriginalUnitPrice * line.Quantity - total
             };
@@ -89,8 +90,8 @@ public static class CartCalculator
     /// Computes the original price, effective unit price and sale percentage for a fixed-price product card
     /// in the requested currency, regardless of stock. Returns null when the product is quote-only or unpriced.
     /// </summary>
-    public static (decimal OriginalUnitPrice, decimal UnitPrice, int DiscountPercent, int? TierMinQuantity)? PriceFixedProduct(
-        CurrencyCode currency, ProductCardWithStockDto entry, int quantity)
+    public static (decimal OriginalUnitPrice, decimal UnitPrice, int DiscountPercent, int? TierMinQuantity, int? ResellerLevel)? PriceFixedProduct(
+        CurrencyCode currency, ProductCardWithStockDto entry, int quantity, int? resellerLevel = null)
     {
         ArgumentNullException.ThrowIfNull(entry);
         var card = entry.Card;
@@ -115,15 +116,20 @@ public static class CartCalculator
 
         var tier = entry.PriceTiers.Where(t => t.CurrencyCode == currency && t.MinQuantity <= quantity)
             .MaxBy(t => t.MinQuantity);
+        var reseller = entry.ResellerPrices.SingleOrDefault(price => price.Level == resellerLevel && price.CurrencyCode == currency);
+        if (reseller is not null && reseller.Price < unitPrice && (tier is null || reseller.Price < tier.Price))
+        {
+            return (originalUnitPrice, reseller.Price, 0, null, reseller.Level);
+        }
         return tier is not null && tier.Price < unitPrice
-            ? (originalUnitPrice, tier.Price, 0, tier.MinQuantity)
-            : (originalUnitPrice, unitPrice, discountPercent, null);
+            ? (originalUnitPrice, tier.Price, 0, tier.MinQuantity, null)
+            : (originalUnitPrice, unitPrice, discountPercent, null, null);
     }
 
     private static CartSummaryItemDto CalculateLine(
         CurrencyCode currency,
         CartItemRequest item,
-        IReadOnlyDictionary<int, ProductCardWithStockDto> productsById)
+        IReadOnlyDictionary<int, ProductCardWithStockDto> productsById, int? resellerLevel)
     {
         if (!productsById.TryGetValue(item.ProductId, out var entry))
         {
@@ -154,7 +160,7 @@ public static class CartCalculator
                 LineSavings: null);
         }
 
-        if (PriceFixedProduct(currency, entry, item.Quantity) is not var (originalUnitPrice, unitPrice, _, tierMinQuantity))
+        if (PriceFixedProduct(currency, entry, item.Quantity, resellerLevel) is not var (originalUnitPrice, unitPrice, _, tierMinQuantity, winningLevel))
         {
             return new(
                 item.ProductId,
@@ -196,7 +202,7 @@ public static class CartCalculator
                 unitPrice,
                 originalUnitPrice,
                 lineTotal,
-                lineSavings, 0m, tierMinQuantity);
+                lineSavings, 0m, tierMinQuantity, winningLevel);
         }
 
         return new(
@@ -208,6 +214,6 @@ public static class CartCalculator
             unitPrice,
             originalUnitPrice,
             lineTotal,
-            lineSavings, 0m, tierMinQuantity);
+            lineSavings, 0m, tierMinQuantity, winningLevel);
     }
 }

@@ -19,6 +19,7 @@ export type CartLabels = {
   sku: string;
   originalPrice: string;
   tierNote: string;
+  resellerNote: string;
   quantityLabel: string;
   decreaseQuantity: string;
   increaseQuantity: string;

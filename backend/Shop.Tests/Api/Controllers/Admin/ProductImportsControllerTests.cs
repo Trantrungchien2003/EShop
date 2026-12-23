@@ -175,14 +175,17 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
             var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
             var product = await context.Products.SingleAsync(item => item.Sku == sku);
             product.PriceTiers.Add(new ProductPriceTier { CurrencyCode = CurrencyCode.Vnd, MinQuantity = 5, Price = 800000 });
+            product.ResellerPrices.Add(new ProductResellerPrice { CurrencyCode = CurrencyCode.Vnd, Level = 2, Price = 850000 });
             await context.SaveChangesAsync();
         }
 
         Assert.Equal(1, (await ImportAsync($"SKU,Giá VND\n{sku},900000")).UpdatedCount);
         Assert.Equal(0, (await ImportAsync($"SKU,Giá VND\n{sku},700000")).UpdatedCount);
+        Assert.Equal(0, (await ImportAsync($"SKU,Giá VND\n{sku},825000")).UpdatedCount);
         var saved = (await FindAsync(sku))!;
         Assert.Equal(900000, saved.PriceVnd);
         Assert.Equal(new ProductPriceTierDto(CurrencyCode.Vnd, 5, 800000), Assert.Single(saved.PriceTiers));
+        Assert.Equal(new ProductResellerPriceDto(CurrencyCode.Vnd, 2, 850000), Assert.Single(saved.ResellerPrices));
     }
 
     [Fact]

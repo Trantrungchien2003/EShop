@@ -11,7 +11,7 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 17 items to Administrator", () => {
+  it("shows all 18 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -26,6 +26,7 @@ describe("getMenuItems", () => {
       "Thương hiệu",
       "Khuyến mãi",
       "Mã giảm giá",
+      "Đại lý",
       "Báo cáo",
       "Nhân viên",
       "Thông tin cửa hàng",
@@ -107,6 +108,9 @@ describe("getMenuItems", () => {
     const discountCodes = MENU_ITEMS.find(
       (item) => item.href === "/admin/discount-codes",
     );
+    const resellers = MENU_ITEMS.find(
+      (item) => item.href === "/admin/resellers",
+    );
     const staff = MENU_ITEMS.find((item) => item.href === "/admin/staff");
     const account = MENU_ITEMS.find((item) => item.href === "/admin/account");
     expect(orders).toBeDefined();
@@ -118,6 +122,7 @@ describe("getMenuItems", () => {
     expect(repairs).toBeDefined();
     expect(reports).toBeDefined();
     expect(discountCodes).toBeDefined();
+    expect(resellers).toBeDefined();
     expect(staff).toBeDefined();
     expect(account).toBeDefined();
     if (
@@ -130,6 +135,7 @@ describe("getMenuItems", () => {
       !repairs ||
       !reports ||
       !discountCodes ||
+      !resellers ||
       !staff ||
       !account
     ) {
@@ -173,8 +179,11 @@ describe("getMenuItems", () => {
     expect(canOpen(reports, ["Warehouse"])).toBe(false);
 
     expect(canOpen(discountCodes, ["Administrator"])).toBe(true);
+    expect(canOpen(resellers, ["Administrator"])).toBe(true);
     expect(canOpen(discountCodes, ["Sales"])).toBe(false);
+    expect(canOpen(resellers, ["Sales"])).toBe(false);
     expect(canOpen(discountCodes, ["Warehouse"])).toBe(false);
+    expect(canOpen(resellers, ["Warehouse"])).toBe(false);
 
     expect(canOpen(staff, ["Administrator"])).toBe(true);
     expect(canOpen(staff, ["Sales"])).toBe(false);

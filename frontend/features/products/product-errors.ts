@@ -20,7 +20,7 @@ export function readProductFieldErrors(
 
   for (const rawKey of Object.keys(errors)) {
     const key = normalizeFieldKey(rawKey.replace(/^\$\./, "")).replace(
-      /^(priceTiers\[\d+\]\.)(.+)$/,
+      /^((?:priceTiers|resellerPrices)\[\d+\]\.)(.+)$/,
       (_, prefix, field) => prefix + normalizeFieldKey(field),
     );
     fields.push(key);

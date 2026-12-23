@@ -144,7 +144,7 @@ public class ChatService(
             await chats.DeleteUnchangedSinceAsync(now - Retention, cancellationToken);
         }
 
-        var cards = await catalog.GetCardsWithStockAsync(tools.ProductIds, language, cancellationToken);
+        var cards = await catalog.GetCardsWithStockAsync(tools.ProductIds, language, null, cancellationToken);
         var products = ChatProductMentions.SelectCards(reply, cards.Values.Select(item => item.Card));
 
         return new ChatReplyDto(

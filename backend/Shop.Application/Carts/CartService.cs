@@ -1,4 +1,5 @@
 using Shop.Application.Common;
+using Shop.Application.Customers;
 using Shop.Application.DiscountCodes;
 using Shop.Application.Products;
 using Shop.Domain.DiscountCodes;
@@ -6,7 +7,7 @@ using Shop.Domain.DiscountCodes;
 namespace Shop.Application.Carts;
 
 /// <summary>Validates a customer's cart items and calculates current prices and availability.</summary>
-public class CartService(ICatalogRepository catalog, IDiscountCodeRepository codes, TimeProvider clock)
+public class CartService(ICatalogRepository catalog, IDiscountCodeRepository codes, ICustomerAccountService customers, TimeProvider clock)
 {
     public const int MaxItems = 50;
 
@@ -20,12 +21,13 @@ public class CartService(ICatalogRepository catalog, IDiscountCodeRepository cod
         var language = request.Language!.Value;
         var currency = request.Currency!.Value;
 
+        var level = await customers.GetCurrentResellerLevelAsync();
         var productIds = request.Items.Select(item => item.ProductId).ToArray();
         var productsById = productIds.Length == 0 ? new Dictionary<int, ProductCardWithStockDto>()
-            : await catalog.GetCardsWithStockAsync(productIds, language, cancellationToken);
+            : await catalog.GetCardsWithStockAsync(productIds, language, level, cancellationToken);
         var normalized = DiscountCode.Normalize(request.DiscountCode);
         var code = normalized.Length == 0 ? null : await codes.FindByCodeAsync(normalized, cancellationToken);
-        return CartCalculator.Calculate(currency, request.Items, productsById, normalized, code, clock.GetUtcNow());
+        return CartCalculator.Calculate(currency, request.Items, productsById, normalized, code, clock.GetUtcNow(), level);
     }
 
     private static void Validate(CartSummaryRequest request)

@@ -48,6 +48,7 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
             .Include(product => product.Translations)
             .Include(product => product.Prices)
             .Include(product => product.PriceTiers)
+            .Include(product => product.ResellerPrices)
             .Include(product => product.Images)
             .Include(product => product.Downloads)
             .Include(product => product.Accessories)
@@ -84,6 +85,7 @@ public class ProductRepository(ShopDbContext context) : IProductRepository
             .Include(product => product.Translations)
             .Include(product => product.Prices)
             .Include(product => product.PriceTiers)
+            .Include(product => product.ResellerPrices)
             .AsSplitQuery()
             .Where(product => skus.Contains(product.Sku))
             .ToListAsync(cancellationToken);

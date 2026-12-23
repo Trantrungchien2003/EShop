@@ -33,6 +33,7 @@ export type CartSummaryItem = {
   maxQuantity: number | null;
   unitPrice: number | null;
   tierMinQuantity: number | null;
+  resellerLevel: number | null;
   originalUnitPrice: number | null;
   codeDiscount: number | null;
   lineTotal: number | null;

@@ -108,6 +108,13 @@ internal sealed class CustomerAccountService(
     public async Task<CustomerDto?> GetCurrentAsync() =>
         await FindSignedInAsync() is { } signedIn ? ToDto(signedIn.User) : null;
 
+    public async Task<int?> GetCurrentResellerLevelAsync() =>
+        await GetCurrentIdAsync() is { } id ? await GetResellerLevelAsync(id) : null;
+
+    public Task<int?> GetResellerLevelAsync(int customerId) =>
+        context.Users.AsNoTracking().Where(user => user.Id == customerId && !context.UserRoles.Any(role => role.UserId == user.Id))
+            .Select(user => user.ResellerLevel).SingleOrDefaultAsync();
+
     public async Task<int?> GetCurrentIdAsync()
     {
         var result = await HttpContext.AuthenticateAsync(CustomerAuthentication.Scheme);
@@ -241,7 +248,7 @@ internal sealed class CustomerAccountService(
         return true;
     }
 
-    private static CustomerDto ToDto(User user) => new(user.FullName ?? string.Empty, user.Email!, user.PhoneNumber);
+    private static CustomerDto ToDto(User user) => new(user.FullName ?? string.Empty, user.Email!, user.PhoneNumber, user.ResellerLevel);
 
     private static InvalidValueException InvalidResetLink() =>
         new(new Dictionary<string, string[]> { ["token"] = ["invalidToken"] });

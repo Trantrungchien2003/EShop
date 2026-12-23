@@ -16,6 +16,7 @@ public sealed record ProductDto(
     decimal? PriceVnd,
     decimal? PriceUsd,
     ProductPriceTierDto[] PriceTiers,
+    ProductResellerPriceDto[] ResellerPrices,
     string? VideoUrl,
     IReadOnlyDictionary<string, string[]> Specs,
     ProductText Vi,

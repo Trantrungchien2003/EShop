@@ -23,6 +23,11 @@ export type Product = {
   priceVnd: number | null;
   priceUsd: number | null;
   priceTiers: PriceTier[];
+  resellerPrices: {
+    level: 1 | 2 | 3;
+    currencyCode: "vnd" | "usd";
+    price: number;
+  }[];
   videoUrl: string | null;
   specs: Record<string, string[]>;
   vi: ProductText;

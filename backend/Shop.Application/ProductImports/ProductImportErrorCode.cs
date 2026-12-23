@@ -23,4 +23,5 @@ public enum ProductImportErrorCode
     PriceNotAllowed,
     OnSale,
     StockTracksSerials,
+    ResellerPriceConflict,
 }

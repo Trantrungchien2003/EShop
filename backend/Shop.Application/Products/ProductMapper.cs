@@ -48,6 +48,28 @@ internal static class ProductMapper
             });
         }
 
+        var resellerPrices = (request.ResellerPrices ?? []).ToDictionary(t => (t.CurrencyCode, t.Level));
+        foreach (var current in product.ResellerPrices.ToArray())
+        {
+            if (resellerPrices.Remove((current.CurrencyCode, current.Level), out var resellerPrice))
+            {
+                current.Price = resellerPrice.Price;
+            }
+            else
+            {
+                product.ResellerPrices.Remove(current);
+            }
+        }
+        foreach (var resellerPrice in resellerPrices.Values)
+        {
+            product.ResellerPrices.Add(new ProductResellerPrice
+            {
+                CurrencyCode = resellerPrice.CurrencyCode,
+                Level = resellerPrice.Level,
+                Price = resellerPrice.Price
+            });
+        }
+
         void ApplyText(Language language, ProductText text)
         {
             var name = text.Name.Trim();
@@ -103,7 +125,8 @@ internal static class ProductMapper
             TextIn(Language.En),
             product.Version,
             product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null,
-            PriceTiers: ProductPriceTierDto.FromProduct(product));
+            PriceTiers: ProductPriceTierDto.FromProduct(product),
+            ResellerPrices: ProductResellerPriceDto.FromProduct(product));
 
         decimal? PriceIn(CurrencyCode currency) =>
             product.Prices.SingleOrDefault(item => item.CurrencyCode == currency)?.Price;

@@ -14,4 +14,4 @@ public sealed record CartSummaryItemDto(
     decimal? LineTotal,
     decimal? LineSavings,
     decimal? CodeDiscount = null,
-    int? TierMinQuantity = null);
+    int? TierMinQuantity = null, int? ResellerLevel = null);

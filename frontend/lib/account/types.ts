@@ -2,6 +2,7 @@ import type { OrderStatus, PaymentStatus } from "@/lib/orders/types";
 
 /** The signed-in customer, as GET /api/account/me answers. */
 export type Customer = {
+  resellerLevel: number | null;
   fullName: string;
   email: string;
   phone: string | null;

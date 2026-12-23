@@ -1,5 +1,6 @@
 using Shop.Application.Carts;
 using Shop.Application.Common;
+using Shop.Application.Customers;
 using Shop.Application.DiscountCodes;
 using Shop.Application.Leads;
 using Shop.Application.Notifications;
@@ -16,6 +17,7 @@ namespace Shop.Application.Orders;
 /// <summary>Places customer orders, creates orders from leads and looks up customer-safe tracking information.</summary>
 public class OrderService(
     IOrderRepository orders,
+    ICustomerAccountService customers,
     IDiscountCodeRepository codes,
     ILeadRepository leads,
     ICatalogRepository catalog,
@@ -54,10 +56,11 @@ public class OrderService(
         var normalized = DiscountCode.Normalize(request.DiscountCode);
         for (var attempt = 0; attempt < MaxCodeAttempts; attempt++)
         {
-            var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, cancellationToken);
+            var level = customerId is { } id ? await customers.GetResellerLevelAsync(id) : null;
+            var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, level, cancellationToken);
             var code = normalized.Length == 0 ? null : await codes.FindByCodeAsync(normalized, cancellationToken);
             var now = timeProvider.GetUtcNow();
-            var cart = CartCalculator.Calculate(currency, request.Items, productsById, normalized, code, now);
+            var cart = CartCalculator.Calculate(currency, request.Items, productsById, normalized, code, now, level);
             if (cart.DiscountCodeError != null)
             {
                 throw new OrderRejectedException(OrderRejectionReason.DiscountCode, cart);
@@ -147,7 +150,7 @@ public class OrderService(
             && !request.Items.Any(item => item is null))
         {
             var productIds = request.Items.Select(item => item.ProductId).Distinct().ToArray();
-            var productsById = await catalog.GetCardsWithStockAsync(productIds, lead.Language, cancellationToken);
+            var productsById = await catalog.GetCardsWithStockAsync(productIds, lead.Language, null, cancellationToken);
 
             for (var index = 0; index < request.Items.Length; index++)
             {
@@ -180,8 +183,8 @@ public class OrderService(
                         continue;
                     }
 
-                    if (CartCalculator.PriceFixedProduct(currency, entry, item.Quantity)
-                        is not var (originalUnitPrice, unitPrice, discountPercent, tierMinQuantity))
+                    if (CartCalculator.PriceFixedProduct(currency, entry, item.Quantity, null)
+                        is not var (originalUnitPrice, unitPrice, discountPercent, tierMinQuantity, _))
                     {
                         errors[$"items[{index}].productId"] = ["The selected product is not available."];
                         continue;
@@ -526,7 +529,7 @@ public class OrderService(
             var product = line.Product!;
             var originalUnitPrice = line.OriginalUnitPrice!.Value;
             var unitPrice = line.UnitPrice!.Value;
-            var discountPercent = line.TierMinQuantity is null && unitPrice < originalUnitPrice && product.Sale is { } sale
+            var discountPercent = line.TierMinQuantity is null && line.ResellerLevel is null && unitPrice < originalUnitPrice && product.Sale is { } sale
                 ? sale.Percent
                 : 0;
 
@@ -538,7 +541,7 @@ public class OrderService(
                 productsById[line.ProductId].WarrantyMonths,
                 originalUnitPrice,
                 discountPercent,
-                unitPrice, line.CodeDiscount ?? 0m, line.TierMinQuantity));
+                unitPrice, line.CodeDiscount ?? 0m, line.TierMinQuantity, line.ResellerLevel));
         }
 
         return lines;
@@ -589,6 +592,7 @@ public class OrderService(
                 UnitPrice = line.UnitPrice,
                 CodeDiscount = line.CodeDiscount,
                 TierMinQuantity = line.TierMinQuantity,
+                ResellerLevel = line.ResellerLevel,
             });
         }
 
@@ -642,7 +646,7 @@ public class OrderService(
                     item.OriginalUnitPrice,
                     item.DiscountPercent,
                     item.UnitPrice,
-                    item.LineTotal, item.CodeDiscount, item.TierMinQuantity)),
+                    item.LineTotal, item.CodeDiscount, item.TierMinQuantity, item.ResellerLevel)),
         ];
 
         return new(
@@ -703,5 +707,5 @@ public class OrderService(
         int WarrantyMonths,
         decimal OriginalUnitPrice,
         int DiscountPercent,
-        decimal UnitPrice, decimal CodeDiscount = 0m, int? TierMinQuantity = null);
+        decimal UnitPrice, decimal CodeDiscount = 0m, int? TierMinQuantity = null, int? ResellerLevel = null);
 }

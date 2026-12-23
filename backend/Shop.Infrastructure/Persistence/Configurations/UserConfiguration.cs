@@ -14,7 +14,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        builder.ToTable("Users");
+        builder.ToTable("Users", table => table.HasCheckConstraint("CK_Users_ResellerLevel", "[ResellerLevel] BETWEEN 1 AND 3"));
         builder.Property(user => user.PhoneNumber).HasMaxLength(20).IsUnicode(false);
         builder.Property(user => user.FullName).HasMaxLength(CustomerFields.MaxFullNameLength);
 

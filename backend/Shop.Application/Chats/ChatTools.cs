@@ -106,7 +106,7 @@ public sealed class ChatTools(
             cancellationToken);
 
         var ids = page.Items.Select(card => card.Id).ToArray();
-        var stock = await catalog.GetCardsWithStockAsync(ids, language, cancellationToken);
+        var stock = await catalog.GetCardsWithStockAsync(ids, language, null, cancellationToken);
         var specs = await catalog.GetSpecsAsync(ids, cancellationToken);
         Remember(ids);
 

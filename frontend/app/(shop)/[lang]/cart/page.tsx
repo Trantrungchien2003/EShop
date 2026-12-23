@@ -46,6 +46,7 @@ async function CartPageContent() {
         sku: cart.sku,
         originalPrice: product.originalPrice,
         tierNote: product.tierNote,
+        resellerNote: product.resellerNote,
         quantityLabel: cart.quantityLabel,
         decreaseQuantity: cart.decreaseQuantity,
         increaseQuantity: cart.increaseQuantity,

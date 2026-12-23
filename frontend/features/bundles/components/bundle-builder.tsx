@@ -368,9 +368,10 @@ export function BundleBuilder({
                     const chosenQuantity = quantityById.get(product.id);
                     const isChosen = chosenQuantity !== undefined;
                     const line = summaryById.get(product.id);
-                    const tierPrice =
+                    const chosenPrice =
                       line?.quantity === chosenQuantity &&
-                      line?.tierMinQuantity != null
+                      (line?.tierMinQuantity != null ||
+                        line?.resellerLevel != null)
                         ? line.unitPrice
                         : null;
                     const originalPrice =
@@ -430,9 +431,9 @@ export function BundleBuilder({
                                 <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-xs font-semibold text-primary">
                                   {labels.productQuoteOnly}
                                 </p>
-                              ) : tierPrice !== null ? (
+                              ) : chosenPrice !== null ? (
                                 <p className="text-sm font-bold price text-(--sale)">
-                                  {formatPrice(tierPrice, summaryCurrency)}
+                                  {formatPrice(chosenPrice, summaryCurrency)}
                                 </p>
                               ) : hasSale &&
                                 salePrice !== null &&

@@ -7,6 +7,7 @@ describe("readProductFieldErrors", () => {
     expect(
       readProductFieldErrors(
         {
+          "ResellerPrices[1].Price": ["invalid"],
           "priceTiers[0].price": ["invalid"],
           "PriceTiers[2].MinQuantity": ["invalid"],
           "$.priceTiers[1].currencyCode": ["invalid"],
@@ -14,6 +15,7 @@ describe("readProductFieldErrors", () => {
         { isNew: false, tracksSerials: false },
       ).fields,
     ).toEqual([
+      "resellerPrices[1].price",
       "priceTiers[0].price",
       "priceTiers[2].minQuantity",
       "priceTiers[1].currencyCode",

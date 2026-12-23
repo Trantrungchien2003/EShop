@@ -49,6 +49,7 @@ export type ImportErrorCode =
   | "invalidNumber"
   | "invalidPrice"
   | "priceTierConflict"
+  | "resellerPriceConflict"
   | "invalidYesNo"
   | "invalidSku"
   | "invalidSlug"

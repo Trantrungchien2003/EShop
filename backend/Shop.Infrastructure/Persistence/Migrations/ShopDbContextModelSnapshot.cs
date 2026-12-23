@@ -748,6 +748,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ResellerLevel")
+                        .HasColumnType("int");
+
                     b.Property<string>("Sku")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -1149,6 +1152,32 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.ToTable("ProductPriceTiers", t =>
                         {
                             t.HasCheckConstraint("CK_ProductPriceTiers_Price", "[Price] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Shop.Domain.Products.ProductResellerPrice", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CurrencyCode")
+                        .HasMaxLength(3)
+                        .IsUnicode(false)
+                        .HasColumnType("char(3)")
+                        .IsFixedLength();
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ProductId", "Level", "CurrencyCode");
+
+                    b.ToTable("ProductResellerPrices", t =>
+                        {
+                            t.HasCheckConstraint("CK_ProductResellerPrices_Price", "[Price] > 0 AND [Level] BETWEEN 1 AND 3");
                         });
                 });
 
@@ -1674,6 +1703,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("ResellerLevel")
+                        .HasColumnType("int");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)")
                         .UseCollation("Latin1_General_100_CI_AS");
@@ -1696,7 +1728,10 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_ResellerLevel", "[ResellerLevel] BETWEEN 1 AND 3");
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -1931,6 +1966,15 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shop.Domain.Products.ProductResellerPrice", b =>
+                {
+                    b.HasOne("Shop.Domain.Products.Product", null)
+                        .WithMany("ResellerPrices")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Shop.Domain.Products.ProductTranslation", b =>
                 {
                     b.HasOne("Shop.Domain.Products.Product", null)
@@ -2091,6 +2135,8 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Navigation("PriceTiers");
 
                     b.Navigation("Prices");
+
+                    b.Navigation("ResellerPrices");
 
                     b.Navigation("StockMovements");
 

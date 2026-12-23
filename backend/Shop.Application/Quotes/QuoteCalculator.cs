@@ -38,7 +38,7 @@ public static class QuoteCalculator
             var card = entry.Card;
 
             // A product without a price in this currency is quoted by staff, like a quote-only one.
-            if (CartCalculator.PriceFixedProduct(currency, entry, item.Quantity) is not var (originalUnitPrice, unitPrice, discountPercent, _))
+            if (CartCalculator.PriceFixedProduct(currency, entry, item.Quantity, null) is not var (originalUnitPrice, unitPrice, discountPercent, _, _))
             {
                 lines.Add(new(card.Sku, card.Name, item.Quantity, QuoteLineStatus.QuoteOnly, null, null, 0, null));
                 continue;

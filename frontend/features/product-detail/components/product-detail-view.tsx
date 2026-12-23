@@ -31,6 +31,7 @@ import {
   ProductAccessoriesSkeleton,
 } from "./product-accessories";
 import { ProductGallery } from "./product-gallery";
+import { ResellerPrice } from "./reseller-price";
 import { ProductVideo } from "./product-video";
 import { RelatedProducts, RelatedProductsSkeleton } from "./related-products";
 
@@ -190,6 +191,14 @@ export function ProductDetailView({
               <p className="text-3xl font-bold price text-primary">
                 {formatPrice(originalPrice, currency)}
               </p>
+            )}
+            {!isQuoteOnly && (
+              <ResellerPrice
+                key={product.id + currency}
+                productId={product.id}
+                currency={currency}
+                label={detail.resellerPrice}
+              />
             )}
             {!isQuoteOnly && tiers.length > 0 && (
               <ul className="space-y-1 text-sm text-muted-foreground">

@@ -41,6 +41,28 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task ResellerErrorsIdentifySubmittedRowAndFieldAsync()
+    {
+        var body = JsonSerializer.SerializeToNode(NewRequest(), JsonSerializerOptions.Web)!.AsObject();
+        body["resellerPrices"] = JsonNode.Parse("""
+            [
+              {"currencyCode":"vnd","level":4,"price":1},
+              {"currencyCode":"vnd","level":1,"price":1.5},
+              {"currencyCode":"vnd","level":1,"price":0},
+              {"currencyCode":"usd","level":1,"price":52.5},
+              {"currencyCode":"usd","level":2,"price":1.123}
+            ]
+            """);
+        using var response = await _client.PostAsJsonAsync(_path, body);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("errors");
+        foreach (var field in new[] { "[0].level", "[1].price", "[2].level", "[2].price", "[3].price", "[4].price" })
+        {
+            Assert.True(errors.TryGetProperty($"resellerPrices{field}", out _));
+        }
+    }
+
+    [Fact]
     public async Task TierErrorsIdentifySubmittedRowAndFieldAsync()
     {
         var body = JsonSerializer.SerializeToNode(NewRequest(), JsonSerializerOptions.Web)!.AsObject();

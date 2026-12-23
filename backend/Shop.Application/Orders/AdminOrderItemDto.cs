@@ -16,4 +16,4 @@ public sealed record AdminOrderItemDto(
     bool TracksSerials,
     IReadOnlyList<string> SerialNumbers,
     decimal CodeDiscount,
-    int? TierMinQuantity = null);
+    int? TierMinQuantity = null, int? ResellerLevel = null);
