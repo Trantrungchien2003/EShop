@@ -17,8 +17,6 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   PackageIcon,
-  PauseIcon,
-  PlayIcon,
   TagIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -47,8 +45,6 @@ type HomeHeroBannerProps = {
     tabsLabel: string;
     previousSlide: string;
     nextSlide: string;
-    pauseSlides: string;
-    playSlides: string;
   };
   countdownLabels: SaleCountdownLabels;
 };
@@ -163,7 +159,7 @@ function SlideBody({
             <SaleCountdown
               endAt={slide.endAt}
               labels={countdownLabels}
-              variant="on-blue"
+              variant="on-red"
             />
           )}
 
@@ -226,7 +222,7 @@ function SlideBody({
  * Center hero banner: labelled tabs above a sliding stage (desktop) or a
  * scroll-snap swipe strip (phones). The chosen slide pushes the old one out
  * sideways. Slides move on by themselves every few seconds while nobody is
- * using the banner, and a pause button stops them.
+ * using the banner (pausing on hover, keyboard focus, or a hidden tab).
  */
 export function HomeHeroBanner({
   locale,
@@ -241,7 +237,6 @@ export function HomeHeroBanner({
   const baseId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
   const [change, setChange] = useState<SlideChange | null>(null);
-  const [isStopped, setIsStopped] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [isPageHidden, setIsPageHidden] = useState(false);
@@ -272,7 +267,6 @@ export function HomeHeroBanner({
 
   const isPlaying = shouldAutoplay({
     slideCount: slides.length,
-    isStopped,
     isHovered,
     hasFocus,
     isPageHidden,
@@ -380,7 +374,7 @@ export function HomeHeroBanner({
       onPointerLeave={() => setIsHovered(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="flex flex-1 flex-col overflow-hidden tile-3d"
+      className="hero-banner flex flex-1 flex-col overflow-hidden tile-3d"
     >
       {/* Labelled tabs above the slide area. */}
       <div
@@ -503,31 +497,21 @@ export function HomeHeroBanner({
           <>
             <button
               type="button"
+              data-side="prev"
               aria-label={labels.previousSlide}
               onClick={() => goToSlide(safeIndex - 1, "prev")}
-              className="absolute top-1/2 left-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
+              className="hero-banner-arrow absolute top-1/2 left-2.5 z-20 hidden size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:inline-flex"
             >
               <ChevronLeftIcon className="size-5" aria-hidden="true" />
             </button>
             <button
               type="button"
+              data-side="next"
               aria-label={labels.nextSlide}
               onClick={() => goToSlide(safeIndex + 1, "next")}
-              className="absolute top-1/2 right-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
+              className="hero-banner-arrow absolute top-1/2 right-2.5 z-20 hidden size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:inline-flex"
             >
               <ChevronRightIcon className="size-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label={isStopped ? labels.playSlides : labels.pauseSlides}
-              onClick={() => setIsStopped(!isStopped)}
-              className="absolute right-2.5 bottom-2.5 z-20 inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
-            >
-              {isStopped ? (
-                <PlayIcon className="size-4" aria-hidden="true" />
-              ) : (
-                <PauseIcon className="size-4" aria-hidden="true" />
-              )}
             </button>
           </>
         )}

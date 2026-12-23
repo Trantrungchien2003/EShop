@@ -361,10 +361,10 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 - [x] A customer can build a set from several categories, share its link, add it to the cart and download a PDF quote in Vietnamese or English whose prices match the cart.
 - [x] On a set of 30 sample questions, AI prices and specs match the database.
 - [x] Asked about a product not sold, the AI says so and invents nothing.
-- [ ] A request for staff creates a notification.
+- [x] A request for staff creates a notification.
 - [ ] Successful and failed test payments both update the order correctly.
 
-VNPay is checked with API tests that sign answers the way VNPay does; a run against the VNPay sandbox needs the shop's merchant account.
+The staff notification is checked with API tests: a request from the chat queues the staff email, which links the conversation by its number (2026-12-23). VNPay is checked with API tests that sign answers the way VNPay does; the payment criterion waits for a run against the VNPay sandbox with the shop's test account (#37).
 
 **Compare and wishlist (CU-14, brought forward from phase 4)**
 

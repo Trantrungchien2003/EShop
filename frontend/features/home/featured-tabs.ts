@@ -1,5 +1,11 @@
+import { getCategoryCutout } from "@/lib/catalog/category-visuals";
 import type { CatalogProduct } from "@/lib/catalog/types";
 import type { Locale } from "@/lib/i18n/locales";
+
+import { formatProductCount } from "./home-helpers";
+
+/** Number of cards shown beside the left promo panel on wide desktop screens. */
+export const FEATURED_ROW_SLOTS = 4;
 
 export type FeaturedTabKey = "onSale" | "bestSellers" | "newest";
 
@@ -9,9 +15,25 @@ export type FeaturedCategoryOption = {
   slug: string;
 };
 
+export type FeaturedCategoryVisual =
+  | { kind: "cutout"; src: string; width: number; height: number }
+  | { kind: "product"; src: string };
+
+export type FeaturedCategoryCard = {
+  id: number;
+  name: string;
+  slug: string;
+  enSlug: string;
+  href: string;
+  totalCount: number;
+  countLabel: string;
+  visual: FeaturedCategoryVisual | null;
+};
+
 export type FeaturedTabGroup = {
   key: FeaturedTabKey;
   label: string;
+  promoText: string;
   allProducts: CatalogProduct[];
   byCategory: Record<number, CatalogProduct[]>;
   availableCategories: FeaturedCategoryOption[];
@@ -23,6 +45,16 @@ type CategoryProductInput = {
   name: string;
   slug: string;
   products: readonly CatalogProduct[];
+};
+
+export type CategoryCardInput = {
+  id: number;
+  name: string;
+  slug: string;
+  viSlug: string;
+  enSlug: string;
+  totalCount: number;
+  newestImageUrl: string | null;
 };
 
 /** Maps each newest product to its category in the menu. */
@@ -88,6 +120,9 @@ export function buildFeaturedTabs(options: {
     onSale: string;
     bestSellers: string;
     newest: string;
+    onSalePromo: string;
+    bestSellersPromo: string;
+    newestPromo: string;
   };
 }): FeaturedTabGroup[] {
   const {
@@ -110,6 +145,7 @@ export function buildFeaturedTabs(options: {
     tabs.push({
       key: "onSale",
       label: labels.onSale,
+      promoText: labels.onSalePromo,
       allProducts: [...onSaleProducts],
       byCategory: grouped.byCategory,
       availableCategories: grouped.availableCategories,
@@ -126,6 +162,7 @@ export function buildFeaturedTabs(options: {
     tabs.push({
       key: "bestSellers",
       label: labels.bestSellers,
+      promoText: labels.bestSellersPromo,
       allProducts: [...bestSellers],
       byCategory: grouped.byCategory,
       availableCategories: grouped.availableCategories,
@@ -151,6 +188,7 @@ export function buildFeaturedTabs(options: {
     tabs.push({
       key: "newest",
       label: labels.newest,
+      promoText: labels.newestPromo,
       allProducts: [...newestProducts],
       byCategory,
       availableCategories,
@@ -159,6 +197,104 @@ export function buildFeaturedTabs(options: {
   }
 
   return tabs;
+}
+
+/** Builds category discovery cards from real catalog categories using cut-outs or newest photos. */
+export function buildFeaturedCategoryCards(options: {
+  locale: Locale;
+  categories: readonly CategoryCardInput[];
+  countSingular: string;
+  countPlural: string;
+}): FeaturedCategoryCard[] {
+  const { locale, categories, countSingular, countPlural } = options;
+  const cards: FeaturedCategoryCard[] = [];
+
+  for (const category of categories) {
+    if (category.totalCount <= 0) continue;
+
+    const cutout = getCategoryCutout([
+      category.enSlug,
+      category.viSlug,
+      category.slug,
+    ]);
+    const visual: FeaturedCategoryVisual | null = cutout
+      ? { kind: "cutout", ...cutout }
+      : category.newestImageUrl
+        ? { kind: "product", src: category.newestImageUrl }
+        : null;
+
+    cards.push({
+      id: category.id,
+      name: category.name,
+      slug: category.slug,
+      enSlug: category.enSlug,
+      href: `/${locale}/categories/${category.slug}`,
+      totalCount: category.totalCount,
+      countLabel: formatProductCount(
+        category.totalCount,
+        countSingular,
+        countPlural,
+      ),
+      visual,
+    });
+  }
+
+  return cards;
+}
+
+/**
+ * Picks real non-empty categories to fill remaining slots when a featured tab
+ * has fewer products than `targetSlots`. Excludes the actively filtered category,
+ * avoids duplicates, and prefers categories not already represented in the tab's
+ * visible products before falling back to other non-empty categories.
+ */
+export function selectFillerCategories(options: {
+  productCount: number;
+  categories: readonly FeaturedCategoryCard[];
+  targetSlots?: number;
+  excludedCategoryId?: number | null;
+  representedCategoryIds?: ReadonlySet<number>;
+}): FeaturedCategoryCard[] {
+  const {
+    productCount,
+    categories,
+    targetSlots = FEATURED_ROW_SLOTS,
+    excludedCategoryId = null,
+    representedCategoryIds,
+  } = options;
+
+  const needed = Math.max(0, targetSlots - productCount);
+  if (needed === 0) return [];
+
+  const seen = new Set<number>();
+  const eligible: FeaturedCategoryCard[] = [];
+  for (const category of categories) {
+    if (
+      category.totalCount <= 0 ||
+      category.id === excludedCategoryId ||
+      seen.has(category.id)
+    ) {
+      continue;
+    }
+    seen.add(category.id);
+    eligible.push(category);
+  }
+
+  if (!representedCategoryIds || representedCategoryIds.size === 0) {
+    return eligible.slice(0, needed);
+  }
+
+  const unrepresented: FeaturedCategoryCard[] = [];
+  const represented: FeaturedCategoryCard[] = [];
+  for (const category of eligible) {
+    if (representedCategoryIds.has(category.id)) {
+      represented.push(category);
+    } else {
+      unrepresented.push(category);
+    }
+  }
+
+  return [...unrepresented, ...represented].slice(0, needed);
 }
 
 /** Resolves the visible products and matching "See all" URL for the chosen tab and category chip. */

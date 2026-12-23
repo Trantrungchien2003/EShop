@@ -361,10 +361,10 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 - [x] Khách ghép được một bộ từ nhiều danh mục, gửi được link của bộ, thêm cả bộ vào giỏ và tải báo giá PDF tiếng Việt hoặc tiếng Anh có giá khớp với giỏ hàng.
 - [x] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
 - [x] Hỏi sản phẩm không bán, AI nói không có và không bịa.
-- [ ] Yêu cầu gặp nhân viên tạo được thông báo.
+- [x] Yêu cầu gặp nhân viên tạo được thông báo.
 - [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
 
-VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNPay ký; chạy thử trên sandbox VNPay cần tài khoản merchant của cửa hàng.
+Thông báo cho nhân viên đã được kiểm tra bằng test API: yêu cầu gửi từ chat đưa email cho nhân viên vào hàng đợi, email dẫn tới cuộc trò chuyện theo số của nó (23/12/2026). VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNPay ký; tiêu chí thanh toán chờ chạy thử trên sandbox VNPay bằng tài khoản thử của cửa hàng (#37).
 
 **So sánh và yêu thích (KH-14, làm sớm từ đợt 4)**
 

@@ -1,19 +1,34 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import {
+  useId,
+  useState,
+  type AnimationEvent,
+  type KeyboardEvent,
+} from "react";
 import { cn } from "cn";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, FlameIcon, SparklesIcon, TagIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
+import { CategoryIcon } from "@/components/category-icon";
 import type { ProductCardLabels } from "@/components/product-card";
-import { ProductCarousel } from "@/components/product-carousel";
+import {
+  ProductCarousel,
+  type ProductCarouselTrailingItem,
+} from "@/components/product-carousel";
 import type { Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
 import {
+  FEATURED_ROW_SLOTS,
   resolveFeaturedSelection,
+  selectFillerCategories,
+  type FeaturedCategoryCard,
   type FeaturedTabGroup,
+  type FeaturedTabKey,
 } from "../featured-tabs";
+import { formatProductCount } from "../home-helpers";
 import { HomeSectionHeading, SEE_ALL_LINK_CLASS } from "./home-section-heading";
 
 type HomeFeaturedTabsProps = {
@@ -21,26 +36,108 @@ type HomeFeaturedTabsProps = {
   currency: Currency;
   heading: string;
   tabs: readonly FeaturedTabGroup[];
+  categoryCards: readonly FeaturedCategoryCard[];
   productLabels: ProductCardLabels;
   labels: {
     tabsLabel: string;
     categoryFilterLabel: string;
     allCategories: string;
     seeAll: string;
+    exploreCategoryBadge: string;
+    exploreCategoryAction: string;
+    countSingular: string;
+    countPlural: string;
     carouselPrevious: string;
     carouselNext: string;
   };
 };
 
+const MAPLE_LEAF_PATH =
+  "M12 2l2.1 2.7 3.5-1.5-1.1 3.3 2.8 1.5-3.4 1.1.3 2.4-2.9-1.6-1.3 2-1.3-2-2.9 1.6.3-2.4-3.4-1.1 2.8-1.5-1.1-3.3 3.5 1.5z";
+
+const TAB_ICONS: Record<FeaturedTabKey, typeof TagIcon> = {
+  onSale: TagIcon,
+  bestSellers: FlameIcon,
+  newest: SparklesIcon,
+};
+
+function CategoryDiscoveryCard({
+  category,
+  badgeLabel,
+  actionLabel,
+}: {
+  category: FeaturedCategoryCard;
+  badgeLabel: string;
+  actionLabel: string;
+}) {
+  return (
+    <Link
+      href={category.href}
+      className="group relative flex h-full flex-col overflow-hidden tile-3d transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#d0d0d0] hover:shadow-[0_8px_20px_-8px_rgb(0_0_0/0.14)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+    >
+      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fff9f9_0%,#ffffff_100%)] p-4 pt-9 sm:p-5 sm:pt-10">
+        <span className="absolute top-2.5 left-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-[#fff0f1] px-2.5 py-0.5 text-[11px] font-bold text-primary">
+          {badgeLabel}
+        </span>
+
+        {category.visual?.kind === "cutout" ? (
+          <Image
+            src={category.visual.src}
+            alt=""
+            width={category.visual.width}
+            height={category.visual.height}
+            sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
+            className="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_12px_10px_rgb(0_0_0/0.14)] transition-[translate] duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+          />
+        ) : category.visual?.kind === "product" ? (
+          <Image
+            src={category.visual.src}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
+            className="object-contain p-4 pt-9 sm:p-5 sm:pt-10"
+          />
+        ) : (
+          <CategoryIcon
+            slug={category.enSlug || category.slug}
+            className="size-12 text-primary/40"
+          />
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-1.5 border-t border-border bg-white p-3 sm:p-4">
+        <h3 className="line-clamp-2 min-h-[2.6em] text-sm leading-snug font-bold text-card-foreground transition-colors group-hover:text-primary motion-reduce:transition-none sm:text-[15px]">
+          {category.name}
+        </h3>
+        <p className="text-xs font-medium text-muted-foreground">
+          {category.countLabel}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-2 border-t border-border/80 bg-card px-3 py-2.5 text-sm font-bold text-primary sm:px-4">
+        <span>{actionLabel}</span>
+        <ArrowRightIcon
+          className="size-4 shrink-0 transition-[translate] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          aria-hidden="true"
+        />
+      </div>
+    </Link>
+  );
+}
+
 /**
- * Interactive "Nổi bật / Featured" product tabs block with category filter chips
- * and a horizontal 5-up (desktop) / 2-up (phone) product carousel.
+ * Interactive "Nổi bật / Featured" product tabs block:
+ * - Left Brand Red promo panel on desktop (>= 1024px) matching the row height.
+ * - Real product cards on the right, filling empty slots with real category
+ *   discovery cards when the active tab has fewer than 4 items.
+ * - Gentle 200ms fade-in when switching tabs or category chips (reduced-motion safe).
  */
 export function HomeFeaturedTabs({
   locale,
   currency,
   heading,
   tabs,
+  categoryCards,
   productLabels,
   labels,
 }: HomeFeaturedTabsProps) {
@@ -49,6 +146,8 @@ export function HomeFeaturedTabs({
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     null,
   );
+  const [isEntering, setIsEntering] = useState(false);
+  const [panelVersion, setPanelVersion] = useState(0);
 
   const safeIndex = Math.min(activeTabIndex, tabs.length - 1);
   const activeTab = tabs[safeIndex];
@@ -60,10 +159,51 @@ export function HomeFeaturedTabs({
     locale,
   );
 
+  const representedCategoryIds = new Set(
+    activeTab.availableCategories.map((category) => category.id),
+  );
+  const fillerCategories = selectFillerCategories({
+    productCount: products.length,
+    categories: categoryCards,
+    targetSlots: FEATURED_ROW_SLOTS,
+    excludedCategoryId: selectedCategoryId,
+    representedCategoryIds,
+  });
+
+  const trailingItems: ProductCarouselTrailingItem[] = fillerCategories.map(
+    (category) => ({
+      key: `explore-category-${category.id}`,
+      content: (
+        <CategoryDiscoveryCard
+          category={category}
+          badgeLabel={labels.exploreCategoryBadge}
+          actionLabel={labels.exploreCategoryAction}
+        />
+      ),
+    }),
+  );
+
+  const TabIcon = TAB_ICONS[activeTab.key];
+  const visibleCountLabel = formatProductCount(
+    products.length,
+    labels.countSingular,
+    labels.countPlural,
+  );
+
   function selectTab(nextIndex: number) {
     const wrapped = ((nextIndex % tabs.length) + tabs.length) % tabs.length;
+    if (wrapped === safeIndex && selectedCategoryId === null) return;
     setActiveTabIndex(wrapped);
     setSelectedCategoryId(null);
+    setPanelVersion((version) => version + 1);
+    setIsEntering(true);
+  }
+
+  function selectCategory(nextCategoryId: number | null) {
+    if (nextCategoryId === selectedCategoryId) return;
+    setSelectedCategoryId(nextCategoryId);
+    setPanelVersion((version) => version + 1);
+    setIsEntering(true);
   }
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -78,6 +218,10 @@ export function HomeFeaturedTabs({
     event.preventDefault();
     selectTab(target);
     document.getElementById(`${baseId}-tab-${target}`)?.focus();
+  }
+
+  function handlePanelEntered(event: AnimationEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) setIsEntering(false);
   }
 
   return (
@@ -140,7 +284,7 @@ export function HomeFeaturedTabs({
           <button
             type="button"
             aria-pressed={selectedCategoryId === null}
-            onClick={() => setSelectedCategoryId(null)}
+            onClick={() => selectCategory(null)}
             className={cn(
               "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
               selectedCategoryId === null
@@ -158,7 +302,7 @@ export function HomeFeaturedTabs({
                 key={category.id}
                 type="button"
                 aria-pressed={isPressed}
-                onClick={() => setSelectedCategoryId(category.id)}
+                onClick={() => selectCategory(category.id)}
                 className={cn(
                   "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
                   isPressed
@@ -178,17 +322,81 @@ export function HomeFeaturedTabs({
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${safeIndex}`}
       >
-        <ProductCarousel
-          key={`${activeTab.key}-${selectedCategoryId ?? "all"}`}
-          products={products}
-          locale={locale}
-          currency={currency}
-          labels={productLabels}
-          prevLabel={labels.carouselPrevious}
-          nextLabel={labels.carouselNext}
-          headingLevel="h3"
-          desktopVisible={5}
-        />
+        <div
+          key={panelVersion}
+          data-enter={isEntering ? "" : undefined}
+          onAnimationEnd={handlePanelEntered}
+          className="featured-tab-panel grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[260px_minmax(0,1fr)]"
+        >
+          {/* Left promo panel on desktop (>= 1024px), matching the product row height */}
+          <div className="relative hidden flex-col justify-between overflow-hidden rounded-xl bg-[linear-gradient(155deg,#d70018_0%,#b80014_58%,#9e0012_100%)] p-5 text-white shadow-xs lg:mt-1 lg:mb-2.5 lg:flex">
+            <div
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_12%,rgb(255_255_255/0.16),transparent_52%)]" />
+              <svg
+                viewBox="0 0 24 24"
+                className="absolute -right-5 -bottom-4 size-32 -rotate-12 text-white/[0.09]"
+                fill="currentColor"
+              >
+                <path d={MAPLE_LEAF_PATH} />
+              </svg>
+              <svg
+                viewBox="0 0 24 24"
+                className="absolute top-20 -right-2 size-16 rotate-24 text-white/[0.07]"
+                fill="currentColor"
+              >
+                <path d={MAPLE_LEAF_PATH} />
+              </svg>
+            </div>
+
+            <div className="relative z-10 space-y-3">
+              <span
+                className="inline-flex size-10 items-center justify-center rounded-xl bg-black/20 text-white"
+                aria-hidden="true"
+              >
+                <TabIcon className="size-5" />
+              </span>
+
+              <div className="space-y-1.5">
+                <p className="text-xl leading-snug font-extrabold tracking-[-0.015em] text-white">
+                  {activeTab.label}
+                </p>
+                <p className="text-sm leading-relaxed text-white/90">
+                  {activeTab.promoText}
+                </p>
+              </div>
+            </div>
+
+            <div className="relative z-10 mt-6 space-y-3">
+              <span className="inline-flex items-center rounded-full bg-black/20 px-2.5 py-0.5 text-xs font-semibold text-white">
+                {visibleCountLabel}
+              </span>
+
+              <Link
+                href={seeAllHref}
+                className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-primary press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none"
+              >
+                <span>{labels.seeAll}</span>
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <ProductCarousel
+            key={`${activeTab.key}-${selectedCategoryId ?? "all"}`}
+            products={products}
+            trailingItems={trailingItems}
+            locale={locale}
+            currency={currency}
+            labels={productLabels}
+            prevLabel={labels.carouselPrevious}
+            nextLabel={labels.carouselNext}
+            headingLevel="h3"
+            desktopVisible={4}
+          />
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
@@ -12,8 +18,14 @@ import type { Locale } from "@/lib/i18n/locales";
 const CAROUSEL_IMAGE_SIZES =
   "(min-width: 1280px) 260px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
 
+export type ProductCarouselTrailingItem = {
+  key: string;
+  content: ReactNode;
+};
+
 type ProductCarouselProps = {
   products: readonly CatalogProduct[];
+  trailingItems?: readonly ProductCarouselTrailingItem[];
   locale: Locale;
   currency: Currency;
   labels: ProductCardLabels;
@@ -30,6 +42,7 @@ type ProductCarouselProps = {
  */
 export function ProductCarousel({
   products,
+  trailingItems,
   locale,
   currency,
   labels,
@@ -58,6 +71,8 @@ export function ProductCarousel({
     );
   }, []);
 
+  const totalItemCount = products.length + (trailingItems?.length ?? 0);
+
   useEffect(() => {
     const element = trackRef.current;
     if (!element) return;
@@ -73,7 +88,7 @@ export function ProductCarousel({
       window.cancelAnimationFrame(frame);
       observer?.disconnect();
     };
-  }, [products.length, updateScrollState]);
+  }, [totalItemCount, updateScrollState]);
 
   function scrollByDirection(direction: -1 | 1) {
     const element = trackRef.current;
@@ -115,6 +130,14 @@ export function ProductCarousel({
               headingLevel={headingLevel}
               imageSizes={CAROUSEL_IMAGE_SIZES}
             />
+          </li>
+        ))}
+        {trailingItems?.map((item) => (
+          <li
+            key={item.key}
+            className={cn("grid shrink-0 snap-start", itemWidthClass)}
+          >
+            {item.content}
           </li>
         ))}
       </ul>

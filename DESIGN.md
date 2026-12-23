@@ -117,7 +117,7 @@ ACHOEN is a clean, high-density Vietnamese electronics retail storefront built f
 The storefront identity is anchored by the custom inline SVG **ACHOEN** emblem: bold typography beneath an autumn maple-leaf canopy (red-orange, rust brown, amber gold) with a curled black cat with luminous amber eyes resting on fallen maple leaves below. Nothing on the storefront is fabricated: prices, discounts, countdowns, and best sellers come directly from the API.
 
 **Key Characteristics:**
-- Dense, scannable Vietnamese retail layout: white top utility strip, sticky Brand Red (`#d70018`) header with ACHOEN logo, Categories mega-menu, Deliver-to selector, white search field, cart, account, and language switcher; 3-column home hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & business/support links); sale strip; Featured product tabs; per-category promo + product carousels; industry solutions; brands; consultation band; and dark charcoal footer (`#1f1f1f`).
+- Dense, scannable Vietnamese retail layout: white top utility strip, sticky Brand Red (`#d70018`) header with ACHOEN logo, Categories mega-menu, Deliver-to selector, white search field, cart, account, and language switcher; 3-column home hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & business/support links); Brand Red gradient sale banner with up to 4 real on-sale mini product cards; Featured product tabs with a left Brand Red promo panel and category discovery filler cards; per-category promo + product carousels; industry solutions; brands; consultation band; and dark charcoal footer (`#1f1f1f`).
 - Neutral light gray ground (`#f4f4f4`) with flat white cards (`12px` radius, `1px solid #e5e5e5`, subtle hover elevation instead of 3D tilt or thick colored edges).
 - Bold Brand Red (`#d70018`, hover `#b80014`) across the sticky header, primary buttons, selling prices, discount badges, active tabs, section accent bars, and wishlist hearts.
 - One customer typeface, Be Vietnam Pro, designed for Vietnamese diacritics, with tabular numerals (`tnum`) on every price and countdown digit.
@@ -185,7 +185,7 @@ A neutral `#f4f4f4` ground, pure white cards, dark charcoal ink, and one strong 
 
 Content column max-width is `1440px` (`90rem`) with `16px` horizontal padding on phones, `24px` at `640px`, and `32px` at `1024px`.
 - Home hero row: 3-column grid from `1280px` (`220px | minmax(0,1fr) | 260px`, `16px` gap): category rail on the left, tabbed sliding banner + 3 promo tiles in the center, and welcome + Business/Support links on the right. Between `1024px` and `1279px` the right links collapse into a horizontal chip strip below; below `1024px` only the center banner, 3 promo tiles, and chip strip show.
-- Product carousels show 2 cards on phones, 3 at `640px`, 4 at `1024px`, and 5 at `1280px` (4 beside the `240–260px` category promo panel).
+- Product carousels show 2 cards on phones, 3 at `640px`, 4 at `1024px`, and 5 at `1280px` (4 beside the `240–260px` Featured and category promo panels).
 - Touch targets are at least `44px` (`min-h-11 sm:min-h-10`) on phones with zero horizontal page overflow at `375px`.
 - Breakpoints: `640px` (`sm`), `768px` (`md`), `1024px` (`lg`), `1280px` (`xl`).
 
@@ -199,9 +199,9 @@ Heavy 3D borders, blue pedestals, and mouse-tilt card transforms are removed in 
 - **Floating Controls / Chat Panel** (`shadow-md`, `shadow-lg`, `shadow-2xl`): standard neutral shadows.
 
 ### Named Motion Rules
-**The Purposeful Motion Rule.** Only two elements animate on load: the ACHOEN header logo (stops within 4.8 seconds and settles at rest, WCAG 2.2.2) and the hero banner slides (auto-advance every 5 seconds via `HERO_AUTOPLAY_MS`, pausing on pointer hover, keyboard focus, hidden tab, or explicit pause button). All other transitions answer user actions directly (slide push `500ms`, odometer countdown `280ms`, cart badge pop `500ms`, back-to-top fade `200ms`).
+**The Purposeful Motion Rule.** Only two elements animate on load: the ACHOEN header logo (stops within 4.8 seconds and settles at rest, WCAG 2.2.2) and the hero banner slides (auto-advance every 5 seconds via `HERO_AUTOPLAY_MS`, pausing on pointer hover, keyboard focus, or a hidden tab). All other transitions answer user actions directly (slide push `500ms`, banner arrow hover/focus reveal `200ms ease-out` via opacity and `translate`, featured tab fade-in `200ms ease-out`, odometer countdown `280ms`, cart badge pop `500ms`, back-to-top fade `200ms`).
 
-**The Stillness Rule.** Under `prefers-reduced-motion: reduce`, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in `150ms`, countdown values cross-fade, and the cart count flashes softly without scaling.
+**The Stillness Rule.** Under `prefers-reduced-motion: reduce`, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in `150ms`, hero prev/next arrows fade opacity without sliding, featured tabs swap without fading, countdown values cross-fade, and the cart count flashes softly without scaling.
 
 ## Shapes
 
@@ -219,7 +219,13 @@ Sticky `#d70018` Brand Red bar (`68px` tall from `1024px`, `--shop-sticky-h: 4.2
 White `12px`-rounded card (`border-[#e5e5e5]`), pure white square photo area, top-left `#d70018` `-x%` sale pill when discounted, top-right `#1f1f1f/85` out-of-stock pill or white/red quote-only pill, 2-line `#1f1f1f` name, bold `#d70018` selling price (with `#6b6b6b` struck-through original price on sales), and bottom action row with Compare toggle and Brand Red Wishlist heart. Flat at rest; subtle border darken and soft neutral shadow on hover.
 
 ### Hero banner
-White `12px`-rounded card with hairline-divided top tabs (active tab `#fff5f5` with `3px` `#d70018` bottom underline) over a sliding viewport: Brand Red gradient sale slide first when a sale runs (white `-x%` pill, white countdown blocks, white CTA), followed by clean white/light-gray category slides with cut-out hardware and `#d70018` price & CTA. Auto-advances every 5 seconds with pause control.
+White `12px`-rounded card with hairline-divided top tabs (active tab `#fff5f5` with `3px` `#d70018` bottom underline) over a sliding viewport: Brand Red gradient sale slide first when a sale runs (white `-x%` pill, white countdown blocks, white CTA), followed by clean white/light-gray category slides with cut-out hardware and `#d70018` price & CTA. Auto-advances every 5 seconds, pausing on pointer hover, keyboard focus, or a hidden tab (no pause button). Prev/next arrow buttons stay hidden at rest on pointer devices, fade and slide slightly inward (`200ms ease-out` via `opacity` and `translate`, opacity-only under reduced motion) on banner hover or button `focus-visible`, and stay hidden on touch devices (`@media (hover: none)`), where swipe and tabs navigate slides.
+
+### Sale banner
+Full-width Brand Red gradient banner (`#d70018` to `#9e0012`, `12px` radius, ~160–200px tall on desktop) rendered only while at least one sale is active, with static translucent autumn maple-leaf accents echoing the ACHOEN emblem. Left: oversized highest `-x%` discount figure, heading, active sale count, white-block `SaleCountdown`, and white-on-red "See all" CTA. Right: up to 4 real on-sale products as compact white cards (image, `-x%` pill, bold `#d70018` sale price, struck-through `#6b6b6b` original price), right-aligned on desktop (horizontal spotlight cards when 1–2 items, compact vertical cards when 3–4 items) and horizontally scrollable on phones without page overflow.
+
+### Featured tabs
+Primary group tabs ("On sale" / "Best sellers" / "New arrivals") and optional category filter chips above a 2-column desktop (`lg+`) panel: a Brand Red gradient left promo panel matching card height (tab title, factual short description, real item count, white "See all" CTA) paired with a 4-up row of `ProductCard` items. When a tab has fewer than 4 products, empty slots fill with real "Explore category" discovery cards (cut-out hardware or newest product photo, category name, product count, and "View" link) without mixing products across tabs. Switching tabs or category chips fades the panel in gently (`200ms ease-out`, instant under reduced motion).
 
 ### Footer
 Dark charcoal `#1f1f1f` surface with a `2px` `#d70018` top border, white-badged ACHOEN logo (`autoPlay={false}`), store details from `/api/store`, category/policy/quick-link columns in `text-white/80 hover:text-white`, and `© ACHOEN` copyright.
@@ -238,5 +244,5 @@ Dark charcoal `#1f1f1f` surface with a `2px` `#d70018` top border, white-badged 
 - **Don't** reintroduce sky-blue surfaces, 3D card tilt, blue pedestals, or thick colored bottom edges on customer pages.
 - **Don't** nest cards inside cards; use `1px solid #e5e5e5` hairlines inside shared surfaces.
 - **Don't** copy logos, copy, images, or exact section layouts from third-party retailers.
-- **Don't** add infinite auto-playing animations (the hero carousel with its pause button is the sole continuous motion; the logo stops after ≤ 5s).
+- **Don't** add infinite auto-playing animations (the hero carousel, pausing on hover, focus, or a hidden tab, is the sole continuous motion; the logo stops after ≤ 5s).
 - **Don't** edit admin pages (`app/admin`, `features/admin-*`) with customer `.shop-theme` red styling.

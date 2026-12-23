@@ -546,6 +546,56 @@ html:has(> body.shop-theme) {
 }
 
 /*
+ * Hero banner prev/next arrows: hidden at rest on pointer devices, fade and
+ * slide inward from the edge on banner hover or button focus-visible.
+ * Hidden on touch devices where swipe and tabs already navigate slides.
+ */
+.hero-banner-arrow {
+  opacity: 0;
+  pointer-events: none;
+  --arrow-shift: -0.5rem;
+  translate: var(--arrow-shift) -50%;
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.hero-banner-arrow[data-side="next"] {
+  --arrow-shift: 0.5rem;
+}
+
+.hero-banner:hover .hero-banner-arrow,
+.hero-banner-arrow:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 -50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-arrow {
+    translate: 0 -50%;
+    transition: opacity 200ms ease-out;
+  }
+}
+
+@media (hover: none) {
+  .hero-banner-arrow {
+    display: none;
+  }
+}
+
+/* Gentle opacity entrance when switching tabs or category chips in Featured. */
+.featured-tab-panel[data-enter] {
+  animation: fade-in 200ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
  * A changed countdown value rolls like an odometer: the old one leaves below as
  * the new one comes in from above, so the box is never empty. Reduced motion
  * cross-fades them in place.

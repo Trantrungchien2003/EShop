@@ -172,8 +172,6 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
               tabsLabel: home.heroTabsLabel,
               previousSlide: home.heroPreviousSlide,
               nextSlide: home.heroNextSlide,
-              pauseSlides: home.heroPauseSlides,
-              playSlides: home.heroPlaySlides,
             }}
             countdownLabels={{ endsIn: home.saleEndsIn, ...home.countdown }}
           />

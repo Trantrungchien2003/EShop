@@ -57,7 +57,10 @@ export function HomeFeaturedSkeleton() {
           />
         ))}
       </div>
-      <ProductRowSkeleton />
+      <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="hidden h-80 animate-pulse rounded-xl bg-muted motion-reduce:animate-none lg:block" />
+        <ProductRowSkeleton count={4} />
+      </div>
     </section>
   );
 }

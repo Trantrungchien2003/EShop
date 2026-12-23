@@ -16,7 +16,7 @@ export type SaleCountdownLabels = {
 type SaleCountdownProps = {
   endAt: string;
   labels: SaleCountdownLabels;
-  variant?: "on-blue" | "on-light";
+  variant?: "on-red" | "on-blue" | "on-light";
 };
 
 function pad(value: number): string {
@@ -61,7 +61,7 @@ function RollingValue({ value }: { value: number }) {
 export function SaleCountdown({
   endAt,
   labels,
-  variant = "on-blue",
+  variant = "on-red",
 }: SaleCountdownProps) {
   const [parts, setParts] = useState<CountdownParts | null>(null);
 

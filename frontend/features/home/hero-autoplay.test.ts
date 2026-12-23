@@ -4,7 +4,6 @@ import { shouldAutoplay, type HeroAutoplayState } from "./hero-autoplay";
 
 const idle: HeroAutoplayState = {
   slideCount: 3,
-  isStopped: false,
   isHovered: false,
   hasFocus: false,
   isPageHidden: false,
@@ -20,7 +19,6 @@ describe("shouldAutoplay", () => {
   });
 
   it.each([
-    ["the pause button", { isStopped: true }],
     ["the pointer", { isHovered: true }],
     ["keyboard focus", { hasFocus: true }],
     ["a background tab", { isPageHidden: true }],

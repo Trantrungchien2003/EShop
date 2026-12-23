@@ -344,7 +344,17 @@
       {
         "name": "slide-push",
         "value": "500ms cubic-bezier(0.65, 0, 0.35, 1)",
-        "purpose": "Hero banner slides push sideways every 5 seconds with hover/focus/tab pause and explicit pause button; 150ms cross-fade under reduced motion."
+        "purpose": "Hero banner slides push sideways every 5 seconds with hover/focus/hidden-tab pause (no pause button); 150ms cross-fade under reduced motion."
+      },
+      {
+        "name": "banner-arrow-reveal",
+        "value": "200ms ease-out (opacity + translate)",
+        "purpose": "Hero banner prev/next arrows stay hidden at rest on pointer devices, fade and slide slightly inward on banner hover or button focus-visible, fade opacity only under reduced motion, and stay hidden on touch devices (@media (hover: none))."
+      },
+      {
+        "name": "featured-tab-fade",
+        "value": "200ms ease-out (opacity)",
+        "purpose": "Featured tabs panel fades in gently when switching tabs or category filter chips; swaps instantly under reduced motion."
       },
       {
         "name": "odometer",
@@ -426,7 +436,7 @@
       "name": "Sale Countdown",
       "kind": "custom",
       "refersTo": "sale-badge",
-      "description": "Time left until the earliest active sale ends, on the Brand Red sale banner or light sale strip.",
+      "description": "Time left until the earliest active sale ends, shown in white digit blocks on the Brand Red gradient hero sale slide and full-width sale promo banner alongside up to 4 real on-sale mini product cards.",
       "html": "<div class=\"ds-countdown\" role=\"timer\"><span class=\"ds-countdown-label\">Kết thúc sau</span><span class=\"ds-digit\"><b>12</b><small>ngày</small></span><span class=\"ds-digit\"><b>04</b><small>giờ</small></span><span class=\"ds-digit\"><b>35</b><small>phút</small></span></div>",
       "css": ".ds-countdown { display: inline-flex; align-items: center; gap: 6px; padding: 12px 16px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #ffffff; background: linear-gradient(135deg, #d70018 0%, #b80014 60%, #8f0010 100%); border-radius: 12px; } .ds-countdown-label { margin-right: 4px; font-size: 14px; font-weight: 600; } .ds-digit { display: inline-flex; flex-direction: column; align-items: center; min-width: 36px; padding: 4px 8px; color: #1f1f1f; background: #ffffff; border-radius: 8px; } .ds-digit b { font-size: 16px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-digit small { font-size: 10px; line-height: 1.25; font-weight: 500; color: #6b6b6b; }"
     }
@@ -435,7 +445,7 @@
     "northStar": "The Crisp Red Counter",
     "overview": "ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available POS hardware and clear prices. The visual world is flat, calm, and high-contrast: a neutral light gray page ground (#f4f4f4), pure white 12px-rounded cards framed by hairline #e5e5e5 borders, dark charcoal typography (#1f1f1f), and Brand Red (#d70018) anchoring the sticky header, primary actions, wishlist hearts, and bold selling prices.\n\nThe storefront identity is anchored by the custom inline SVG ACHOEN emblem: bold typography beneath an autumn maple-leaf canopy (red-orange, rust brown, amber gold) with a curled black cat with amber eyes resting on fallen maple leaves below. Nothing on the storefront is fabricated: prices, discounts, countdowns, and best sellers come directly from the API.",
     "keyCharacteristics": [
-      "Dense Vietnamese retail layout: white utility strip, sticky Brand Red (#d70018) header with ACHOEN emblem, Categories mega menu, Deliver-to selector, white search box, cart, account, and language switch; 3-column home hero; sale strip; Featured product tabs; per-category promo + carousels; industry solutions; brands; consultation band; and dark #1f1f1f footer.",
+      "Dense Vietnamese retail layout: white utility strip, sticky Brand Red (#d70018) header with ACHOEN emblem, Categories mega menu, Deliver-to selector, white search box, cart, account, and language switch; 3-column home hero (hover/focus-visible prev/next arrows, no pause button); Brand Red gradient sale banner with up to 4 real on-sale mini product cards; Featured product tabs with a left Brand Red promo panel and category discovery filler cards; per-category promo + carousels; industry solutions; brands; consultation band; and dark #1f1f1f footer.",
       "Neutral light gray ground (#f4f4f4) with flat 12px white cards framed by 1px #e5e5e5 borders and soft hover shadow (no 3D tilt or blue pedestals).",
       "Brand Red (#d70018, hover #b80014) for the sticky header, primary CTAs, selling prices, discount badges, active tabs, section bars, and wishlist hearts.",
       "Be Vietnam Pro throughout customer pages with tabular numerals (tnum) on every price and countdown digit.",
@@ -469,12 +479,12 @@
       },
       {
         "name": "The Purposeful Motion Rule",
-        "body": "Only the ACHOEN header logo (<= 4.8s on load) and the hero banner slides (5s interval with pause button and hover/focus/tab pause) animate automatically. Cards stay flat with a soft neutral shadow on hover instead of 3D tilt.",
+        "body": "Only the ACHOEN header logo (<= 4.8s on load) and the hero banner slides (5s interval pausing on hover, keyboard focus, or hidden tab; hover/focus-visible prev/next arrows) animate automatically. Featured tab switches fade gently in 200ms, and cards stay flat with a soft neutral shadow on hover instead of 3D tilt.",
         "section": "elevation"
       },
       {
         "name": "The Stillness Rule",
-        "body": "Under prefers-reduced-motion: reduce, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in 150ms, countdowns cross-fade, and the cart count flashes softly without scaling.",
+        "body": "Under prefers-reduced-motion: reduce, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in 150ms, hero prev/next arrows fade opacity without sliding, featured tabs swap instantly, countdowns cross-fade, and the cart count flashes softly without scaling.",
         "section": "elevation"
       }
     ],
@@ -490,7 +500,7 @@
       "**Don't** reintroduce sky-blue surfaces, 3D card tilt, blue pedestals, or thick colored bottom edges on customer pages.",
       "**Don't** nest cards inside cards; divide grouped items with 1px #e5e5e5 hairlines.",
       "**Don't** copy logos, copy, images, or exact layouts from third-party retailers.",
-      "**Don't** add infinite auto-playing animations (the hero banner with its pause button is the sole continuous motion; the logo stops after <= 5s).",
+      "**Don't** add infinite auto-playing animations (the hero banner, pausing on hover, focus, or hidden tab, is the sole continuous motion; the logo stops after <= 5s).",
       "**Don't** apply customer .shop-theme red styling to admin pages (app/admin, features/admin-*)."
     ]
   }

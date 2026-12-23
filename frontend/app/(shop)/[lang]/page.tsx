@@ -105,6 +105,7 @@ export default async function HomePage() {
           seeAllLabel={home.seeAll}
           countSingular={home.saleStripCountSingular}
           countPlural={home.saleStripCount}
+          originalPriceLabel={product.originalPrice}
           countdownLabels={{ endsIn: home.saleEndsIn, ...home.countdown }}
         />
       </Suspense>
@@ -119,6 +120,13 @@ export default async function HomePage() {
             onSaleTab: home.featuredOnSaleTab,
             bestSellersTab: home.featuredBestSellersTab,
             newArrivalsTab: home.featuredNewArrivalsTab,
+            onSalePromo: home.featuredOnSalePromo,
+            bestSellersPromo: home.featuredBestSellersPromo,
+            newArrivalsPromo: home.featuredNewArrivalsPromo,
+            exploreCategoryBadge: home.featuredExploreCategoryBadge,
+            exploreCategoryAction: home.featuredExploreCategoryAction,
+            countSingular: catalog.productCountSingular,
+            countPlural: catalog.productCountPlural,
             categoryFilterLabel: home.categoryFilterLabel,
             allCategories: home.allCategoriesChip,
             seeAll: home.seeAll,
