@@ -11,7 +11,7 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 19 items to Administrator", () => {
+  it("shows all items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -28,6 +28,7 @@ describe("getMenuItems", () => {
       "Thương hiệu",
       "Khuyến mãi",
       "Mã giảm giá",
+      "Banner",
       "Đại lý",
       "Báo cáo",
       "Nhân viên",

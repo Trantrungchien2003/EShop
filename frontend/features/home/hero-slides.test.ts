@@ -83,6 +83,58 @@ describe("formatCategoryPriceFrom", () => {
 });
 
 describe("buildHeroSlides", () => {
+  it("keeps banner order, optional links and phone pictures before a sale", () => {
+    const banner = {
+      id: 9,
+      title: "New",
+      subtitle: "Today",
+      imageUrl: "/a.jpg",
+      mobileImageUrl: "/b.jpg",
+      linkPath: "/en/offers",
+      endAt: "2027-01-01T00:00:00Z",
+    };
+    const slides = buildHeroSlides({
+      banners: [
+        banner,
+        {
+          ...banner,
+          id: 2,
+          subtitle: null,
+          linkPath: null,
+          mobileImageUrl: null,
+        },
+      ],
+      locale: "en",
+      currency: "USD",
+      onSaleProducts: [
+        makeProduct({
+          sale: {
+            percent: 20,
+            endAt: banner.endAt,
+            priceVnd: 100,
+            priceUsd: 1,
+          },
+        }),
+      ],
+      onSaleTotalCount: 1,
+      categories: [],
+      labels: LABELS,
+    });
+    expect(slides.map((s) => s.id)).toEqual(["banner-9", "banner-2", "sale"]);
+    expect(slides[0]).toMatchObject({
+      kind: "banner",
+      tabTitle: "New",
+      tabSubtitle: "Today",
+      imageUrl: "/a.jpg",
+      mobileImageUrl: "/b.jpg",
+      linkPath: "/en/offers",
+    });
+    expect(slides[1]).toMatchObject({
+      tabSubtitle: "",
+      mobileImageUrl: null,
+      linkPath: null,
+    });
+  });
   it("leads with a real sale slide when sales exist and builds category slides with cutouts or product photos", () => {
     const saleA = makeProduct({
       id: 10,
@@ -108,6 +160,7 @@ describe("buildHeroSlides", () => {
     });
 
     const slides = buildHeroSlides({
+      banners: [],
       locale: "en",
       currency: "USD",
       onSaleProducts: [saleA, saleB],
@@ -196,6 +249,7 @@ describe("buildHeroSlides", () => {
 
   it("omits the sale slide when no sales are running", () => {
     const slides = buildHeroSlides({
+      banners: [],
       locale: "vi",
       currency: "VND",
       onSaleProducts: [],

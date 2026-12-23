@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Shop.Application.Banners;
 using Shop.Application.Brands;
 using Shop.Application.Carts;
 using Shop.Application.Categories;
@@ -31,6 +32,7 @@ public static class DependencyInjection
             .AddScoped<BrandService>()
             .AddScoped<CartService>()
             .AddScoped<CategoryMenuService>()
+            .AddScoped<BannerService>()
             .AddScoped<CategoryService>()
             .AddScoped<DiscountCodeService>()
             .AddScoped<ChatService>()

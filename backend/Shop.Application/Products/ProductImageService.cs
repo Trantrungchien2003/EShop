@@ -25,13 +25,7 @@ public class ProductImageService(IProductRepository products, IFileStorage files
             throw InvalidFile($"A product has at most {FileRules.MaxImages} images.");
         }
 
-        if (file.Length > FileRules.MaxImageBytes)
-        {
-            throw InvalidFile($"An image has at most {FileRules.MaxImageBytes} bytes.");
-        }
-
-        var extension = await FileRules.FindImageExtensionAsync(file.Content, cancellationToken)
-            ?? throw InvalidFile("The file is not a JPEG, PNG or WebP image.");
+        var extension = await FileRules.ValidateImageAsync(file, cancellationToken);
 
         var image = new ProductImage
         {

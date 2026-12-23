@@ -44,7 +44,27 @@ export type HeroCategorySlide = {
   featuredProductName: string | null;
 };
 
-export type HeroSlide = HeroSaleSlide | HeroCategorySlide;
+export type PublicBanner = {
+  id: number;
+  title: string;
+  subtitle: string | null;
+  linkPath: string | null;
+  imageUrl: string;
+  mobileImageUrl: string | null;
+  endAt: string;
+};
+
+export type HeroBannerSlide = {
+  kind: "banner";
+  id: string;
+  tabTitle: string;
+  tabSubtitle: string;
+  imageUrl: string;
+  mobileImageUrl: string | null;
+  linkPath: string | null;
+};
+
+export type HeroSlide = HeroBannerSlide | HeroSaleSlide | HeroCategorySlide;
 
 export type HeroSlideCategoryInput = {
   category: Pick<
@@ -100,12 +120,9 @@ function pickSaleHighlightImage(
   return best?.imageUrl ? { src: best.imageUrl, name: best.name } : null;
 }
 
-/**
- * Builds the hero banner slides purely from real API data:
- * 1. If a sale is running, a leading sale slide with the highest percent and earliest endAt.
- * 2. One slide per category that has at least one product, using fixed home cut-outs when matched.
- */
+/** Scheduled banners precede the sale and populated categories. */
 export function buildHeroSlides(options: {
+  banners: readonly PublicBanner[];
   locale: Locale;
   currency: Currency;
   onSaleProducts: readonly CatalogProduct[];
@@ -121,7 +138,15 @@ export function buildHeroSlides(options: {
     categories,
     labels,
   } = options;
-  const slides: HeroSlide[] = [];
+  const slides: HeroSlide[] = options.banners.map((banner) => ({
+    kind: "banner",
+    id: `banner-${banner.id}`,
+    tabTitle: banner.title,
+    tabSubtitle: banner.subtitle ?? "",
+    imageUrl: banner.imageUrl,
+    mobileImageUrl: banner.mobileImageUrl,
+    linkPath: banner.linkPath,
+  }));
 
   const highestPercent = getHighestSalePercent(onSaleProducts);
   if (onSaleTotalCount > 0 && highestPercent > 0) {

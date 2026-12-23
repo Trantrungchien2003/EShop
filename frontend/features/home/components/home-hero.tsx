@@ -11,11 +11,13 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 
 import {
   CategoryMegaMenu,
   type CategoryMegaMenuLabels,
 } from "@/components/category-mega-menu";
+import { getFromPublicApi } from "@/lib/api/public-api";
 import { getMegaMenuCategories } from "@/lib/catalog/get-catalog-data";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
@@ -24,7 +26,7 @@ import { getCurrency } from "@/lib/region/region";
 import { getPublicStore } from "@/lib/store/get-public-store";
 
 import { getHomeOnSaleProducts } from "../get-home-products";
-import { buildHeroSlides } from "../hero-slides";
+import { buildHeroSlides, type PublicBanner } from "../hero-slides";
 import { HomeHeroBanner } from "./home-hero-banner";
 import { HomeWelcomeCard } from "./home-welcome-card";
 
@@ -57,13 +59,21 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
   const region = await getRegion();
   const currency = getCurrency(region);
 
-  const [categories, onSalePage, store] = await Promise.all([
+  const [categories, onSalePage, store, banners] = await Promise.all([
     getMegaMenuCategories(locale, currency),
     getHomeOnSaleProducts(locale, currency),
     getPublicStore(),
+    getFromPublicApi<PublicBanner[]>(`/api/banners?language=${locale}`).catch(
+      (error) => {
+        unstable_rethrow(error);
+        console.error("The home banners could not be loaded.", error);
+        return [];
+      },
+    ),
   ]);
 
   const slides = buildHeroSlides({
+    banners: banners ?? [],
     locale,
     currency,
     onSaleProducts: onSalePage.items,

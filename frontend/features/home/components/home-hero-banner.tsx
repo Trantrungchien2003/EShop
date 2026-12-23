@@ -53,7 +53,7 @@ function SlideVisual({
   slide,
   isFirst,
 }: {
-  slide: HeroSlide;
+  slide: Exclude<HeroSlide, { kind: "banner" }>;
   isFirst: boolean;
 }) {
   if (slide.kind === "sale") {
@@ -138,6 +138,35 @@ function SlideBody({
   countdownLabels: SaleCountdownLabels;
   isInteractive: boolean;
 }) {
+  if (slide.kind === "banner") {
+    const picture = (
+      <picture className="relative block h-full min-h-[250px] lg:min-h-[276px]">
+        {slide.mobileImageUrl && (
+          <source media="(width < 40rem)" srcSet={slide.mobileImageUrl} />
+        )}
+        <Image
+          fill
+          unoptimized
+          src={slide.imageUrl}
+          alt={slide.tabTitle}
+          className="object-cover"
+          loading={isFirst ? "eager" : "lazy"}
+          fetchPriority={isFirst ? "high" : "auto"}
+        />
+      </picture>
+    );
+    return slide.linkPath ? (
+      <Link
+        className="block h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+        href={slide.linkPath}
+        tabIndex={isInteractive ? 0 : -1}
+      >
+        {picture}
+      </Link>
+    ) : (
+      picture
+    );
+  }
   if (slide.kind === "sale") {
     return (
       <div className="grid h-full min-h-[250px] grid-cols-1 items-center gap-4 bg-[linear-gradient(135deg,#d70018_0%,#b80014_58%,#8f0010_100%)] px-5 py-6 text-white sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">

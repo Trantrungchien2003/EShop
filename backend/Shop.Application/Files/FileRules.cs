@@ -1,3 +1,5 @@
+using Shop.Application.Common;
+
 namespace Shop.Application.Files;
 
 /// <summary>
@@ -22,6 +24,20 @@ public static class FileRules
     public const int MaxFileNameLength = 200;
 
     private const int HeaderLength = 12;
+
+    public static async Task<string> ValidateImageAsync(UploadedFile file, CancellationToken cancellationToken)
+    {
+        if (file.Length > MaxImageBytes)
+        {
+            throw InvalidFile($"An image has at most {MaxImageBytes} bytes.");
+        }
+
+        return await FindImageExtensionAsync(file.Content, cancellationToken)
+            ?? throw InvalidFile("The file is not a JPEG, PNG or WebP image.");
+
+        static InvalidValueException InvalidFile(string message) =>
+            new(new Dictionary<string, string[]> { ["file"] = [message] });
+    }
 
     // SVG is missing on purpose: it can contain scripts.
     private static readonly (string Extension, Func<byte[], bool> IsMatch)[] _imageTypes =
