@@ -17,6 +17,7 @@ public static class RateLimitingExtensions
         var lookupsPerMinute = configuration.GetValue("RateLimits:LookupsPerMinute", 10);
         var warrantyLookupsPerMinute = configuration.GetValue("RateLimits:WarrantyLookupsPerMinute", 10);
         var leadsPerMinute = configuration.GetValue("RateLimits:LeadsPerMinute", 5);
+        var repairsPerMinute = configuration.GetValue("RateLimits:RepairsPerMinute", 5);
         var registrationsPerMinute = configuration.GetValue("RateLimits:RegistrationsPerMinute", 5);
         var passwordResetsPerMinute = configuration.GetValue("RateLimits:PasswordResetsPerMinute", 5);
         var quotePdfsPerMinute = configuration.GetValue("RateLimits:QuotePdfsPerMinute", 10);
@@ -32,6 +33,8 @@ public static class RateLimitingExtensions
             AddPerAddressLimit(options, OrdersController.LookUpOrderRateLimit, lookupsPerMinute);
             AddPerAddressLimit(options, WarrantyController.LookupRateLimit, warrantyLookupsPerMinute);
             AddPerAddressLimit(options, LeadsController.SubmitLeadRateLimit, leadsPerMinute);
+            AddPerAddressLimit(options, RepairsController.SubmitRateLimit, repairsPerMinute);
+            AddPerAddressLimit(options, RepairsController.LookupRateLimit, lookupsPerMinute);
             AddPerAddressLimit(options, AccountController.RegisterRateLimit, registrationsPerMinute);
             AddPerAddressLimit(options, AccountController.PasswordResetRateLimit, passwordResetsPerMinute);
             AddPerAddressLimit(options, QuotesController.QuotePdfRateLimit, quotePdfsPerMinute);

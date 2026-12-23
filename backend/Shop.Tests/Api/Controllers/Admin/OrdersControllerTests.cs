@@ -118,7 +118,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             new Uri($"/api/admin/stock/{product.Id}/movements", UriKind.Relative));
         Assert.Equal(["inStockSerials", "items", "page", "pageSize", "product", "total"],
             history.EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
-        Assert.Equal(["name", "productId", "sku", "stock", "tracksSerials"],
+        Assert.Equal(["lowStockLevel", "name", "productId", "sku", "stock", "tracksSerials"],
             history.GetProperty("product").EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
         Assert.Equal(3, history.GetProperty("total").GetInt32());
         Assert.Empty(history.GetProperty("inStockSerials").EnumerateArray());

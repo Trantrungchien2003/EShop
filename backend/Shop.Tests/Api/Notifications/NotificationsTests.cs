@@ -180,6 +180,57 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
     }
 
     [Fact]
+    public async Task LowStockEmailListsOnlyActiveProductsAtOrBelowTheirLevelAndSkipsEmptyListAsync()
+    {
+        await SaveStoreEmailsAsync(notificationEmail: "alerts@example.com", email: "store@example.com");
+        var equal = await CreateProductAsync(100_000m);
+        var below = await CreateProductAsync(100_000m);
+        var above = await CreateProductAsync(100_000m);
+        var hidden = await CreateProductAsync(100_000m, active: false);
+        var disabled = await CreateProductAsync(100_000m);
+        await SetLevelAsync(above, 9);
+        await SetLevelAsync(hidden, 15);
+        api.SentEmails.Clear();
+        await RunJobsAsync(jobs => jobs.SendLowStockAlertAsync(CancellationToken.None));
+        Assert.Empty(api.SentEmails.Messages);
+
+        await SetLevelAsync(equal, 10);
+        await SetLevelAsync(below, 12);
+        await RunJobsAsync(jobs => jobs.SendLowStockAlertAsync(CancellationToken.None));
+        var email = Assert.Single(api.SentEmails.Messages);
+        Assert.Equal("alerts@example.com", email.To);
+        Assert.Contains("sắp hết hàng", email.Subject, StringComparison.Ordinal);
+        foreach (var body in new[] { email.TextBody, WebUtility.HtmlDecode(email.HtmlBody) })
+        {
+            foreach (var product in new[] { equal, below })
+            {
+                Assert.Contains(product.Sku, body, StringComparison.Ordinal);
+                Assert.Contains(product.Vi.Name, body, StringComparison.Ordinal);
+                Assert.Contains($"https://shop.example/admin/stock/{product.Id}", body, StringComparison.Ordinal);
+            }
+
+            Assert.Contains("Tồn kho: 10, ngưỡng cảnh báo: 10", body, StringComparison.Ordinal);
+            Assert.Contains("Tồn kho: 10, ngưỡng cảnh báo: 12", body, StringComparison.Ordinal);
+            foreach (var product in new[] { above, hidden, disabled })
+            {
+                Assert.DoesNotContain(product.Sku, body, StringComparison.Ordinal);
+            }
+        }
+
+        await SaveStoreEmailsAsync(notificationEmail: null, email: "store@example.com");
+        api.SentEmails.Clear();
+        await RunJobsAsync(jobs => jobs.SendLowStockAlertAsync(CancellationToken.None));
+        Assert.Equal("store@example.com", Assert.Single(api.SentEmails.Messages).To);
+
+        async Task SetLevelAsync(ProductDto product, int lowStockLevel)
+        {
+            var path = new Uri($"/api/admin/stock/{product.Id}/low-stock-level", UriKind.Relative);
+            using var response = await _administrator.PutAsJsonAsync(path, new { lowStockLevel });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+    }
+
+    [Fact]
     public async Task NotificationJobsSelectRecipientsAndLanguageEncodeHtmlAndSkipWhenNoRecipientAsync()
     {
         var product = await CreateProductAsync(priceVnd: 1_000_000m);
@@ -309,6 +360,54 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         Assert.DoesNotContain("Order Secret", entry.Message, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Theory]
+    [InlineData("vi", "buyer@example.com", "alerts@example.com")]
+    [InlineData("en", "buyer@example.com", null)]
+    [InlineData("vi", null, null)]
+    public async Task RepairNotificationsUseTheStaffLinkAndConfirmInTheCustomersLanguageAsync(
+        string language, string? email, string? notificationEmail)
+    {
+        await SaveStoreEmailsAsync(notificationEmail, "store@example.com");
+        api.Notifications.Clear();
+        api.SentEmails.Clear();
+        using var response = await _customer.PostAsJsonAsync(new Uri("/api/repairs", UriKind.Relative), new
+        {
+            requestId = Guid.NewGuid(),
+            language,
+            email,
+            serialNumber = "BR-123",
+            customerName = "Buyer",
+            phone = "0912345678",
+            problem = "Broken <script>",
+            hasConsented = true,
+        });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var code = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString()!;
+        var id = Assert.Single(api.Notifications.RepairReceivedIds);
+        await RunJobsAsync(async jobs =>
+        {
+            await jobs.SendRepairNotificationToStaffAsync(id, CancellationToken.None);
+            await jobs.SendRepairConfirmationToCustomerAsync(id, CancellationToken.None);
+        });
+
+        var messages = api.SentEmails.Messages;
+        Assert.Equal(email is null ? 1 : 2, messages.Count);
+        var staff = messages[0];
+        Assert.Equal(notificationEmail ?? "store@example.com", staff.To);
+        Assert.Contains("sửa chữa", staff.Subject, StringComparison.Ordinal);
+        Assert.Contains($"https://shop.example/admin/repairs/{id}", staff.TextBody, StringComparison.Ordinal);
+        Assert.Contains($"https://shop.example/admin/repairs/{id}", staff.HtmlBody, StringComparison.Ordinal);
+        Assert.Contains("&lt;script&gt;", staff.HtmlBody, StringComparison.Ordinal);
+        if (email is not null)
+        {
+            var customer = messages[1];
+            Assert.Equal(email, customer.To);
+            Assert.Contains(code, customer.TextBody, StringComparison.Ordinal);
+            Assert.Contains(language == "vi" ? "sửa chữa" : "repair request", customer.TextBody, StringComparison.Ordinal);
+            Assert.DoesNotContain("/admin", customer.HtmlBody, StringComparison.Ordinal);
+        }
+    }
+
     private async Task RunJobsAsync(Func<NotificationJobs, Task> action)
     {
         await using var scope = api.Services.CreateAsyncScope();
@@ -396,7 +495,7 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         return order;
     }
 
-    private async Task<ProductDto> CreateProductAsync(decimal priceVnd)
+    private async Task<ProductDto> CreateProductAsync(decimal priceVnd, bool active = true)
     {
         var number = Interlocked.Increment(ref _lastNumber);
         var request = new SaveProductRequest(
@@ -406,7 +505,7 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
             10,
             12,
             false,
-            true,
+            active,
             priceVnd,
             40m,
             [],
@@ -442,6 +541,8 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         public void OrderPlaced(int orderId) => throw new InvalidOperationException("Queue unavailable.");
 
         public void LeadReceived(int leadId) => throw new InvalidOperationException("Queue unavailable.");
+
+        public void RepairReceived(int ticketId) => throw new InvalidOperationException("Queue unavailable.");
 
         public void PasswordResetRequested(string email, Language language) =>
             throw new InvalidOperationException("Queue unavailable.");

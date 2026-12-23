@@ -96,12 +96,15 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
         await ImportAsync(create);
         var product = await FindAsync(sku);
         Assert.NotNull(product);
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        await context.Products.Where(item => item.Id == product.Id)
+            .ExecuteUpdateAsync(change => change.SetProperty(item => item.LowStockLevel, 4));
         var update = $"SKU,Tồn kho\n{sku},0";
         Assert.Equal(1, (await PreviewAsync(update)).UpdatedCount);
         Assert.Equal(1, (await ImportAsync(update)).UpdatedCount);
 
-        await using var scope = api.Services.CreateAsyncScope();
-        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        Assert.Equal(4, await context.Products.Where(item => item.Id == product.Id).Select(item => item.LowStockLevel).SingleAsync());
         await context.Products.Where(item => item.Id == product.Id)
             .ExecuteUpdateAsync(change => change.SetProperty(item => item.TracksSerials, true));
         var rejected = $"SKU,Tồn kho\n{sku},4";

@@ -256,7 +256,7 @@
       "language": "vi",
       "currency": "vnd",
       "question": "Máy quét OCBS-W287 tôi mua tháng trước bị hỏng, giờ không quét được nữa.",
-      "expect": { "handoff": ["complaint", "technical"] }
+      "expect": { "handoff": ["repair"] }
     },
     {
       "id": "en-11",

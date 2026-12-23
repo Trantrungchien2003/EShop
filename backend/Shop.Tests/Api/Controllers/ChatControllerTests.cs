@@ -326,6 +326,65 @@ public class ChatControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, IA
     }
 
     [Fact]
+    public async Task RepairHandoffLinksByNumberAndChatExpiryKeepsTheTicketAsync()
+    {
+        var plain = await SendAsync(null, "Hello");
+        api.Chat.ThenCall("request_staff", new()
+        {
+            ["reason"] = "repair",
+            ["summary"] = "Máy in bị hỏng.",
+        });
+        api.Chat.ThenAnswer("Bấm nút bên dưới để mở mẫu yêu cầu sửa chữa.");
+        using var reply = await PostAsync(null, "Máy in bị hỏng, tôi cần bảo hành.");
+        reply.EnsureSuccessStatusCode();
+        var json = await reply.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("repair", json.GetProperty("handoff").GetProperty("reason").GetString());
+        Assert.Contains("repair request form", api.Chat.Calls[1][0].Text, StringComparison.Ordinal);
+        var sessionId = json.GetProperty("sessionId").GetGuid();
+        var number = await FindChatNumberAsync(sessionId);
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+
+        async Task<int> SubmitRepairAsync(Guid chatSessionId)
+        {
+            var requestId = Guid.NewGuid();
+            using var response = await _customer.PostAsJsonAsync(new Uri("/api/repairs", UriKind.Relative), new
+            {
+                requestId,
+                language = "vi",
+                productText = "Máy in",
+                problem = "Hỏng",
+                customerName = "Khách",
+                phone = "0912345678",
+                hasConsented = true,
+                chatSessionId,
+            });
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+            return await context.RepairTickets.Where(item => item.RequestId == requestId)
+                .Select(item => item.Id).SingleAsync();
+        }
+
+        var unlinked = await SubmitRepairAsync(plain.SessionId);
+        Assert.Null((await context.RepairTickets.AsNoTracking().SingleAsync(item => item.Id == unlinked)).ChatSessionId);
+        var id = await SubmitRepairAsync(sessionId);
+        var path = new Uri($"/api/admin/repairs/{id}", UriKind.Relative);
+        var detail = await _administrator.GetFromJsonAsync<JsonElement>(path);
+        Assert.Equal(number, detail.GetProperty("chatNumber").GetInt32());
+        Assert.False(detail.TryGetProperty("chatSessionId", out _));
+        Assert.DoesNotContain(sessionId.ToString(), detail.GetRawText(), StringComparison.OrdinalIgnoreCase);
+
+        var old = DateTimeOffset.UtcNow.Subtract(ChatService.Retention).AddDays(-1);
+        await context.ChatSessions.Where(item => item.Id == sessionId)
+            .ExecuteUpdateAsync(update => update.SetProperty(item => item.UpdatedAt, old));
+        await SendAsync(null, "Hello again");
+        Assert.False(await context.ChatSessions.AnyAsync(item => item.Id == sessionId));
+        var saved = await context.RepairTickets.AsNoTracking().Include(item => item.Logs).SingleAsync(item => item.Id == id);
+        Assert.Null(saved.ChatSessionId);
+        Assert.Single(saved.Logs);
+        Assert.Equal(detail.GetProperty("code").GetString(), saved.Code);
+    }
+
+    [Fact]
     public async Task AQuoteRequestFromTheChatIsLinkedToItsConversationAsync()
     {
         var reply = await HandOverAsync("Lấy 5 máy in có giá sỉ không?");

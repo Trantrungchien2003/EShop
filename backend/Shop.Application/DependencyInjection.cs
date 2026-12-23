@@ -10,6 +10,7 @@ using Shop.Application.Payments;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Quotes;
+using Shop.Application.Repairs;
 using Shop.Application.Reports;
 using Shop.Application.Stock;
 using Shop.Application.Stores;
@@ -23,6 +24,7 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services) =>
         services
             .AddScoped<AdminOrderService>()
+            .AddScoped<AdminRepairService>()
             .AddScoped<BrandService>()
             .AddScoped<CartService>()
             .AddScoped<CategoryMenuService>()
@@ -39,6 +41,7 @@ public static class DependencyInjection
             .AddScoped<ProductService>()
             .AddScoped<ProductValidator>()
             .AddScoped<QuoteService>()
+            .AddScoped<RepairService>()
             .AddScoped<ReportService>()
             .AddScoped<SerialAssignmentService>()
             .AddScoped<StockService>()

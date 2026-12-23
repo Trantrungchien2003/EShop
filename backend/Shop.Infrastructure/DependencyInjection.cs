@@ -21,6 +21,7 @@ using Shop.Application.Payments;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Quotes;
+using Shop.Application.Repairs;
 using Shop.Application.Reports;
 using Shop.Application.Stock;
 using Shop.Application.Stores;
@@ -73,6 +74,7 @@ public static class DependencyInjection
         services.AddSingleton<IChatClientProvider, AiChatClientProvider>();
         services.AddScoped<IDiscountRepository, DiscountRepository>();
         services.AddScoped<ILeadRepository, LeadRepository>();
+        services.AddScoped<IRepairRepository, RepairRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IOnlinePaymentRepository, OnlinePaymentRepository>();
         services.Configure<VnPayOptions>(configuration.GetSection(VnPayOptions.SectionName));
@@ -137,6 +139,7 @@ public static class DependencyInjection
                         PrepareSchemaIfNecessary = true,
                     }));
             services.AddHangfireServer();
+            services.AddHostedService<LowStockSchedule>();
             services.AddScoped<INotificationScheduler, HangfireNotificationScheduler>();
         }
         else

@@ -8,6 +8,20 @@ namespace Shop.Tests.Application.Stock;
 public class StockServiceTests
 {
     [Fact]
+    public async Task SettingTheLevelRetriesWithoutRestoringOldStockAsync()
+    {
+        var repository = new StockRepositoryStub(4, 7);
+        var service = new StockService(repository, TimeProvider.System);
+
+        Assert.True(await service.SetLowStockLevelAsync(1, 5, CancellationToken.None));
+
+        Assert.Equal(2, repository.Attempts);
+        Assert.Equal(5, repository.Product.LowStockLevel);
+        Assert.Equal(7, repository.Product.Stock);
+        Assert.Equal(StockMovementKind.Opening, Assert.Single(repository.Product.StockMovements).Kind);
+    }
+
+    [Fact]
     public async Task ReceiptRetriesOnCurrentStockWithoutDuplicatingMovementAsync()
     {
         var repository = new StockRepositoryStub(4, 7);

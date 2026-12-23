@@ -14,6 +14,26 @@ public class StockService(IStockRepository stock, TimeProvider timeProvider)
     public Task<StockHistoryDto?> GetHistoryAsync(int productId, StockPageQuery query, CancellationToken cancellationToken) =>
         stock.GetHistoryAsync(productId, query, cancellationToken);
 
+    public async Task<bool> SetLowStockLevelAsync(int productId, int? lowStockLevel, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; attempt < MaxAttempts; attempt++)
+        {
+            var product = await stock.FindForUpdateAsync(productId, cancellationToken);
+            if (product is null)
+            {
+                return false;
+            }
+
+            product.LowStockLevel = lowStockLevel;
+            if (await stock.TrySaveAsync(cancellationToken))
+            {
+                return true;
+            }
+        }
+
+        throw new OutdatedVersionException("Stock changed concurrently too many times. Please try again.");
+    }
+
     public Task<StockChangeResult?> ReceiveAsync(
         ReceiveStockRequest request, int userId, CancellationToken cancellationToken) =>
         ChangeAsync(request.ProductId, request.Quantity, null, request.Note, request.SerialNumbers, userId, cancellationToken);

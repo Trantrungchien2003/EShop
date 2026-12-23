@@ -28,6 +28,13 @@ public class Product
 
     public int Stock { get; private set; }
 
+    /// <summary>Null disables low-stock alerts. Zero alerts only when the product is out of stock.</summary>
+    public int? LowStockLevel
+    {
+        get;
+        set => field = value is < 0 or > MaxStock ? throw new ArgumentOutOfRangeException(nameof(value)) : value;
+    }
+
     public bool TracksSerials { get; set; }
 
     /// <summary>

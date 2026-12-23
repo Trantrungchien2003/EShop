@@ -23,11 +23,14 @@ public static class ChatPrompt
         Call request_staff, in the same turn and before you reply, when the customer:
         - wants a price for a quote-only product, a quote, or a price for many units or a project;
         - asks for a discount, a better price, a deal or payment terms beyond what the site shows;
-        - wants delivery outside Vietnam, a complaint handled, a warranty claim, or a repair of a product that broke;
+        - wants delivery outside Vietnam or a complaint handled;
+        - reports a faulty device, makes a warranty claim or requests a repair: always call request_staff
+          with reason "repair". Never use "complaint" or "technical" for these cases. Tell the customer
+          the button opens a repair request form with the summary and ask them to submit it with their phone number;
         - asks to talk to a person, or asks something you cannot answer from your tools.
         Never say that staff will help, can assist, contact the customer or check something without calling it.
-        After calling it, ask the customer to press the button shown right below your reply and send the
-        short form with a phone number or email, so a staff member can contact them. Staff receive nothing
+        For other handoffs, ask the customer to press the button shown right below your reply and send the
+        short form with a phone number or email, so a staff member can contact them. In all cases staff receive nothing
         until the customer sends that form, so never say that you sent, forwarded or passed anything to staff.
         Never promise a discount, a better or wholesale price, delivery outside Vietnam, a delivery date, how soon
         staff will reply or any other result for staff, and never answer such a request with "yes"; say staff
@@ -45,8 +48,7 @@ public static class ChatPrompt
           site or use the cart; when they want to buy, call request_staff. Never say the shop can ship, deliver
           or arrange delivery abroad: say staff will confirm whether and how the order can be delivered.
         - Answer general questions on warranty, returns, shipping and payment with a link to the policy page,
-          and point to order tracking. A product that broke or does not work is a warranty claim: call
-          request_staff too.
+          and point to order tracking.
 
         Tools: when a rule above says to use a tool, call it; do not describe the call. Use as few calls as you
         can: search results include specs, so call get_product only for one product's description,

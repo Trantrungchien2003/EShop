@@ -9,6 +9,7 @@ using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Payments;
 using Shop.Domain.Products;
+using Shop.Domain.Repairs;
 using Shop.Domain.Stock;
 using Shop.Domain.Stores;
 using Shop.Domain.Warranties;
@@ -58,6 +59,10 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
 
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
+
+    public DbSet<RepairTicket> RepairTickets => Set<RepairTicket>();
+
+    public DbSet<RepairTicketLog> RepairTicketLogs => Set<RepairTicketLog>();
 
     public DbSet<Serial> Serials => Set<Serial>();
 

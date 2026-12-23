@@ -22,6 +22,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     [
         "api/admin/chats",
         "api/admin/orders",
+        "api/admin/repairs",
         "api/admin/leads",
         "api/admin/order-products",
         "api/admin/stock/orders",
@@ -39,7 +40,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     }
 
     [Fact]
-    public async Task WarehouseStaffReachOnlyStockAsync()
+    public async Task WarehouseStaffReachOnlyStockSerialsAndRepairsAsync()
     {
         using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
 
@@ -63,7 +64,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     }
 
     [Fact]
-    public async Task SalesStaffReachOnlyOrdersAndQuoteRequestsAsync()
+    public async Task SalesStaffReachOnlySalesRoutesAsync()
     {
         using var client = await api.CreateSignedInClientAsync(RoleNames.Sales);
 
@@ -94,6 +95,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     }
 
     private static bool IsForWarehouse(string route) =>
+        route == "api/admin/repairs" || route.StartsWith("api/admin/repairs/", StringComparison.Ordinal) ||
         route.StartsWith("api/admin/serials/", StringComparison.Ordinal) ||
         route == "api/admin/stock" || route.StartsWith("api/admin/stock/", StringComparison.Ordinal);
 

@@ -84,7 +84,7 @@ public class WarrantyControllerTests(WarrantyControllerTests.WarrantyFixture api
         Assert.False((await expired.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("isCovered").GetBoolean());
     }
 
-    private static async Task<Order> CreateShippingOrderAsync(ShopDbContext context, DateTimeOffset now)
+    internal static async Task<Order> CreateShippingOrderAsync(ShopDbContext context, DateTimeOffset now)
     {
         var product = new Product
         {

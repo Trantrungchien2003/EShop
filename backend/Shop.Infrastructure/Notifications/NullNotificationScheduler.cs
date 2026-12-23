@@ -10,6 +10,10 @@ public sealed class NullNotificationScheduler : INotificationScheduler
     {
     }
 
+    public void RepairReceived(int ticketId)
+    {
+    }
+
     public void LeadReceived(int leadId)
     {
     }

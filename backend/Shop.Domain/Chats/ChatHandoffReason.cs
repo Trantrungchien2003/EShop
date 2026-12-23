@@ -10,4 +10,5 @@ public enum ChatHandoffReason
     Complaint,
     Technical,
     Other,
+    Repair,
 }

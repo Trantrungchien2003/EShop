@@ -11,25 +11,11 @@ public class StockRepository(ShopDbContext context) : IStockRepository
 {
     public async Task<StockListDto> SearchAsync(StockQuery query, CancellationToken cancellationToken)
     {
-        var products = context.Products.AsNoTracking();
-        foreach (var word in SearchText.Normalize(query.Search ?? string.Empty)
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries))
-        {
-            products = products.Where(product => product.Sku.Contains(word)
-                || product.Translations.Any(text => text.SearchName.Contains(word)));
-        }
-
+        var products = query.SelectItems(context.Products.AsNoTracking());
         var total = await products.CountAsync(cancellationToken);
-        var items = await products.OrderBy(product => product.Sku)
+        var items = await products
             .Skip(Offset(query, total))
             .Take(query.PageSize)
-            .Select(product => new StockItemDto(
-                product.Id,
-                product.Sku,
-                product.Translations.Single(text => text.Language == Language.Vi).Name,
-                product.Stock,
-                product.IsActive,
-                product.TracksSerials))
             .ToListAsync(cancellationToken);
         return new(items, total, query.Page, query.PageSize);
     }
@@ -44,7 +30,8 @@ public class StockRepository(ShopDbContext context) : IStockRepository
         var product = await context.Products
             .Where(item => item.Id == productId)
             .Select(item => new StockProductDto(
-                item.Id, item.Sku, item.Translations.Single(text => text.Language == Language.Vi).Name, item.Stock, item.TracksSerials))
+                item.Id, item.Sku, item.Translations.Single(text => text.Language == Language.Vi).Name,
+                item.Stock, item.TracksSerials, item.LowStockLevel))
             .SingleOrDefaultAsync(cancellationToken);
         if (product is null)
         {

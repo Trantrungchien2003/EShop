@@ -187,7 +187,7 @@ public sealed class ChatTools(
     }
 
     public string RequestStaff(
-        [Description("Why staff should take over.")] ChatHandoffReason reason,
+        [Description("Use Repair for faulty devices, warranty claims and repair requests.")] ChatHandoffReason reason,
         [Description("One or two sentences for staff: what the customer needs, products and quantities.")]
         string summary)
     {
@@ -196,8 +196,10 @@ public sealed class ChatTools(
         HandoffSummary = trimmed.Length > ChatService.MaxSummaryLength
             ? trimmed[..ChatService.MaxSummaryLength]
             : trimmed;
-        return "The chat window now shows, right below your reply, a button that opens a short request form with " +
-            "your summary. Ask the customer to press it and send the form with a phone number or email. Staff " +
+        var form = reason == ChatHandoffReason.Repair
+            ? "Tell the customer the button below opens a repair request form with your summary. Ask them to submit it with their phone number."
+            : "Ask the customer to press the button below and send the short request form with your summary and a phone number or email.";
+        return form + " Staff " +
             "receive nothing until then, so do not say that you sent or forwarded anything, and do not promise " +
             "anything for staff, including how soon they will reply.";
     }

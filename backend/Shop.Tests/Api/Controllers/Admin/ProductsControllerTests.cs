@@ -282,8 +282,12 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     public async Task FormRecordsOnlyStockDifferencesAndRejectsSerialStockChangesAsync()
     {
         var created = await CreateAsync(NewRequest());
-        var changed = await UpdateAsync(created.Id, ToRequest(created) with { Stock = 0 });
         await using var context = CreateContext();
+        await context.Products.Where(item => item.Id == created.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(item => item.LowStockLevel, 5));
+        var opened = await _client.GetFromJsonAsync<ProductDto>(PathOf(created.Id));
+        var changed = await UpdateAsync(created.Id, ToRequest(opened!) with { Stock = 0 });
+        Assert.Equal(5, await context.Products.Where(item => item.Id == created.Id).Select(item => item.LowStockLevel).SingleAsync());
         await context.Products.Where(item => item.Id == created.Id)
             .ExecuteUpdateAsync(update => update.SetProperty(item => item.TracksSerials, true));
         var tracked = await _client.GetFromJsonAsync<ProductDto>(PathOf(created.Id));

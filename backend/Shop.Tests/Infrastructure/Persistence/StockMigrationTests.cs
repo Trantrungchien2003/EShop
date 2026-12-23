@@ -32,6 +32,7 @@ public class StockMigrationTests
             Assert.All(products, product =>
             {
                 Assert.False(product.TracksSerials);
+                Assert.Null(product.LowStockLevel);
                 Assert.Equal(product.Stock, product.StockMovements.Sum(item => item.Quantity));
                 if (product.Stock > 0)
                 {

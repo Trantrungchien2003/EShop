@@ -25,6 +25,71 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     private static readonly Uri _removals = PathOf("/removals");
 
     [Fact]
+    public async Task WarehouseCanSetAndClearLowStockLevelWithoutChangingStockAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
+        var product = await AddProductAsync("LEVEL", 0);
+        var path = PathOf($"/{product.Id}/low-stock-level");
+        foreach (var lowStockLevel in new int?[] { 0, Product.MaxStock, null })
+        {
+            using var response = await client.PutAsJsonAsync(path, new { lowStockLevel });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+            Assert.Equal(product.Id, body.GetProperty("productId").GetInt32());
+            Assert.Equal(lowStockLevel, body.GetProperty("lowStockLevel").Deserialize<int?>());
+
+            var history = await client.GetFromJsonAsync<JsonElement>(PathOf($"/{product.Id}/movements"));
+            Assert.Equal(lowStockLevel, history.GetProperty("product").GetProperty("lowStockLevel").Deserialize<int?>());
+            Assert.Equal(0, history.GetProperty("total").GetInt32());
+            var list = await client.GetFromJsonAsync<JsonElement>(PathOf("?search=stk-level"));
+            var item = Assert.Single(list.GetProperty("items").EnumerateArray());
+            Assert.Equal(lowStockLevel, item.GetProperty("lowStockLevel").Deserialize<int?>());
+            Assert.Equal(lowStockLevel.HasValue, item.GetProperty("isLowStock").GetBoolean());
+        }
+    }
+
+    [Fact]
+    public async Task OutOfRangeLowStockLevelsReturnFieldErrorsAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        var product = await AddProductAsync("BADLEVEL", 1);
+        foreach (var lowStockLevel in new[] { -1, Product.MaxStock + 1 })
+        {
+            using var response = await client.PutAsJsonAsync(PathOf($"/{product.Id}/low-stock-level"), new { lowStockLevel });
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+            Assert.NotEmpty(body.GetProperty("errors").GetProperty("lowStockLevel").EnumerateArray());
+        }
+
+        Assert.Equal(product.Version, await CheckBalanceAsync(product.Id, 1));
+    }
+
+    [Fact]
+    public async Task LowStockFilterOrdersActiveProductsByDeficitThenSkuBeforePagingAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        var equal = await AddProductAsync("ALERT-A", 2, lowStockLevel: 2);
+        var first = await AddProductAsync("ALERT-B", 4, lowStockLevel: 8);
+        var second = await AddProductAsync("ALERT-C", 1, lowStockLevel: 5);
+        await AddProductAsync("ALERT-D", 0, active: false, lowStockLevel: 10);
+        await AddProductAsync("ALERT-E", 0);
+        await AddProductAsync("ALERT-F", 3, lowStockLevel: 2);
+        await AddProductAsync("UNRELATED", 0, lowStockLevel: 12);
+
+        var all = await client.GetFromJsonAsync<StockListDto>(PathOf("?search=stk-alert&lowStock=false"));
+        Assert.Equal([true, true, true, false, false, false], all!.Items.Select(item => item.IsLowStock));
+        Assert.Equal([2, 8, 5, 10, null, 2], all.Items.Select(item => item.LowStockLevel));
+
+        const string Filter = "?search=stk-alert&lowStock=true&pageSize=2";
+        var page = await client.GetFromJsonAsync<StockListDto>(PathOf(Filter));
+        Assert.Equal(3, page!.Total);
+        Assert.Equal([first.Id, second.Id], page.Items.Select(item => item.ProductId));
+        Assert.All(page.Items, item => Assert.True(item.IsLowStock));
+        var next = await client.GetFromJsonAsync<StockListDto>(PathOf(Filter + "&page=2"));
+        Assert.Equal(equal.Id, Assert.Single(next!.Items).ProductId);
+    }
+
+    [Fact]
     public async Task ReceiptsAndRemovalsChangeVersionAndKeepHistoryNewestFirstAsync()
     {
         using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
@@ -149,7 +214,8 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         using var receive = await client.PostAsJsonAsync(_receipts, body);
         using var remove = await client.PostAsJsonAsync(_removals, body);
         using var history = await client.GetAsync(PathOf($"/{int.MaxValue}/movements"));
-        Assert.All([receive, remove, history], response => Assert.Equal(HttpStatusCode.NotFound, response.StatusCode));
+        using var level = await client.PutAsJsonAsync(PathOf($"/{int.MaxValue}/low-stock-level"), new { lowStockLevel = 3 });
+        Assert.All([receive, remove, history, level], response => Assert.Equal(HttpStatusCode.NotFound, response.StatusCode));
     }
 
     [Fact]
@@ -325,13 +391,15 @@ public class StockControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         return product.Version;
     }
 
-    private async Task<Product> AddProductAsync(string key, int stock, bool active = true, bool tracksSerials = false)
+    private async Task<Product> AddProductAsync(
+        string key, int stock, bool active = true, bool tracksSerials = false, int? lowStockLevel = null)
     {
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
         var product = new Product
         {
             Sku = $"STK-{key}",
+            LowStockLevel = lowStockLevel,
             IsActive = active,
             TracksSerials = tracksSerials,
             Brand = new Brand { Name = key, Slug = key },

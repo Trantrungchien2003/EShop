@@ -13,6 +13,12 @@ public class HangfireNotificationScheduler(IBackgroundJobClient jobs) : INotific
         jobs.Enqueue<NotificationJobs>(job => job.SendOrderConfirmationToCustomerAsync(orderId, CancellationToken.None));
     }
 
+    public void RepairReceived(int ticketId)
+    {
+        jobs.Enqueue<NotificationJobs>(job => job.SendRepairNotificationToStaffAsync(ticketId, CancellationToken.None));
+        jobs.Enqueue<NotificationJobs>(job => job.SendRepairConfirmationToCustomerAsync(ticketId, CancellationToken.None));
+    }
+
     public void LeadReceived(int leadId) =>
         jobs.Enqueue<NotificationJobs>(job => job.SendLeadNotificationToStaffAsync(leadId, CancellationToken.None));
 

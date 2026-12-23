@@ -19,6 +19,13 @@ public class StockController(StockService stock) : ControllerBase
         int productId, [FromQuery] StockPageQuery query, CancellationToken cancellationToken) =>
         await stock.GetHistoryAsync(productId, query, cancellationToken) is { } history ? history : NotFound();
 
+    [HttpPut("{productId:int}/low-stock-level")]
+    public async Task<IActionResult> SetLowStockLevelAsync(
+        int productId, SetLowStockLevelRequest request, CancellationToken cancellationToken) =>
+        await stock.SetLowStockLevelAsync(productId, request.LowStockLevel, cancellationToken)
+            ? Ok(new { productId, request.LowStockLevel })
+            : NotFound();
+
     [HttpPost("receipts")]
     public async Task<IActionResult> ReceiveAsync(ReceiveStockRequest request, CancellationToken cancellationToken) =>
         ToResponse(await stock.ReceiveAsync(request, User.GetUserId(), cancellationToken));

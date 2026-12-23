@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Shop.Application.Notifications;
+using Shop.Application.Stock;
 using Shop.Application.Stores;
 using Shop.Domain.Common;
 using Shop.Domain.Leads;
@@ -14,7 +15,7 @@ using Shop.Infrastructure.Users;
 
 namespace Shop.Infrastructure.Notifications;
 
-/// <summary>Loads order, lead and account data and builds notification emails for staff and customers.</summary>
+/// <summary>Builds notification emails for staff and customers from current shop data.</summary>
 public class NotificationJobs(
     ShopDbContext context,
     IStoreSettingsRepository storeSettings,
@@ -22,6 +23,39 @@ public class NotificationJobs(
     IOptions<SiteOptions> siteOptions,
     UserManager<User> userManager)
 {
+    public async Task SendLowStockAlertAsync(CancellationToken cancellationToken)
+    {
+        var recipient = await ResolveStaffRecipientAsync(cancellationToken);
+        if (recipient is null)
+        {
+            return;
+        }
+
+        var query = new StockQuery { LowStock = true };
+        var items = await query.SelectItems(context.Products.AsNoTracking()).ToListAsync(cancellationToken);
+        if (items.Count == 0)
+        {
+            return;
+        }
+
+        const string Subject = "Sản phẩm sắp hết hàng";
+        var text = new StringBuilder().AppendLine(Subject);
+        var html = new StringBuilder("<!DOCTYPE html><html><body>");
+        html.Append(CultureInfo.InvariantCulture, $"<h2>{Subject}</h2><ul>");
+        foreach (var item in items)
+        {
+            var url = BuildUrl($"/admin/stock/{item.ProductId}");
+            var label = $"{item.Sku} – {item.Name}";
+            var quantities = $"Tồn kho: {item.Stock}, ngưỡng cảnh báo: {item.LowStockLevel}";
+            text.AppendLine(CultureInfo.InvariantCulture, $"- {label}. {quantities}. {url}");
+            html.Append(CultureInfo.InvariantCulture,
+                $"<li><a href=\"{Encode(url)}\">{Encode(label)}</a><br>{quantities}</li>");
+        }
+
+        html.Append("</ul></body></html>");
+        await emailSender.SendAsync(new EmailMessage(recipient, Subject, text.ToString(), html.ToString()), cancellationToken);
+    }
+
     public async Task SendOrderNotificationToStaffAsync(int orderId, CancellationToken cancellationToken)
     {
         var recipient = await ResolveStaffRecipientAsync(cancellationToken);
@@ -365,6 +399,60 @@ public class NotificationJobs(
         await emailSender.SendAsync(
             new EmailMessage(recipient, subject, text.ToString(), html.ToString()),
             cancellationToken);
+    }
+
+    public async Task SendRepairNotificationToStaffAsync(int ticketId, CancellationToken cancellationToken)
+    {
+        var recipient = await ResolveStaffRecipientAsync(cancellationToken);
+        if (recipient is null)
+        {
+            return;
+        }
+
+        var ticket = await context.RepairTickets.AsNoTracking()
+            .SingleOrDefaultAsync(item => item.Id == ticketId, cancellationToken);
+        if (ticket is null)
+        {
+            return;
+        }
+
+        var url = BuildUrl($"/admin/repairs/{ticket.Id}");
+        var subject = $"Yêu cầu sửa chữa mới {SanitizeHeader(ticket.Code)}";
+        var details = $"""
+            Khách hàng: {ticket.CustomerName}
+            Số điện thoại: {ticket.Phone}
+            Email: {ticket.Email}
+            Số sê-ri: {ticket.SerialNumber}
+            Sản phẩm: {ticket.ProductText}
+            Tình trạng máy: {ticket.Problem}
+            """;
+        var text = $"{subject}\n{details}\nXem phiếu: {url}";
+        var html = $"""
+            <!DOCTYPE html><html><body><h2>{Encode(subject)}</h2>
+            <p>{Encode(details).ReplaceLineEndings("<br>")}</p>
+            <a href="{Encode(url)}">Xem phiếu sửa chữa</a></body></html>
+            """;
+        await emailSender.SendAsync(new EmailMessage(recipient, subject, text, html), cancellationToken);
+    }
+
+    public async Task SendRepairConfirmationToCustomerAsync(int ticketId, CancellationToken cancellationToken)
+    {
+        var ticket = await context.RepairTickets.AsNoTracking().Where(item => item.Id == ticketId)
+            .Select(item => new { item.Code, item.Email, item.Language }).SingleOrDefaultAsync(cancellationToken);
+        if (ticket?.Email is null)
+        {
+            return;
+        }
+
+        var english = ticket.Language == Language.En;
+        var subject = english
+            ? $"Repair request confirmation {SanitizeHeader(ticket.Code)}"
+            : $"Xác nhận yêu cầu sửa chữa {SanitizeHeader(ticket.Code)}";
+        var message = english
+            ? $"We received your repair request. Use code {ticket.Code} and your phone number to track the repair."
+            : $"Cửa hàng đã nhận yêu cầu sửa chữa của bạn. Dùng mã {ticket.Code} và số điện thoại để tra cứu tiến độ sửa chữa.";
+        var html = $"<!DOCTYPE html><html><body><h2>{Encode(subject)}</h2><p>{Encode(message)}</p></body></html>";
+        await emailSender.SendAsync(new EmailMessage(ticket.Email, subject, message, html), cancellationToken);
     }
 
     private async Task<string?> ResolveStaffRecipientAsync(CancellationToken cancellationToken)
