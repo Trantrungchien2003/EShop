@@ -549,6 +549,72 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.ToTable("ChatSessions");
                 });
 
+            modelBuilder.Entity("Shop.Domain.Customers.CustomerNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
+                    b.Property<DateTimeOffset?>("FollowUpDoneAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateOnly?>("FollowUpOn")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("Email");
+
+                    b.HasIndex("Phone");
+
+                    b.HasIndex("FollowUpOn", "FollowUpDoneAt");
+
+                    b.ToTable("CustomerNotes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CustomerNotes_Contact", "([Phone] IS NULL AND [Email] IS NOT NULL) OR ([Phone] IS NOT NULL AND [Email] IS NULL)");
+
+                            t.HasCheckConstraint("CK_CustomerNotes_Done", "[FollowUpDoneAt] IS NULL OR [FollowUpOn] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_CustomerNotes_Text", "LEN([Text]) > 0");
+                        });
+                });
+
             modelBuilder.Entity("Shop.Domain.DiscountCodes.DiscountCode", b =>
                 {
                     b.Property<int>("Id")
@@ -2171,6 +2237,15 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .WithMany("Messages")
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Shop.Domain.Customers.CustomerNote", b =>
+                {
+                    b.HasOne("Shop.Infrastructure.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

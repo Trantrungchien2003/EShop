@@ -7,6 +7,7 @@ import {
   Newspaper,
   KeyRound,
   LayoutDashboard,
+  Contact,
   MessageSquareQuote,
   Package,
   Percent,
@@ -63,6 +64,12 @@ export const MENU_ITEMS: MenuItem[] = [
     href: "/admin/leads",
     label: "Yêu cầu báo giá",
     icon: MessageSquareQuote,
+    allowed: ["Sales"],
+  },
+  {
+    href: "/admin/customers",
+    label: "Khách hàng",
+    icon: Contact,
     allowed: ["Sales"],
   },
   {

@@ -7,6 +7,7 @@ using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Chats;
 using Shop.Domain.Common;
+using Shop.Domain.Customers;
 using Shop.Domain.DiscountCodes;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
@@ -89,6 +90,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
 
     public DbSet<Warranty> Warranties => Set<Warranty>();
+
+    public DbSet<CustomerNote> CustomerNotes => Set<CustomerNote>();
 
     public DbSet<ProductQuestion> ProductQuestions => Set<ProductQuestion>();
     public DbSet<ProductReview> ProductReviews => Set<ProductReview>();

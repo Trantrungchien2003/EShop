@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shop.Application.Customers;
+using Shop.Domain.Customers;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Questions;
@@ -21,6 +22,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.FullName).HasMaxLength(CustomerFields.MaxFullNameLength);
 
         // Here because the Domain entities cannot refer to User.
+        builder.HasMany<CustomerNote>().WithOne().HasForeignKey(n => n.CreatedByUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany<Order>().WithOne()
             .HasForeignKey(order => order.UserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany<OrderLog>().WithOne()

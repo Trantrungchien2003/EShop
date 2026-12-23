@@ -237,6 +237,9 @@ internal sealed class CustomerAccountService(
         // The shop keeps its orders for its records; they only lose the link to the account.
         await using (var transaction = await context.Database.BeginTransactionAsync())
         {
+            var phone = Shop.Domain.Common.PhoneNumber.Normalize(user.PhoneNumber);
+            var email = user.Email!.Trim().ToLowerInvariant();
+            await context.CustomerNotes.Where(n => n.Email == email || (phone != null && n.Phone == phone)).ExecuteDeleteAsync();
             await context.Orders
                 .Where(order => order.UserId == user.Id)
                 .ExecuteUpdateAsync(setters => setters.SetProperty(order => order.UserId, (int?)null));

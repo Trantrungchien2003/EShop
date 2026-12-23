@@ -332,8 +332,16 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         var productId = await api.CreateProductAsync();
         var email = NewEmail();
         using var client = api.CreateHttpsClient();
-        (await RegisterAsync(client, email)).Dispose();
+        (await RegisterAsync(client, email, phone: "+84 987 222 333")).Dispose();
         var code = await PlaceOrderAsync(client, productId);
+        using var sales = await api.CreateSignedInClientAsync(RoleNames.Sales);
+        var notes = new Uri("/api/admin/customers/notes", UriKind.Relative);
+        var other = NewEmail();
+        foreach (var body in new object[] { new { email, text = "email" }, new { phone = "0987222333", text = "phone" }, new { email = other, text = "keep" } })
+        {
+            using var created = await sales.PostAsJsonAsync(notes, body);
+            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        }
 
         using var wrong = await client.PostAsJsonAsync(_delete, new DeleteCustomerAccountRequest("a wrong password"));
         using var response = await client.PostAsJsonAsync(_delete, new DeleteCustomerAccountRequest(Password));
@@ -346,6 +354,8 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
         Assert.False(await context.Users.AnyAsync(user => user.Email == email));
         Assert.Null((await context.Orders.SingleAsync(order => order.Code == code)).UserId);
+        Assert.False(await context.CustomerNotes.AnyAsync(n => n.Email == email || n.Phone == "0987222333"));
+        Assert.True(await context.CustomerNotes.AnyAsync(n => n.Email == other));
     }
 
     private static Uri OrderPath(string code) => new($"/api/account/orders/{code}", UriKind.Relative);

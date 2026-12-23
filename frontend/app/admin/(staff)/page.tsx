@@ -15,6 +15,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import type { FollowUp } from "@/features/admin-customers/customers";
+import { FollowUps } from "@/features/admin-customers/components/follow-ups";
 import type { LeadCounts } from "@/features/admin-leads/types";
 import type { OrderCounts } from "@/features/admin-orders/types";
 import { getFromApi } from "@/lib/api/server-api";
@@ -46,12 +48,13 @@ export default async function AdminPage() {
 }
 
 async function SalesOverview({ email }: { email: string }) {
-  const [orderCounts, leadCounts] = await Promise.all([
+  const [orderCounts, leadCounts, due] = await Promise.all([
     getFromApi<OrderCounts>("/api/admin/orders/counts"),
     getFromApi<LeadCounts>("/api/admin/leads/counts"),
+    getFromApi<FollowUp[]>("/api/admin/customers/follow-ups"),
   ]);
 
-  if (!orderCounts || !leadCounts) {
+  if (!orderCounts || !leadCounts || !due) {
     throw new Error("Overview counts are missing in the API.");
   }
 
@@ -120,6 +123,11 @@ async function SalesOverview({ email }: { email: string }) {
           );
         })}
       </div>
+      <FollowUps
+        title="Chăm sóc khách hôm nay"
+        items={due.slice(0, 5)}
+        overview
+      />
     </div>
   );
 }

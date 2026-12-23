@@ -120,6 +120,15 @@ export function OrderDetailView({
                       {order.phone}
                     </a>
                     <CopyButton value={order.phone} label="số điện thoại" />
+                    <Link
+                      className="text-xs text-primary hover:underline"
+                      href={
+                        "/admin/customers/profile?phone=" +
+                        encodeURIComponent(order.phone)
+                      }
+                    >
+                      Hồ sơ khách
+                    </Link>
                   </dd>
                 </div>
 

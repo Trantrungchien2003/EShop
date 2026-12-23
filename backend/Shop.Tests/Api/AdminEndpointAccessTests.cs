@@ -21,6 +21,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     private static readonly string[] _salesPrefixes =
     [
         "api/admin/questions",
+        "api/admin/customers",
         "api/admin/reviews",
         "api/admin/chats",
         "api/admin/orders",

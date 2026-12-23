@@ -123,6 +123,17 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                     ) : (
                       lead.phone
                     )}
+                    {lead.phone && (
+                      <Link
+                        className="ml-2 text-xs text-primary hover:underline"
+                        href={
+                          "/admin/customers/profile?phone=" +
+                          encodeURIComponent(lead.phone)
+                        }
+                      >
+                        Hồ sơ khách
+                      </Link>
+                    )}
                   </dd>
                 </div>
 
@@ -138,6 +149,17 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                       </a>
                     ) : (
                       <span className="text-muted-foreground">Không có</span>
+                    )}
+                    {!lead.phone && lead.email && (
+                      <Link
+                        className="ml-2 text-xs text-primary hover:underline"
+                        href={
+                          "/admin/customers/profile?email=" +
+                          encodeURIComponent(lead.email)
+                        }
+                      >
+                        Hồ sơ khách
+                      </Link>
                     )}
                   </dd>
                 </div>

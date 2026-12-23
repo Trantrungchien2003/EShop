@@ -5,6 +5,7 @@ using Shop.Application.Brands;
 using Shop.Application.Carts;
 using Shop.Application.Categories;
 using Shop.Application.Chats;
+using Shop.Application.Customers;
 using Shop.Application.DiscountCodes;
 using Shop.Application.Discounts;
 using Shop.Application.Leads;
@@ -56,6 +57,7 @@ public static class DependencyInjection
             .AddScoped<StockService>()
             .AddScoped<StoreSettingsService>()
             .AddScoped<WarrantyService>()
+            .AddScoped<CustomerService>()
             .AddScoped<QuestionService>()
             .AddScoped<ReviewService>()
             .AddScoped<WishlistService>();
