@@ -34,6 +34,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
 
     protected virtual int LeadsPerMinute => 10_000;
 
+    protected virtual int ReviewsPerMinute => 10_000;
+
     protected virtual int RepairsPerMinute => 10_000;
 
     protected virtual int RegistrationsPerMinute => 10_000;
@@ -108,6 +110,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
         builder.UseSetting("RateLimits:ChangePasswordPerMinute", $"{ChangePasswordsPerMinute}");
         builder.UseSetting("RateLimits:OrdersPerMinute", $"{OrdersPerMinute}");
+        builder.UseSetting("RateLimits:ReviewsPerMinute", $"{ReviewsPerMinute}");
         builder.UseSetting("RateLimits:CartSummariesPerMinute", "10000");
         builder.UseSetting("RateLimits:LookupsPerMinute", $"{LookupsPerMinute}");
         builder.UseSetting("RateLimits:WarrantyLookupsPerMinute", $"{WarrantyLookupsPerMinute}");

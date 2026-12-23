@@ -30,6 +30,7 @@ public static class RateLimitingExtensions
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             AddPerAddressLimit(options, AuthController.SignInRateLimit, signInsPerMinute);
             AddPerAddressLimit(options, AuthController.ChangePasswordRateLimit, changePasswordsPerMinute);
+            AddPerAddressLimit(options, CustomerReviewsController.SubmitRateLimit, configuration.GetValue("RateLimits:ReviewsPerMinute", 5));
             AddPerAddressLimit(options, CartController.SummaryRateLimit, summariesPerMinute);
             AddPerAddressLimit(options, OrdersController.PlaceOrderRateLimit, ordersPerMinute);
             AddPerAddressLimit(options, OrdersController.LookUpOrderRateLimit, lookupsPerMinute);

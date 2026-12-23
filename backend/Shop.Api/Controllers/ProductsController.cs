@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shop.Application.Common;
 using Shop.Application.Products;
+using Shop.Application.Reviews;
 using Shop.Domain.Common;
 
 namespace Shop.Api.Controllers;
@@ -16,6 +17,13 @@ public class ProductsController(ICatalogRepository catalog) : ControllerBase
     public Task<PagedResult<ProductCardDto>> SearchAsync(
         [FromQuery] CatalogQuery query, CancellationToken cancellationToken) =>
         catalog.SearchAsync(query, cancellationToken);
+
+    [HttpGet("{id:int}/reviews")]
+    public async Task<ActionResult<PagedResult<ReviewDto>>> ReviewsAsync(
+        int id, [FromServices] IReviewRepository reviews,
+        [FromQuery, Range(1, 100_000)] int page = 1,
+        [FromQuery, Range(1, 20)] int pageSize = 5, CancellationToken ct = default) =>
+        await reviews.ListAsync(id, page, pageSize, ct) is { } result ? result : NotFound();
 
     [HttpGet("filters")]
     public Task<CatalogFiltersDto> GetFiltersAsync(

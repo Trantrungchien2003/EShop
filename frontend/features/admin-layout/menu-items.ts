@@ -10,6 +10,7 @@ import {
   Percent,
   ScanBarcode,
   ShoppingCart,
+  Star,
   Store,
   Tag,
   Ticket,
@@ -41,6 +42,12 @@ export const MENU_ITEMS: MenuItem[] = [
     href: "/admin/orders",
     label: "Đơn hàng",
     icon: ShoppingCart,
+    allowed: ["Sales"],
+  },
+  {
+    href: "/admin/reviews",
+    label: "Đánh giá",
+    icon: Star,
     allowed: ["Sales"],
   },
   {

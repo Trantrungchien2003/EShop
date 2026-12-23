@@ -11,6 +11,7 @@ using Shop.Domain.Orders;
 using Shop.Domain.Payments;
 using Shop.Domain.Products;
 using Shop.Domain.Repairs;
+using Shop.Domain.Reviews;
 using Shop.Domain.Stock;
 using Shop.Domain.Stores;
 using Shop.Domain.Warranties;
@@ -77,6 +78,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
 
     public DbSet<Warranty> Warranties => Set<Warranty>();
+
+    public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
 
     public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
 

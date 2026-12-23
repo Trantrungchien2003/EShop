@@ -35,7 +35,12 @@ import { ResellerPrice } from "./reseller-price";
 import { ProductVideo } from "./product-video";
 import { RelatedProducts, RelatedProductsSkeleton } from "./related-products";
 
+import type { ReviewPage } from "../types";
+import { ReviewForm, MoreReviews } from "./review-controls";
+import { ReviewItem, Stars } from "./review-item";
+
 type ProductDetailViewProps = {
+  reviews: ReviewPage;
   product: ProductDetail;
   locale: Locale;
   currency: Currency;
@@ -43,6 +48,7 @@ type ProductDetailViewProps = {
 };
 
 export function ProductDetailView({
+  reviews,
   product,
   locale,
   currency,
@@ -431,6 +437,55 @@ export function ProductDetailView({
           </ul>
         </section>
       )}
+
+      <section id="reviews" className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          {dictionary.reviews.title}
+        </h2>
+        {product.reviewSummary.average === null ? (
+          <p>{dictionary.reviews.empty}</p>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <strong className="text-2xl">
+              {product.reviewSummary.average.toFixed(1)}
+            </strong>
+            <Stars
+              rating={product.reviewSummary.average}
+              labels={dictionary.reviews}
+            />
+            <span>
+              {dictionary.reviews.count.replace(
+                "{count}",
+                String(product.reviewSummary.count),
+              )}
+            </span>
+          </div>
+        )}
+        <ReviewForm
+          key={product.id}
+          productId={product.id}
+          labels={dictionary.reviews}
+          locale={locale}
+          slug={text.slug}
+        />
+        {reviews.items.map((item) => (
+          <ReviewItem
+            key={item.id}
+            item={item}
+            labels={dictionary.reviews}
+            locale={locale}
+          />
+        ))}
+        {reviews.totalCount > reviews.pageSize && (
+          <MoreReviews
+            key={product.id + "-" + reviews.items[0]?.id}
+            productId={product.id}
+            firstIds={reviews.items.map((r) => r.id)}
+            labels={dictionary.reviews}
+            locale={locale}
+          />
+        )}
+      </section>
 
       <Suspense
         key={`accessories:${product.id}:${currency}`}

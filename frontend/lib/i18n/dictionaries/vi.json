@@ -1,4 +1,21 @@
 {
+  "reviews": {
+    "title": "Đánh giá",
+    "empty": "Chưa có đánh giá nào.",
+    "count": "{count} đánh giá",
+    "stars": "{rating} trên 5 sao",
+    "more": "Xem thêm đánh giá",
+    "signIn": "Đăng nhập để đánh giá",
+    "notPurchased": "Bạn cần mua và nhận sản phẩm này trước khi đánh giá.",
+    "alreadyReviewed": "Bạn đã đánh giá sản phẩm này.",
+    "rating": "Chọn số sao",
+    "comment": "Nhận xét (không bắt buộc)",
+    "name": "Đánh giá sẽ hiện với tên {displayName}",
+    "send": "Gửi đánh giá",
+    "thanks": "Cảm ơn bạn đã đánh giá!",
+    "error": "Có lỗi xảy ra. Vui lòng thử lại.",
+    "limit": "Bạn gửi quá nhanh. Vui lòng thử lại sau một phút."
+  },
   "site": {
     "name": "ACHOEN",
     "description": "Máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền cho cửa hàng của bạn.",

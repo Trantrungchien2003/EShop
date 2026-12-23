@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Shop.Application.Categories;
 using Shop.Application.Common;
 using Shop.Application.Products;
+using Shop.Application.Reviews;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Orders;
@@ -169,6 +170,12 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             .Select(discount => new ActiveSale(discount.Percent, discount.EndAt))
             .FirstOrDefault();
 
+        var summary = await context.ProductReviews
+            .Where(r => r.ProductId == product.Id && !r.IsHidden)
+            .GroupBy(r => r.ProductId)
+            .Select(g => new { Sum = g.Sum(r => (long)r.Rating), Count = g.Count() })
+            .SingleOrDefaultAsync(cancellationToken);
+
         return new ProductDetailDto(
             product.Id,
             product.Sku,
@@ -196,7 +203,9 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
                     .OrderBy(download => download.Id)
                     .Select(download => new ProductDownloadDto(
                         download.Id, download.Title, download.FileName, download.SizeBytes, download.Url)),
-            ]);
+            ],
+            summary is null ? new ReviewSummary(null, 0)
+                : new ReviewSummary(Math.Round((decimal)summary.Sum / summary.Count, 1, MidpointRounding.AwayFromZero), summary.Count));
     }
 
     public async Task<IReadOnlyList<ProductCompareDto>> GetForCompareAsync(

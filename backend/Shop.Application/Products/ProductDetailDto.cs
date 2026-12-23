@@ -1,4 +1,5 @@
 using Shop.Application.Categories;
+using Shop.Application.Reviews;
 
 namespace Shop.Application.Products;
 
@@ -24,4 +25,5 @@ public sealed record ProductDetailDto(
     ProductPriceTierDto[] PriceTiers,
     ProductSaleDto? Sale,
     string? YouTubeVideoId,
-    IReadOnlyList<ProductDownloadDto> Downloads);
+    IReadOnlyList<ProductDownloadDto> Downloads,
+    ReviewSummary ReviewSummary);

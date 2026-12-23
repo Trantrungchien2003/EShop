@@ -17,7 +17,22 @@ export type ProductDownload = {
   url: string;
 };
 
+export type Review = {
+  id: number;
+  displayName: string;
+  rating: number;
+  comment: string | null;
+  createdAt: string;
+};
+export type ReviewPage = {
+  items: Review[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+};
+
 export type ProductDetail = {
+  reviewSummary: { average: number | null; count: number };
   id: number;
   sku: string;
   vi: ProductText;

@@ -1,4 +1,21 @@
 {
+  "reviews": {
+    "title": "Reviews",
+    "empty": "No reviews yet.",
+    "count": "Reviews ({count})",
+    "stars": "{rating} out of 5 stars",
+    "more": "Show more reviews",
+    "signIn": "Sign in to review",
+    "notPurchased": "Buy and receive this product before leaving a review.",
+    "alreadyReviewed": "You’ve already reviewed this product.",
+    "rating": "Choose a star rating",
+    "comment": "Comment (optional)",
+    "name": "Your review will appear under the name {displayName}",
+    "send": "Submit review",
+    "thanks": "Thank you for your review!",
+    "error": "Something went wrong. Please try again.",
+    "limit": "Too many attempts. Try again in a minute."
+  },
   "site": {
     "name": "ACHOEN",
     "description": "POS machines, barcode scanners, thermal printers and cash drawers for your store.",

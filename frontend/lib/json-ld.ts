@@ -16,6 +16,13 @@ export type ProductJsonLdInput = {
   currency: Currency;
   price: number | null;
   salePrice: number | null;
+  reviewSummary: { average: number | null; count: number };
+  reviews: readonly {
+    displayName: string;
+    rating: number;
+    comment: string | null;
+    createdAt: string;
+  }[];
   siteUrl: string;
 };
 
@@ -89,6 +96,21 @@ export function buildProductJsonLd(
     };
   }
 
+  const { average, count } = input.reviewSummary;
+  if (count > 0 && average !== null) {
+    data.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: average,
+      reviewCount: count,
+    };
+    data.review = input.reviews.slice(0, 5).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.displayName },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating },
+      datePublished: r.createdAt,
+      ...(r.comment ? { reviewBody: r.comment } : {}),
+    }));
+  }
   return data;
 }
 

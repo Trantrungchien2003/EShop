@@ -1,3 +1,5 @@
+import type { ReviewPage } from "@/features/product-detail/types";
+import { getFromPublicApi } from "@/lib/api/public-api";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -57,7 +59,13 @@ async function ProductPageContent({ params }: ProductPageProps) {
       ? product.sale.priceVnd
       : product.sale.priceUsd
     : null;
+  const reviews = await getFromPublicApi<ReviewPage>(
+    "/api/products/" + product.id + "/reviews?page=1&pageSize=5",
+  );
+  if (!reviews) notFound();
   const jsonLd = buildProductJsonLd({
+    reviewSummary: product.reviewSummary,
+    reviews: reviews.items,
     name: text.name,
     sku: product.sku,
     slug: text.slug,
@@ -80,6 +88,7 @@ async function ProductPageContent({ params }: ProductPageProps) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ProductDetailView
+        reviews={reviews}
         product={product}
         locale={locale}
         currency={currency}

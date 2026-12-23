@@ -25,6 +25,8 @@ describe("serializeJsonLd", () => {
 describe("buildProductJsonLd", () => {
   it("builds a complete Product object with sale price and absolute image URLs", () => {
     const jsonLd = buildProductJsonLd({
+      reviewSummary: { average: null, count: 0 },
+      reviews: [],
       ...{ resellerPrices: [{ level: 1, currencyCode: "vnd", price: 678921 }] },
       name: "Máy in hóa đơn OCPP-80A",
       sku: "OCPP-80A",
@@ -71,6 +73,8 @@ describe("buildProductJsonLd", () => {
 
   it("uses regular price and OutOfStock when out of stock and not on sale", () => {
     const jsonLd = buildProductJsonLd({
+      reviewSummary: { average: null, count: 0 },
+      reviews: [],
       name: "Cash Drawer ECD-410G",
       sku: "ECD-410G",
       slug: "cash-drawer-ecd-410g",
@@ -99,6 +103,8 @@ describe("buildProductJsonLd", () => {
 
   it("omits offers for quote-only products", () => {
     const jsonLd = buildProductJsonLd({
+      reviewSummary: { average: null, count: 0 },
+      reviews: [],
       name: "Touch POS 1802",
       sku: "POS-1802",
       slug: "touch-pos-1802",
@@ -172,4 +178,50 @@ describe("buildStoreJsonLd", () => {
       url: "https://shop.example/vi",
     });
   });
+});
+
+it("limits structured reviews to five and omits empty ratings", () => {
+  const review = {
+    displayName: "N. An",
+    rating: 5,
+    createdAt: "2026-12-22",
+    comment: "Tốt",
+    email: "private",
+  };
+  const input = {
+    name: "POS",
+    sku: "P",
+    slug: "pos",
+    locale: "vi" as const,
+    description: "",
+    brand: "",
+    imageUrls: [],
+    inStock: true,
+    isQuoteOnly: true,
+    currency: "VND" as const,
+    price: null,
+    salePrice: null,
+    siteUrl: "https://example.com",
+    reviews: Array(6).fill(review),
+    reviewSummary: { count: 6, average: 4.8 },
+  };
+  const data = buildProductJsonLd(input);
+  expect(data.aggregateRating).toMatchObject({
+    ratingValue: 4.8,
+    reviewCount: 6,
+  });
+  expect(data.review).toHaveLength(5);
+  expect(data.review).toContainEqual({
+    "@type": "Review",
+    author: { "@type": "Person", name: "N. An" },
+    reviewRating: { "@type": "Rating", ratingValue: 5 },
+    datePublished: review.createdAt,
+    reviewBody: "Tốt",
+  });
+  const empty = buildProductJsonLd({
+    ...input,
+    reviewSummary: { count: 0, average: null },
+  });
+  expect(empty).not.toHaveProperty("review");
+  expect(empty).not.toHaveProperty("aggregateRating");
 });

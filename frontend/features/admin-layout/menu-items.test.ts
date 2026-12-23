@@ -11,10 +11,11 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 18 items to Administrator", () => {
+  it("shows all 19 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
+      "Đánh giá",
       "Yêu cầu báo giá",
       "Trợ lý AI",
       "Sản phẩm",
@@ -38,6 +39,7 @@ describe("getMenuItems", () => {
     expect(labelsFor(["Sales"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
+      "Đánh giá",
       "Yêu cầu báo giá",
       "Trợ lý AI",
       "Đơn chờ serial",
@@ -48,6 +50,7 @@ describe("getMenuItems", () => {
     expect(getMenuItems(["Sales"]).map((item) => item.href)).toEqual([
       "/admin",
       "/admin/orders",
+      "/admin/reviews",
       "/admin/leads",
       "/admin/chats",
       "/admin/stock/orders",
@@ -84,6 +87,7 @@ describe("getMenuItems", () => {
     expect(labelsFor(["Sales", "Warehouse"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
+      "Đánh giá",
       "Yêu cầu báo giá",
       "Trợ lý AI",
       "Kho hàng",
