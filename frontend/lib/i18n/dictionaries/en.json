@@ -1,4 +1,21 @@
 {
+  "questions": {
+    "title": "Questions and answers",
+    "empty": "No questions have been answered yet.",
+    "more": "Show more questions",
+    "name": "Full name",
+    "email": "Email (optional)",
+    "hint": "Only used to send you the answer.",
+    "question": "Question (5–1,000 characters)",
+    "consent": "I agree to the store processing my information under its",
+    "privacy": "privacy policy",
+    "send": "Send question",
+    "success": "Thank you. Your question will appear when the store replies.",
+    "invalid": "Check your name, email and question length.",
+    "limit": "Too many questions. Please try again in a minute.",
+    "error": "Something went wrong. Please try again.",
+    "answer": "Store reply:"
+  },
   "reviews": {
     "title": "Reviews",
     "empty": "No reviews yet.",

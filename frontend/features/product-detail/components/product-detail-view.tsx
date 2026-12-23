@@ -35,12 +35,15 @@ import { ResellerPrice } from "./reseller-price";
 import { ProductVideo } from "./product-video";
 import { RelatedProducts, RelatedProductsSkeleton } from "./related-products";
 
-import type { ReviewPage } from "../types";
+import { QuestionForm, MoreQuestions } from "./question-controls";
+import { QuestionItem } from "./question-item";
+import type { ReviewPage, QuestionPage } from "../types";
 import { ReviewForm, MoreReviews } from "./review-controls";
 import { ReviewItem, Stars } from "./review-item";
 
 type ProductDetailViewProps = {
   reviews: ReviewPage;
+  questions: QuestionPage;
   product: ProductDetail;
   locale: Locale;
   currency: Currency;
@@ -49,6 +52,7 @@ type ProductDetailViewProps = {
 
 export function ProductDetailView({
   reviews,
+  questions,
   product,
   locale,
   currency,
@@ -482,6 +486,35 @@ export function ProductDetailView({
             productId={product.id}
             firstIds={reviews.items.map((r) => r.id)}
             labels={dictionary.reviews}
+            locale={locale}
+          />
+        )}
+      </section>
+      <section id="questions" className="space-y-4 border-t border-border pt-8">
+        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          {dictionary.questions.title}
+        </h2>
+        {!questions.items.length && <p>{dictionary.questions.empty}</p>}
+        <QuestionForm
+          key={product.id}
+          productId={product.id}
+          labels={dictionary.questions}
+          locale={locale}
+        />
+        {questions.items.map((item) => (
+          <QuestionItem
+            key={item.id}
+            item={item}
+            labels={dictionary.questions}
+            locale={locale}
+          />
+        ))}
+        {questions.totalCount > questions.pageSize && (
+          <MoreQuestions
+            key={product.id + "-" + questions.items[0]?.id}
+            productId={product.id}
+            firstIds={questions.items.map((r) => r.id)}
+            labels={dictionary.questions}
             locale={locale}
           />
         )}

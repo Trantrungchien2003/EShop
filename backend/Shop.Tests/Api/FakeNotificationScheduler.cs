@@ -27,15 +27,20 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
 
     public void LeadReceived(int leadId) => _leadReceivedIds.Enqueue(leadId);
 
+    public void QuestionAnswered(int questionId, string answer) => QuestionAnsweredIds.Enqueue(questionId);
+
     public void RepairReceived(int ticketId) => _repairReceivedIds.Enqueue(ticketId);
 
     public void PasswordResetRequested(string email, Language language) => _passwordResets.Enqueue((email, language));
+
+    public ConcurrentQueue<int> QuestionAnsweredIds { get; } = new();
 
     public void Clear()
     {
         _orderPlacedIds.Clear();
         _leadReceivedIds.Clear();
         _repairReceivedIds.Clear();
+        QuestionAnsweredIds.Clear();
         _passwordResets.Clear();
     }
 }

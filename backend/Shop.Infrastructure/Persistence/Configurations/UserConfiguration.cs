@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shop.Application.Customers;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
+using Shop.Domain.Questions;
 using Shop.Domain.Repairs;
 using Shop.Domain.Reviews;
 using Shop.Domain.Stock;
@@ -30,6 +31,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasForeignKey(movement => movement.UserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany<Lead>().WithOne()
             .HasForeignKey(lead => lead.AssignedToId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany<ProductQuestion>().WithOne().HasForeignKey(r => r.AnsweredByUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany<ProductReview>().WithOne().HasForeignKey(r => r.UserId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany<WishlistItem>().WithOne()
             .HasForeignKey(item => item.UserId).OnDelete(DeleteBehavior.Cascade);

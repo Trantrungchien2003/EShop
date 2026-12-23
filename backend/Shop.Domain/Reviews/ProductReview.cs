@@ -4,7 +4,7 @@ public class ProductReview
 {
     public const int MaxCommentLength = 2000;
     public const int MaxNoteLength = 500;
-    public const int MaxNameLength = 60;
+    public const int MaxNameLength = Common.CustomerName.MaxNameLength;
 
     private ProductReview() { }
 
@@ -41,28 +41,7 @@ public class ProductReview
     public DateTimeOffset? HiddenAt { get; private set; }
     public byte[] Version { get; private set; } = [];
 
-    public static string ShortName(string? fullName)
-    {
-        if (string.IsNullOrWhiteSpace(fullName))
-        {
-            return "Khách hàng";
-        }
-
-        var words = fullName.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        var name = words[^1];
-        for (var i = words.Length - 2; i >= 0; i--)
-        {
-            var initial = System.Globalization.StringInfo.GetNextTextElement(words[i]);
-            if (initial.Length + 2 + name.Length > MaxNameLength)
-            {
-                break;
-            }
-
-            name = initial + ". " + name;
-        }
-
-        return name.Length <= MaxNameLength ? name : name[..(char.IsHighSurrogate(name[MaxNameLength - 1]) ? MaxNameLength - 1 : MaxNameLength)];
-    }
+    public static string ShortName(string? fullName) => Common.CustomerName.ShortName(fullName);
 
     public void Hide(string note, int userId, DateTimeOffset now)
     {

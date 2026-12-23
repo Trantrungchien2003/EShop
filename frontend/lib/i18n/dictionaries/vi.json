@@ -1,4 +1,21 @@
 {
+  "questions": {
+    "title": "Hỏi đáp",
+    "empty": "Chưa có câu hỏi nào được trả lời.",
+    "more": "Xem thêm câu hỏi",
+    "name": "Họ và tên",
+    "email": "Email (không bắt buộc)",
+    "hint": "Chỉ dùng để gửi câu trả lời cho bạn.",
+    "question": "Câu hỏi (5–1.000 ký tự)",
+    "consent": "Tôi đồng ý cho cửa hàng xử lý thông tin của tôi theo",
+    "privacy": "chính sách bảo mật",
+    "send": "Gửi câu hỏi",
+    "success": "Cảm ơn bạn. Câu hỏi sẽ hiện khi cửa hàng trả lời.",
+    "invalid": "Vui lòng kiểm tra họ tên, email và độ dài câu hỏi.",
+    "limit": "Bạn đã gửi quá nhiều câu hỏi. Vui lòng thử lại sau một phút.",
+    "error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "answer": "Cửa hàng trả lời:"
+  },
   "reviews": {
     "title": "Đánh giá",
     "empty": "Chưa có đánh giá nào.",

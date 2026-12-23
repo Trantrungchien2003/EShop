@@ -1,4 +1,4 @@
-import type { ReviewPage } from "@/features/product-detail/types";
+import type { ReviewPage, QuestionPage } from "@/features/product-detail/types";
 import { getFromPublicApi } from "@/lib/api/public-api";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -59,10 +59,15 @@ async function ProductPageContent({ params }: ProductPageProps) {
       ? product.sale.priceVnd
       : product.sale.priceUsd
     : null;
-  const reviews = await getFromPublicApi<ReviewPage>(
-    "/api/products/" + product.id + "/reviews?page=1&pageSize=5",
-  );
-  if (!reviews) notFound();
+  const [reviews, questions] = await Promise.all([
+    getFromPublicApi<ReviewPage>(
+      "/api/products/" + product.id + "/reviews?page=1&pageSize=5",
+    ),
+    getFromPublicApi<QuestionPage>(
+      "/api/products/" + product.id + "/questions?page=1&pageSize=5",
+    ),
+  ]);
+  if (!reviews || !questions) notFound();
   const jsonLd = buildProductJsonLd({
     reviewSummary: product.reviewSummary,
     reviews: reviews.items,
@@ -89,6 +94,7 @@ async function ProductPageContent({ params }: ProductPageProps) {
       />
       <ProductDetailView
         reviews={reviews}
+        questions={questions}
         product={product}
         locale={locale}
         currency={currency}

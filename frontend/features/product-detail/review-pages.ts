@@ -1,10 +1,8 @@
-import type { Review, ReviewPage } from "./types";
-
-// New reviews may push the last entry from one page onto the next.
-export function appendReviewPage(
+// New entries may push the last entry from one page onto the next.
+export function appendReviewPage<T extends { id: number }>(
   firstIds: number[],
-  items: Review[],
-  page: ReviewPage,
+  items: T[],
+  page: { items: T[]; page: number; pageSize: number; totalCount: number },
 ) {
   const seen = new Set([...firstIds, ...items.map((r) => r.id)]);
   return {

@@ -51,3 +51,12 @@ export type ProductDetail = {
   youTubeVideoId: string | null;
   downloads: ProductDownload[];
 };
+
+export type Question = {
+  id: number;
+  displayName: string;
+  question: string;
+  answer: string;
+  answeredAt: string;
+};
+export type QuestionPage = Omit<ReviewPage, "items"> & { items: Question[] };

@@ -21,6 +21,7 @@ using Shop.Application.Orders;
 using Shop.Application.Payments;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
+using Shop.Application.Questions;
 using Shop.Application.Quotes;
 using Shop.Application.Repairs;
 using Shop.Application.Reports;
@@ -90,6 +91,7 @@ public static class DependencyInjection
         services.AddScoped<IStockRepository, StockRepository>();
         services.AddScoped<IStoreSettingsRepository, StoreSettingsRepository>();
         services.AddScoped<IUserLookupRepository, UserLookupRepository>();
+        services.AddScoped<IQuestionRepository, QuestionRepository>();
         services.AddScoped<IReviewRepository, ReviewRepository>();
         services.AddScoped<IWishlistRepository, WishlistRepository>();
         services.AddScoped<SampleDataSeeder>();

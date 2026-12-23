@@ -9,6 +9,8 @@ public interface INotificationScheduler
 
     void LeadReceived(int leadId);
 
+    void QuestionAnswered(int questionId, string answer);
+
     void RepairReceived(int ticketId);
 
     /// <summary>

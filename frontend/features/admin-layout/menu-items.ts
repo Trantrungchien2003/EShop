@@ -11,6 +11,7 @@ import {
   ScanBarcode,
   ShoppingCart,
   Star,
+  MessageCircleQuestion,
   Store,
   Tag,
   Ticket,
@@ -48,6 +49,12 @@ export const MENU_ITEMS: MenuItem[] = [
     href: "/admin/reviews",
     label: "Đánh giá",
     icon: Star,
+    allowed: ["Sales"],
+  },
+  {
+    href: "/admin/questions",
+    label: "Hỏi đáp",
+    icon: MessageCircleQuestion,
     allowed: ["Sales"],
   },
   {

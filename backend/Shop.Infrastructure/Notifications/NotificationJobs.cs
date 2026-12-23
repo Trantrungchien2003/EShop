@@ -23,6 +23,27 @@ public class NotificationJobs(
     IOptions<SiteOptions> siteOptions,
     UserManager<User> userManager)
 {
+    public async Task SendQuestionAnswerAsync(int questionId, string answer, CancellationToken cancellationToken)
+    {
+        var item = await (from q in context.ProductQuestions
+                          join product in context.Products on q.ProductId equals product.Id
+                          from translation in product.Translations
+                          where q.Id == questionId && translation.Language == q.Language
+                          select new { q.Email, q.Language, q.Question, translation.Name, translation.Slug })
+            .SingleOrDefaultAsync(cancellationToken);
+        if (item?.Email is null) return;
+
+        var english = item.Language == Language.En;
+        var subject = english ? "Your product question has been answered" : "Cửa hàng đã trả lời câu hỏi của bạn";
+        var url = BuildUrl($"/{(english ? "en" : "vi")}/products/{item.Slug}");
+        var questionLabel = english ? "Question" : "Câu hỏi";
+        var answerLabel = english ? "Answer" : "Trả lời";
+        var text = $"{item.Name}\n{url}\n\n{questionLabel}: {item.Question}\n\n{answerLabel}: {answer}";
+        var html = $"<!DOCTYPE html><html><body><h2>{subject}</h2><a href=\"{Encode(url)}\">{Encode(item.Name)}</a>" +
+            $"<p>{questionLabel}: {Encode(item.Question)}</p><p>{answerLabel}: {Encode(answer)}</p></body></html>";
+        await emailSender.SendAsync(new EmailMessage(item.Email, subject, text, html), cancellationToken);
+    }
+
     public async Task SendLowStockAlertAsync(CancellationToken cancellationToken)
     {
         var recipient = await ResolveStaffRecipientAsync(cancellationToken);

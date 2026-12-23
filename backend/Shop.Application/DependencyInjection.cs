@@ -10,6 +10,7 @@ using Shop.Application.Orders;
 using Shop.Application.Payments;
 using Shop.Application.ProductImports;
 using Shop.Application.Products;
+using Shop.Application.Questions;
 using Shop.Application.Quotes;
 using Shop.Application.Repairs;
 using Shop.Application.Reports;
@@ -50,6 +51,7 @@ public static class DependencyInjection
             .AddScoped<StockService>()
             .AddScoped<StoreSettingsService>()
             .AddScoped<WarrantyService>()
+            .AddScoped<QuestionService>()
             .AddScoped<ReviewService>()
             .AddScoped<WishlistService>();
 }

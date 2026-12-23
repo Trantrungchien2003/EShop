@@ -13,6 +13,9 @@ public class HangfireNotificationScheduler(IBackgroundJobClient jobs) : INotific
         jobs.Enqueue<NotificationJobs>(job => job.SendOrderConfirmationToCustomerAsync(orderId, CancellationToken.None));
     }
 
+    public void QuestionAnswered(int questionId, string answer) =>
+        jobs.Enqueue<NotificationJobs>(job => job.SendQuestionAnswerAsync(questionId, answer, CancellationToken.None));
+
     public void RepairReceived(int ticketId)
     {
         jobs.Enqueue<NotificationJobs>(job => job.SendRepairNotificationToStaffAsync(ticketId, CancellationToken.None));
