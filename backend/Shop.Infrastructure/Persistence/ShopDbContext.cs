@@ -9,6 +9,7 @@ using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Payments;
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 using Shop.Domain.Stores;
 using Shop.Domain.Wishlists;
 using Shop.Infrastructure.Persistence.Converters;
@@ -56,6 +57,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
 
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
+
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
 

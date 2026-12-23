@@ -381,8 +381,8 @@ Checked in a browser and with API tests on 2026-12-22.
 
 **Phase 3**
 
-- [ ] Warehouse staff receive and remove stock with a reason; every stock change, orders included, appears in the product's history with who made it and when.
-- [ ] Stock never goes negative and always equals the sum of its movements.
+- [x] Warehouse staff receive and remove stock with a reason; every stock change, orders included, appears in the product's history with who made it and when.
+- [x] Stock never goes negative and always equals the sum of its movements.
 - [ ] Receiving a product with serial numbers takes one serial per unit, and a serial is never entered twice.
 - [ ] An order cannot ship until each item with serial numbers has its serials; staff find the product and order code of any serial, without the customer's details.
 - [ ] Staff see the products at or below their low-stock level, and a daily email lists them only when there are some.

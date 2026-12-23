@@ -18,10 +18,10 @@ public class ProductValidator(
 
     private const string ReservedSlugMessage = "This address is reserved for the shop. Choose another one.";
 
-    /// <param name="id">Null when adding a product.</param>
+    /// <param name="product">Null when adding a product.</param>
     /// <returns>The messages by request field in JSON form. Empty when the request is valid.</returns>
     public async Task<Dictionary<string, string[]>> FindErrorsAsync(
-        SaveProductRequest request, int? id, CancellationToken cancellationToken)
+        SaveProductRequest request, Product? product, CancellationToken cancellationToken)
     {
         var errors = FindPriceAndSpecErrors(request);
 
@@ -50,15 +50,20 @@ public class ProductValidator(
             errors["brandId"] = ["The brand does not exist."];
         }
 
-        if (id is { } productId)
+        if (product is not null)
         {
+            if (!product.CanCorrectStock(request.Stock))
+            {
+                errors["stock"] = ["Use receipts and removals to change stock for a serial-tracked product."];
+            }
+
             if (request.Version is null)
             {
                 errors["version"] = ["The version is required when editing."];
             }
 
             if (request.IsQuoteOnly
-                && await products.HasSaleEndingAfterAsync(productId, timeProvider.GetUtcNow(), cancellationToken))
+                && await products.HasSaleEndingAfterAsync(product.Id, timeProvider.GetUtcNow(), cancellationToken))
             {
                 errors["isQuoteOnly"] = ["The product has a running or upcoming sale. End the sale first."];
             }

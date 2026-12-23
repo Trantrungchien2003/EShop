@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Common;
+using Shop.Domain.Stock;
 using Shop.Infrastructure.Persistence.Seeding;
 
 namespace Shop.Tests.Infrastructure.Persistence.Seeding;
@@ -24,6 +25,29 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
 
         Assert.Equal(0, await new SampleDataSeeder(context, TimeProvider.System).SeedAsync());
         Assert.Equal(33, await context.Products.CountAsync());
+    }
+
+    [Fact]
+    public async Task PositiveStockHasOneOpeningMovementAsync()
+    {
+        await using var context = database.CreateContext();
+        var products = await context.Products.Include(product => product.StockMovements).ToListAsync();
+        Assert.Contains(products, product => product.Stock > 0);
+        Assert.All(products, product =>
+        {
+            Assert.False(product.TracksSerials);
+            if (product.Stock == 0)
+            {
+                Assert.Empty(product.StockMovements);
+                return;
+            }
+
+            var opening = Assert.Single(product.StockMovements);
+            Assert.Equal(StockMovementKind.Opening, opening.Kind);
+            Assert.Equal(product.Stock, opening.Quantity);
+            Assert.Equal(product.Stock, opening.StockAfter);
+            Assert.Null(opening.UserId);
+        });
     }
 
     [Fact]

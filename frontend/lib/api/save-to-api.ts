@@ -3,6 +3,8 @@ export type SaveResult<T = unknown> =
   | { status: "saved"; data?: T }
   /** The fields whose value is already used, for example "vi.slug". */
   | { status: "duplicate"; fields: string[] }
+  /** A domain conflict with a reason code, for example "notEnoughStock". */
+  | { status: "conflict"; reason: string; data: Record<string, unknown> }
   /** The fields that break a rule, for example "specs.connectivity". */
   | { status: "invalid"; fields: string[]; errors: Record<string, string[]> }
   | { status: SaveError };
@@ -20,6 +22,7 @@ const ERRORS_BY_STATUS: Record<number, SaveError> = {
 
 const ERROR_MESSAGES: Record<Exclude<SaveResult["status"], "saved">, string> = {
   duplicate: "Có thông tin bị trùng. Vui lòng kiểm tra lại.",
+  conflict: "Không thể thực hiện do xung đột dữ liệu. Hãy tải lại trang.",
   invalid: "Thông tin chưa hợp lệ. Vui lòng kiểm tra lại.",
   signedOut: "Phiên đăng nhập đã hết. Hãy mở tab mới, đăng nhập rồi lưu lại.",
   forbidden: "Bạn không có quyền thực hiện việc này.",
@@ -43,8 +46,18 @@ export async function saveToApi<T = unknown>(
       return { status: "saved", data: text ? JSON.parse(text) : undefined };
     }
     if (response.status === 409) {
-      const { fields } = await response.json();
-      return { status: "duplicate", fields };
+      const payload = (await response.json().catch(() => ({}))) as {
+        fields?: string[];
+        reason?: string;
+        [key: string]: unknown;
+      };
+      if (typeof payload.reason === "string") {
+        return { status: "conflict", reason: payload.reason, data: payload };
+      }
+      return {
+        status: "duplicate",
+        fields: Array.isArray(payload.fields) ? payload.fields : [],
+      };
     }
     if (response.status === 400) {
       const payload = (await response.json()) as {

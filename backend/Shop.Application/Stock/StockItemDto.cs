@@ -1,0 +1,3 @@
+namespace Shop.Application.Stock;
+
+public sealed record StockItemDto(int ProductId, string Sku, string Name, int Stock, bool IsActive);

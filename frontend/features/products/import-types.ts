@@ -62,4 +62,5 @@ export type ImportErrorCode =
   | "slugTaken"
   | "slugReserved"
   | "priceNotAllowed"
-  | "onSale";
+  | "onSale"
+  | "stockTracksSerials";

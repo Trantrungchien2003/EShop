@@ -17,7 +17,7 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
 
     private const string MissingGuid = "00000000-0000-0000-0000-000000000001";
 
-    // What sales staff may reach; everything else under /api/admin is for administrators only.
+    // Warehouse access is checked separately.
     private static readonly string[] _salesPrefixes =
     [
         "api/admin/chats",
@@ -37,11 +37,25 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
     }
 
     [Fact]
-    public async Task WarehouseStaffReachNoAdminEndpointAsync()
+    public async Task WarehouseStaffReachOnlyStockAsync()
     {
         using var client = await api.CreateSignedInClientAsync(RoleNames.Warehouse);
 
-        var wrong = await CallAllAsync(client, (_, status) => status != HttpStatusCode.Forbidden);
+        var wrong = await CallAllAsync(client, (route, status) => IsForWarehouse(route)
+            ? status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or >= HttpStatusCode.InternalServerError
+            : status != HttpStatusCode.Forbidden);
+
+        Assert.Empty(wrong);
+    }
+
+    [Fact]
+    public async Task CustomerCookieCannotReachAdminEndpointsAsync()
+    {
+        using var client = api.CreateHttpsClient();
+        using var registration = await CustomerApiFixture.RegisterAsync(client, CustomerApiFixture.NewEmail());
+        registration.EnsureSuccessStatusCode();
+
+        var wrong = await CallAllAsync(client, (_, status) => status != HttpStatusCode.Unauthorized);
 
         Assert.Empty(wrong);
     }
@@ -76,6 +90,9 @@ public partial class AdminEndpointAccessTests(ApiFixture api) : IClassFixture<Ap
 
         Assert.All(_salesPrefixes, prefix => Assert.Contains(routes, route => route.StartsWith(prefix, StringComparison.Ordinal)));
     }
+
+    private static bool IsForWarehouse(string route) =>
+        route == "api/admin/stock" || route.StartsWith("api/admin/stock/", StringComparison.Ordinal);
 
     private static bool IsForSales(string route) =>
         _salesPrefixes.Any(prefix => route.StartsWith(prefix, StringComparison.Ordinal));

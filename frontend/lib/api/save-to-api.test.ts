@@ -91,6 +91,29 @@ describe("saveToApi", () => {
     });
   });
 
+  it("returns conflict with reason and payload for 409 with reason", async () => {
+    const response = new Response(
+      JSON.stringify({ reason: "notEnoughStock", stock: 3 }),
+      {
+        status: 409,
+        headers: { "content-type": "application/json" },
+      },
+    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+
+    await expect(
+      saveToApi("POST", "/api/admin/stock/removals", {
+        productId: 1,
+        quantity: 5,
+        reason: "damaged",
+      }),
+    ).resolves.toEqual({
+      status: "conflict",
+      reason: "notEnoughStock",
+      data: { reason: "notEnoughStock", stock: 3 },
+    });
+  });
+
   it("sends the method, JSON header, and serialized body", async () => {
     const fetchMock = vi
       .fn()
@@ -159,6 +182,11 @@ describe("getSaveErrorMessage", () => {
 
     const errors: SaveResult[] = [
       { status: "duplicate", fields: ["slug"] },
+      {
+        status: "conflict",
+        reason: "notEnoughStock",
+        data: { reason: "notEnoughStock", stock: 2 },
+      },
       { status: "invalid", fields: ["sku"], errors: { sku: ["Invalid"] } },
       { status: "signedOut" },
       { status: "forbidden" },

@@ -31,4 +31,6 @@ export const ROW_ERROR_MESSAGES: Record<ImportErrorCode, string> = {
   priceNotAllowed: "sản phẩm chỉ báo giá thì không nhập giá",
   onSale:
     "sản phẩm đang hoặc sắp khuyến mãi, không chuyển sang chỉ báo giá được",
+  stockTracksSerials:
+    "sản phẩm theo dõi số serial, tồn kho chỉ đổi qua nhập và xuất kho",
 };

@@ -139,6 +139,8 @@ public class WishlistControllerTests(CustomerApiFixture api) : IClassFixture<Cus
 
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        // Products are only hidden in the shop; stock history blocks a delete, so clear it first.
+        await context.StockMovements.Where(movement => movement.ProductId == id).ExecuteDeleteAsync();
         await context.Products.Where(product => product.Id == id).ExecuteDeleteAsync();
 
         Assert.Empty(await ReadIdsAsync(customer));

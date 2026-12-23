@@ -39,7 +39,7 @@ public class ProductImportsController(ProductImportService imports) : Controller
     public async Task<ProductImportDto> ImportAsync(IFormFile file, CancellationToken cancellationToken)
     {
         await using var content = Open(file);
-        return await imports.ImportAsync(content, cancellationToken);
+        return await imports.ImportAsync(content, User.GetUserId(), cancellationToken);
     }
 
     private static Stream Open(IFormFile file) => file.Length <= FileRules.MaxImportBytes

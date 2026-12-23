@@ -381,8 +381,8 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 
 **Đợt 3**
 
-- [ ] Nhân viên kho nhập kho và xuất kho có lý do; mọi thay đổi tồn kho, gồm cả đơn hàng, đều hiện trong lịch sử của sản phẩm kèm người thực hiện và thời gian.
-- [ ] Tồn kho không bao giờ âm và luôn bằng tổng các lần nhập xuất.
+- [x] Nhân viên kho nhập kho và xuất kho có lý do; mọi thay đổi tồn kho, gồm cả đơn hàng, đều hiện trong lịch sử của sản phẩm kèm người thực hiện và thời gian.
+- [x] Tồn kho không bao giờ âm và luôn bằng tổng các lần nhập xuất.
 - [ ] Nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị, và một serial không bao giờ được nhập hai lần.
 - [ ] Đơn hàng không chuyển sang đang giao được cho tới khi mỗi dòng có sản phẩm theo dõi serial đã được gán đủ serial; nhân viên tra được sản phẩm và mã đơn của bất kỳ serial nào, không kèm thông tin khách.
 - [ ] Nhân viên thấy danh sách sản phẩm có tồn bằng hoặc dưới ngưỡng sắp hết, và email hằng ngày chỉ gửi danh sách này khi có ít nhất một sản phẩm.

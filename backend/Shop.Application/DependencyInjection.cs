@@ -11,6 +11,7 @@ using Shop.Application.ProductImports;
 using Shop.Application.Products;
 using Shop.Application.Quotes;
 using Shop.Application.Reports;
+using Shop.Application.Stock;
 using Shop.Application.Stores;
 using Shop.Application.Wishlists;
 
@@ -38,6 +39,7 @@ public static class DependencyInjection
             .AddScoped<ProductValidator>()
             .AddScoped<QuoteService>()
             .AddScoped<ReportService>()
+            .AddScoped<StockService>()
             .AddScoped<StoreSettingsService>()
             .AddScoped<WishlistService>();
 }

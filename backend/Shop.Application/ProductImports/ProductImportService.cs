@@ -50,13 +50,13 @@ public class ProductImportService(
     /// <summary>Saves the valid rows together: all of them, or none when saving fails.</summary>
     /// <exception cref="DuplicateValueException">Someone else saved the same SKU or slug at the same moment.</exception>
     /// <exception cref="OutdatedVersionException">A product changed at the same moment.</exception>
-    public async Task<ProductImportDto> ImportAsync(Stream content, CancellationToken cancellationToken)
+    public async Task<ProductImportDto> ImportAsync(Stream content, int userId, CancellationToken cancellationToken)
     {
         var (result, changes) = await PlanAsync(content, cancellationToken);
         foreach (var (request, existing) in changes)
         {
             var product = existing ?? new Product { Sku = request.Sku };
-            ProductMapper.Apply(request, product);
+            ProductMapper.Apply(request, product, userId, timeProvider.GetUtcNow());
             if (existing is null)
             {
                 products.Add(product);
@@ -105,6 +105,11 @@ public class ProductImportService(
             request = FillSlugs(request, slugOwners);
 
             await CheckAsync(request, before, product?.Id, errors, slugOwners, cancellationToken);
+            if (product is not null && !product.CanCorrectStock(request.Stock))
+            {
+                errors.TryAdd("stock", ProductImportErrorCode.StockTracksSerials);
+            }
+
             if (sku.Length > 0 && skuCounts[sku] > 1)
             {
                 errors[ProductImportColumns.SkuField] = ProductImportErrorCode.RepeatedSku;

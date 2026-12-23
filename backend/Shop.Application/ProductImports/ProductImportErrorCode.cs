@@ -21,4 +21,5 @@ public enum ProductImportErrorCode
     SlugReserved,
     PriceNotAllowed,
     OnSale,
+    StockTracksSerials,
 }

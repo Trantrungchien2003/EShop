@@ -6,12 +6,12 @@ namespace Shop.Application.Products;
 /// <summary>Copies the fields that administrators edit between a product and a request.</summary>
 internal static class ProductMapper
 {
-    public static void Apply(SaveProductRequest request, Product product)
+    public static void Apply(SaveProductRequest request, Product product, int userId, DateTimeOffset now)
     {
         product.Sku = request.Sku;
         product.CategoryId = request.CategoryId;
         product.BrandId = request.BrandId;
-        product.Stock = request.Stock;
+        product.CorrectStock(request.Stock, userId, now);
         product.WarrantyMonths = request.WarrantyMonths;
         product.IsQuoteOnly = request.IsQuoteOnly;
         product.IsActive = request.IsActive;

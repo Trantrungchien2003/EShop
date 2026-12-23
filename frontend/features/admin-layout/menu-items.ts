@@ -11,6 +11,7 @@ import {
   Store,
   Tag,
   Users,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -50,6 +51,12 @@ export const MENU_ITEMS: MenuItem[] = [
     allowed: ["Sales"],
   },
   { href: "/admin/products", label: "Sản phẩm", icon: Package, allowed: [] },
+  {
+    href: "/admin/stock",
+    label: "Kho hàng",
+    icon: Warehouse,
+    allowed: ["Warehouse"],
+  },
   {
     href: "/admin/categories",
     label: "Danh mục",

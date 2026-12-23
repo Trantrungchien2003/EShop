@@ -11,6 +11,7 @@ using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 using Shop.Infrastructure.Persistence;
 
 namespace Shop.Tests.Api.Controllers.Admin;
@@ -278,14 +279,42 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
-    public async Task StockTakenByAnOrderIsNotPutBackByAnOpenFormAsync()
+    public async Task FormRecordsOnlyStockDifferencesAndRejectsSerialStockChangesAsync()
+    {
+        var created = await CreateAsync(NewRequest());
+        var changed = await UpdateAsync(created.Id, ToRequest(created) with { Stock = 0 });
+        await using var context = CreateContext();
+        await context.Products.Where(item => item.Id == created.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(item => item.TracksSerials, true));
+        var tracked = await _client.GetFromJsonAsync<ProductDto>(PathOf(created.Id));
+        Assert.NotNull(tracked);
+        using var refused = await _client.PutAsJsonAsync(PathOf(created.Id), ToRequest(tracked) with { Stock = 1 });
+        Assert.Equal(["stock"], await ReadErrorFieldsAsync(refused));
+        var renamed = await UpdateAsync(created.Id, ToRequest(tracked) with { WarrantyMonths = 18 });
+        Assert.Equal(18, renamed.WarrantyMonths);
+        Assert.Equal(changed.Stock, renamed.Stock);
+
+        var admin = ApiFixture.EmailFor(RoleNames.Administrator);
+        var userId = await context.Users.Where(user => user.Email == admin).Select(user => user.Id).SingleAsync();
+        var movements = await context.StockMovements.Where(item => item.ProductId == created.Id)
+            .OrderBy(item => item.Id).ToListAsync();
+        Assert.Equal([12, -12], movements.Select(item => item.Quantity));
+        Assert.Equal([12, 0], movements.Select(item => item.StockAfter));
+        Assert.Equal(renamed.Stock, movements.Sum(item => item.Quantity));
+        Assert.All(movements, item =>
+        {
+            Assert.Equal(StockMovementKind.Correction, item.Kind);
+            Assert.Equal(userId, item.UserId);
+        });
+    }
+
+    [Fact]
+    public async Task StockTakenByARemovalIsNotPutBackByAnOpenFormAsync()
     {
         var opened = await CreateAsync(NewRequest());
-        await using (var context = CreateContext())
-        {
-            await context.Products.Where(product => product.Id == opened.Id)
-                .ExecuteUpdateAsync(product => product.SetProperty(item => item.Stock, item => item.Stock - 1));
-        }
+        using var removal = await _client.PostAsJsonAsync(new Uri("/api/admin/stock/removals", UriKind.Relative),
+            new { productId = opened.Id, quantity = 1, reason = "lost" });
+        removal.EnsureSuccessStatusCode();
 
         using var response = await _client.PutAsJsonAsync(PathOf(opened.Id), ToRequest(opened));
 

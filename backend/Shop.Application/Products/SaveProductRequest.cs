@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Shop.Domain.Products;
 
 namespace Shop.Application.Products;
 
@@ -13,7 +14,7 @@ public sealed record SaveProductRequest(
     [Required, MaxLength(50), RegularExpression("^[A-Za-z0-9]+([._-][A-Za-z0-9]+)*$")] string Sku,
     [property: JsonRequired] int CategoryId,
     [property: JsonRequired] int BrandId,
-    [property: JsonRequired][Range(0, 1_000_000)] int Stock,
+    [property: JsonRequired][Range(0, Product.MaxStock)] int Stock,
     [property: JsonRequired][Range(0, 120)] int WarrantyMonths,
     [property: JsonRequired] bool IsQuoteOnly,
     [property: JsonRequired] bool IsActive,

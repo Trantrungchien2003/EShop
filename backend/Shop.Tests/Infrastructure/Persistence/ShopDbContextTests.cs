@@ -120,9 +120,11 @@ public class ShopDbContextTests(DatabaseFixture database) : IClassFixture<Databa
     public async Task NegativeStockIsRejectedAsync()
     {
         var product = CreateProduct();
-        product.Stock = -1;
+        await using var context = database.CreateContext();
+        context.Add(product);
+        context.Entry(product).Property(item => item.Stock).CurrentValue = -1;
 
-        await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(product));
+        await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
     }
 
     private static Product CreateProduct()

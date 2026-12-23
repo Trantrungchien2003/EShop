@@ -1,10 +1,16 @@
 using Shop.Domain.Brands;
 using Shop.Domain.Categories;
+using Shop.Domain.Stock;
 
 namespace Shop.Domain.Products;
 
 public class Product
 {
+    /// <summary>The most stock a product may hold, so the product form can always save it.</summary>
+    public const int MaxStock = 1_000_000;
+
+    private readonly List<StockMovement> _stockMovements = [];
+
     public int Id { get; private set; }
 
     /// <summary>Changes on every update, so that saving an outdated copy can be refused.</summary>
@@ -20,7 +26,9 @@ public class Product
 
     public Brand? Brand { get; set; }
 
-    public int Stock { get; set; }
+    public int Stock { get; private set; }
+
+    public bool TracksSerials { get; set; }
 
     /// <summary>
     /// Language-neutral values by key, for example <c>connectivity: [USB, LAN]</c>. The keys are in <see cref="SpecKeys"/>.
@@ -51,20 +59,100 @@ public class Product
 
     public ICollection<ProductAccessory> Accessories { get; } = [];
 
-    public void DeductStock(int quantity)
+    public IReadOnlyCollection<StockMovement> StockMovements => _stockMovements;
+
+    public StockMovement OpenStock(int quantity, DateTimeOffset now)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
-        if (Stock < quantity)
+        if (Id != 0 || _stockMovements.Count != 0)
+        {
+            throw new InvalidOperationException("Opening stock is only for new products.");
+        }
+
+        return ChangeStock(quantity, StockMovementKind.Opening, null, now);
+    }
+
+    public StockMovement ReceiveStock(int quantity, string? note, int userId, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        return ChangeStock(quantity, StockMovementKind.Receipt, userId, now, note: note);
+    }
+
+    public StockMovement RemoveStock(int quantity, RemovalReason reason, string? note, int userId, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        if (!Enum.IsDefined(reason))
+        {
+            throw new ArgumentOutOfRangeException(nameof(reason));
+        }
+
+        if (reason == RemovalReason.Other)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(note);
+        }
+
+        return ChangeStock(-quantity, StockMovementKind.Removal, userId, now, reason, note);
+    }
+
+    public bool CanCorrectStock(int stock) => !TracksSerials || stock == Stock;
+
+    public StockMovement? CorrectStock(int stock, int userId, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(stock);
+        if (stock == Stock)
+        {
+            return null;
+        }
+
+        if (!CanCorrectStock(stock))
+        {
+            throw new InvalidOperationException("Serial-tracked stock cannot be corrected.");
+        }
+
+        return ChangeStock(stock - Stock, StockMovementKind.Correction, userId, now);
+    }
+
+    public StockMovement DeductStock(int quantity, int orderId, int userId, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        return ChangeStock(-quantity, StockMovementKind.OrderConfirmed, userId, now, orderId: orderId);
+    }
+
+    public StockMovement RestoreStock(int quantity, int orderId, int userId, DateTimeOffset now)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        return ChangeStock(quantity, StockMovementKind.OrderCancelled, userId, now, orderId: orderId);
+    }
+
+    private StockMovement ChangeStock(
+        int quantity, StockMovementKind kind, int? userId, DateTimeOffset now,
+        RemovalReason? reason = null, string? note = null, int? orderId = null)
+    {
+        var stockAfter = checked(Stock + quantity);
+        if (stockAfter < 0)
         {
             throw new InvalidOperationException("Not enough stock.");
         }
 
-        Stock -= quantity;
-    }
+        if (note?.Length > StockMovement.MaxNoteLength)
+        {
+            throw new ArgumentException("Stock note is too long.", nameof(note));
+        }
 
-    public void RestoreStock(int quantity)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
-        Stock += quantity;
+        Stock = stockAfter;
+        var movement = new StockMovement
+        {
+            ProductId = Id,
+            Quantity = quantity,
+            Kind = kind,
+            Reason = reason,
+            Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim(),
+            OrderId = orderId,
+            UserId = userId,
+            StockAfter = Stock,
+            CreatedAt = now,
+        };
+        _stockMovements.Add(movement);
+        return movement;
     }
 }

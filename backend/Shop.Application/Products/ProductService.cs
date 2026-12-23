@@ -5,7 +5,7 @@ using Shop.Domain.Products;
 namespace Shop.Application.Products;
 
 /// <summary>Lets administrators manage products, hidden ones included.</summary>
-public class ProductService(IProductRepository products, ProductValidator validator)
+public class ProductService(IProductRepository products, ProductValidator validator, TimeProvider timeProvider)
 {
     public Task<PagedResult<ProductSummaryDto>> SearchAsync(ProductQuery query, CancellationToken cancellationToken) =>
         products.SearchAsync(query, cancellationToken);
@@ -15,12 +15,13 @@ public class ProductService(IProductRepository products, ProductValidator valida
 
     /// <exception cref="InvalidValueException">The request breaks a product rule.</exception>
     /// <exception cref="DuplicateValueException">The SKU or a slug is already used.</exception>
-    public async Task<ProductDto> CreateAsync(SaveProductRequest request, CancellationToken cancellationToken)
+    public async Task<ProductDto> CreateAsync(
+        SaveProductRequest request, int userId, CancellationToken cancellationToken)
     {
-        await EnsureValidAsync(request, id: null, cancellationToken);
+        await EnsureValidAsync(request, product: null, cancellationToken);
 
         var product = new Product { Sku = request.Sku };
-        ProductMapper.Apply(request, product);
+        ProductMapper.Apply(request, product, userId, timeProvider.GetUtcNow());
         products.Add(product);
         await products.SaveChangesAsync(cancellationToken);
         return ToDto(product);
@@ -30,7 +31,8 @@ public class ProductService(IProductRepository products, ProductValidator valida
     /// <exception cref="InvalidValueException">The request breaks a product rule.</exception>
     /// <exception cref="DuplicateValueException">The SKU or a slug is already used.</exception>
     /// <exception cref="OutdatedVersionException">The product changed after it was opened.</exception>
-    public async Task<ProductDto?> UpdateAsync(int id, SaveProductRequest request, CancellationToken cancellationToken)
+    public async Task<ProductDto?> UpdateAsync(
+        int id, SaveProductRequest request, int userId, CancellationToken cancellationToken)
     {
         var product = await products.FindAsync(id, cancellationToken);
         if (product is null)
@@ -38,21 +40,22 @@ public class ProductService(IProductRepository products, ProductValidator valida
             return null;
         }
 
-        await EnsureValidAsync(request, id, cancellationToken);
-        ProductMapper.Apply(request, product);
+        await EnsureValidAsync(request, product, cancellationToken);
+        ProductMapper.Apply(request, product, userId, timeProvider.GetUtcNow());
         products.RequireVersion(product, request.Version!);
         await products.SaveChangesAsync(cancellationToken);
         return ToDto(product);
     }
 
-    private async Task EnsureValidAsync(SaveProductRequest request, int? id, CancellationToken cancellationToken)
+    private async Task EnsureValidAsync(SaveProductRequest request, Product? product, CancellationToken cancellationToken)
     {
-        var errors = await validator.FindErrorsAsync(request, id, cancellationToken);
+        var errors = await validator.FindErrorsAsync(request, product, cancellationToken);
         if (errors.Count > 0)
         {
             throw new InvalidValueException(errors);
         }
 
+        var id = product?.Id;
         List<string> takenFields = [];
         if (await products.IsSkuTakenAsync(request.Sku, id, cancellationToken))
         {

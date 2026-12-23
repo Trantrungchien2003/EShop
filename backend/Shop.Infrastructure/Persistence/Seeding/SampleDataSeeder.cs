@@ -65,19 +65,23 @@ public class SampleDataSeeder(ShopDbContext context, TimeProvider timeProvider)
         },
     };
 
-    private static Product CreateProduct(SampleCatalog.ProductData data, Brand brand, Category category)
+    private Product CreateProduct(SampleCatalog.ProductData data, Brand brand, Category category)
     {
         var product = new Product
         {
             Sku = data.Sku,
             Brand = brand,
             Category = category,
-            Stock = data.Stock,
             WarrantyMonths = data.WarrantyMonths,
             IsQuoteOnly = data.IsQuoteOnly,
             Specs = data.Specs,
             Translations = { CreateTranslation(Language.Vi, data.Vi), CreateTranslation(Language.En, data.En) },
         };
+        if (data.Stock > 0)
+        {
+            product.OpenStock(data.Stock, timeProvider.GetUtcNow());
+        }
+
         if (data.PriceVnd is { } priceVnd)
         {
             product.Prices.Add(new ProductPrice { CurrencyCode = CurrencyCode.Vnd, Price = priceVnd });

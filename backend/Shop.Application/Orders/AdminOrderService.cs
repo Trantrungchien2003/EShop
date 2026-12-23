@@ -112,26 +112,24 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                     {
                         throw new InsufficientStockException(shortages);
                     }
-
-                    foreach (var line in lineTotals)
-                    {
-                        productsById[line.ProductId].DeductStock(line.Quantity);
-                    }
                 }
-                else
+
+                var now = timeProvider.GetUtcNow();
+                foreach (var line in order.Items.OrderBy(item => item.ProductId).ThenBy(item => item.Id))
                 {
-                    foreach (var line in lineTotals)
+                    var product = productsById[line.ProductId];
+                    if (deductsStock)
                     {
-                        if (productsById.TryGetValue(line.ProductId, out var product))
-                        {
-                            product.RestoreStock(line.Quantity);
-                        }
+                        product.DeductStock(line.Quantity, order.Id, userId, now);
+                    }
+                    else
+                    {
+                        product.RestoreStock(line.Quantity, order.Id, userId, now);
                     }
                 }
             }
 
-            var now = timeProvider.GetUtcNow();
-            order.ChangeStatus(nextStatus, request.ShippingFee, trimmedNote, userId, now);
+            order.ChangeStatus(nextStatus, request.ShippingFee, trimmedNote, userId, timeProvider.GetUtcNow());
             orders.RequireVersion(order, request.Version!);
 
             try
@@ -139,7 +137,7 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                 await orders.SaveOrderChangesAsync(cancellationToken);
                 return true;
             }
-            catch (ProductConcurrencyException) when (attempt + 1 < MaxStockConflictAttempts)
+            catch (ProductConcurrencyException)
             {
                 // A product row version changed concurrently; reload order and products and retry.
             }

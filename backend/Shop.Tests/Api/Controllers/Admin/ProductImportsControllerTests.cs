@@ -14,6 +14,7 @@ using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Products;
+using Shop.Domain.Stock;
 using Shop.Infrastructure.Persistence;
 
 namespace Shop.Tests.Api.Controllers.Admin;
@@ -85,6 +86,44 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
         Assert.Equal(["USB", "LAN"], product.Specs["connectivity"]);
         Assert.Equal(new($"Máy in đơn {_id}", $"may-in-don-{_id}", "Dòng 1\ndòng 2"), product.Vi);
         Assert.Equal($"order-printer-{_id}", product.En.Slug);
+    }
+
+    [Fact]
+    public async Task ImportRecordsCorrectionsAndSkipsChangesToSerialStockAsync()
+    {
+        var sku = $"IMP{_id}-STOCK";
+        var create = $"{NewHeader},Tồn kho\n{sku},Máy {_id},Printer {_id},{Category},{Brand},100000,5,9";
+        await ImportAsync(create);
+        var product = await FindAsync(sku);
+        Assert.NotNull(product);
+        var update = $"SKU,Tồn kho\n{sku},0";
+        Assert.Equal(1, (await PreviewAsync(update)).UpdatedCount);
+        Assert.Equal(1, (await ImportAsync(update)).UpdatedCount);
+
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        await context.Products.Where(item => item.Id == product.Id)
+            .ExecuteUpdateAsync(change => change.SetProperty(item => item.TracksSerials, true));
+        var rejected = $"SKU,Tồn kho\n{sku},4";
+        foreach (var result in new[] { await PreviewAsync(rejected), await ImportAsync(rejected) })
+        {
+            Assert.Equal(1, result.InvalidCount);
+            Assert.Equal(ProductImportErrorCode.StockTracksSerials, Assert.Single(Assert.Single(result.Rows).Errors).Code);
+        }
+
+        Assert.Equal(1, (await ImportAsync(update)).UnchangedCount);
+        var movements = await context.StockMovements.Where(item => item.ProductId == product.Id)
+            .OrderBy(item => item.Id).ToListAsync();
+        var email = ApiFixture.EmailFor(RoleNames.Administrator);
+        var userId = await context.Users.Where(user => user.Email == email).Select(user => user.Id).SingleAsync();
+        Assert.Equal([9, -9], movements.Select(item => item.Quantity));
+        Assert.Equal([9, 0], movements.Select(item => item.StockAfter));
+        Assert.Equal((await FindAsync(sku))!.Stock, movements.Sum(item => item.Quantity));
+        Assert.All(movements, item =>
+        {
+            Assert.Equal(StockMovementKind.Correction, item.Kind);
+            Assert.Equal(userId, item.UserId);
+        });
     }
 
     [Fact]

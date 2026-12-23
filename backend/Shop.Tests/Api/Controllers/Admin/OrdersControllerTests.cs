@@ -113,6 +113,32 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         var cancelled = await GetDetailAsync(order.Id);
         Assert.Equal(OrderStatus.Cancelled, cancelled.Status);
         Assert.Empty(cancelled.AllowedStatuses);
+
+        var history = await _warehouse.GetFromJsonAsync<JsonElement>(
+            new Uri($"/api/admin/stock/{product.Id}/movements", UriKind.Relative));
+        Assert.Equal(["items", "page", "pageSize", "product", "total"],
+            history.EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(["name", "productId", "sku", "stock"],
+            history.GetProperty("product").EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(3, history.GetProperty("total").GetInt32());
+        var entries = history.GetProperty("items").EnumerateArray().ToArray();
+        Assert.Equal(["orderCancelled", "orderConfirmed", "correction"],
+            entries.Select(item => item.GetProperty("kind").GetString()));
+        Assert.Equal([4, -4, 10], entries.Select(item => item.GetProperty("quantity").GetInt32()));
+        Assert.Equal([10, 6, 10], entries.Select(item => item.GetProperty("stockAfter").GetInt32()));
+        Assert.All(entries.Take(2), item =>
+        {
+            Assert.Equal(order.Code, item.GetProperty("orderCode").GetString());
+            Assert.Equal(ApiFixture.EmailFor(RoleNames.Sales), item.GetProperty("userEmail").GetString());
+            Assert.Null(item.GetProperty("note").GetString());
+            Assert.Null(item.GetProperty("reason").GetString());
+            Assert.Equal(["createdAt", "id", "kind", "note", "orderCode", "quantity", "reason", "stockAfter", "userEmail"],
+                item.EnumerateObject().Select(field => field.Name).Order(StringComparer.Ordinal));
+        });
+        var json = history.GetRawText();
+        Assert.DoesNotContain(opened.CustomerName, json, StringComparison.Ordinal);
+        Assert.DoesNotContain(opened.Phone, json, StringComparison.Ordinal);
+        Assert.DoesNotContain(opened.Address, json, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -192,6 +218,11 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         }
 
         Assert.Equal(7, await ReadStockAsync(product.Id));
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var quantities = await context.StockMovements.Where(item => item.OrderId == orderId)
+            .OrderBy(item => item.Id).Select(item => item.Quantity).ToArrayAsync();
+        Assert.Equal([-3, -3, 3, 3], quantities);
     }
 
     [Fact]
@@ -547,16 +578,21 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
     {
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
-        return await context.Products.Where(item => item.Id == productId).Select(item => item.Stock).SingleAsync();
+        var stock = await context.Products.Where(item => item.Id == productId).Select(item => item.Stock).SingleAsync();
+        Assert.Equal(stock, await context.StockMovements.Where(item => item.ProductId == productId)
+            .SumAsync(item => item.Quantity));
+        return stock;
     }
 
     private async Task SetStockAsync(int productId, int stock)
     {
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
-        await context.Products
-            .Where(item => item.Id == productId)
-            .ExecuteUpdateAsync(product => product.SetProperty(item => item.Stock, stock));
+        var product = await context.Products.SingleAsync(item => item.Id == productId);
+        var email = ApiFixture.EmailFor(RoleNames.Administrator);
+        var userId = await context.Users.Where(user => user.Email == email).Select(user => user.Id).SingleAsync();
+        product.CorrectStock(stock, userId, DateTimeOffset.UtcNow);
+        await context.SaveChangesAsync();
     }
 
     private async Task<ProductDto> CreateProductAsync(int stock, decimal priceVnd)
