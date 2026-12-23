@@ -47,9 +47,9 @@ export function ChatProductStrip({
               <Link
                 href={`/${locale}/products/${product.slug}`}
                 onClick={onSelectProduct}
-                className="flex h-full flex-col overflow-hidden rounded-[10px] border border-border bg-white transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white transition-colors hover:border-[#d0d0d0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-linear-to-b from-white to-[#edf5fe]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
                   {product.imageUrl ? (
                     <Image
                       src={product.imageUrl}
@@ -74,7 +74,7 @@ export function ChatProductStrip({
                   )}
 
                   {status === "outOfStock" && (
-                    <span className="absolute top-1.5 right-1.5 max-w-[65%] truncate rounded-full bg-[#0b2545]/85 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="absolute top-1.5 right-1.5 max-w-[65%] truncate rounded-full bg-[#1f1f1f]/85 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                       {labels.outOfStock}
                     </span>
                   )}
@@ -103,7 +103,7 @@ export function ChatProductStrip({
                         </span>
                       </div>
                     ) : (
-                      <p className="text-sm font-bold price text-foreground">
+                      <p className="text-sm font-bold price text-primary">
                         {formatPrice(price.price, currency)}
                       </p>
                     )}

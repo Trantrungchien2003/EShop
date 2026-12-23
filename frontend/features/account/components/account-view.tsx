@@ -97,7 +97,7 @@ export function AccountView({ locale, labels, orders }: AccountViewProps) {
         <div className="min-w-0 space-y-6">
           <Link
             href={getWishlistHref(locale)}
-            className="group flex items-center justify-between gap-3 tile-3d p-4 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            className="group flex items-center justify-between gap-3 tile-3d p-4 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
           >
             <span className="flex min-w-0 items-center gap-3">
               <span

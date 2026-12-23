@@ -51,19 +51,17 @@ export function ProductCard({
   const status = getProductStatusKind(product, currency);
 
   return (
-    <TiltCard className="h-full rounded-[14px]">
+    <TiltCard className="h-full rounded-xl">
       <article className="group relative flex h-full flex-col overflow-hidden tile-3d has-[a[data-card-link]:focus-visible]:ring-2 has-[a[data-card-link]:focus-visible]:ring-ring has-[a[data-card-link]:focus-visible]:ring-offset-2 has-[a[data-card-link]:focus-visible]:ring-offset-background">
-        <div className="relative aspect-square w-full overflow-hidden bg-linear-to-b from-white via-white to-[#e7f2fe]">
+        <div className="relative aspect-square w-full overflow-hidden bg-white">
           {product.imageUrl ? (
-            <div data-depth className="absolute inset-0 [--depth:36]">
-              <Image
-                src={product.imageUrl}
-                alt=""
-                fill
-                sizes={imageSizes}
-                className="object-contain p-4"
-              />
-            </div>
+            <Image
+              src={product.imageUrl}
+              alt=""
+              fill
+              sizes={imageSizes}
+              className="object-contain p-4"
+            />
           ) : (
             <div
               className="flex size-full items-center justify-center text-muted-foreground"
@@ -74,13 +72,13 @@ export function ProductCard({
           )}
 
           {price.kind === "sale" && (
-            <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white shadow-[0_2px_0_#8f1d1d]">
+            <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white">
               -{price.percent}%
             </span>
           )}
 
           {status === "outOfStock" && labels.outOfStock ? (
-            <span className="absolute top-2.5 right-2.5 z-10 max-w-[65%] truncate rounded-full bg-[#0b2545]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+            <span className="absolute top-2.5 right-2.5 z-10 max-w-[65%] truncate rounded-full bg-[#1f1f1f]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white">
               {labels.outOfStock}
             </span>
           ) : status === "quoteOnly" ? (
@@ -120,7 +118,7 @@ export function ProductCard({
                 </span>
               </div>
             ) : (
-              <p className="text-lg font-bold price text-foreground">
+              <p className="text-lg font-bold price text-primary">
                 {formatPrice(price.price, currency)}
               </p>
             )}

@@ -317,7 +317,7 @@ export function CompareView({
               aria-checked={differencesOnly && products.length >= 2}
               disabled={products.length < 2}
               onClick={() => setDifferencesOnly((value) => !value)}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-white px-3.5 text-sm font-semibold text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-white px-3.5 text-sm font-semibold text-foreground transition-colors hover:border-[#d0d0d0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10"
             >
               <span
                 aria-hidden="true"
@@ -325,7 +325,7 @@ export function CompareView({
                   "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors motion-reduce:transition-none",
                   differencesOnly && products.length >= 2
                     ? "bg-primary"
-                    : "bg-[#b9d6f5]",
+                    : "bg-[#d4d4d4]",
                 )}
               >
                 <span
@@ -406,7 +406,7 @@ export function CompareView({
                 <tr className="border-b border-border">
                   <th
                     scope="col"
-                    className="sticky left-0 z-10 w-28 min-w-28 border-r border-border bg-[#f5faff] px-3 py-4 align-bottom text-xs font-bold tracking-wide text-muted-foreground uppercase shadow-[2px_0_6px_-4px_rgb(11_37_69/0.18)] sm:w-44 sm:min-w-44 sm:px-4"
+                    className="sticky left-0 z-10 w-28 min-w-28 border-r border-border bg-[#fafafa] px-3 py-4 align-bottom text-xs font-bold tracking-wide text-muted-foreground uppercase shadow-[2px_0_6px_-4px_rgb(0_0_0/0.12)] sm:w-44 sm:min-w-44 sm:px-4"
                   >
                     {labels.productColumn}
                   </th>
@@ -442,7 +442,7 @@ export function CompareView({
                             href={`/${locale}/products/${product.slug}`}
                             tabIndex={-1}
                             aria-hidden="true"
-                            className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-linear-to-b from-white via-white to-[#e7f2fe]"
+                            className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-white"
                           >
                             {product.imageUrl ? (
                               <Image
@@ -459,7 +459,7 @@ export function CompareView({
                             )}
 
                             {price.kind === "sale" && (
-                              <span className="absolute top-2 left-2 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white shadow-[0_2px_0_#8f1d1d]">
+                              <span className="absolute top-2 left-2 rounded-full bg-(--sale) px-2 py-0.5 text-xs font-bold price text-white">
                                 -{price.percent}%
                               </span>
                             )}
@@ -490,7 +490,7 @@ export function CompareView({
                                 </span>
                               </div>
                             ) : (
-                              <p className="text-lg font-bold price text-foreground">
+                              <p className="text-lg font-bold price text-primary">
                                 {formatPrice(price.price, currency)}
                               </p>
                             )}
@@ -511,7 +511,7 @@ export function CompareView({
                               <button
                                 type="button"
                                 onClick={() => handleAddToCart(product.id)}
-                                className="inline-flex min-h-11 w-full press-3d cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
+                                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
                               >
                                 <ShoppingCartIcon
                                   className="size-4 shrink-0"
@@ -582,13 +582,13 @@ export function CompareView({
                     return (
                       <tr
                         key={row.key}
-                        className={isEven ? "bg-[#f7fbff]" : "bg-white"}
+                        className={isEven ? "bg-[#fafafa]" : "bg-white"}
                       >
                         <th
                           scope="row"
                           className={cn(
-                            "sticky left-0 z-10 w-28 min-w-28 border-r border-border px-3 py-3 align-top text-xs font-semibold break-words text-muted-foreground shadow-[2px_0_6px_-4px_rgb(11_37_69/0.18)] sm:w-44 sm:min-w-44 sm:px-4 sm:text-sm",
-                            isEven ? "bg-[#f0f7ff]" : "bg-[#f7fbff]",
+                            "sticky left-0 z-10 w-28 min-w-28 border-r border-border px-3 py-3 align-top text-xs font-semibold break-words text-muted-foreground shadow-[2px_0_6px_-4px_rgb(0_0_0/0.12)] sm:w-44 sm:min-w-44 sm:px-4 sm:text-sm",
+                            isEven ? "bg-[#f2f2f2]" : "bg-[#fafafa]",
                           )}
                         >
                           {row.label}

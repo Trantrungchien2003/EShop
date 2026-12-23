@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import type { Locale } from "@/lib/i18n/locales";
 import { saveLeadDraft } from "@/lib/leads/lead-draft";
 import { getCurrency, type Region } from "@/lib/region/region";
+import { saveRepairDraft } from "@/lib/repairs/repair-draft";
 import { getFloatingContactLinks } from "@/lib/store/contact-links";
 import type { PublicStoreInfo } from "@/lib/store/types";
 
@@ -29,7 +30,11 @@ import {
   writeChatState,
   type StoredChatState,
 } from "../chat-storage";
-import type { ChatMessage, ChatWidgetLabels } from "../types";
+import type {
+  ChatHandoffReason,
+  ChatMessage,
+  ChatWidgetLabels,
+} from "../types";
 import { ChatPanel, type ChatPanelError } from "./chat-panel";
 
 type ChatWidgetProps = {
@@ -126,9 +131,18 @@ export function ChatWidget({
     }
   }
 
-  function handleHandoff(explicitSummary?: string) {
+  function handleHandoff(explicitSummary?: string, reason?: ChatHandoffReason) {
     const summary =
       explicitSummary?.trim() || buildStaffHandoffSummary(chatState.messages);
+    if (reason === "repair") {
+      saveRepairDraft({
+        problem: summary,
+        chatSessionId: chatState.sessionId ?? undefined,
+      });
+      setIsOpen(false);
+      router.push(`/${locale}/repair-request?from=chat`);
+      return;
+    }
     saveLeadDraft({
       message: summary,
       chatSessionId: chatState.sessionId ?? undefined,
@@ -275,7 +289,7 @@ export function ChatWidget({
         tabIndex={isOpen ? -1 : 0}
         onClick={() => setIsOpen(true)}
         className={cn(
-          "pointer-events-auto inline-flex min-h-12 press-3d cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
+          "pointer-events-auto inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-lg transition-colors hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
           isOpen && "pointer-events-none invisible",
         )}
       >

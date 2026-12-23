@@ -55,6 +55,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.42 0.15 260);
+  --primary-hover: oklch(0.36 0.15 260);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -116,60 +117,54 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Customer pages: pale sky blue with raised white tiles. Admin keeps the default tokens. */
+/* Customer pages: Vietnamese tech retail red & white palette. Admin keeps the default tokens. */
 .shop-theme {
-  --background: #eef6ff;
-  --foreground: #0b2545;
+  --background: #f4f4f4;
+  --foreground: #1f1f1f;
   --card: #ffffff;
-  --card-foreground: #0b2545;
+  --card-foreground: #1f1f1f;
   --popover: #ffffff;
-  --popover-foreground: #0b2545;
-  --primary: #1971c2;
+  --popover-foreground: #1f1f1f;
+  --primary: #d70018;
+  --primary-hover: #b80014;
   --primary-foreground: #ffffff;
-  --secondary: #e1effd;
-  --secondary-foreground: #0b2545;
-  --muted: #e1effd;
-  --muted-foreground: #4a6380;
-  --accent: #e1effd;
-  --accent-foreground: #0b2545;
-  --destructive: #c92a2a;
-  --border: #cfe2f7;
-  --input: #b9d6f5;
-  --ring: #1c7ed6;
-  --sky-edge: #b9d6f5;
-  --sky-deep: #0f4f8a;
-  --sky-glow: rgb(25 113 194 / 0.28);
-  --sale: #c92a2a;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #1f1f1f;
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+  --accent: #fff5f5;
+  --accent-foreground: #1f1f1f;
+  --destructive: #b80014;
+  --border: #e5e5e5;
+  --input: #d9d9d9;
+  --ring: #d70018;
+  --sky-edge: #e5e5e5;
+  --sky-deep: #9e0012;
+  --sky-glow: rgb(0 0 0 / 0.08);
+  --sale: #d70018;
 
   ::selection {
-    background: #a5d0fa;
-    color: #0b2545;
+    background: #ffd6db;
+    color: #1f1f1f;
   }
 }
 
 @utility tile-3d {
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow:
-    0 4px 0 var(--sky-edge),
-    0 18px 30px -18px var(--sky-glow);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
-/* A pressable block: it stands 4px proud and sinks when pressed. */
+/* Flat crisp button elevation with subtle press feedback. */
 @utility press-3d {
-  box-shadow:
-    0 4px 0 var(--press-edge, var(--sky-deep)),
-    0 12px 20px -12px var(--sky-glow);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   transition:
-    translate 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
 
   &:active {
-    translate: 0 3px;
-    box-shadow:
-      0 1px 0 var(--press-edge, var(--sky-deep)),
-      0 4px 8px -6px var(--sky-glow);
+    box-shadow: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -183,7 +178,7 @@
 }
 
 /*
- * The header's blue bar stays at the top of the screen (two rows below 1024px,
+ * The header's red bar stays at the top of the screen (two rows below 1024px,
  * one 68px row from 1024px). --shop-sticky-h is its height: anchors and focused
  * fields scroll clear of it, and sticky side panels sit below it.
  */
@@ -196,100 +191,210 @@ html:has(> body.shop-theme) {
   }
 }
 
-/* TiltCard: the card leans toward the pointer; [data-depth] children rise toward the viewer. */
-.tilt-card {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  position: relative;
-  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transform-style: preserve-3d;
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  &[data-tilting] {
-    transition-duration: 80ms;
+/*
+ * ACHOEN logo animation (WCAG 2.2.2):
+ * - Auto-plays on load for <= 4.8s then settles cleanly in resting pose.
+ * - Replays on `.achoen-logo-trigger:hover` or `:focus-visible` via inner groups
+ *   so unhovering never retriggers the intro animation.
+ * - `prefers-reduced-motion: reduce` keeps the logo completely still.
+ */
+@keyframes achoen-cat-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
-
-  [data-depth] {
-    transform: translateZ(0);
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  25% {
+    transform: translateY(-2.2px) rotate(-2.5deg);
   }
-
-  &[data-tilting] [data-depth] {
-    transform: translateZ(calc(var(--depth, 24) * 1px));
+  50% {
+    transform: translateY(0.5px) rotate(0deg);
   }
-
-  &[data-tilting]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      circle at var(--glare-x, 50%) var(--glare-y, 50%),
-      rgb(255 255 255 / 0.35),
-      transparent 55%
-    );
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+  75% {
+    transform: translateY(-2.2px) rotate(2.5deg);
   }
 }
 
-/* Home hero: machines on pedestals in a shallow 3D room. */
+@keyframes achoen-head-bob {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-5deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes achoen-tail-wag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  65% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes achoen-leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  52% {
+    opacity: 0.9;
+    transform: translate(5px, 16px) rotate(26deg);
+  }
+  85% {
+    opacity: 0.55;
+    transform: translate(-3px, 31px) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2px, 37px) rotate(12deg);
+  }
+}
+
+.achoen-cat-intro,
+.achoen-cat-hover {
+  transform-box: view-box;
+  transform-origin: 84px 50px;
+}
+
+.achoen-head-intro,
+.achoen-head-hover {
+  transform-box: view-box;
+  transform-origin: 74px 46px;
+}
+
+.achoen-tail-intro,
+.achoen-tail-hover {
+  transform-box: view-box;
+  transform-origin: 98px 49.5px;
+}
+
+.achoen-leaf {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.achoen-cat-intro {
+  animation: achoen-cat-dance 1.2s ease-in-out 4 both;
+}
+
+.achoen-head-intro {
+  animation: achoen-head-bob 1.2s ease-in-out 4 both;
+}
+
+.achoen-tail-intro {
+  animation: achoen-tail-wag 0.96s ease-in-out 5 both;
+}
+
+.achoen-leaves-intro .achoen-leaf-1 {
+  animation: achoen-leaf-fall 2.1s ease-in-out 0s 2 both;
+}
+
+.achoen-leaves-intro .achoen-leaf-2 {
+  animation: achoen-leaf-fall 2s ease-in-out 0.45s 2 both;
+}
+
+.achoen-leaves-intro .achoen-leaf-3 {
+  animation: achoen-leaf-fall 2.1s ease-in-out 0.7s 2 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible) .achoen-leaves-intro {
+  visibility: hidden;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible) .achoen-cat-hover {
+  animation: achoen-cat-dance 1.2s ease-in-out 4 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible) .achoen-head-hover {
+  animation: achoen-head-bob 1.2s ease-in-out 4 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible) .achoen-tail-hover {
+  animation: achoen-tail-wag 0.96s ease-in-out 5 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible)
+  .achoen-leaves-hover
+  .achoen-leaf-1 {
+  animation: achoen-leaf-fall 2.1s ease-in-out 0s 2 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible)
+  .achoen-leaves-hover
+  .achoen-leaf-2 {
+  animation: achoen-leaf-fall 2s ease-in-out 0.45s 2 both;
+}
+
+.achoen-logo-trigger:is(:hover, :focus-visible)
+  .achoen-leaves-hover
+  .achoen-leaf-3 {
+  animation: achoen-leaf-fall 2.1s ease-in-out 0.7s 2 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achoen-logo,
+  .achoen-logo *,
+  .achoen-logo-trigger:is(:hover, :focus-visible) .achoen-logo * {
+    animation: none !important;
+  }
+
+  .achoen-leaf {
+    opacity: 0 !important;
+  }
+}
+
+/* Flat crisp product card wrapper: gentle neutral lift on hover, no 3D tilt. */
+.tilt-card {
+  position: relative;
+}
+
+/* Fallback hero showcase stage: clean studio surface without heavy 3D blue room. */
 .hero-stage {
-  --stage-rx: 0deg;
-  --stage-ry: 0deg;
   --stage-scale: 0.78;
   position: relative;
-  height: 280px;
-  perspective: 1100px;
-  perspective-origin: 50% 20%;
+  height: 260px;
 
   @media (min-width: 40rem) {
     --stage-scale: 0.9;
-    height: 330px;
+    height: 300px;
   }
 
   @media (min-width: 64rem) {
     --stage-scale: 1;
     height: 100%;
-    min-height: 360px;
+    min-height: 320px;
   }
 }
 
 .hero-stage-floor {
-  animation: fade-in 900ms ease-out 120ms backwards;
+  animation: fade-in 600ms ease-out 100ms backwards;
   position: absolute;
-  inset: auto -10% -6% -10%;
-  height: 62%;
-  transform: rotateX(70deg);
-  transform-origin: 50% 100%;
+  inset: auto 8% 4% 8%;
+  height: 24%;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      ellipse at 50% 55%,
-      rgb(255 255 255 / 0.95) 0%,
-      rgb(255 255 255 / 0.55) 32%,
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse at 50% 60%,
-      rgb(116 192 252 / 0.45) 0%,
-      transparent 70%
-    );
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgb(0 0 0 / 0.08) 0%,
+    transparent 70%
+  );
 }
 
 .hero-stage-world {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--stage-rx)) rotateY(var(--stage-ry));
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 .hero-stand {
@@ -302,89 +407,17 @@ html:has(> body.shop-theme) {
 .hero-device {
   position: relative;
   z-index: 1;
-  margin-bottom: -14px;
-  filter: drop-shadow(0 18px 14px rgb(11 37 69 / 0.28));
-  animation: hero-land 650ms cubic-bezier(0.16, 1, 0.3, 1)
-    var(--land-delay, 0ms) backwards;
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.14));
+  animation: fade-in 450ms ease-out var(--land-delay, 0ms) backwards;
 
   @media (prefers-reduced-motion: reduce) {
-    animation: fade-in 300ms ease-out var(--land-delay, 0ms) backwards;
+    animation: none;
   }
-}
-
-.hero-pedestal {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 0.36;
-
-  & > span {
-    position: absolute;
-    left: 0;
-    right: 0;
-  }
-}
-
-.hero-pedestal-top {
-  top: 0;
-  height: 58%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    #ffffff 0%,
-    #e7f5ff 55%,
-    #b6dcfb 100%
-  );
-  box-shadow: inset 0 -2px 0 rgb(255 255 255 / 0.9);
-
-  /* The light flares once as the machine lands on the pedestal. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -40% -10%;
-    border-radius: 50%;
-    background: radial-gradient(
-      ellipse at 50% 50%,
-      rgb(255 255 255 / 0.95) 0%,
-      rgb(165 216 255 / 0.6) 40%,
-      transparent 70%
-    );
-    opacity: 0;
-    pointer-events: none;
-    animation: pedestal-light 1100ms cubic-bezier(0.16, 1, 0.3, 1)
-      calc(var(--land-delay, 0ms) + 360ms);
-  }
-}
-
-.hero-pedestal-side {
-  top: 29%;
-  height: 42%;
-  background: linear-gradient(
-    90deg,
-    #4dabf7,
-    #a5d8ff 38%,
-    #74c0fc 62%,
-    #1c7ed6
-  );
-}
-
-.hero-pedestal-bottom {
-  top: 42%;
-  height: 58%;
-  border-radius: 50%;
-  background: linear-gradient(
-    90deg,
-    #4dabf7,
-    #a5d8ff 38%,
-    #74c0fc 62%,
-    #1c7ed6
-  );
-  box-shadow: 0 16px 22px -10px rgb(11 37 69 / 0.4);
 }
 
 /*
- * Motion. The one authored moment is the hero: the showroom lights up as the
- * machines land on their pedestals. Everything else is feedback or continuity.
- * Reduced motion keeps fades and colour changes and drops every movement.
+ * Motion: purposeful feedback and continuity. Reduced motion drops movement and
+ * keeps only quick opacity fades or colour changes.
  */
 @keyframes fade-in {
   from {
@@ -396,31 +429,6 @@ html:has(> body.shop-theme) {
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-}
-
-@keyframes hero-land {
-  from {
-    opacity: 0;
-    transform: translateY(-34px);
-  }
-  40% {
-    opacity: 1;
-  }
-  72% {
-    transform: translateY(3px);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes pedestal-light {
-  25% {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
   }
 }
 
@@ -562,18 +570,24 @@ html:has(> body.shop-theme) {
 }
 
 /* The entrance plays once per visit: back on the home page, the hero is already at rest. */
-[data-hero-entered] :is(.hero-rise, .hero-device, .hero-stage-floor),
-[data-hero-entered] .hero-pedestal-top::after {
+[data-hero-entered] :is(.hero-rise, .hero-device, .hero-stage-floor) {
   animation: none;
 }
 
-/* Cards answer the pointer with their edge too, so flat cards still respond. */
+/* Product cards answer the pointer with a subtle border highlight and soft elevation. */
 .tilt-card > .tile-3d {
-  transition: border-color 150ms ease-out;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 180ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .tilt-card:hover > .tile-3d {
-  border-color: #9cc7f0;
+  border-color: #d0d0d0;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.14);
 }
 
 @layer base {

@@ -115,4 +115,31 @@ describe("parseSendChatResponse", () => {
     });
     expect(parseSendChatResponse(500, null)).toEqual({ status: "unavailable" });
   });
+
+  it("parses repair handoff reason", () => {
+    const result = parseSendChatResponse(200, {
+      sessionId: "11111111-2222-4333-8444-555555555555",
+      reply: "Bạn hãy bấm nút bên dưới để mở form yêu cầu sửa chữa nhé.",
+      products: [],
+      handoff: {
+        reason: "repair",
+        summary: "Máy in Xprinter Q200 bị đèn đỏ không in được",
+      },
+      remainingMessages: 28,
+    });
+
+    expect(result).toEqual({
+      status: "ok",
+      data: {
+        sessionId: "11111111-2222-4333-8444-555555555555",
+        reply: "Bạn hãy bấm nút bên dưới để mở form yêu cầu sửa chữa nhé.",
+        products: [],
+        handoff: {
+          reason: "repair",
+          summary: "Máy in Xprinter Q200 bị đèn đỏ không in được",
+        },
+        remainingMessages: 28,
+      },
+    });
+  });
 });

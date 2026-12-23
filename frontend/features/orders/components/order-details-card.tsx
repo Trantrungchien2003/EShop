@@ -78,21 +78,21 @@ export function OrderDetailsCard({
                     <span
                       className={
                         hasDiscount
-                          ? "font-medium text-destructive"
-                          : "text-muted-foreground"
+                          ? "font-semibold price text-(--sale)"
+                          : "price text-muted-foreground"
                       }
                     >
                       {formatPrice(item.unitPrice, currency)}
                     </span>
                     {hasDiscount && (
                       <>
-                        <span className="text-muted-foreground line-through">
+                        <span className="price text-muted-foreground line-through">
                           <span className="sr-only">{originalPriceLabel} </span>
                           {formatPrice(item.originalUnitPrice, currency)}
                         </span>
                         {item.discountPercent !== null &&
                           item.discountPercent > 0 && (
-                            <Badge className="bg-destructive text-white">
+                            <Badge className="bg-(--sale) text-white">
                               -{item.discountPercent}%
                             </Badge>
                           )}
@@ -101,7 +101,7 @@ export function OrderDetailsCard({
                   </div>
                 </div>
 
-                <p className="shrink-0 text-sm font-semibold text-foreground sm:text-base">
+                <p className="shrink-0 text-sm font-semibold price text-foreground sm:text-base">
                   {formatPrice(item.lineTotal, currency)}
                 </p>
               </li>

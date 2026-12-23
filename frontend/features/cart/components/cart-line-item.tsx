@@ -127,21 +127,21 @@ export function CartLineItem({
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 {hasSale ? (
                   <>
-                    <span className="text-sm font-semibold text-destructive sm:text-base">
+                    <span className="text-sm font-bold price text-(--sale) sm:text-base">
                       {formatPrice(item.unitPrice, currency)}
                     </span>
-                    <span className="text-xs text-muted-foreground line-through sm:text-sm">
+                    <span className="text-xs price text-muted-foreground line-through sm:text-sm">
                       <span className="sr-only">{labels.originalPrice} </span>
                       {formatPrice(item.originalUnitPrice, currency)}
                     </span>
                     {product?.sale && (
-                      <Badge className="bg-destructive text-white">
+                      <Badge className="bg-(--sale) text-white">
                         -{product.sale.percent}%
                       </Badge>
                     )}
                   </>
                 ) : (
-                  <span className="text-sm font-semibold text-foreground sm:text-base">
+                  <span className="text-sm font-bold price text-primary sm:text-base">
                     {formatPrice(item.unitPrice, currency)}
                   </span>
                 )}
@@ -222,7 +222,7 @@ export function CartLineItem({
               {item.lineTotal !== null && (
                 <p
                   className={cn(
-                    "text-base font-semibold text-foreground transition-opacity motion-reduce:transition-none",
+                    "text-base font-bold price text-foreground transition-opacity motion-reduce:transition-none",
                     isPriceStale && "opacity-60",
                   )}
                 >

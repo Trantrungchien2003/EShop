@@ -180,6 +180,25 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/en/warranty-check/", "", "en", CATEGORIES),
     ).toBe("/vi/warranty-check");
+
+    expect(
+      getSwitchLanguageHref(
+        "/vi/repair-request",
+        "from=chat",
+        "vi",
+        CATEGORIES,
+      ),
+    ).toBe("/en/repair-request?from=chat");
+    expect(
+      getSwitchLanguageHref("/en/repair-request/", "", "en", CATEGORIES),
+    ).toBe("/vi/repair-request");
+
+    expect(
+      getSwitchLanguageHref("/vi/repair-tracking", "", "vi", CATEGORIES),
+    ).toBe("/en/repair-tracking");
+    expect(
+      getSwitchLanguageHref("/en/repair-tracking/", "", "en", CATEGORIES),
+    ).toBe("/vi/repair-tracking");
   });
 
   it("keeps the account and sign-in pages, with the page to come back to", () => {
@@ -320,6 +339,12 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/vi/warranty-check/extra", "", "vi", CATEGORIES),
     ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/vi/repair-request/extra", "", "vi", CATEGORIES),
+    ).toBe("/en");
+    expect(
+      getSwitchLanguageHref("/en/repair-tracking/extra", "", "en", CATEGORIES),
+    ).toBe("/vi");
     expect(
       getSwitchLanguageHref(
         "/vi/categories/may-in-hoa-don/extra",

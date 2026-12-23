@@ -18,7 +18,7 @@ export const CONTENT_VI: SiteContentBundle = {
       slug: "warranty",
       title: "Chính sách bảo hành",
       description:
-        "Thông tin về thời hạn bảo hành theo từng sản phẩm thiết bị POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại EShop.",
+        "Thông tin về thời hạn bảo hành theo từng sản phẩm thiết bị POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại ACHOEN.",
       breadcrumb: "Chính sách bảo hành",
       intro:
         "Các sản phẩm máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại cửa hàng đều có thông tin bảo hành riêng theo từng mẫu máy.",
@@ -58,7 +58,7 @@ export const CONTENT_VI: SiteContentBundle = {
       slug: "returns",
       title: "Chính sách đổi trả",
       description:
-        "Quy trình tiếp nhận và xác nhận điều kiện đổi trả sản phẩm khi khách hàng liên hệ với EShop.",
+        "Quy trình tiếp nhận và xác nhận điều kiện đổi trả sản phẩm khi khách hàng liên hệ với ACHOEN.",
       breadcrumb: "Chính sách đổi trả",
       intro:
         "Nếu sản phẩm nhận được gặp vấn đề hoặc quý khách có nhu cầu đổi trả, cửa hàng sẽ tiếp nhận và xem xét từng trường hợp cụ thể.",
@@ -245,10 +245,10 @@ export const CONTENT_VI: SiteContentBundle = {
   about: {
     title: "Giới thiệu",
     description:
-      "Tìm hiểu về EShop — cửa hàng cung cấp máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền.",
+      "Tìm hiểu về ACHOEN — cửa hàng cung cấp máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền.",
     breadcrumb: "Giới thiệu",
     intro:
-      "EShop cung cấp thiết bị bán hàng cho quầy thu ngân, cửa hàng bán lẻ, nhà hàng và kho hàng.",
+      "ACHOEN cung cấp thiết bị bán hàng cho quầy thu ngân, cửa hàng bán lẻ, nhà hàng và kho hàng.",
     sections: [
       {
         heading: "Sản phẩm cửa hàng cung cấp",
@@ -283,7 +283,7 @@ export const CONTENT_VI: SiteContentBundle = {
   contact: {
     title: "Liên hệ",
     description:
-      "Thông tin liên hệ cửa hàng EShop và biểu mẫu gửi yêu cầu tư vấn thiết bị bán hàng.",
+      "Thông tin liên hệ cửa hàng ACHOEN và biểu mẫu gửi yêu cầu tư vấn thiết bị bán hàng.",
     breadcrumb: "Liên hệ",
     intro:
       "Liên hệ trực tiếp với cửa hàng qua các kênh bên dưới hoặc để lại thông tin để nhân viên tư vấn thiết bị phù hợp cho nhu cầu của bạn.",

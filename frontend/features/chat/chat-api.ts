@@ -35,6 +35,7 @@ const VALID_HANDOFF_REASONS: readonly ChatHandoffReason[] = [
   "international",
   "complaint",
   "technical",
+  "repair",
   "other",
 ];
 

@@ -47,9 +47,9 @@ export async function HomeSaleStrip({
 
   return (
     <section aria-labelledby="home-sale-strip-title" className="pt-6">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 tile-3d rounded-[18px] px-4 py-3.5 sm:px-6 sm:py-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 tile-3d border-primary/20 px-4 py-3.5 sm:px-6 sm:py-4">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span className="inline-flex items-center gap-1 rounded-full bg-(--sale) px-3 py-1 text-xs font-extrabold price text-white shadow-[0_2px_0_#8f1d1d]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-(--sale) px-3 py-1 text-xs font-extrabold price text-white">
             <TagIcon className="size-3.5 shrink-0" aria-hidden="true" />
             {highestPercent > 0 ? `-${highestPercent}%` : heading}
           </span>
@@ -75,7 +75,7 @@ export async function HomeSaleStrip({
 
           <Link
             href={`/${locale}/on-sale`}
-            className="inline-flex min-h-11 press-3d items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
           >
             <span>{seeAllLabel}</span>
             <ArrowRightIcon className="size-4" aria-hidden="true" />

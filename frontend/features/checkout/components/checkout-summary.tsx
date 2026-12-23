@@ -98,14 +98,14 @@ export function CheckoutSummary({
                     <p
                       className={
                         hasSale
-                          ? "text-sm font-semibold text-destructive"
-                          : "text-sm font-semibold text-foreground"
+                          ? "text-sm font-bold price text-(--sale)"
+                          : "text-sm font-semibold price text-foreground"
                       }
                     >
                       {formatPrice(item.lineTotal, currency)}
                     </p>
                     {originalLineTotal !== null && (
-                      <p className="text-xs text-muted-foreground line-through">
+                      <p className="text-xs price text-muted-foreground line-through">
                         <span className="sr-only">{labels.originalPrice} </span>
                         {formatPrice(originalLineTotal, currency)}
                       </p>
@@ -120,15 +120,15 @@ export function CheckoutSummary({
         <dl className="space-y-2.5 border-t border-border pt-4 text-sm">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-muted-foreground">{labels.subtotal}</dt>
-            <dd className="font-medium text-foreground">
+            <dd className="font-medium price text-foreground">
               {formatPrice(summary.subtotal, currency)}
             </dd>
           </div>
 
           {summary.savings > 0 && (
-            <div className="flex items-baseline justify-between gap-4 text-destructive">
+            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
               <dt>{labels.savings}</dt>
-              <dd className="font-medium">
+              <dd className="font-medium price">
                 -{formatPrice(summary.savings, currency)}
               </dd>
             </div>
@@ -143,7 +143,9 @@ export function CheckoutSummary({
 
           <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
             <dt>{labels.total}</dt>
-            <dd>{formatPrice(summary.total, currency)}</dd>
+            <dd className="price text-primary">
+              {formatPrice(summary.total, currency)}
+            </dd>
           </div>
         </dl>
       </div>

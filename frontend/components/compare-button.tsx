@@ -107,7 +107,7 @@ export function CompareButton({
             "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
             isCompared
               ? "border-primary bg-muted text-primary"
-              : "border-border bg-white text-foreground shadow-[0_2px_0_var(--sky-edge)] hover:border-[#9cc7f0] hover:text-primary",
+              : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
           )}
         >
           {isCompared ? (

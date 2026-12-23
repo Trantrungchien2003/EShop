@@ -138,7 +138,7 @@ export function HeaderCategoryMenu({
             <div
               aria-hidden="true"
               onClick={close}
-              className="absolute inset-x-0 top-full z-40 h-dvh bg-[#0b2545]/25"
+              className="absolute inset-x-0 top-full z-40 h-dvh bg-black/30"
             />
             <div className="absolute inset-x-0 top-full z-50 pt-2">
               <div className="page-width">
@@ -164,7 +164,7 @@ export function HeaderCategoryMenu({
             <div
               aria-hidden="true"
               onClick={closeAndRestoreFocus}
-              className="fixed inset-0 bg-[#0b2545]/45"
+              className="fixed inset-0 bg-black/50"
             />
             <div className="relative z-10 flex h-dvh w-full max-w-sm flex-col bg-white text-foreground shadow-2xl">
               <div className="flex h-14 shrink-0 items-center justify-between bg-primary px-4 text-white">

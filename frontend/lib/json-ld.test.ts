@@ -75,7 +75,7 @@ describe("buildProductJsonLd", () => {
       slug: "cash-drawer-ecd-410g",
       locale: "en",
       description: "   ",
-      brand: "EShop",
+      brand: "ACHOEN",
       imageUrls: [],
       inStock: false,
       isQuoteOnly: false,
@@ -120,7 +120,7 @@ describe("buildProductJsonLd", () => {
 
 describe("buildStoreJsonLd", () => {
   const fullStore: PublicStoreInfo = {
-    storeName: "Công ty TNHH Thiết Bị POS EShop",
+    storeName: "Công ty TNHH Thiết Bị POS ACHOEN",
     address: {
       vi: "123 Lê Lợi, Quận 1, TP. Hồ Chí Minh",
       en: "123 Le Loi, District 1, Ho Chi Minh City",
@@ -128,7 +128,7 @@ describe("buildStoreJsonLd", () => {
     phone: "0912345678",
     zaloPhone: "0912345678",
     whatsAppPhone: "0912345678",
-    email: "sales@eshop.example",
+    email: "sales@achoen.example",
     taxCode: "0312345678",
     acceptsBankTransfer: true,
   };
@@ -136,7 +136,7 @@ describe("buildStoreJsonLd", () => {
   it("includes configured contact fields in the active language", () => {
     expect(
       buildStoreJsonLd({
-        fallbackName: "EShop",
+        fallbackName: "ACHOEN",
         locale: "en",
         siteUrl: "https://shop.example/",
         store: fullStore,
@@ -144,10 +144,10 @@ describe("buildStoreJsonLd", () => {
     ).toEqual({
       "@context": "https://schema.org",
       "@type": "Store",
-      name: "Công ty TNHH Thiết Bị POS EShop",
+      name: "Công ty TNHH Thiết Bị POS ACHOEN",
       url: "https://shop.example/en",
       telephone: "0912345678",
-      email: "sales@eshop.example",
+      email: "sales@achoen.example",
       taxID: "0312345678",
       address: {
         "@type": "PostalAddress",
@@ -159,7 +159,7 @@ describe("buildStoreJsonLd", () => {
   it("omits unset fields and falls back to the site name when store info is unavailable", () => {
     expect(
       buildStoreJsonLd({
-        fallbackName: "EShop",
+        fallbackName: "ACHOEN",
         locale: "vi",
         siteUrl: "https://shop.example",
         store: null,
@@ -167,7 +167,7 @@ describe("buildStoreJsonLd", () => {
     ).toEqual({
       "@context": "https://schema.org",
       "@type": "Store",
-      name: "EShop",
+      name: "ACHOEN",
       url: "https://shop.example/vi",
     });
   });

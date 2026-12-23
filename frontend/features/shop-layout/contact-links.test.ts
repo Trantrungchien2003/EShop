@@ -12,7 +12,7 @@ import {
 } from "./contact-links";
 
 const FULL_STORE: PublicStoreInfo = {
-  storeName: "Công ty TNHH Thiết Bị POS EShop",
+  storeName: "Công ty TNHH Thiết Bị POS ACHOEN",
   address: {
     vi: "123 Lê Lợi, Quận 1, TP. Hồ Chí Minh",
     en: "123 Le Loi, District 1, Ho Chi Minh City",
@@ -20,7 +20,7 @@ const FULL_STORE: PublicStoreInfo = {
   phone: "0912345678",
   zaloPhone: "0912345678",
   whatsAppPhone: "0912345678",
-  email: "sales@eshop.example",
+  email: "sales@achoen.example",
   taxCode: "0312345678",
   acceptsBankTransfer: true,
 };
@@ -70,8 +70,8 @@ describe("contact href builders", () => {
   });
 
   it("builds mailto links from non-empty email addresses", () => {
-    expect(buildMailtoHref(" sales@eshop.example ")).toBe(
-      "mailto:sales@eshop.example",
+    expect(buildMailtoHref(" sales@achoen.example ")).toBe(
+      "mailto:sales@achoen.example",
     );
     expect(buildMailtoHref("   ")).toBeNull();
     expect(buildMailtoHref(null)).toBeNull();
@@ -111,7 +111,7 @@ describe("getFloatingContactLinks", () => {
     ).toEqual([
       {
         kind: "email",
-        href: "mailto:sales@eshop.example",
+        href: "mailto:sales@achoen.example",
         external: false,
       },
     ]);
@@ -128,12 +128,12 @@ describe("getFloatingContactLinks", () => {
 describe("getFooterStoreDetails", () => {
   it("returns localized address and formatted links when set", () => {
     expect(getFooterStoreDetails(FULL_STORE, "vi")).toEqual({
-      storeName: "Công ty TNHH Thiết Bị POS EShop",
+      storeName: "Công ty TNHH Thiết Bị POS ACHOEN",
       address: "123 Lê Lợi, Quận 1, TP. Hồ Chí Minh",
       phone: "0912345678",
       phoneHref: "tel:0912345678",
-      email: "sales@eshop.example",
-      emailHref: "mailto:sales@eshop.example",
+      email: "sales@achoen.example",
+      emailHref: "mailto:sales@achoen.example",
       taxCode: "0312345678",
     });
 

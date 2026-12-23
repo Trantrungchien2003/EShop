@@ -4,6 +4,7 @@ export const STOCK_MOVEMENTS_PAGE_SIZE = 20;
 
 export type StockFilters = {
   search: string;
+  lowStock: boolean;
   page: number;
 };
 
@@ -22,14 +23,16 @@ function readPageValue(value: string | string[] | undefined): number {
 export function readStockFilters(params: SearchParams): StockFilters {
   return {
     search: readString(params.search).slice(0, 100),
+    lowStock: readString(params.lowStock) === "true",
     page: readPageValue(params.page),
   };
 }
 
-/** Builds a clean query string for /admin/stock, omitting empty search and page 1. */
+/** Builds a clean query string for /admin/stock, omitting empty search, false lowStock, and page 1. */
 export function toStockQueryString(filters: StockFilters): string {
   const query = new URLSearchParams();
   if (filters.search) query.set("search", filters.search);
+  if (filters.lowStock) query.set("lowStock", "true");
   if (filters.page > 1) query.set("page", String(filters.page));
   return query.size > 0 ? `?${query}` : "";
 }
@@ -38,6 +41,7 @@ export function toStockQueryString(filters: StockFilters): string {
 export function toStockApiQueryString(filters: StockFilters): string {
   const query = new URLSearchParams();
   if (filters.search) query.set("search", filters.search);
+  if (filters.lowStock) query.set("lowStock", "true");
   query.set("page", String(filters.page));
   query.set("pageSize", String(STOCK_PAGE_SIZE));
   return `?${query}`;

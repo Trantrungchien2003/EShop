@@ -53,7 +53,7 @@ export function BackToTopButton({ label }: BackToTopButtonProps) {
       tabIndex={isVisible ? 0 : -1}
       onClick={handleClick}
       className={cn(
-        "inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-border bg-white text-primary shadow-[0_3px_0_var(--sky-edge),0_12px_20px_-8px_var(--sky-glow)] transition-[opacity,visibility,background-color] duration-200 hover:bg-[#f0f7ff] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
+        "inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-border bg-white text-primary shadow-md transition-[opacity,visibility,background-color] duration-200 hover:bg-[#fff5f5] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
         isVisible
           ? "pointer-events-auto visible opacity-100"
           : "pointer-events-none invisible opacity-0",

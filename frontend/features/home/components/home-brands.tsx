@@ -35,7 +35,7 @@ export async function HomeBrands({
           <li key={brand.id}>
             <Link
               href={buildBrandSearchHref(locale, brand.id)}
-              className="group inline-flex min-h-14 min-w-[200px] items-center justify-between gap-4 tile-3d px-4 py-3 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group inline-flex min-h-14 min-w-[200px] items-center justify-between gap-4 tile-3d px-4 py-3 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
             >
               <span className="flex min-w-0 items-center gap-3">
                 <span

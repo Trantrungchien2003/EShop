@@ -20,6 +20,8 @@ export default function robots(): MetadataRoute.Robots {
         "/en/payment-result",
         "/vi/order-tracking",
         "/en/order-tracking",
+        "/vi/repair-tracking",
+        "/en/repair-tracking",
         "/vi/account",
         "/en/account",
       ],

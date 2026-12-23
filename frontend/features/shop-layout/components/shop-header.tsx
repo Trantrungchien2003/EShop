@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { cn } from "cn";
 import Link from "next/link";
 
+import { AchoenLogo } from "@/components/achoen-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import { getMegaMenuCategories } from "@/lib/catalog/get-catalog-data";
@@ -74,29 +75,6 @@ async function HeaderCategoryMenuServer({
   );
 }
 
-function LogoMark() {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      className="size-7 shrink-0 sm:size-8"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#a5d8ff" />
-      <path d="M16 2 29 9.5 16 17 3 9.5Z" fill="#ffffff" />
-      <path d="M16 17v13l13-7.5v-13Z" fill="#4dabf7" />
-      <path
-        d="m10 12.2 6 3.5 6-3.5"
-        fill="none"
-        stroke="#1971c2"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export async function ShopHeader() {
   const locale = await getLocale();
   const { account, site, footer, product } = await getDictionary();
@@ -136,15 +114,15 @@ export async function ShopHeader() {
         }}
       />
 
-      {/* Sticky Counter Blue header: logo, Categories mega menu, Deliver to, search, cart, account, language. */}
-      <header className="sticky top-0 z-40 bg-primary text-white shadow-[0_6px_18px_-12px_rgb(11_37_69/0.4)]">
+      {/* Sticky Brand Red header: logo, Categories mega menu, Deliver to, search, cart, account, language. */}
+      <header className="sticky top-0 z-40 bg-primary text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
         <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2.5 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
           <Link
             href={`/${locale}`}
-            className="order-1 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md text-lg font-extrabold tracking-tight focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none sm:min-h-10 sm:gap-2 sm:text-xl"
+            className="achoen-logo-trigger order-1 inline-flex min-h-11 shrink-0 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none sm:min-h-10"
           >
-            <LogoMark />
-            <span>{site.name}</span>
+            <AchoenLogo className="h-10 w-auto sm:h-11 lg:h-[52px]" />
+            <span className="sr-only">{site.name}</span>
           </Link>
 
           <div className="order-3 flex w-full min-w-0 items-center gap-2 lg:order-2 lg:w-auto lg:flex-1 lg:gap-3">

@@ -66,15 +66,15 @@ export function CartSummaryCard({
       >
         <div className="flex items-baseline justify-between gap-4">
           <dt className="text-muted-foreground">{labels.subtotal}</dt>
-          <dd className="font-medium text-foreground">
+          <dd className="font-medium price text-foreground">
             {formatPrice(summary.subtotal, currency)}
           </dd>
         </div>
 
         {summary.savings > 0 && (
-          <div className="flex items-baseline justify-between gap-4 text-destructive">
+          <div className="flex items-baseline justify-between gap-4 text-(--sale)">
             <dt>{labels.savings}</dt>
-            <dd className="font-medium">
+            <dd className="font-medium price">
               -{formatPrice(summary.savings, currency)}
             </dd>
           </div>
@@ -82,7 +82,9 @@ export function CartSummaryCard({
 
         <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
           <dt>{labels.total}</dt>
-          <dd>{formatPrice(summary.total, currency)}</dd>
+          <dd className="price text-primary">
+            {formatPrice(summary.total, currency)}
+          </dd>
         </div>
       </dl>
 

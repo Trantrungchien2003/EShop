@@ -155,7 +155,7 @@ function FlyoutPanelContent({
                   <Link
                     href={`/${locale}/products/${product.slug}`}
                     onClick={onNavigate}
-                    className="group flex h-full items-center gap-2.5 rounded-xl border border-transparent bg-[#f7fbff] p-2 transition-colors hover:border-border hover:bg-[#eef6ff] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                    className="group flex h-full items-center gap-2.5 rounded-xl border border-transparent bg-[#fafafa] p-2 transition-colors hover:border-border hover:bg-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                   >
                     <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-white">
                       {product.imageUrl ? (
@@ -197,7 +197,7 @@ function FlyoutPanelContent({
                           </span>
                         </p>
                       ) : (
-                        <p className="text-xs font-bold price text-foreground">
+                        <p className="text-xs font-bold price text-primary">
                           {formatPrice(price.price, currency)}
                         </p>
                       )}

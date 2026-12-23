@@ -8,7 +8,7 @@ type HomeSectionHeadingProps = {
   action?: ReactNode;
 };
 
-/** The heading shared by the home page sections: a small raised cube, the title and an optional link. */
+/** The heading shared by the home page sections: a vertical brand-red bar, the title and an optional link. */
 export function HomeSectionHeading({
   id,
   title,
@@ -22,21 +22,10 @@ export function HomeSectionHeading({
           id={id}
           className="flex items-center gap-2.5 text-xl font-extrabold tracking-[-0.015em] text-foreground sm:text-2xl"
         >
-          <svg
-            viewBox="0 0 20 20"
-            className="size-5 shrink-0"
+          <span
+            className="h-5 w-1 shrink-0 rounded-full bg-primary sm:h-6"
             aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M10 1 18.5 5.8v8.4L10 19 1.5 14.2V5.8Z" fill="#a5d8ff" />
-            <path
-              d="M10 1 18.5 5.8 10 10.6 1.5 5.8Z"
-              fill="#ffffff"
-              stroke="#74c0fc"
-              strokeWidth=".8"
-            />
-            <path d="M10 10.6V19l8.5-4.8V5.8Z" fill="#1c7ed6" />
-          </svg>
+          />
           {title}
         </h2>
         {description && (

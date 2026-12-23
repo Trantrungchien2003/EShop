@@ -160,7 +160,7 @@ export function VnPayPaymentCard({
           size="lg"
           disabled={submitting}
           onClick={() => void handlePayOnline()}
-          className="min-h-12 w-full press-3d cursor-pointer gap-2 rounded-[14px] px-6 text-base font-bold price sm:w-auto"
+          className="min-h-12 w-full cursor-pointer gap-2 rounded-xl px-6 text-base font-bold price press-3d sm:w-auto"
         >
           <CreditCardIcon className="size-4 shrink-0" aria-hidden="true" />
           <span>

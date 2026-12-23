@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
 
+import { AchoenLogo } from "@/components/achoen-logo";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
@@ -128,15 +129,16 @@ export async function ShopFooter() {
   ]);
 
   return (
-    <footer className="bg-[oklch(0.20_0.06_260)] text-white">
+    <footer className="border-t-2 border-primary bg-[#1f1f1f] text-white">
       <div className="page-width pt-12 pb-32 sm:pb-24 lg:pb-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12">
-          <div className="col-span-2 space-y-2 lg:col-span-4">
+          <div className="col-span-2 space-y-3 lg:col-span-4">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-10 items-center text-lg font-bold text-white focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:min-h-8"
+              className="achoen-logo-trigger inline-flex min-h-11 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f1f1f] focus-visible:outline-none sm:min-h-10"
             >
-              {site.name}
+              <AchoenLogo autoPlay={false} className="h-11 w-auto sm:h-12" />
+              <span className="sr-only">{site.name}</span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
               {site.description}
@@ -277,6 +279,22 @@ export async function ShopFooter() {
                     className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
                   >
                     {footer.warrantyCheck}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/repair-request`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.repairRequest}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/${locale}/repair-tracking`}
+                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                  >
+                    {footer.repairTracking}
                   </Link>
                 </li>
               </ul>

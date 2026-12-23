@@ -144,10 +144,10 @@ export function ProductDetailView({
             </div>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-border bg-muted/35 p-4">
+          <div className="space-y-2 rounded-xl border border-border bg-card p-4">
             {isQuoteOnly ? (
               <>
-                <p className="text-xl font-semibold text-foreground">
+                <p className="text-xl font-semibold text-primary">
                   {detail.quoteOnlyPrice}
                 </p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -157,20 +157,20 @@ export function ProductDetailView({
             ) : hasSale && product.sale && salePrice !== null ? (
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-3xl font-bold text-destructive">
+                  <span className="text-3xl font-bold price text-(--sale)">
                     {formatPrice(salePrice, currency)}
                   </span>
-                  <span className="text-base text-muted-foreground line-through">
+                  <span className="text-base price text-muted-foreground line-through">
                     <span className="sr-only">
                       {productLabels.originalPrice}{" "}
                     </span>
                     {formatPrice(originalPrice, currency)}
                   </span>
-                  <Badge className="bg-destructive text-white">
+                  <Badge className="bg-(--sale) text-white">
                     -{product.sale.percent}%
                   </Badge>
                 </div>
-                <p className="text-sm font-medium text-destructive">
+                <p className="text-sm font-medium text-(--sale)">
                   {formatTemplate(detail.savings, {
                     amount: formatPrice(originalPrice - salePrice, currency),
                   })}
@@ -185,7 +185,7 @@ export function ProductDetailView({
                 </p>
               </div>
             ) : (
-              <p className="text-3xl font-bold text-foreground">
+              <p className="text-3xl font-bold price text-primary">
                 {formatPrice(originalPrice, currency)}
               </p>
             )}
@@ -302,7 +302,7 @@ export function ProductDetailView({
               <h2 className="text-xl font-bold tracking-tight text-foreground">
                 {detail.specsHeading}
               </h2>
-              <div className="overflow-hidden rounded-xl border border-border">
+              <div className="overflow-hidden rounded-xl border border-border bg-card">
                 <table className="w-full table-fixed border-collapse text-sm sm:table-auto">
                   <tbody>
                     {specRows.map((row) => (

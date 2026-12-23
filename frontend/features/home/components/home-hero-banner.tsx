@@ -64,17 +64,17 @@ function SlideVisual({
     return (
       <div className="relative flex items-center justify-center px-4 py-4 sm:px-6">
         {slide.image ? (
-          <div className="relative aspect-square w-36 rounded-2xl bg-white p-3 shadow-[0_6px_0_#0b3d6b,0_22px_30px_-12px_rgb(0_0_0/0.42)] sm:w-44 lg:w-48">
+          <div className="relative aspect-square w-36 rounded-xl bg-white p-3 shadow-lg sm:w-44 lg:w-48">
             <Image
               src={slide.image.src}
               alt=""
               fill
               preload={isFirst}
               sizes="(min-width: 1024px) 192px, 160px"
-              className="rounded-2xl object-contain p-3"
+              className="rounded-xl object-contain p-3"
             />
             <span
-              className="absolute -top-2.5 -left-2.5 rounded-full bg-(--sale) px-2.5 py-1 text-xs leading-none font-extrabold price text-white shadow-[0_3px_0_#8f1d1d]"
+              className="absolute -top-2.5 -left-2.5 rounded-full bg-(--sale) px-2.5 py-1 text-xs leading-none font-extrabold price text-white ring-2 ring-white"
               aria-hidden="true"
             >
               -{slide.percent}%
@@ -82,7 +82,7 @@ function SlideVisual({
           </div>
         ) : (
           <div
-            className="flex size-32 items-center justify-center rounded-2xl bg-white/15 text-white"
+            className="flex size-32 items-center justify-center rounded-xl bg-white/15 text-white"
             aria-hidden="true"
           >
             <TagIcon className="size-12" />
@@ -94,12 +94,12 @@ function SlideVisual({
 
   return (
     <div
-      className="relative flex flex-col items-center justify-end px-4 pt-3 pb-4 sm:px-6"
+      className="relative flex flex-col items-center justify-center px-4 py-4 sm:px-6"
       aria-hidden="true"
     >
       {slide.image?.kind === "cutout" ? (
         <div className="relative flex w-44 flex-col items-center sm:w-52 lg:w-56">
-          <div className="relative z-10 -mb-3 h-36 sm:h-44 lg:h-48">
+          <div className="relative z-10 h-40 sm:h-48 lg:h-52">
             <Image
               src={slide.image.src}
               alt=""
@@ -107,35 +107,23 @@ function SlideVisual({
               height={slide.image.height}
               preload={isFirst}
               sizes="(min-width: 1024px) 224px, 180px"
-              className="h-full w-auto object-contain drop-shadow-[0_18px_14px_rgb(11_37_69/0.28)]"
+              className="h-full w-auto object-contain drop-shadow-[0_14px_12px_rgb(0_0_0/0.15)]"
             />
-          </div>
-          <div className="hero-pedestal max-w-44">
-            <span className="hero-pedestal-bottom" />
-            <span className="hero-pedestal-side" />
-            <span className="hero-pedestal-top" />
           </div>
         </div>
       ) : slide.image?.kind === "product" ? (
-        <div className="relative flex w-44 flex-col items-center sm:w-52">
-          <div className="relative z-10 -mb-2.5 aspect-square w-36 overflow-hidden rounded-2xl border border-white bg-white shadow-[0_6px_0_var(--sky-edge),0_20px_28px_-14px_var(--sky-glow)] sm:w-44">
-            <Image
-              src={slide.image.src}
-              alt=""
-              fill
-              preload={isFirst}
-              sizes="(min-width: 1024px) 176px, 150px"
-              className="object-contain p-3"
-            />
-          </div>
-          <div className="hero-pedestal max-w-40">
-            <span className="hero-pedestal-bottom" />
-            <span className="hero-pedestal-side" />
-            <span className="hero-pedestal-top" />
-          </div>
+        <div className="relative aspect-square w-36 overflow-hidden rounded-xl border border-border bg-white shadow-sm sm:w-44">
+          <Image
+            src={slide.image.src}
+            alt=""
+            fill
+            preload={isFirst}
+            sizes="(min-width: 1024px) 176px, 150px"
+            className="object-contain p-3"
+          />
         </div>
       ) : (
-        <div className="flex size-32 items-center justify-center rounded-2xl bg-white/70 text-muted-foreground">
+        <div className="flex size-32 items-center justify-center rounded-xl bg-muted text-muted-foreground">
           <PackageIcon className="size-10 opacity-40" />
         </div>
       )}
@@ -156,13 +144,13 @@ function SlideBody({
 }) {
   if (slide.kind === "sale") {
     return (
-      <div className="grid h-full min-h-[250px] grid-cols-1 items-center gap-4 bg-[radial-gradient(110%_120%_at_80%_15%,#339af0_0%,#1971c2_50%,#0f4f8a_100%)] px-5 py-6 text-white sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
+      <div className="grid h-full min-h-[250px] grid-cols-1 items-center gap-4 bg-[linear-gradient(135deg,#d70018_0%,#b80014_58%,#8f0010_100%)] px-5 py-6 text-white sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
         <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-(--sale) px-2.5 py-0.5 text-xs font-extrabold price text-white shadow-[0_2px_0_#8f1d1d]">
+            <span className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-xs font-extrabold price text-primary">
               -{slide.percent}%
             </span>
-            <span className="text-xs font-semibold text-white/90">
+            <span className="text-xs font-semibold text-white/95">
               {slide.countLabel}
             </span>
           </div>
@@ -183,7 +171,7 @@ function SlideBody({
             <Link
               href={slide.ctaHref}
               tabIndex={isInteractive ? 0 : -1}
-              className="inline-flex min-h-11 press-3d items-center gap-1.5 rounded-xl bg-white px-5 text-sm font-bold text-primary [--press-edge:#0b3d6b] hover:bg-[#f5faff] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none sm:min-h-10"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-5 text-sm font-bold text-primary press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none sm:min-h-10"
             >
               <span>{slide.ctaLabel}</span>
               <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -197,9 +185,9 @@ function SlideBody({
   }
 
   return (
-    <div className="grid h-full min-h-[250px] grid-cols-1 items-center gap-4 bg-[radial-gradient(120%_95%_at_76%_16%,#ffffff_0%,#dff0ff_45%,#b9dcfb_100%)] px-5 py-6 text-foreground sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
+    <div className="grid h-full min-h-[250px] grid-cols-1 items-center gap-4 bg-[linear-gradient(135deg,#ffffff_0%,#fafafa_65%,#f2f2f2_100%)] px-5 py-6 text-foreground sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
       <div className="min-w-0 space-y-3">
-        <span className="inline-flex items-center rounded-full border border-border bg-white/85 px-2.5 py-0.5 text-xs font-semibold text-[#2b4763]">
+        <span className="inline-flex items-center rounded-full border border-border bg-white px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
           {slide.countLabel}
         </span>
 
@@ -212,7 +200,7 @@ function SlideBody({
         </p>
 
         {slide.featuredProductName && (
-          <p className="line-clamp-1 text-xs font-medium text-[#2b4763] sm:text-sm">
+          <p className="line-clamp-1 text-xs font-medium text-muted-foreground sm:text-sm">
             {slide.featuredProductName}
           </p>
         )}
@@ -221,7 +209,7 @@ function SlideBody({
           <Link
             href={slide.ctaHref}
             tabIndex={isInteractive ? 0 : -1}
-            className="inline-flex min-h-11 press-3d items-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
           >
             <span>{slide.ctaLabel}</span>
             <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -310,25 +298,25 @@ export function HomeHeroBanner({
 
   if (slides.length === 0) {
     return (
-      <div className="relative flex-1 overflow-hidden rounded-[18px] border border-white bg-[radial-gradient(120%_90%_at_75%_10%,#ffffff_0%,#dff0ff_42%,#b9dcfb_100%)] shadow-[0_4px_0_var(--sky-edge),0_20px_36px_-22px_var(--sky-glow)]">
+      <div className="relative flex-1 overflow-hidden tile-3d bg-[linear-gradient(135deg,#ffffff_0%,#fafafa_65%,#f2f2f2_100%)]">
         <div className="grid items-stretch sm:grid-cols-2 lg:min-h-[300px]">
           <div className="relative z-10 flex flex-col justify-center gap-4 px-5 py-6 sm:px-7">
             <h2 className="text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] text-balance text-foreground sm:text-3xl">
               {fallbackTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-[#2b4763] sm:text-[15px]">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               {fallbackDescription}
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
                 href={`/${locale}/search`}
-                className="inline-flex min-h-11 press-3d items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-[#1864ab] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none sm:min-h-10"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none sm:min-h-10"
               >
                 {fallbackShopLabel}
               </Link>
               <Link
                 href={`/${locale}/on-sale`}
-                className="inline-flex min-h-11 press-3d items-center justify-center rounded-xl border border-[#b9d6f5] bg-white px-5 text-sm font-bold text-primary [--press-edge:#9cc7f0] hover:bg-[#f5faff] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none sm:min-h-10"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-primary/40 bg-white px-5 text-sm font-bold text-primary transition-colors hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
               >
                 {fallbackOnSaleLabel}
               </Link>
@@ -392,7 +380,7 @@ export function HomeHeroBanner({
       onPointerLeave={() => setIsHovered(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="flex flex-1 flex-col overflow-hidden rounded-[18px] border border-border bg-white shadow-[0_4px_0_var(--sky-edge),0_20px_36px_-22px_var(--sky-glow)]"
+      className="flex flex-1 flex-col overflow-hidden tile-3d"
     >
       {/* Labelled tabs above the slide area. */}
       <div
@@ -416,8 +404,8 @@ export function HomeHeroBanner({
               className={cn(
                 "relative flex min-h-12 min-w-[132px] flex-1 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 px-2.5 py-2 text-center transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none sm:min-w-0",
                 isSelected
-                  ? "bg-[#f0f7ff] text-primary"
-                  : "bg-white text-foreground hover:bg-[#f7fbff]",
+                  ? "bg-[#fff5f5] text-primary"
+                  : "bg-white text-foreground hover:bg-[#fafafa]",
               )}
             >
               <span className="line-clamp-1 text-xs leading-tight font-bold">
@@ -517,7 +505,7 @@ export function HomeHeroBanner({
               type="button"
               aria-label={labels.previousSlide}
               onClick={() => goToSlide(safeIndex - 1, "prev")}
-              className="absolute top-1/2 left-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
+              className="absolute top-1/2 left-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
             >
               <ChevronLeftIcon className="size-5" aria-hidden="true" />
             </button>
@@ -525,7 +513,7 @@ export function HomeHeroBanner({
               type="button"
               aria-label={labels.nextSlide}
               onClick={() => goToSlide(safeIndex + 1, "next")}
-              className="absolute top-1/2 right-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
+              className="absolute top-1/2 right-2.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:inline-flex"
             >
               <ChevronRightIcon className="size-5" aria-hidden="true" />
             </button>
@@ -533,7 +521,7 @@ export function HomeHeroBanner({
               type="button"
               aria-label={isStopped ? labels.playSlides : labels.pauseSlides}
               onClick={() => setIsStopped(!isStopped)}
-              className="absolute right-2.5 bottom-2.5 z-20 inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+              className="absolute right-2.5 bottom-2.5 z-20 inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-sm transition-colors hover:bg-white hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
             >
               {isStopped ? (
                 <PlayIcon className="size-4" aria-hidden="true" />

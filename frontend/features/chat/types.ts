@@ -8,6 +8,7 @@ export type ChatHandoffReason =
   | "international"
   | "complaint"
   | "technical"
+  | "repair"
   | "other";
 
 export type ChatHandoff = {

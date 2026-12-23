@@ -43,6 +43,12 @@ describe("chat-storage", () => {
         content: "Xin chào! Bạn cần tìm thiết bị gì?",
         handoff: { reason: "quote", summary: "Khách hỏi báo giá" },
       },
+      {
+        id: "3",
+        role: "assistant",
+        content: "Bạn hãy gửi yêu cầu sửa chữa nhé.",
+        handoff: { reason: "repair", summary: "Máy POS không lên màn hình" },
+      },
     ];
 
     expect(

@@ -35,6 +35,10 @@ describe("buildSitemapEntries", () => {
     expect(urls).toContain("https://shop.example/en/bundle-builder");
     expect(urls).toContain("https://shop.example/vi/warranty-check");
     expect(urls).toContain("https://shop.example/en/warranty-check");
+    expect(urls).toContain("https://shop.example/vi/repair-request");
+    expect(urls).toContain("https://shop.example/en/repair-request");
+    expect(urls).not.toContain("https://shop.example/vi/repair-tracking");
+    expect(urls).not.toContain("https://shop.example/en/repair-tracking");
     expect(urls).toContain("https://shop.example/vi/about");
     expect(urls).toContain("https://shop.example/en/about");
     expect(urls).toContain("https://shop.example/vi/contact");

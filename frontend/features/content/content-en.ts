@@ -18,7 +18,7 @@ export const CONTENT_EN: SiteContentBundle = {
       slug: "warranty",
       title: "Warranty policy",
       description:
-        "Warranty coverage details for POS machines, barcode scanners, thermal printers, and cash drawers at EShop.",
+        "Warranty coverage details for POS machines, barcode scanners, thermal printers, and cash drawers at ACHOEN.",
       breadcrumb: "Warranty policy",
       intro:
         "Warranty terms apply to POS machines, barcode scanners, thermal printers, and cash drawers purchased from our store, with the duration specified per product.",
@@ -58,7 +58,7 @@ export const CONTENT_EN: SiteContentBundle = {
       slug: "returns",
       title: "Returns policy",
       description:
-        "How return requests are reviewed and confirmed when you contact EShop.",
+        "How return requests are reviewed and confirmed when you contact ACHOEN.",
       breadcrumb: "Returns policy",
       intro:
         "If you have an issue with an item you received or would like to request a return, our store reviews each request individually.",
@@ -152,7 +152,7 @@ export const CONTENT_EN: SiteContentBundle = {
       slug: "privacy",
       title: "Privacy policy",
       description:
-        "How EShop collects, uses, stores, and protects personal data, and how you can exercise your data rights under Vietnamese personal data protection rules.",
+        "How ACHOEN collects, uses, stores, and protects personal data, and how you can exercise your data rights under Vietnamese personal data protection rules.",
       breadcrumb: "Privacy policy",
       intro:
         "This policy explains what personal data we collect when you create an account, place an order, submit a quote or consultation request or chat with the AI assistant, how we use and store it, and how you can exercise your rights.",
@@ -245,10 +245,10 @@ export const CONTENT_EN: SiteContentBundle = {
   about: {
     title: "About us",
     description:
-      "Learn about EShop — a store supplying POS machines, barcode scanners, thermal printers, and cash drawers.",
+      "Learn about ACHOEN — a store supplying POS machines, barcode scanners, thermal printers, and cash drawers.",
     breadcrumb: "About us",
     intro:
-      "EShop supplies point-of-sale hardware for checkout counters, retail shops, restaurants, and warehouses.",
+      "ACHOEN supplies point-of-sale hardware for checkout counters, retail shops, restaurants, and warehouses.",
     sections: [
       {
         heading: "What we sell",
@@ -283,7 +283,7 @@ export const CONTENT_EN: SiteContentBundle = {
   contact: {
     title: "Contact",
     description:
-      "Store contact details and consultation request form for EShop.",
+      "Store contact details and consultation request form for ACHOEN.",
     breadcrumb: "Contact",
     intro:
       "Reach out using the store contact channels below or send a consultation request and our staff will get back to you.",

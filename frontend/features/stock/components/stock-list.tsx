@@ -28,7 +28,7 @@ type StockListProps = {
 };
 
 export function StockList({ stock, filters }: StockListProps) {
-  const hasSearch = Boolean(filters.search);
+  const hasFilters = Boolean(filters.search || filters.lowStock);
   const pageCount =
     stock.pageSize > 0 ? Math.ceil(stock.total / stock.pageSize) : 0;
 
@@ -37,15 +37,15 @@ export function StockList({ stock, filters }: StockListProps) {
       <div className="space-y-1">
         <h1 className="font-heading text-2xl font-semibold">Kho hàng</h1>
         <p className="text-sm text-muted-foreground">
-          Theo dõi tồn kho hiện tại, thực hiện nhập xuất kho và xem lịch sử biến
-          động của từng sản phẩm.
+          Theo dõi tồn kho hiện tại, ngưỡng cảnh báo tồn thấp, thực hiện nhập
+          xuất kho và xem lịch sử biến động của từng sản phẩm.
         </p>
       </div>
 
       <Form
         key={toStockQueryString(filters)}
         action={STOCK_PATH}
-        className="flex flex-wrap items-center gap-2"
+        className="flex flex-wrap items-center gap-2 sm:gap-3"
       >
         <Input
           type="search"
@@ -57,11 +57,22 @@ export function StockList({ stock, filters }: StockListProps) {
           className="min-h-11 min-w-0 flex-1 sm:min-h-9 sm:max-w-xs"
         />
 
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium sm:min-h-9">
+          <input
+            type="checkbox"
+            name="lowStock"
+            value="true"
+            defaultChecked={filters.lowStock}
+            className="size-4 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          />
+          <span>Chỉ hàng sắp hết</span>
+        </label>
+
         <Button type="submit" className="min-h-11 px-4 sm:min-h-9">
-          Tìm
+          Lọc
         </Button>
 
-        {hasSearch && (
+        {hasFilters && (
           <Link
             href={STOCK_PATH}
             className={cn(
@@ -78,9 +89,11 @@ export function StockList({ stock, filters }: StockListProps) {
 
       {stock.items.length === 0 ? (
         <div className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
-          {hasSearch
-            ? "Không tìm thấy sản phẩm phù hợp. Hãy kiểm tra lại tên hoặc mã SKU, hoặc xóa bộ lọc để xem toàn bộ kho hàng."
-            : "Chưa có sản phẩm nào trong kho. Thêm sản phẩm ở mục Sản phẩm để bắt đầu quản lý nhập, xuất và lịch sử tồn kho."}
+          {filters.lowStock && !filters.search
+            ? "Hiện không có sản phẩm nào sắp hết hàng."
+            : hasFilters
+              ? "Không tìm thấy sản phẩm phù hợp. Hãy kiểm tra lại bộ lọc hoặc xóa bộ lọc để xem toàn bộ kho hàng."
+              : "Chưa có sản phẩm nào trong kho. Thêm sản phẩm ở mục Sản phẩm để bắt đầu quản lý nhập, xuất và lịch sử tồn kho."}
         </div>
       ) : (
         <Table>
@@ -89,6 +102,7 @@ export function StockList({ stock, filters }: StockListProps) {
               <TableHead>SKU</TableHead>
               <TableHead>Tên sản phẩm</TableHead>
               <TableHead className="text-right">Tồn kho</TableHead>
+              <TableHead className="text-right">Ngưỡng</TableHead>
               <TableHead className="text-right">
                 <span className="sr-only">Thao tác</span>
               </TableHead>
@@ -101,6 +115,14 @@ export function StockList({ stock, filters }: StockListProps) {
                 <TableCell className="min-w-56 whitespace-normal">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium break-words">{item.name}</span>
+                    {item.isLowStock && (
+                      <Badge
+                        variant="outline"
+                        className="border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+                      >
+                        Sắp hết
+                      </Badge>
+                    )}
                     {item.tracksSerials && (
                       <Badge variant="outline">Serial</Badge>
                     )}
@@ -111,6 +133,9 @@ export function StockList({ stock, filters }: StockListProps) {
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
                   {item.stock}
+                </TableCell>
+                <TableCell className="text-right text-muted-foreground tabular-nums">
+                  {item.lowStockLevel !== null ? item.lowStockLevel : "—"}
                 </TableCell>
                 <TableCell className="text-right">
                   <Link

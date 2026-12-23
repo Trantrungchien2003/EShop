@@ -28,11 +28,11 @@ function acknowledgeAdd(badge: HTMLElement, icon: SVGSVGElement | null) {
     badge.animate(
       [
         {
-          backgroundColor: "#ffffff",
+          backgroundColor: "#fff5f5",
           boxShadow: "0 0 0 3px rgb(255 255 255 / 0.85)",
         },
         {
-          backgroundColor: "#ffd43b",
+          backgroundColor: "#ffffff",
           boxShadow: "0 0 0 3px rgb(255 255 255 / 0)",
         },
       ],
@@ -42,8 +42,8 @@ function acknowledgeAdd(badge: HTMLElement, icon: SVGSVGElement | null) {
   }
   badge.animate(
     [
-      { transform: "scale(0.5)", boxShadow: "0 0 0 0 rgb(255 212 59 / 0.8)" },
-      { transform: "scale(1)", boxShadow: "0 0 0 10px rgb(255 212 59 / 0)" },
+      { transform: "scale(0.5)", boxShadow: "0 0 0 0 rgb(255 255 255 / 0.85)" },
+      { transform: "scale(1)", boxShadow: "0 0 0 10px rgb(255 255 255 / 0)" },
     ],
     { duration: 500, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
   );
@@ -92,7 +92,7 @@ export function CartLink({ locale, labels }: CartLinkProps) {
           <span
             ref={badgeRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ffd43b] px-1 text-[10px] leading-none font-bold price text-[#0b2545]"
+            className="pointer-events-none absolute -top-2 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] leading-none font-extrabold price text-primary shadow-xs"
           >
             {badgeText}
           </span>

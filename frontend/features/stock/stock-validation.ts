@@ -7,10 +7,15 @@ import {
   readSerialNumbersFromPayload,
 } from "@/lib/serial-numbers";
 
-import type { StockChangeResponse, StockRemovalReason } from "./types";
+import type {
+  LowStockLevelResponse,
+  StockChangeResponse,
+  StockRemovalReason,
+} from "./types";
 
 export const MIN_STOCK_QUANTITY = 1;
 export const MAX_STOCK_QUANTITY = 100000;
+export const MAX_LOW_STOCK_LEVEL = 1000000;
 export const MAX_STOCK_NOTE_LENGTH = 500;
 
 const VALID_REMOVAL_REASONS: readonly StockRemovalReason[] = [
@@ -371,4 +376,68 @@ export function readStockMutationErrors(
       (Object.keys(fields).length > 0 ? null : getSaveErrorMessage(result)),
     fields,
   };
+}
+
+export type LowStockLevelValidation =
+  { ok: true; value: number | null } | { ok: false; error: string };
+
+export type LowStockLevelErrorState = {
+  general: string | null;
+  lowStockLevel?: string;
+};
+
+/** Validates the low-stock threshold input (empty = disabled, or integer 0..1,000,000). */
+export function validateLowStockLevel(raw: string): LowStockLevelValidation {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { ok: true, value: null };
+  }
+
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      ok: false,
+      error: "Ngưỡng cảnh báo phải là số nguyên từ 0 đến 1.000.000.",
+    };
+  }
+
+  const parsed = Number(trimmed);
+  if (
+    !Number.isSafeInteger(parsed) ||
+    parsed < 0 ||
+    parsed > MAX_LOW_STOCK_LEVEL
+  ) {
+    return {
+      ok: false,
+      error: "Ngưỡng cảnh báo phải là số nguyên từ 0 đến 1.000.000.",
+    };
+  }
+
+  return { ok: true, value: parsed };
+}
+
+/** Maps a failed saveToApi response from PUT /api/admin/stock/{productId}/low-stock-level. */
+export function readLowStockLevelErrors(
+  result: SaveResult<LowStockLevelResponse>,
+): LowStockLevelErrorState {
+  if (result.status === "saved") {
+    return { general: null };
+  }
+
+  if (result.status === "notFound") {
+    return { general: "Sản phẩm không còn tồn tại." };
+  }
+
+  if (result.status === "invalid") {
+    const hasFieldError = Object.keys(result.errors).some(
+      (rawKey) => normalizeErrorKey(rawKey) === "lowStockLevel",
+    );
+    if (hasFieldError) {
+      return {
+        general: null,
+        lowStockLevel: "Ngưỡng cảnh báo phải là số nguyên từ 0 đến 1.000.000.",
+      };
+    }
+  }
+
+  return { general: getSaveErrorMessage(result) };
 }

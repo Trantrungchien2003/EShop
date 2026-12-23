@@ -187,7 +187,7 @@ async function CatalogResults({
               key={chip.key}
               href={chip.href}
               aria-label={`${catalog.removeFilter}: ${chip.label}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:border-[#d0d0d0] hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
             >
               <span>{chip.label}</span>
               <XIcon className="size-3.5 shrink-0" aria-hidden="true" />

@@ -5,6 +5,8 @@ export type StockItem = {
   stock: number;
   isActive: boolean;
   tracksSerials: boolean;
+  lowStockLevel: number | null;
+  isLowStock: boolean;
 };
 
 export type StockPage = {
@@ -31,6 +33,12 @@ export type StockMovementProduct = {
   name: string;
   stock: number;
   tracksSerials: boolean;
+  lowStockLevel: number | null;
+};
+
+export type LowStockLevelResponse = {
+  productId: number;
+  lowStockLevel: number | null;
 };
 
 export type StockMovement = {

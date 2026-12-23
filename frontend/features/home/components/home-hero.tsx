@@ -182,10 +182,10 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 1: Bundle builder */}
             <Link
               href={`/${locale}/bundle-builder`}
-              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
             >
               <span
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#4dabf7] to-primary text-white shadow-[0_3px_0_var(--sky-deep)]"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white"
                 aria-hidden="true"
               >
                 <BoxesIcon className="size-5" />
@@ -203,13 +203,13 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 2: Quote request / Kiosk (reuses quoteBanner text & kiosk cut-out) */}
             <Link
               href={`/${locale}/quote-request`}
-              className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[radial-gradient(120%_120%_at_90%_10%,#ffffff_0%,#eef6ff_55%,#d8ecfd_100%)] p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[linear-gradient(135deg,#ffffff_0%,#fff5f5_100%)] p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
             >
               <span className="min-w-0 flex-1 space-y-0.5 pr-12">
                 <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary">
                   {home.quoteBanner.title}
                 </span>
-                <span className="line-clamp-2 block text-xs leading-snug text-[#2b4763]">
+                <span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">
                   {home.quoteBanner.text}
                 </span>
               </span>
@@ -223,7 +223,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                   width={391}
                   height={720}
                   sizes="48px"
-                  className="h-full w-auto object-contain drop-shadow-[0_8px_8px_rgb(11_37_69/0.25)]"
+                  className="h-full w-auto object-contain drop-shadow-[0_6px_8px_rgb(0_0_0/0.16)]"
                 />
               </span>
             </Link>
@@ -231,10 +231,10 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 3: Order tracking (reuses trackingBanner text) */}
             <Link
               href={`/${locale}/order-tracking`}
-              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-colors hover:border-[#9cc7f0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
             >
               <span
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#e7f5ff] to-[#c5e3fd] text-primary shadow-[0_3px_0_var(--sky-edge)]"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#fff0f1] text-primary"
                 aria-hidden="true"
               >
                 <PackageSearchIcon className="size-5" />
@@ -351,7 +351,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
               <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-3.5 text-xs font-semibold whitespace-nowrap text-foreground shadow-[0_2px_0_var(--sky-edge)] transition-colors hover:border-[#9cc7f0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-3.5 text-xs font-semibold whitespace-nowrap text-foreground shadow-2xs transition-colors hover:border-[#d0d0d0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
                 >
                   <Icon
                     className="size-4 shrink-0 text-primary"

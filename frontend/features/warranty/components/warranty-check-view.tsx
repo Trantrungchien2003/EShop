@@ -283,6 +283,18 @@ export function WarrantyCheckView({ locale, labels }: WarrantyCheckViewProps) {
           </section>
         )}
       </div>
+
+      <div className="max-w-2xl rounded-xl border border-border bg-card p-5 text-sm">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground">
+          <span className="font-medium">{labels.troublePrompt}</span>
+          <Link
+            href={`/${locale}/repair-request`}
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+          >
+            {labels.repairRequestLink}
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

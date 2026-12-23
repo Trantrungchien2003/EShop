@@ -100,8 +100,8 @@ export function SaleCountdown({
             className={cn(
               "inline-flex min-w-9 flex-col items-center rounded-lg px-2 py-1",
               isLight
-                ? "border border-border bg-muted text-foreground shadow-[0_2px_0_var(--sky-edge)]"
-                : "bg-white text-[#0b2545] shadow-[0_3px_0_#0f4f8a]",
+                ? "border border-border bg-muted text-foreground"
+                : "bg-white text-foreground shadow-xs",
             )}
           >
             <span className="relative block h-4 overflow-hidden text-base leading-none font-extrabold price">
@@ -111,7 +111,7 @@ export function SaleCountdown({
                 <span className="block">{pad(value)}</span>
               )}
             </span>
-            <span className="text-[10px] leading-tight font-medium text-[#4a6380]">
+            <span className="text-[10px] leading-tight font-medium text-muted-foreground">
               {label}
             </span>
           </span>

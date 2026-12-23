@@ -53,7 +53,7 @@ function getErrorMessage(
 }
 
 /**
- * Heart toggle for the customer's wishlist. Uses Counter Blue (never red) when
+ * Heart toggle for the customer's wishlist. Uses Brand Red (`text-primary`) when
  * saved; links guests to sign in with returnUrl back to the current page.
  */
 export function WishlistButton({
@@ -138,7 +138,7 @@ export function WishlistButton({
         "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10",
         saved
           ? "border-primary bg-muted text-primary"
-          : "border-border bg-white text-foreground shadow-[0_2px_0_var(--sky-edge)] hover:border-[#9cc7f0] hover:text-primary",
+          : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
       )
     : cn(
         "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:size-10",

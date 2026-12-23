@@ -48,17 +48,17 @@ async function UtilityStripPhone({
   );
 }
 
-/** Static top utility bar above the sticky blue header; hidden below 768px. */
+/** Static top utility bar above the sticky red header; hidden below 768px. */
 export function UtilityStrip({ locale, labels }: UtilityStripProps) {
   return (
-    <div className="hidden border-b border-border bg-[#f4f9ff] text-[#2b4763] md:block">
+    <div className="hidden border-b border-border bg-white text-[#4a4a4a] md:block">
       <div className="page-width flex h-9 items-center justify-between gap-4">
         <nav aria-label={labels.navLabel} className="min-w-0">
           <ul className="flex items-center gap-1 lg:gap-2">
             <li>
               <Link
                 href={`/${locale}/order-tracking`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#2b4763] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#4a4a4a] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
                 <PackageSearchIcon
                   className="size-3.5 shrink-0 text-primary"
@@ -70,7 +70,7 @@ export function UtilityStrip({ locale, labels }: UtilityStripProps) {
             <li>
               <Link
                 href={`/${locale}/warranty-check`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#2b4763] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#4a4a4a] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
                 <ShieldCheckIcon
                   className="size-3.5 shrink-0 text-primary"
@@ -82,7 +82,7 @@ export function UtilityStrip({ locale, labels }: UtilityStripProps) {
             <li>
               <Link
                 href={`/${locale}/quote-request`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#2b4763] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#4a4a4a] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
                 <FileTextIcon
                   className="size-3.5 shrink-0 text-primary"
@@ -94,7 +94,7 @@ export function UtilityStrip({ locale, labels }: UtilityStripProps) {
             <li>
               <Link
                 href={`/${locale}/bundle-builder`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#2b4763] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#4a4a4a] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
                 <BoxesIcon
                   className="size-3.5 shrink-0 text-primary"

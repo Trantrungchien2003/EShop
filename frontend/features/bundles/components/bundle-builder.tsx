@@ -390,7 +390,7 @@ export function BundleBuilder({
                         )}
                       >
                         <div className="flex items-start gap-3">
-                          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-linear-to-b from-white via-white to-[#e7f2fe]">
+                          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-white">
                             {product.imageUrl ? (
                               <Image
                                 src={product.imageUrl}
@@ -442,7 +442,7 @@ export function BundleBuilder({
                                   </span>
                                 </div>
                               ) : (
-                                <p className="text-sm font-bold price text-foreground">
+                                <p className="text-sm font-bold price text-primary">
                                   {formatPrice(originalPrice, currency)}
                                 </p>
                               )}

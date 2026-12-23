@@ -156,7 +156,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
             </div>
 
             {resolvedResult.orderCode && (
-              <div className="rounded-xl border border-border bg-[#f4f9ff] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#fafafa] px-4 py-3">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   {labels.orderCodeLabel}
                 </p>
@@ -171,7 +171,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}/order-tracking`}
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "min-h-12 w-full press-3d rounded-[14px] px-6 text-base font-bold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-bold press-3d sm:w-auto",
                 )}
               >
                 {labels.trackOrder}
@@ -180,7 +180,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-12 w-full rounded-[14px] px-6 text-base font-semibold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-semibold sm:w-auto",
                 )}
               >
                 {labels.continueShopping}
@@ -208,7 +208,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
             </div>
 
             {resolvedResult.orderCode && (
-              <div className="rounded-xl border border-border bg-[#f4f9ff] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#fafafa] px-4 py-3">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   {labels.orderCodeLabel}
                 </p>
@@ -223,7 +223,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}/order-tracking`}
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "min-h-12 w-full press-3d rounded-[14px] px-6 text-base font-bold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-bold press-3d sm:w-auto",
                 )}
               >
                 {labels.tryAgainViaTracking}
@@ -232,7 +232,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-12 w-full rounded-[14px] px-6 text-base font-semibold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-semibold sm:w-auto",
                 )}
               >
                 {labels.continueShopping}
@@ -264,7 +264,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 type="button"
                 size="lg"
                 onClick={handleReload}
-                className="min-h-12 w-full press-3d cursor-pointer gap-2 rounded-[14px] px-6 text-base font-bold sm:w-auto"
+                className="min-h-12 w-full cursor-pointer gap-2 rounded-xl px-6 text-base font-bold press-3d sm:w-auto"
               >
                 <RefreshCwIcon className="size-4" aria-hidden="true" />
                 <span>{labels.reload}</span>
@@ -273,7 +273,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}/order-tracking`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-12 w-full rounded-[14px] px-6 text-base font-semibold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-semibold sm:w-auto",
                 )}
               >
                 {labels.trackOrder}
@@ -305,7 +305,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}/order-tracking`}
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "min-h-12 w-full press-3d rounded-[14px] px-6 text-base font-bold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-bold press-3d sm:w-auto",
                 )}
               >
                 {labels.trackOrder}
@@ -314,7 +314,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-12 w-full rounded-[14px] px-6 text-base font-semibold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-semibold sm:w-auto",
                 )}
               >
                 {labels.continueShopping}
@@ -350,7 +350,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 type="button"
                 size="lg"
                 onClick={handleReload}
-                className="min-h-12 w-full press-3d cursor-pointer gap-2 rounded-[14px] px-6 text-base font-bold sm:w-auto"
+                className="min-h-12 w-full cursor-pointer gap-2 rounded-xl px-6 text-base font-bold press-3d sm:w-auto"
               >
                 <RefreshCwIcon className="size-4" aria-hidden="true" />
                 <span>{labels.reload}</span>
@@ -359,7 +359,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
                 href={`/${locale}/order-tracking`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "min-h-12 w-full rounded-[14px] px-6 text-base font-semibold sm:w-auto",
+                  "min-h-12 w-full rounded-xl px-6 text-base font-semibold sm:w-auto",
                 )}
               >
                 {labels.trackOrder}

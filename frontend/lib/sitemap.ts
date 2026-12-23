@@ -18,6 +18,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/bundle-builder",
   "/quote-request",
   "/warranty-check",
+  "/repair-request",
   "/about",
   "/contact",
   "/policies/warranty",

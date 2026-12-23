@@ -116,12 +116,12 @@ export function HomeFeaturedTabs({
               onClick={() => selectTab(index)}
               onKeyDown={handleTabKeyDown}
               className={cn(
-                "min-h-11 shrink-0 cursor-pointer rounded-xl border px-4 text-sm font-bold whitespace-nowrap transition-[translate,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
+                "min-h-11 shrink-0 cursor-pointer rounded-xl border px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
                 isSelected
-                  ? "translate-y-[3px] border-primary bg-primary text-white shadow-[0_1px_0_var(--sky-deep)]"
+                  ? "border-primary bg-primary text-white"
                   : tab.key === "onSale"
-                    ? "border-border bg-white text-(--sale) shadow-[0_4px_0_var(--sky-edge)] hover:bg-destructive/5"
-                    : "border-border bg-white text-foreground shadow-[0_4px_0_var(--sky-edge)] hover:text-primary",
+                    ? "border-primary/30 bg-[#fff5f5] text-primary hover:border-primary/60"
+                    : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
               )}
             >
               {tab.label}
@@ -145,7 +145,7 @@ export function HomeFeaturedTabs({
               "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
               selectedCategoryId === null
                 ? "border-primary bg-muted text-primary"
-                : "border-border bg-white text-foreground hover:border-[#9cc7f0] hover:text-primary",
+                : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
             )}
           >
             {labels.allCategories}
@@ -163,7 +163,7 @@ export function HomeFeaturedTabs({
                   "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
                   isPressed
                     ? "border-primary bg-muted text-primary"
-                    : "border-border bg-white text-foreground hover:border-[#9cc7f0] hover:text-primary",
+                    : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
                 )}
               >
                 {category.name}

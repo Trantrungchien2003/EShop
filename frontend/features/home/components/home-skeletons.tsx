@@ -23,7 +23,7 @@ export function HomeHeroSkeleton() {
                 />
               ))}
             </div>
-            <div className="h-[260px] animate-pulse bg-[#dff0ff] motion-reduce:animate-none" />
+            <div className="h-[260px] animate-pulse bg-muted motion-reduce:animate-none" />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -70,7 +70,7 @@ export function HomeCategorySectionsSkeleton() {
           key={sectionIndex}
           className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]"
         >
-          <div className="hidden h-80 animate-pulse rounded-[18px] bg-[#dff0ff] motion-reduce:animate-none lg:block" />
+          <div className="hidden h-80 animate-pulse rounded-[18px] bg-muted motion-reduce:animate-none lg:block" />
           <div className="min-w-0 space-y-3">
             <div className="h-8 w-48 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
             <div className="flex gap-2 overflow-hidden">

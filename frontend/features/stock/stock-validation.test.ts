@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import { MAX_SERIAL_BATCH } from "@/lib/serial-numbers";
 
 import {
+  MAX_LOW_STOCK_LEVEL,
   MAX_STOCK_NOTE_LENGTH,
   MAX_STOCK_QUANTITY,
+  readLowStockLevelErrors,
   readStockMutationErrors,
+  validateLowStockLevel,
   validateSerialStockReceipt,
   validateSerialStockRemoval,
   validateStockReceipt,
@@ -388,5 +391,55 @@ describe("validateSerialStockRemoval", () => {
       expect(empty.errors.serialNumbers).toBeDefined();
       expect(empty.errors.note).toBeDefined();
     }
+  });
+});
+
+describe("validateLowStockLevel", () => {
+  it("treats empty or whitespace input as null (disabled)", () => {
+    expect(validateLowStockLevel("")).toEqual({ ok: true, value: null });
+    expect(validateLowStockLevel("   ")).toEqual({ ok: true, value: null });
+  });
+
+  it("accepts integers from 0 to 1,000,000", () => {
+    expect(validateLowStockLevel("0")).toEqual({ ok: true, value: 0 });
+    expect(validateLowStockLevel(" 15 ")).toEqual({ ok: true, value: 15 });
+    expect(validateLowStockLevel(String(MAX_LOW_STOCK_LEVEL))).toEqual({
+      ok: true,
+      value: MAX_LOW_STOCK_LEVEL,
+    });
+  });
+
+  it("rejects negative, fractional, non-numeric, or above-max inputs", () => {
+    for (const invalid of [
+      "-1",
+      "1.5",
+      "abc",
+      String(MAX_LOW_STOCK_LEVEL + 1),
+    ]) {
+      const result = validateLowStockLevel(invalid);
+      expect(result.ok).toBe(false);
+      if (!result.ok) {
+        expect(result.error).toContain("1.000.000");
+      }
+    }
+  });
+});
+
+describe("readLowStockLevelErrors", () => {
+  it("maps 400 lowStockLevel errors to field error and 404 to general error", () => {
+    expect(
+      readLowStockLevelErrors({
+        status: "invalid",
+        fields: ["lowStockLevel"],
+        errors: { lowStockLevel: ["Out of range"] },
+      }),
+    ).toEqual({
+      general: null,
+      lowStockLevel: "Ngưỡng cảnh báo phải là số nguyên từ 0 đến 1.000.000.",
+    });
+
+    expect(readLowStockLevelErrors({ status: "notFound" })).toEqual({
+      general: "Sản phẩm không còn tồn tại.",
+    });
   });
 });

@@ -23,6 +23,7 @@ import {
   getRemovalReasonLabel,
 } from "../stock-labels";
 import type { StockMovementsPage } from "../types";
+import { LowStockLevelForm } from "./low-stock-level-form";
 import { MovementSerialsCell } from "./movement-serials-cell";
 import { StockMovementForms } from "./stock-movement-forms";
 
@@ -67,11 +68,19 @@ export function StockDetailView({ data }: StockDetailViewProps) {
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-muted/30 px-4 py-2.5 text-right">
-            <p className="text-xs text-muted-foreground">Tồn hiện tại</p>
-            <p className="text-2xl font-semibold tabular-nums">
-              {product.stock}
-            </p>
+          <div className="flex flex-wrap gap-3">
+            <div className="rounded-lg border border-border bg-muted/30 px-4 py-2.5 text-right">
+              <p className="text-xs text-muted-foreground">Tồn hiện tại</p>
+              <p className="text-2xl font-semibold tabular-nums">
+                {product.stock}
+              </p>
+            </div>
+            <div className="rounded-lg border border-border bg-muted/30 px-4 py-2.5 text-right">
+              <p className="text-xs text-muted-foreground">Ngưỡng cảnh báo</p>
+              <p className="text-2xl font-semibold tabular-nums">
+                {product.lowStockLevel !== null ? product.lowStockLevel : "—"}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -80,6 +89,11 @@ export function StockDetailView({ data }: StockDetailViewProps) {
         productId={product.productId}
         tracksSerials={product.tracksSerials}
         inStockSerials={inStockSerials}
+      />
+
+      <LowStockLevelForm
+        productId={product.productId}
+        initialLowStockLevel={product.lowStockLevel}
       />
 
       <section className="min-w-0 space-y-4">

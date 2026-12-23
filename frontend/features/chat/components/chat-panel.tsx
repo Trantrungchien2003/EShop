@@ -17,6 +17,7 @@ import {
   PhoneIcon,
   RotateCcwIcon,
   SendHorizontalIcon,
+  WrenchIcon,
   XIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -31,7 +32,11 @@ import type {
 
 import { MAX_CHAT_MESSAGE_LENGTH } from "../chat-api";
 import { parseChatMessageParts } from "../linkify";
-import type { ChatMessage, ChatWidgetLabels } from "../types";
+import type {
+  ChatHandoffReason,
+  ChatMessage,
+  ChatWidgetLabels,
+} from "../types";
 import { ChatProductStrip } from "./chat-product-strip";
 
 export type ChatPanelError =
@@ -53,7 +58,7 @@ type ChatPanelProps = {
   onInputChange: (value: string) => void;
   onSend: (text?: string) => void;
   onNewConversation: () => void;
-  onHandoff: (summary?: string) => void;
+  onHandoff: (summary?: string, reason?: ChatHandoffReason) => void;
   onNavigateLink: () => void;
   onClose: () => void;
 };
@@ -234,7 +239,7 @@ export function ChatPanel({
       aria-labelledby={titleId}
       aria-describedby={disclosureId}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-hidden bg-white text-foreground focus:outline-none sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(70dvh,600px)] sm:w-[380px] sm:rounded-[18px] sm:border sm:border-border sm:shadow-[0_5px_0_var(--sky-edge),0_26px_44px_-20px_rgb(11_37_69/0.45)]"
+      className="fixed inset-0 z-50 flex h-dvh w-full flex-col overflow-hidden bg-white text-foreground focus:outline-none sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(70dvh,600px)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-border sm:shadow-2xl"
     >
       {/* Header bar */}
       <div className="flex shrink-0 items-center justify-between gap-2 bg-primary px-3.5 py-2.5 text-white">
@@ -276,7 +281,7 @@ export function ChatPanel({
       {/* Always-visible AI disclosure */}
       <p
         id={disclosureId}
-        className="shrink-0 border-b border-border bg-[#f0f7ff] px-3.5 py-2 text-xs leading-relaxed text-[#2b4763]"
+        className="shrink-0 border-b border-border bg-[#fafafa] px-3.5 py-2 text-xs leading-relaxed text-muted-foreground"
       >
         {labels.disclosure}
       </p>
@@ -286,7 +291,7 @@ export function ChatPanel({
         <button
           type="button"
           onClick={() => onHandoff()}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-primary/40 bg-[#f0f7ff] px-3 text-xs font-semibold text-primary transition-colors hover:bg-[#e1effd] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-primary/35 bg-[#fff5f5] px-3 text-xs font-semibold text-primary transition-colors hover:bg-[#ffe8ea] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
         >
           <HeadsetIcon className="size-3.5 shrink-0" aria-hidden="true" />
           <span>{labels.talkToStaff}</span>
@@ -298,7 +303,7 @@ export function ChatPanel({
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noopener noreferrer" : undefined}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#f0f7ff] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
           >
             {renderContactIcon(link.kind)}
             <span>{getContactLabel(link.kind, labels)}</span>
@@ -312,7 +317,7 @@ export function ChatPanel({
         aria-label={labels.messagesLabel}
         aria-live="polite"
         aria-relevant="additions"
-        className="min-h-0 flex-1 space-y-3.5 overflow-x-hidden overflow-y-auto bg-[#f7fbff] px-3.5 py-4"
+        className="min-h-0 flex-1 space-y-3.5 overflow-x-hidden overflow-y-auto bg-[#f4f4f4] px-3.5 py-4"
       >
         {conversationRestarted && messages.length > 0 && (
           <p className="text-center text-xs leading-relaxed text-muted-foreground">
@@ -333,7 +338,7 @@ export function ChatPanel({
                   type="button"
                   disabled={isSending}
                   onClick={() => onSend(starter)}
-                  className="block min-h-11 w-full cursor-pointer rounded-[12px] border border-border bg-white px-3.5 py-2 text-left text-sm font-medium text-foreground transition-colors hover:border-[#9cc7f0] hover:bg-[#f0f7ff] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none sm:min-h-10"
+                  className="block min-h-11 w-full cursor-pointer rounded-[12px] border border-border bg-white px-3.5 py-2 text-left text-sm font-medium text-foreground transition-colors hover:border-[#d0d0d0] hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none sm:min-h-10"
                 >
                   {starter}
                 </button>
@@ -373,7 +378,7 @@ export function ChatPanel({
                               key={`${part.href}-${index}`}
                               href={part.href}
                               onClick={onNavigateLink}
-                              className="font-semibold break-all text-primary underline underline-offset-2 hover:text-[#1864ab] focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                              className="font-semibold break-all text-primary underline underline-offset-2 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                             >
                               {part.label}
                             </Link>
@@ -401,20 +406,38 @@ export function ChatPanel({
                 )}
 
                 {!isUser && message.handoff && (
-                  <div className="w-full max-w-[94%] space-y-2.5 rounded-[12px] border border-primary/35 bg-[#e8f3ff] p-3 text-sm text-foreground">
+                  <div className="w-full max-w-[94%] space-y-2.5 rounded-[12px] border border-primary/35 bg-[#fff5f5] p-3 text-sm text-foreground">
                     <p className="font-semibold text-foreground">
-                      {labels.handoffHeading}
+                      {message.handoff.reason === "repair"
+                        ? labels.handoffRepairHeading
+                        : labels.handoffHeading}
                     </p>
                     <button
                       type="button"
-                      onClick={() => onHandoff(message.handoff?.summary)}
-                      className="inline-flex min-h-11 w-full press-3d cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10 sm:w-auto"
+                      onClick={() =>
+                        onHandoff(
+                          message.handoff?.summary,
+                          message.handoff?.reason,
+                        )
+                      }
+                      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-primary px-4 text-sm font-semibold text-primary-foreground press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10 sm:w-auto"
                     >
-                      <HeadsetIcon
-                        className="size-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{labels.handoffAction}</span>
+                      {message.handoff.reason === "repair" ? (
+                        <WrenchIcon
+                          className="size-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <HeadsetIcon
+                          className="size-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>
+                        {message.handoff.reason === "repair"
+                          ? labels.handoffRepairAction
+                          : labels.handoffAction}
+                      </span>
                     </button>
                   </div>
                 )}
@@ -449,7 +472,7 @@ export function ChatPanel({
               <button
                 type="button"
                 onClick={() => onHandoff(inputText.trim() || undefined)}
-                className="inline-flex min-h-11 press-3d cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-xs font-semibold text-primary-foreground hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-xs font-semibold text-primary-foreground press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
               >
                 <HeadsetIcon className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>{labels.handoffAction}</span>
@@ -461,7 +484,7 @@ export function ChatPanel({
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#f0f7ff] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
                 >
                   {renderContactIcon(link.kind)}
                   <span>{getContactLabel(link.kind, labels)}</span>
@@ -474,14 +497,14 @@ export function ChatPanel({
         {(errorKind === "messageLimit" || messageLimitReached) && (
           <div
             role="alert"
-            className="space-y-2.5 rounded-[12px] border border-primary/35 bg-[#e8f3ff] p-3 text-sm text-foreground"
+            className="space-y-2.5 rounded-[12px] border border-primary/35 bg-[#fff5f5] p-3 text-sm text-foreground"
           >
             <p className="font-medium text-foreground">{labels.limitReached}</p>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => onHandoff()}
-                className="inline-flex min-h-11 press-3d cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-xs font-semibold text-primary-foreground hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-xs font-semibold text-primary-foreground press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
               >
                 <HeadsetIcon className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>{labels.handoffAction}</span>
@@ -489,7 +512,7 @@ export function ChatPanel({
               <button
                 type="button"
                 onClick={onNewConversation}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#f0f7ff] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#fff5f5] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
               >
                 <RotateCcwIcon
                   className="size-3.5 shrink-0"
@@ -583,7 +606,7 @@ export function ChatPanel({
             type="submit"
             disabled={!canSend}
             aria-label={labels.send}
-            className="inline-flex size-11 shrink-0 press-3d cursor-pointer items-center justify-center rounded-[12px] bg-primary text-primary-foreground hover:bg-[#1864ab] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:size-10"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[12px] bg-primary text-primary-foreground press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:size-10"
           >
             <SendHorizontalIcon className="size-4" aria-hidden="true" />
           </button>
@@ -594,7 +617,7 @@ export function ChatPanel({
           <Link
             href={`/${locale}/policies/privacy`}
             onClick={onNavigateLink}
-            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2 hover:text-[#1864ab] focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
           >
             {labels.privacyPolicy}
           </Link>

@@ -50,7 +50,7 @@ export function HomeConsultation({
       id="consultation"
       aria-labelledby="home-consultation-title"
       data-full-bleed
-      className="mt-12 -mb-6 scroll-mt-6 border-t border-white bg-[linear-gradient(180deg,#f7fbff_0%,#e3f1fe_45%,#cfe6fb_100%)] py-12 sm:-mb-8 sm:py-14"
+      className="mt-12 -mb-6 scroll-mt-6 border-t border-border bg-white py-12 sm:-mb-8 sm:py-14"
     >
       <div className="page-width">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
@@ -62,7 +62,7 @@ export function HomeConsultation({
               >
                 {heading}
               </h2>
-              <p className="text-sm leading-relaxed text-[#2b4763] sm:text-base">
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {description}
               </p>
             </div>
@@ -90,10 +90,10 @@ export function HomeConsultation({
                 return (
                   <li
                     key={service.title}
-                    className="flex items-center gap-2.5 bg-white/90 px-3.5 py-3"
+                    className="flex items-center gap-2.5 bg-[#fafafa] px-3.5 py-3"
                   >
                     <span
-                      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-primary"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#fff0f1] text-primary"
                       aria-hidden="true"
                     >
                       <Icon className="size-4" />

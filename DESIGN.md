@@ -1,30 +1,30 @@
 ---
-name: EShop
-description: Online store for POS equipment; a bright retail storefront in pale sky blue where the machines have depth.
+name: ACHOEN
+description: Online store for POS equipment; a crisp Vietnamese tech-retail storefront in brand red and white with an autumn-cat emblem.
 colors:
-  sky-ground: "#eef6ff"
-  tile-white: "#ffffff"
-  ink-navy: "#0b2545"
-  ink-slate: "#2b4763"
-  ink-muted: "#4a6380"
-  counter-blue: "#1971c2"
-  counter-blue-hover: "#1864ab"
-  counter-blue-deep: "#0f4f8a"
-  night-blue: "#0b3d6b"
-  daylight-blue: "#339af0"
-  focus-blue: "#1c7ed6"
-  shelf-edge: "#b9d6f5"
-  hairline-blue: "#cfe2f7"
-  mist-blue: "#e1effd"
-  pedestal-blue: "#74c0fc"
-  sale-red: "#c92a2a"
-  search-yellow: "#ffd43b"
+  page-ground: "#f4f4f4"
+  card-white: "#ffffff"
+  surface-subtle: "#fafafa"
+  surface-muted: "#f2f2f2"
+  hairline-gray: "#e5e5e5"
+  border-hover: "#d0d0d0"
+  ink-primary: "#1f1f1f"
+  ink-secondary: "#6b6b6b"
+  brand-red: "#d70018"
+  brand-red-hover: "#b80014"
+  brand-red-deep: "#9e0012"
+  brand-red-tint: "#fff5f5"
+  brand-red-soft: "#fff0f1"
+  autumn-maple: "#e04819"
+  autumn-rust: "#9a3412"
+  autumn-amber: "#f59e0b"
+  cat-charcoal: "#1a1a1a"
 typography:
   display:
     fontFamily: "Be Vietnam Pro, sans-serif"
-    fontSize: "2.5rem"
+    fontSize: "2.25rem"
     fontWeight: 800
-    lineHeight: 1.12
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Be Vietnam Pro, sans-serif"
@@ -56,204 +56,187 @@ typography:
     lineHeight: 1.375
 rounded:
   control: "10px"
-  button: "14px"
-  tile: "14px"
-  banner: "18px"
-  band: "20px"
+  button: "12px"
+  card: "12px"
+  banner: "12px"
   pill: "9999px"
 spacing:
   gap-tight: "12px"
   gap: "16px"
-  tile-padding: "16px"
+  card-padding: "16px"
   banner-padding: "20px"
   section: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.counter-blue}"
-    textColor: "{colors.tile-white}"
+    backgroundColor: "{colors.brand-red}"
+    textColor: "{colors.card-white}"
     rounded: "{rounded.button}"
-    padding: "0 24px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.counter-blue-hover}"
-  button-secondary:
-    backgroundColor: "{colors.tile-white}"
-    textColor: "{colors.counter-blue}"
-    rounded: "{rounded.button}"
-    padding: "0 24px"
-    height: "48px"
-  header-bar:
-    backgroundColor: "{colors.counter-blue}"
-    textColor: "{colors.tile-white}"
-    height: "68px"
-  search-button:
-    backgroundColor: "{colors.search-yellow}"
-    textColor: "{colors.ink-navy}"
+    padding: "0 20px"
     height: "44px"
-  tile:
-    backgroundColor: "{colors.tile-white}"
-    textColor: "{colors.ink-navy}"
-    rounded: "{rounded.tile}"
-    padding: "{spacing.tile-padding}"
+  button-primary-hover:
+    backgroundColor: "{colors.brand-red-hover}"
+  button-secondary:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.brand-red}"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "44px"
+  header-bar:
+    backgroundColor: "{colors.brand-red}"
+    textColor: "{colors.card-white}"
+    height: "68px"
+  search-input:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.ink-primary}"
+    height: "44px"
+  card:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-padding}"
   sale-badge:
-    backgroundColor: "{colors.sale-red}"
-    textColor: "{colors.tile-white}"
+    backgroundColor: "{colors.brand-red}"
+    textColor: "{colors.card-white}"
     rounded: "{rounded.pill}"
-    padding: "2px 10px"
+    padding: "2px 8px"
   tab-selected:
-    backgroundColor: "{colors.counter-blue}"
-    textColor: "{colors.tile-white}"
+    backgroundColor: "{colors.brand-red}"
+    textColor: "{colors.card-white}"
     rounded: "{rounded.button}"
     height: "40px"
 ---
 
-# Design System: EShop
+# Design System: ACHOEN
 
 ## Overview
 
-**Creative North Star: "The Lit Showroom"**
+**Creative North Star: "The Crisp Red Counter"**
 
-EShop looks like a bright electronics retailer, not a template. Search, categories, banners, deals and products all share the first screens, the way Vietnamese electronics stores lay out their pages, so a buyer sees the range and the prices at once. The world is pale sky blue and white. Every surface that holds something stands a few pixels proud of the page, and the machines themselves stand on lit pedestals or lean toward the pointer, so the hardware has weight and depth.
+ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available POS hardware and clear prices. The visual world is flat, calm, and high-contrast: a neutral light gray page ground (`#f4f4f4`), pure white `12px`-rounded cards framed by hairline `#e5e5e5` borders, dark charcoal typography (`#1f1f1f`), and an energetic Vietnamese tech-retail Brand Red (`#d70018`) anchoring the sticky header, primary actions, wishlist hearts, and bold selling prices.
 
-The owner chose this look: a retail storefront like the electronics chains, in light blue, with 3D effects. It replaced an earlier flat blue look with a gradient hero over plain card grids. Red is held back for sales, because a page that is red everywhere reads as a discount marketplace, which the owner does not want. Nothing is invented: prices, sale percentages, countdowns and best sellers come from the API, and the page drops a section rather than fake it.
+The storefront identity is anchored by the custom inline SVG **ACHOEN** emblem: bold typography beneath an autumn maple-leaf canopy (red-orange, rust brown, amber gold) with a curled black cat with luminous amber eyes resting on fallen maple leaves below. Nothing on the storefront is fabricated: prices, discounts, countdowns, and best sellers come directly from the API.
 
 **Key Characteristics:**
-- Dense retail layout: static utility strip, sticky header with a Categories mega menu and wide search, 3-column hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & quick links), sale strip, Featured product tabs, per-category promo + product carousels, industry grid, brands strip and consultation band.
-- Pale sky ground (#eef6ff) with white tiles that have a visible blue edge underneath.
-- Real depth: cut-out machines on pedestals in the hero slides and category promo panels, cards that tilt toward the pointer, buttons that sink when pressed.
-- Equal items share hairline-divided surfaces (banner tabs, right-column link groups, store promises in the consultation band) without nesting cards inside cards.
-- One face, Be Vietnam Pro, drawn for Vietnamese, with tabular numerals for every price.
-- Red only for sales; yellow only for the search button and the cart count badge.
+- Dense, scannable Vietnamese retail layout: white top utility strip, sticky Brand Red (`#d70018`) header with ACHOEN logo, Categories mega-menu, Deliver-to selector, white search field, cart, account, and language switcher; 3-column home hero (category rail + flyout, tabbed slide banner + 3 promo tiles, customer welcome & business/support links); sale strip; Featured product tabs; per-category promo + product carousels; industry solutions; brands; consultation band; and dark charcoal footer (`#1f1f1f`).
+- Neutral light gray ground (`#f4f4f4`) with flat white cards (`12px` radius, `1px solid #e5e5e5`, subtle hover elevation instead of 3D tilt or thick colored edges).
+- Bold Brand Red (`#d70018`, hover `#b80014`) across the sticky header, primary buttons, selling prices, discount badges, active tabs, section accent bars, and wishlist hearts.
+- One customer typeface, Be Vietnam Pro, designed for Vietnamese diacritics, with tabular numerals (`tnum`) on every price and countdown digit.
+- Pure CSS brand emblem motion compliant with WCAG 2.2.2 (auto-plays ≤ 5s on load, replays on hover/focus, completely still under `prefers-reduced-motion: reduce`).
+
+## Brand Logo & Icons
+
+### ACHOEN Inline SVG Emblem (`frontend/components/achoen-logo.tsx`)
+- **Composition:** White rounded badge (`#ffffff` with subtle `#f4c7b8` rim) so the emblem reads crisply with high contrast on both the solid `#d70018` red header and the `#1f1f1f` dark footer.
+  - **Top:** Autumn maple-leaf canopy along a subtle rust branch (`#e04819` red-orange, `#9a3412`/`#b45309` rust brown, `#f59e0b` amber gold).
+  - **Center:** Bold `#1f1f1f` `ACHOEN` wordmark (contrast > 16:1 on white).
+  - **Bottom:** Curled-up black cat (`#1a1a1a` silhouette, rust inner ears, luminous `#f59e0b` amber eyes with catchlights, curved tail) resting on a bed of autumn maple leaves.
+- **Static App Icons:** `frontend/app/icon.svg` (tab favicon) and `frontend/app/apple-icon.tsx` (180×180 Apple touch icon) render a static circular ACHOEN medallion with the brand-red outer ring, warm cream interior, autumn maple leaves, and curled black cat with amber eyes.
+
+### Named Logo Rules
+**The Five-Second Logo Rule (WCAG 2.2.2).** The header logo animates with pure CSS (`transform` and `opacity` keyframes in `app/globals.css`, zero JS timers, no external libraries): three small maple leaves drift down from the canopy while the cat gently sways, bounces, and wags its tail. The auto-play entrance completes within 4.8 seconds and settles cleanly at rest. Hovering or keyboard-focusing the logo link (`.achoen-logo-trigger`) replays the animation via dedicated inner SVG groups so unhovering never retriggers the entrance. Under `prefers-reduced-motion: reduce`, all logo animations are disabled and falling leaves remain hidden. The footer logo uses `autoPlay={false}` and animates only on hover or focus.
 
 ## Colors
 
-A pale sky ground, white tiles, one strong counter blue and navy ink; red and yellow are signals, not decoration.
+A neutral `#f4f4f4` ground, pure white cards, dark charcoal ink, and one strong Vietnamese tech-retail Brand Red (`#d70018`). Every foreground/background pair meets WCAG AA (≥ 4.5:1 for normal text).
 
 ### Primary
-- **Counter Blue** (#1971c2): the header bar, primary buttons, selected tabs, links, the deals band and the best-seller banner. White text on it passes 4.5:1.
-- **Counter Blue Hover** (#1864ab): primary buttons under the pointer.
-- **Counter Blue Deep** (#0f4f8a): the pressed edge under primary buttons and the dark end of blue banners.
-- **Night Blue** (#0b3d6b): the edge and shadow under blue bands and banners.
-- **Daylight Blue** (#339af0): the light end of radial gradients on blue banners; never behind small white text.
-- **Focus Blue** (#1c7ed6): focus rings.
-
-### Secondary
-- **Sale Red** (#c92a2a): sale prices, sale percentages, the link to the sale page, and error messages.
-- **Search Yellow** (#ffd43b): the search button, the cart count badge and the "best seller" sticker.
+- **Brand Red** (`#d70018`): sticky header bar, primary buttons, selling prices (regular and sale), sale discount badges, wishlist hearts, active tabs, section accent bars, and links. White text on `#d70018` passes WCAG AA at **5.38:1**; `#d70018` on `#ffffff` is **5.38:1** and on `#f4f4f4` is **4.89:1**.
+- **Brand Red Hover** (`#b80014`): primary button hover state and destructive/error text. White on `#b80014` is **6.89:1**.
+- **Brand Red Deep** (`#9e0012`): dark end of the sale banner gradient.
+- **Brand Red Tint** (`#fff5f5`): selected banner tab background, soft button hover tint, and subtle highlight surface (`#d70018` on `#fff5f5` is **5.04:1**).
+- **Brand Red Soft** (`#fff0f1`): icon badge backgrounds and highlight chips.
 
 ### Neutral
-- **Sky Ground** (#eef6ff): the page background of every customer page.
-- **Tile White** (#ffffff): tiles, cards, the category bar, inputs.
-- **Shelf Edge** (#b9d6f5): the 4px edge under tiles and the input border.
-- **Hairline Blue** (#cfe2f7): borders and the 1px lines that split a shared tile.
-- **Mist Blue** (#e1effd): muted fills, chips, hover backgrounds.
-- **Pedestal Blue** (#74c0fc): pedestal sides and the light under the machines.
-- **Ink Navy** (#0b2545): headings, product names and prices.
-- **Ink Slate** (#2b4763): body text on light blue banners.
-- **Ink Muted** (#4a6380): secondary text, counts and descriptions.
+- **Page Ground** (`#f4f4f4`): background of every customer page.
+- **Card White** (`#ffffff`): product cards, panels, forms, search input, utility strip, and cart count badge.
+- **Surface Subtle** (`#fafafa`): alternating comparison rows, chat disclosure strip, and service cells.
+- **Surface Muted** (`#f2f2f2`): secondary pills, chips, skeletons, and filter hover fills (`#6b6b6b` on `#f2f2f2` is **4.76:1**; `#d70018` on `#f2f2f2` is **4.81:1**).
+- **Hairline Gray** (`#e5e5e5`): 1px card borders and dividers.
+- **Border Hover** (`#d0d0d0`): subtle card border darkening on hover.
+- **Ink Primary** (`#1f1f1f`): headings, product names, primary copy, and dark footer surface (**16.5:1** on white).
+- **Ink Secondary** (`#6b6b6b`): descriptions, counts, labels, and struck-through original prices (**5.33:1** on white, **4.85:1** on `#f4f4f4`).
 
-### Named Rules
-**The Red Means Sale Rule.** On the storefront, red marks a sale and nothing else: the sale price, the sale percentage and the link to the sale page. The only other red is an error message. Headings, buttons and the deals band stay blue, navy or white.
+### Emblem Accents (Logo & Favicon Only)
+- **Autumn Maple** (`#e04819`), **Autumn Rust** (`#9a3412`), **Autumn Amber** (`#f59e0b`), and **Cat Charcoal** (`#1a1a1a`): used strictly inside the ACHOEN SVG logo and app icons, never as general UI chrome.
 
-**The Blue Bar Rule.** The only solid blue regions are the header bar, the deals band and the best-seller banner. Everything else is white or pale sky, so the blue keeps pointing at what matters.
+### Named Color Rules
+**The Primary Red Rule.** Brand Red (`#d70018`) carries the storefront's retail energy: solid sticky header, primary CTAs, selling prices, discount badges, active states, and wishlist hearts. All surrounding page chrome stays neutral (`#f4f4f4`, `#ffffff`, `#e5e5e5`, `#1f1f1f`, `#6b6b6b`) so red draws the eye directly to actions and prices without visual noise.
+
+**The Scannable Price Rule.** Selling prices on product cards, detail pages, mega-menus, bundle items, and comparison tables are set in bold Brand Red (`#d70018`) with tabular numerals; original prices when discounted sit beside them in struck-through `#6b6b6b`; discount percentages sit in a `#d70018` pill with white bold text.
 
 ## Typography
 
-**Display, body and label font:** Be Vietnam Pro (Google Fonts, Latin and Vietnamese subsets, weights 400 to 800), with the system sans-serif as fallback. It was drawn for Vietnamese, so stacked accents such as "ể" and "ặ" stay clear at heavy weights. The staff pages keep Inter, declared in its own module (`frontend/lib/admin-font.ts`) so customer pages do not load it.
+**Display, body and label font:** Be Vietnam Pro (Google Fonts, Latin and Vietnamese subsets, weights 400 to 800), with system sans-serif fallback. Staff pages keep Inter in `frontend/lib/admin-font.ts` so customer pages do not load it.
 
 ### Hierarchy
-- **Display** (800, 2.5rem on wide screens, 2.25rem from 640px and 1.9rem on phones, line height 1.12, tracking -0.02em): the one h1 in the hero banner, balanced across lines.
-- **Headline** (800, 1.25rem on phones and 1.5rem from 640px, tracking -0.015em): section headings on the home page, each led by the small cube mark; the deals band and the consultation band use 1.5rem rising to 1.875rem.
-- **Title** (700, 15px, line height 1.375): category, business-type and banner names; product names use 500 weight and are clamped to two lines.
-- **Price** (700, 18px, tabular numerals, tracking -0.01em): every price; sale prices in Sale Red with the original struck through at 12px in Ink Muted.
-- **Body** (400, 15 to 16px, line height 1.625): descriptions, at most about 70 characters per line.
-- **Label** (600, 12 to 13px): counts, chips, countdown units, service notes.
+- **Display** (800, 2.25rem on wide screens, 1.5rem on phones, line height 1.15, tracking -0.02em): hero banner headlines.
+- **Headline** (800, 1.25rem on phones and 1.5rem from 640px, tracking -0.015em): home section headings led by a 4px vertical Brand Red bar.
+- **Title** (700, 15px, line height 1.375): category, industry, and promo tile names; product card titles use 500 weight clamped to 2 lines.
+- **Price** (700, 18px on cards and 30px on detail pages, tabular numerals, tracking -0.01em): bold `#d70018` selling price; struck-through original price at 12px–16px in `#6b6b6b`.
+- **Body** (400, 15–16px, line height 1.625): descriptions and policy text.
+- **Label** (600, 12–13px): filter chips, counts, badges, and countdown labels.
 
-### Named Rules
-**The Tabular Price Rule.** Every price and every countdown digit uses tabular numerals, so prices line up in rows and digits do not jump while counting down.
+### Named Typography Rules
+**The Tabular Price Rule.** Every price and countdown digit uses `font-variant-numeric: tabular-nums` (`.price`) so rows align vertically and countdown digits never jitter.
 
-**The Whole Word Rule.** A large Vietnamese heading never breaks inside a compound word such as "bán hàng" or "cửa hàng"; the dictionary text joins them with a no-break space.
+**The Whole Word Rule.** Large Vietnamese headings keep compound words together with `\u00a0` in the dictionary (e.g., `home.title`).
 
 ## Layout
 
-The content column is at most 1440px wide (90rem) with 16px side padding on phones, 24px from 640px and 32px from 1024px. The home page opens with a 3-column grid from 1280px (`220px | minmax(0,1fr) | 260px`, 16px gap, equal column heights): the category rail on the left, the tabbed slide banner over 3 small promo tiles in the center, and the welcome card with Business/Support links on the right. Between 1024px and 1280px the grid keeps the left rail and center column while the right links move into a horizontal chip strip below; below 1024px only the center banner, promo tiles and chip strip show. Sections follow 40px apart. Product carousels show 2 cards on phones, 3 from 640px, 4 from 1024px and 5 from 1280px (4 inside category sections beside the 240–260px left promo panel), with 12px gaps (16px from 640px). Industry tiles form a 1/2/4-column grid. The consultation band spans the full screen width and meets the footer. Breakpoints: 640px, 768px, 1024px, 1280px.
+Content column max-width is `1440px` (`90rem`) with `16px` horizontal padding on phones, `24px` at `640px`, and `32px` at `1024px`.
+- Home hero row: 3-column grid from `1280px` (`220px | minmax(0,1fr) | 260px`, `16px` gap): category rail on the left, tabbed sliding banner + 3 promo tiles in the center, and welcome + Business/Support links on the right. Between `1024px` and `1279px` the right links collapse into a horizontal chip strip below; below `1024px` only the center banner, 3 promo tiles, and chip strip show.
+- Product carousels show 2 cards on phones, 3 at `640px`, 4 at `1024px`, and 5 at `1280px` (4 beside the `240–260px` category promo panel).
+- Touch targets are at least `44px` (`min-h-11 sm:min-h-10`) on phones with zero horizontal page overflow at `375px`.
+- Breakpoints: `640px` (`sm`), `768px` (`md`), `1024px` (`lg`), `1280px` (`xl`).
 
-## Elevation & Depth
+## Elevation & Motion
 
-Depth is the signature of this world and comes from two layers: a short solid edge directly under a surface (its thickness), and a long soft blue shadow below it (its height). Surfaces never float without an edge, and shadows are tinted blue, never grey.
+### Flat Surface & Subtle Shadow Vocabulary
+Heavy 3D borders, blue pedestals, and mouse-tilt card transforms are removed in favor of clean, flat retail clarity:
+- **Card / Tile at rest** (`0 1px 2px rgb(0 0 0 / 0.04)`, `1px solid #e5e5e5`, `12px` radius): product cards, panels, forms, and promo tiles.
+- **Product Card on hover** (`0 8px 20px -8px rgb(0 0 0 / 0.14)`, border `#d0d0d0`, `150–180ms ease-out`): gentle lift without tilting or shifting layout.
+- **Sticky Header** (`0 4px 12px -6px rgb(0 0 0 / 0.28)`): crisp separation over scrolling cards.
+- **Floating Controls / Chat Panel** (`shadow-md`, `shadow-lg`, `shadow-2xl`): standard neutral shadows.
 
-### Shadow Vocabulary
-- **Tile** (`0 4px 0 #b9d6f5, 0 18px 30px -18px rgb(25 113 194 / 0.28)`): cards, category tiles, shared tiles, forms.
-- **Pressable** (`0 4px 0 #0f4f8a, 0 12px 20px -12px rgb(25 113 194 / 0.28)`; pressed `0 1px 0 #0f4f8a, 0 4px 8px -6px rgb(25 113 194 / 0.28)` with a 3px drop): primary and secondary buttons. Secondary buttons use a #9cc7f0 edge.
-- **Blue band** (`0 5px 0 #0b3d6b, 0 26px 40px -26px rgb(11 37 69 / 0.7)`): the deals band; the best-seller banner uses a 4px edge.
-- **Machine** (`drop-shadow(0 18px 14px rgb(11 37 69 / 0.28))`): cut-out machines standing on pedestals.
+### Named Motion Rules
+**The Purposeful Motion Rule.** Only two elements animate on load: the ACHOEN header logo (stops within 4.8 seconds and settles at rest, WCAG 2.2.2) and the hero banner slides (auto-advance every 5 seconds via `HERO_AUTOPLAY_MS`, pausing on pointer hover, keyboard focus, hidden tab, or explicit pause button). All other transitions answer user actions directly (slide push `500ms`, odometer countdown `280ms`, cart badge pop `500ms`, back-to-top fade `200ms`).
 
-### Named Rules
-**The Thickness Rule.** An edge is always straight down (0 offset sideways), 1 to 6px, in the darker blue of its surface. It shows the thickness of the surface; it is never a sideways offset block.
-
-**The Tilt Rule.** Only cards lean toward the pointer (4 to 9 degrees at most), their picture rises toward the viewer, and they settle back over 500ms with an ease-out. Touch screens and reduced motion get flat cards.
-
-**The Showroom Rule.** Motion has one authored moment: when the home page opens, the text rises (560ms, 70ms apart) and the machines land on their pedestals one by one (650ms each, 90ms apart) while each pedestal's light flares and fades. It plays once per visit, and after it nothing moves on its own. The one exception, chosen by the owner on 2026-12-22, is the hero banner: it moves to the next slide every 5 seconds while nobody uses it. All other motion answers the visitor: a chosen tab sinks 3px in 150ms, its products nudge 12px in from that side in 320ms, a chosen banner slide pushes the old one out sideways in 500ms, a changed countdown value rolls like an odometer in 280ms, and the cart count pops in 500ms. Arrivals use cubic-bezier(0.16, 1, 0.3, 1); only the cart count overshoots.
-
-**The Stillness Rule.** With reduced motion nothing moves: the entrance fades in place, a new banner slide fades in over the old one, tabs and their products change at once, the countdown cross-fades and the cart count flashes yellow. Content is never hidden while it changes: products stay opaque as they arrive, and an old countdown value leaves as the new one comes in.
+**The Stillness Rule.** Under `prefers-reduced-motion: reduce`, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in `150ms`, countdown values cross-fade, and the cart count flashes softly without scaling.
 
 ## Shapes
 
-Corners are generous and consistent: 14px for tiles, cards and buttons, 18px for banners, 20px for the deals band, 10px for inputs and small controls, and full pills for badges and chips. Borders are 1px Hairline Blue. Pedestals are true ellipses stacked into a cylinder. Product photos keep their own studio background inside a white-to-mist panel; only the hero and banner machines are cut out.
+Consistent `12px` (`rounded-xl`) corners across product cards, promo tiles, hero banner, primary/secondary buttons, and form panels; `10px` for compact header controls and inputs; `9999px` pills for badges, filter chips, and floating action buttons. Borders are `1px solid #e5e5e5`. Product photos sit on pure white `#ffffff`.
 
 ## Components
 
-### Buttons
-Raised blocks that sink when pressed. Primary: Counter Blue, white bold text (15px, 14px on phones), 48px tall (44px on phones), 24px side padding (20px on phones), 14px corners, Pressable edge; hover #1864ab; pressed drops 3px over 120ms. Secondary: white with a Shelf Edge border and Counter Blue text, same size. Focus shows a 3px blue ring with a 2px offset.
-
 ### Utility strip
-A static 36px bar (`#f4f9ff`, 1px Hairline Blue bottom border) above the sticky header, hidden below 768px. Left: icon links to order tracking, quote request and bundle builder. Right: the store phone from `/api/store` as a `tel:` link, hidden when unset. Never scrolls or animates.
+Static `36px` white bar (`#ffffff`, `1px solid #e5e5e5` bottom border) above the sticky red header, hidden below `768px`. Left: order tracking, warranty check, quote request, and bundle builder links (`#4a4a4a` text with `#d70018` icons). Right: store phone from `/api/store` in bold `#d70018`.
 
 ### Header
-A sticky Counter Blue bar, 68px tall from 1024px (`--shop-sticky-h: 4.25rem`; `7.25rem` on phones across two rows), holding the cube logo, the "Danh mục / Categories" mega-menu button, the stacked "Giao đến" delivery country select (VND/USD pill on phones), the white search field with its yellow search button, the cart with a yellow count badge that pops when a product is added, the account link and the language switch. On desktop the Categories button opens the category rail and flyout as a full-width dropdown under the header; below 1024px it opens a full-height white sheet where tapping any category goes straight to its page.
-
-### Category rail & flyout
-A 220px white `tile-3d` vertical list (hidden below 1024px in the hero, also used in the header dropdown and without flyouts in catalog sidebars). Each category row pairs a slug-matched lucide icon, name and chevron, followed by a divider and rows for On sale (Sale Red), Build a set and Request a quote. On desktop hover or keyboard focus, a `tile-3d` flyout panel opens across the center and right hero columns (150ms close delay on pointer leave, Escape/ArrowLeft closes, ArrowUp/Down/Right navigates) with three flat groups: Quick filters (spec chips with counts), Brands and up to 6 Featured products. Touch devices treat every row as a plain link.
-
-### Banner tabs & slide area
-One elevated banner (`18px` radius, Tile shadow) with equal hairline-divided labelled tabs across the top (title + one-line subtitle per slide; active tab gets a 3px Counter Blue underline on `#f0f7ff`). Slides come from real API data: a Counter Blue sale slide first when a sale runs (highest percent, `SaleCountdown`, `/on-sale` CTA), then one pale-sky slide per non-empty category with its lowest real price ("Giá từ ...") and cut-out or product image on an elliptical blue pedestal. Tabs and prev/next buttons slide the chosen slide in sideways in 500ms with cubic-bezier(0.65, 0, 0.35, 1), pushing the old one out (from the right for a later slide, from the left for an earlier one; with reduced motion the new slide fades in over the old one in 150ms); phones swipe with scroll-snap. Slides move on by themselves every 5 seconds (`HERO_AUTOPLAY_MS`), also with reduced motion, where they fade; they wait while the pointer rests on the banner, while keyboard focus is inside it and while the browser tab is in the background, and a round pause button in the bottom-right corner stops them (WCAG 2.2.2). Below sit three compact `tile-3d` promo tiles (bundle builder, kiosk/quote request, order tracking).
+Sticky `#d70018` Brand Red bar (`68px` tall from `1024px`, `--shop-sticky-h: 4.25rem`; `7.25rem` across two rows on phones) containing the white-badged ACHOEN SVG logo, translucent white-bordered "Danh mục / Categories" mega-menu trigger, "Giao đến / Deliver to" region selector, pure white search field with integrated `#d70018` search button, cart link with white/red count badge, account menu, and `EN`/`VI` language switcher.
 
 ### Product card
-A white `tile-3d` with the photo in a white-to-mist panel, equal heights across rows, the name clamped to two lines, and the price at the bottom. A sale shows a top-left Sale Red pill badge (`-x%`), the sale price in red and the original struck through. When relevant, the top-right shows an "Hết hàng / Out of stock" pill (dark navy) or a "Liên hệ báo giá / Request a quote" pill (sky border on white); quote-only products keep the dashed blue label in the price row. The whole card is one link and tilts toward the pointer.
+White `12px`-rounded card (`border-[#e5e5e5]`), pure white square photo area, top-left `#d70018` `-x%` sale pill when discounted, top-right `#1f1f1f/85` out-of-stock pill or white/red quote-only pill, 2-line `#1f1f1f` name, bold `#d70018` selling price (with `#6b6b6b` struck-through original price on sales), and bottom action row with Compare toggle and Brand Red Wishlist heart. Flat at rest; subtle border darken and soft neutral shadow on hover.
 
-### Product row (carousel)
-A horizontal scroll-snap row (`ProductCarousel`) showing 2 cards on phones, 3 at 640px, 4 at 1024px and 5 at 1280px (4 inside category sections beside the promo panel), with equal card heights and keyboard-focusable prev/next round `tile-3d` buttons that fade out when at an edge and jump instantly with reduced motion. Used in the Featured tabs block and every category section.
+### Hero banner
+White `12px`-rounded card with hairline-divided top tabs (active tab `#fff5f5` with `3px` `#d70018` bottom underline) over a sliding viewport: Brand Red gradient sale slide first when a sale runs (white `-x%` pill, white countdown blocks, white CTA), followed by clean white/light-gray category slides with cut-out hardware and `#d70018` price & CTA. Auto-advances every 5 seconds with pause control.
 
-### Sale strip
-A full-width white `tile-3d` band shown only while a sale runs: a Sale Red `-x%` badge (the only red on the band), the sale label, the on-sale count, `SaleCountdown` in light-surface digit blocks, and a Counter Blue `press-3d` "See all" button to `/on-sale`.
-
-### Featured tabs & category sections
-"Nổi bật / Featured" pairs raised Counter Blue tabs (On sale when running, Best sellers when present, New arrivals) with category filter chips (`aria-pressed`) above a 5-up `ProductCarousel`. Below it, each non-empty category gets a section with a 240–260px left pale-sky promo panel (icon, name, count, cut-out or product photo on a pedestal, "See all" button; collapses to a slim header below 1024px) beside the category heading, spec quick-filter chips with counts, and a 4-up `ProductCarousel`.
-
-### Back-to-top & floating actions
-A round 48px white button (`ArrowUpIcon` in Counter Blue, Tile edge shadow) stacked above the floating Zalo/call/WhatsApp/email buttons in the bottom-right corner. Appears after scrolling 600px (200ms fade-in, instant with reduced motion), keyboard focusable only when visible, and scrolls smoothly (or instantly with reduced motion) to the top.
-
-### Consultation band
-A full-width band from white to light sky with the heading, three benefits, the hairline-divided store promises grid and the quote link on the left and the `tile-3d` consultation form on the right.
-
-### Account pages
-Signing in, registering and setting a password use one white tile, 448px wide and centred under the breadcrumb; sign-in and register are two tabs at its top, the chosen one Counter Blue. The account page lists the orders on the left and stacks the profile, password and account deletion tiles on the right from 1024px. Each order is one white tile that links to its details, with the status in a grey pill. The button that deletes the account is red, because it cannot be undone.
+### Footer
+Dark charcoal `#1f1f1f` surface with a `2px` `#d70018` top border, white-badged ACHOEN logo (`autoPlay={false}`), store details from `/api/store`, category/policy/quick-link columns in `text-white/80 hover:text-white`, and `© ACHOEN` copyright.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every new surface on the Sky Ground (#eef6ff) and every content box on a white tile with the Tile shadow.
-- **Do** use Counter Blue (#1971c2) for primary actions and links, and give buttons the Pressable edge.
-- **Do** group a set of equal items into one shared tile split by 1px Hairline Blue lines.
-- **Do** set every price in Be Vietnam Pro with tabular numerals.
-- **Do** take prices, sale percentages, end times and best sellers from the API, and hide a section when there is nothing true to show.
-- **Do** show products with the shared product card so tilt, badges and quote-only labels stay consistent.
+- **Do** place customer content on `#f4f4f4` ground inside flat `#ffffff` `12px` cards with `1px solid #e5e5e5` borders.
+- **Do** use Brand Red (`#d70018`, hover `#b80014`) for the header, primary actions, active states, wishlist hearts, discount badges, and bold selling prices.
+- **Do** check WCAG AA contrast (≥ 4.5:1) for all text on red, gray, and white surfaces.
+- **Do** set every price and countdown value with tabular numerals (`.price`).
+- **Do** keep the ACHOEN logo auto-animation strictly ≤ 5 seconds, replayable on hover/focus, and completely static under `prefers-reduced-motion: reduce`.
+- **Do** keep all data (prices, discounts, countdowns, best sellers, store contact details) backed by the API.
 
 ### Don't:
-- **Don't** use red for anything but a sale, an error message or the button that deletes an account.
-- **Don't** put a card inside a card; a band or a banner may hold a card, a card holds only content.
-- **Don't** add sideways offset shadows, grey shadows, glass, blur or gradient text.
-- **Don't** draw decorative grid backgrounds behind the 3D stage or any section.
-- **Don't** invent promotions, counts or reviews to fill a banner.
-- **Don't** add motion that loops on its own (the hero banner's slides are the one exception) or replays when a visitor comes back to a page.
-- **Don't** move or tilt anything for visitors who ask for reduced motion; fade or change colour instead.
+- **Don't** reintroduce sky-blue surfaces, 3D card tilt, blue pedestals, or thick colored bottom edges on customer pages.
+- **Don't** nest cards inside cards; use `1px solid #e5e5e5` hairlines inside shared surfaces.
+- **Don't** copy logos, copy, images, or exact section layouts from third-party retailers.
+- **Don't** add infinite auto-playing animations (the hero carousel with its pause button is the sole continuous motion; the logo stops after ≤ 5s).
+- **Don't** edit admin pages (`app/admin`, `features/admin-*`) with customer `.shop-theme` red styling.

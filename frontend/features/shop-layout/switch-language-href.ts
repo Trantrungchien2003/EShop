@@ -17,6 +17,8 @@ const SHARED_PATHS = new Set([
   "/payment-result",
   "/order-tracking",
   "/warranty-check",
+  "/repair-request",
+  "/repair-tracking",
   "/about",
   "/contact",
   "/policies/warranty",
