@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { RoleGate } from "@/features/admin-layout/components/role-gate";
 import { ProductForm } from "@/features/products/components/product-form";
 
-import { getOptions } from "../get-options";
+import { getFormOptions } from "../get-options";
 
 export const metadata: Metadata = { title: "Thêm sản phẩm" };
 
@@ -16,5 +16,5 @@ export default function NewProductPage() {
 }
 
 async function NewProduct() {
-  return <ProductForm {...await getOptions()} />;
+  return <ProductForm {...await getFormOptions()} />;
 }

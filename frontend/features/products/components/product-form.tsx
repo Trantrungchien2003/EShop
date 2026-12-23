@@ -18,7 +18,13 @@ import { getSaveErrorMessage, saveToApi } from "@/lib/api/save-to-api";
 
 import { readProductFieldErrors } from "../product-errors";
 import { PRODUCTS_PATH } from "../product-filters";
-import { toSpecRows, toSpecs, type SpecRow } from "../spec-rows";
+import {
+  buildDraftRequest,
+  draftError,
+  draftWarning,
+  type DescriptionDraft,
+} from "../description-draft";
+import { toSpecRows, type SpecRow } from "../spec-rows";
 import type { Option, Product } from "../types";
 import { PriceField } from "./price-field";
 import { SpecsFields } from "./specs-fields";
@@ -28,12 +34,18 @@ type ProductFormProps = {
   product?: Product;
   categories: Option[];
   brands: Option[];
+  draftAvailable: boolean;
 };
 
 const SKU_PATTERN = "[A-Za-z0-9]+([._\\-][A-Za-z0-9]+)*";
 const SKU_RULE = "Chữ không dấu, số và các dấu . _ -";
 
-export function ProductForm({ product, categories, brands }: ProductFormProps) {
+export function ProductForm({
+  product,
+  categories,
+  brands,
+  draftAvailable,
+}: ProductFormProps) {
   const router = useRouter();
   const quoteOnlyId = useId();
   const quoteOnlyHintId = `${quoteOnlyId}-hint`;
@@ -45,6 +57,14 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
   const stockRef = useRef<HTMLInputElement>(null);
   const tracksSerialsRef = useRef<HTMLInputElement>(null);
 
+  const [descriptions, setDescriptions] = useState({
+    vi: product?.vi.description ?? "",
+    en: product?.en.description ?? "",
+  });
+  const [drafting, setDrafting] = useState(false);
+  const [draftFailure, setDraftFailure] = useState<string | null>(null);
+  const [unsupported, setUnsupported] = useState<string[] | null>(null);
+  const warning = draftWarning(unsupported ?? []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [duplicateFields, setDuplicateFields] = useState<string[]>([]);
@@ -142,8 +162,43 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
     }
   }
 
+  async function writeDraft(form: HTMLFormElement) {
+    if (
+      (descriptions.vi || descriptions.en) &&
+      !window.confirm("Thay mô tả hiện có bằng bản nháp của AI?")
+    )
+      return;
+    setDrafting(true);
+    setDraftFailure(null);
+    try {
+      const response = await fetch("/api/admin/products/description-draft", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildDraftRequest(new FormData(form), specRows)),
+      });
+      if (!response.ok) {
+        const problem =
+          response.status === 400
+            ? await response.json().catch(() => null)
+            : null;
+        setDraftFailure(
+          draftError(response.status, Object.keys(problem?.errors ?? {})),
+        );
+        return;
+      }
+      const draft: DescriptionDraft = await response.json();
+      setDescriptions({ vi: draft.vi, en: draft.en });
+      setUnsupported(draft.unsupportedNumbers);
+    } catch {
+      setDraftFailure(draftError(503));
+    } finally {
+      setDrafting(false);
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (drafting) return;
     setSaving(true);
     setError(null);
     setDuplicateFields([]);
@@ -152,15 +207,12 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
     setTracksSerialsError(null);
 
     const formData = new FormData(event.currentTarget);
-    const quoteOnly = formData.has("isQuoteOnly");
+    const facts = buildDraftRequest(formData, specRows);
+    const quoteOnly = facts.isQuoteOnly;
     const body = {
-      sku: String(formData.get("sku") ?? ""),
-      categoryId: Number(formData.get("categoryId")),
-      brandId: Number(formData.get("brandId")),
+      ...facts,
       stock: Number(stock),
       tracksSerials,
-      warrantyMonths: Number(formData.get("warrantyMonths")),
-      isQuoteOnly: quoteOnly,
       isActive: formData.has("isActive"),
       priceVnd: quoteOnly ? null : Number(formData.get("priceVnd")),
       resellerPrices: quoteOnly ? [] : resellerPrices,
@@ -173,15 +225,14 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
           })),
       priceUsd: quoteOnly ? null : Number(formData.get("priceUsd")),
       videoUrl: String(formData.get("videoUrl") ?? "").trim() || null,
-      specs: toSpecs(specRows),
       vi: {
-        name: String(formData.get("vi.name") ?? ""),
+        ...facts.vi,
         slug: String(formData.get("vi.slug") ?? ""),
         description: String(formData.get("vi.description") ?? ""),
         compatibility: String(formData.get("vi.compatibility") ?? ""),
       },
       en: {
-        name: String(formData.get("en.name") ?? ""),
+        ...facts.en,
         slug: String(formData.get("en.slug") ?? ""),
         description: String(formData.get("en.description") ?? ""),
         compatibility: String(formData.get("en.compatibility") ?? ""),
@@ -611,10 +662,45 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
             nameMaxLength={200}
             isSlugTaken={duplicateFields.includes("vi.slug")}
           />
+          {draftAvailable && (
+            <div className="space-y-2 text-sm">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={drafting || saving}
+                onClick={(event) => {
+                  if (event.currentTarget.form)
+                    void writeDraft(event.currentTarget.form);
+                }}
+              >
+                {drafting ? "Đang viết nháp…" : "Viết nháp mô tả bằng AI"}
+              </Button>
+              {draftFailure && (
+                <p role="alert" className="text-destructive">
+                  {draftFailure}
+                </p>
+              )}
+              {unsupported && (
+                <p role="status" className="text-muted-foreground">
+                  Bản nháp do AI viết từ dữ liệu sản phẩm. Hãy đọc và sửa trước
+                  khi lưu.
+                </p>
+              )}
+              {warning && (
+                <p role="alert" className="text-destructive">
+                  {warning}
+                </p>
+              )}
+            </div>
+          )}
           <TextareaField
             label="Mô tả"
             name="vi.description"
-            defaultValue={product?.vi.description}
+            readOnly={drafting}
+            value={descriptions.vi}
+            onChange={(event) =>
+              setDescriptions({ ...descriptions, vi: event.target.value })
+            }
             className="min-h-32"
             maxLength={20000}
           />
@@ -641,7 +727,11 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
           <TextareaField
             label="Mô tả"
             name="en.description"
-            defaultValue={product?.en.description}
+            readOnly={drafting}
+            value={descriptions.en}
+            onChange={(event) =>
+              setDescriptions({ ...descriptions, en: event.target.value })
+            }
             className="min-h-32"
             maxLength={20000}
           />
@@ -677,7 +767,9 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
           </p>
         )}
 
-        <SaveBar saving={saving} error={error} cancelHref={PRODUCTS_PATH} />
+        <fieldset disabled={drafting}>
+          <SaveBar saving={saving} error={error} cancelHref={PRODUCTS_PATH} />
+        </fieldset>
       </form>
     </div>
   );

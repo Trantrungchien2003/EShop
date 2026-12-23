@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Shop.Application.Common;
 using Shop.Application.Products;
 using Shop.Application.Users;
@@ -12,6 +13,7 @@ using Shop.Domain.Categories;
 using Shop.Domain.Common;
 using Shop.Domain.Products;
 using Shop.Domain.Stock;
+using Shop.Infrastructure.Chats;
 using Shop.Infrastructure.Persistence;
 
 namespace Shop.Tests.Api.Controllers.Admin;
@@ -30,6 +32,8 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
 
     public async Task InitializeAsync()
     {
+        api.Chat.Reset();
+        api.ChatProvider.Enabled = true;
         _client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
         (_categoryId, _brandId) = await AddCategoryAndBrandAsync();
     }
@@ -600,6 +604,150 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
 
     private ShopDbContext CreateContext() =>
         api.Services.CreateScope().ServiceProvider.GetRequiredService<ShopDbContext>();
+
+    private static readonly Uri _draftPath = new("/api/admin/products/description-draft", UriKind.Relative);
+    private static readonly Uri _statusPath = new("/api/admin/products/description-draft/status", UriKind.Relative);
+
+    private ProductDescriptionDraftRequest DraftRequest() => new("POS-4821", _brandId, _categoryId, true, 12,
+        new() { ["paperWidth"] = ["80mm", "1,5"] }, new("Máy in 58"), new("Printer 3.5"));
+
+    [Fact]
+    public async Task DraftUsesOnlyFormFactsAndFlagsNewNumbersOnceAsync()
+    {
+        api.Chat.ThenAnswer("""
+            ```json
+            {"vi":"  POS-4821 80 58 12 1,5 6.25 987654321  ","en":"3.5 6.25 7,25"}
+            ```
+            """);
+        using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+        response.EnsureSuccessStatusCode();
+        var draft = await response.Content.ReadFromJsonAsync<ProductDescriptionDraft>();
+        Assert.NotNull(draft);
+        Assert.Equal("POS-4821 80 58 12 1,5 6.25 987654321", draft.Vi);
+        Assert.Equal("3.5 6.25 7,25", draft.En);
+        Assert.Equal(["6.25", "987654321", "7,25"], draft.UnsupportedNumbers);
+
+        var messages = Assert.Single(api.Chat.Calls);
+        Assert.Equal(2, messages.Count);
+        foreach (var rule in new[] { "point-of-sale", "Vietnamese", "English", "60-140 words", "2-3 short paragraphs",
+            "plain text", "markdown", "lists", "headings", "emoji", "only the facts", "specs", "numbers", "prices",
+            "stock", "delivery", "certifications", "comparisons", "superlatives", "best", "number one", "promises",
+            "contact details", "leave it out", "quote-only", "JSON" })
+        {
+            Assert.Contains(rule, messages[0].Text, StringComparison.Ordinal);
+        }
+        var facts = JsonNode.Parse(messages[1].Text)!.AsObject();
+        Assert.Equal(7, facts.Count);
+        Assert.Equal("POS-4821", facts["sku"]!.GetValue<string>());
+        Assert.Equal($"Hiệu {_categoryId}", facts["brand"]!.GetValue<string>());
+        Assert.Equal($"Danh mục {_categoryId}", facts["category"]!["vi"]!.GetValue<string>());
+        Assert.NotEmpty(facts["category"]!["en"]!.GetValue<string>());
+        Assert.Equal("Máy in 58", facts["product"]!["vi"]!.GetValue<string>());
+        Assert.Equal("Printer 3.5", facts["product"]!["en"]!.GetValue<string>());
+        Assert.True(facts["isQuoteOnly"]!.GetValue<bool>());
+        Assert.Equal(12, facts["warrantyMonths"]!.GetValue<int>());
+        Assert.Equal("80mm", facts["specs"]!["Khổ giấy (paperWidth)"]![0]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("bad json")]
+    [InlineData("""{"vi":" ","en":"ok"}""")]
+    [InlineData("""{"vi":"ok","en":"ok","extra":1}""")]
+    [InlineData("""{"vi":"ok","vi":"again","en":"ok"}""")]
+    [InlineData("""{"vi":null,"en":"ok"}""")]
+    public async Task InvalidDraftGetsOnlyOneRetryAsync(string invalid)
+    {
+        api.Chat.ThenAnswer(invalid);
+        api.Chat.ThenAnswer(JsonSerializer.Serialize(new { vi = "OK", en = new string('x', 2001) }));
+        using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal("unavailable", (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("reason").GetString());
+        Assert.Equal(2, api.Chat.Calls.Count);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadGateway, 2)]
+    [InlineData(HttpStatusCode.TooManyRequests, 1)]
+    public async Task OnlyServerErrorsGetAnotherCallAsync(HttpStatusCode status, int calls)
+    {
+        api.Chat.Then(_ => throw new HttpRequestException("Provider error", null, status));
+        api.Chat.ThenAnswer("""{"vi":"Máy in","en":"Printer"}""");
+        using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+        Assert.Equal(calls == 2 ? HttpStatusCode.OK : HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal(calls, api.Chat.Calls.Count);
+    }
+
+    [Fact]
+    public async Task InvalidDraftFactsNeverReachTheModelAsync()
+    {
+        var request = DraftRequest();
+        foreach (var invalid in new[] { request with { BrandId = -1 }, request with { CategoryId = -1 },
+            request with { Sku = "?" }, request with { WarrantyMonths = 121 }, request with { Vi = new("") },
+            request with { En = new(new string('x', 201)) }, request with { Specs = new() { ["invalid"] = ["x"] } },
+            request with { Specs = new() { ["paperWidth"] = [new string('x', 101)] } } })
+        {
+            using var response = await _client.PostAsJsonAsync(_draftPath, invalid);
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+        Assert.Empty(api.Chat.Calls);
+    }
+
+    [Fact]
+    public async Task DisabledDraftsIgnoreAnAvailableClientAsync()
+    {
+        var options = api.Services.GetRequiredService<IOptions<AiOptions>>().Value;
+        var enabled = options.Enabled;
+        options.Enabled = false;
+        try
+        {
+            Assert.False((await _client.GetFromJsonAsync<JsonElement>(_statusPath)).GetProperty("available").GetBoolean());
+            using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+            Assert.Empty(api.Chat.Calls);
+        }
+        finally
+        {
+            options.Enabled = enabled;
+        }
+    }
+
+    [Fact]
+    public async Task ParseFailureCanRecoverWithPlainJsonAsync()
+    {
+        api.Chat.ThenAnswer("not JSON");
+        api.Chat.ThenAnswer("""{"vi":" Máy in ","en":" Printer "}""");
+        using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+        response.EnsureSuccessStatusCode();
+        var draft = await response.Content.ReadFromJsonAsync<ProductDescriptionDraft>();
+        Assert.NotNull(draft);
+        Assert.Equal("Máy in", draft.Vi);
+        Assert.Equal("Printer", draft.En);
+        Assert.Empty(draft.UnsupportedNumbers);
+        Assert.Equal(2, api.Chat.Calls.Count);
+    }
+
+    [Fact]
+    public async Task DraftStatusReflectsAvailabilityAsync()
+    {
+        Assert.True((await _client.GetFromJsonAsync<JsonElement>(_statusPath)).GetProperty("available").GetBoolean());
+        api.ChatProvider.Enabled = false;
+        Assert.False((await _client.GetFromJsonAsync<JsonElement>(_statusPath)).GetProperty("available").GetBoolean());
+        using var response = await _client.PostAsJsonAsync(_draftPath, DraftRequest());
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Empty(api.Chat.Calls);
+    }
+
+    [Theory]
+    [InlineData(RoleNames.Sales)]
+    [InlineData(RoleNames.Warehouse)]
+    public async Task OnlyAdminsCanDraftAsync(string role)
+    {
+        using var client = await api.CreateSignedInClientAsync(role);
+        using var status = await client.GetAsync(_statusPath);
+        using var response = await client.PostAsJsonAsync(_draftPath, DraftRequest());
+        Assert.Equal(HttpStatusCode.Forbidden, status.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 
     private async Task<(int CategoryId, int BrandId)> AddCategoryAndBrandAsync()
     {

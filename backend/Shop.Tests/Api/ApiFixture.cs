@@ -121,6 +121,8 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("RateLimits:RegistrationsPerMinute", $"{RegistrationsPerMinute}");
         builder.UseSetting("RateLimits:PasswordResetsPerMinute", $"{PasswordResetsPerMinute}");
         builder.UseSetting("RateLimits:QuotePdfsPerMinute", $"{QuotePdfsPerMinute}");
+        builder.UseSetting("RateLimits:DescriptionDraftsPerMinute", "10000");
+        builder.UseSetting("Ai:Enabled", "true");
         builder.UseSetting("RateLimits:ChatMessagesPerMinute", $"{ChatMessagesPerMinute}");
         builder.UseSetting("RateLimits:PaymentsPerMinute", $"{PaymentsPerMinute}");
         builder.UseSetting("VnPay:TmnCode", VnPayTmnCode);

@@ -42,6 +42,7 @@ public static class RateLimitingExtensions
             AddPerAddressLimit(options, AccountController.RegisterRateLimit, registrationsPerMinute);
             AddPerAddressLimit(options, AccountController.PasswordResetRateLimit, passwordResetsPerMinute);
             AddPerAddressLimit(options, QuotesController.QuotePdfRateLimit, quotePdfsPerMinute);
+            AddPerAddressLimit(options, Controllers.Admin.ProductsController.DraftRateLimit, configuration.GetValue("RateLimits:DescriptionDraftsPerMinute", 10));
             AddPerAddressLimit(options, ChatController.ChatRateLimit, chatMessagesPerMinute);
             AddPerAddressLimit(options, PaymentsController.PaymentRateLimit, paymentsPerMinute);
         });

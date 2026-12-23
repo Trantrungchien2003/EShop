@@ -49,6 +49,7 @@ public static class DependencyInjection
             .AddScoped<ProductImageService>()
             .AddScoped<ProductImportService>()
             .AddScoped<ProductService>()
+            .AddScoped<ProductDescriptionDraftService>()
             .AddScoped<ProductValidator>()
             .AddScoped<QuoteService>()
             .AddScoped<RepairService>()

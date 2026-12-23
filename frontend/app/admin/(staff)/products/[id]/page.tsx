@@ -10,7 +10,7 @@ import { ProductImages } from "@/features/products/components/product-images";
 import type { Product } from "@/features/products/types";
 import { getFromApi } from "@/lib/api/server-api";
 
-import { getOptions } from "../get-options";
+import { getFormOptions } from "../get-options";
 
 export const metadata: Metadata = { title: "Sửa sản phẩm" };
 
@@ -28,7 +28,7 @@ async function EditProduct({ params }: Pick<EditProductPageProps, "params">) {
   const { id } = await params;
   const [product, options] = await Promise.all([
     getFromApi<Product>(`/api/admin/products/${encodeURIComponent(id)}`),
-    getOptions(),
+    getFormOptions(),
   ]);
   if (!product) notFound();
   return (

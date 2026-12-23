@@ -1,7 +1,7 @@
 import type { Brand } from "@/features/brands/types";
 import type { Category } from "@/features/categories/types";
 import type { Option } from "@/features/products/types";
-import { getFromApi } from "@/lib/api/server-api";
+import { fetchWithSession, getFromApi } from "@/lib/api/server-api";
 
 type Options = { categories: Option[]; brands: Option[] };
 
@@ -21,6 +21,26 @@ export async function getOptions(): Promise<Options> {
       label: getLabel(name, isActive),
     })),
   };
+}
+
+async function draftsAvailable(): Promise<boolean> {
+  try {
+    const response = await fetchWithSession(
+      "/api/admin/products/description-draft/status",
+    );
+    if (!response?.ok) return false;
+    return (await response.json()).available === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getFormOptions() {
+  const [options, draftAvailable] = await Promise.all([
+    getOptions(),
+    draftsAvailable(),
+  ]);
+  return { ...options, draftAvailable };
 }
 
 function getLabel(name: string, isActive: boolean): string {

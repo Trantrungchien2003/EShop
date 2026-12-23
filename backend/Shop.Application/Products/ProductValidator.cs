@@ -185,7 +185,7 @@ public class ProductValidator(
         }
     }
 
-    private static void CheckSpecs(Dictionary<string, string[]> specs, Dictionary<string, string[]> errors)
+    internal static void CheckSpecs(Dictionary<string, string[]> specs, Dictionary<string, string[]> errors)
     {
         // The values can be null here, because JSON may contain null anywhere.
         foreach (var (key, values) in specs)

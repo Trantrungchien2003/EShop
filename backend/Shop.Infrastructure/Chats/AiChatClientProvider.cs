@@ -6,7 +6,7 @@ using Shop.Application.Chats;
 namespace Shop.Infrastructure.Chats;
 
 /// <summary>
-/// Builds one client for the whole program, with the function-calling loop around it and a deadline around both.
+/// Builds shared clients for customer chat (tools and a deadline) and single draft calls (no tools or SDK retries).
 /// </summary>
 public sealed class AiChatClientProvider : IChatClientProvider, IDisposable
 {
@@ -35,6 +35,8 @@ public sealed class AiChatClientProvider : IChatClientProvider, IDisposable
     public static readonly IReadOnlyList<int> GeminiRetryStatusCodes = [500, 502, 503, 504];
 
     private readonly IChatClient? _client;
+    private readonly IChatClient? _draftClient;
+    private readonly Google.GenAI.Client? _draftGemini;
     private readonly Google.GenAI.Client? _gemini;
 
     public AiChatClientProvider(IOptions<AiOptions> options, TimeProvider timeProvider)
@@ -53,6 +55,9 @@ public sealed class AiChatClientProvider : IChatClientProvider, IDisposable
         switch (settings.Provider)
         {
             case AiProvider.Anthropic:
+                var draft = apiKey is null ? new AnthropicClient { MaxRetries = 0 }
+                    : new AnthropicClient { ApiKey = apiKey, MaxRetries = 0 };
+                _draftClient = draft.AsIChatClient(model, defaultMaxOutputTokens: ChatService.MaxReplyTokens);
                 var anthropic = apiKey is null ? new AnthropicClient() : new AnthropicClient { ApiKey = apiKey };
                 inner = new CachedInstructionsChatClient(
                     anthropic.AsIChatClient(model, defaultMaxOutputTokens: ChatService.MaxReplyTokens));
@@ -69,6 +74,10 @@ public sealed class AiChatClientProvider : IChatClientProvider, IDisposable
                     return;
                 }
 
+                var draftOptions = CreateGeminiHttpOptions();
+                draftOptions.RetryOptions = new() { Attempts = 1 };
+                _draftGemini = new Google.GenAI.Client(enterprise: false, apiKey: apiKey, httpOptions: draftOptions);
+                _draftClient = _draftGemini.AsIChatClient(model);
                 inner = _gemini.AsIChatClient(model);
                 break;
             default:
@@ -98,9 +107,13 @@ public sealed class AiChatClientProvider : IChatClientProvider, IDisposable
 
     public IChatClient? GetClient() => _client;
 
+    public IChatClient? GetDraftClient() => _draftClient;
+
     public void Dispose()
     {
         _client?.Dispose();
+        _draftClient?.Dispose();
+        _draftGemini?.Dispose();
         // Google's IChatClient adapter does not dispose the underlying SDK client.
         _gemini?.Dispose();
     }
