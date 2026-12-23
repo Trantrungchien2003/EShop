@@ -6,6 +6,7 @@ public enum ProductImportErrorCode
     Required,
     InvalidNumber,
     InvalidPrice,
+    PriceTierConflict,
     InvalidYesNo,
     InvalidSku,
     InvalidSlug,

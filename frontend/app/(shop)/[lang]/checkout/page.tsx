@@ -35,6 +35,7 @@ async function CheckoutPageContent() {
     cart: dictionary.cart.breadcrumb,
     breadcrumbNav: dictionary.catalog.breadcrumb,
     originalPrice: dictionary.product.originalPrice,
+    tierNote: dictionary.product.tierNote,
     deliverTo: dictionary.site.deliverTo,
     regionVn: dictionary.site.regionVn,
     account: {

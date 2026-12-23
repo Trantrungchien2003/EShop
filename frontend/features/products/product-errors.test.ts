@@ -3,6 +3,22 @@ import { describe, expect, it } from "vitest";
 import { readProductFieldErrors } from "./product-errors";
 
 describe("readProductFieldErrors", () => {
+  it("keeps the tier row and normalizes JSON and validation fields", () => {
+    expect(
+      readProductFieldErrors(
+        {
+          "priceTiers[0].price": ["invalid"],
+          "PriceTiers[2].MinQuantity": ["invalid"],
+          "$.priceTiers[1].currencyCode": ["invalid"],
+        },
+        { isNew: false, tracksSerials: false },
+      ).fields,
+    ).toEqual([
+      "priceTiers[0].price",
+      "priceTiers[2].minQuantity",
+      "priceTiers[1].currencyCode",
+    ]);
+  });
   it("maps tracksSerials error for new and existing products", () => {
     const onNew = readProductFieldErrors(
       { tracksSerials: ["Stock must be 0"] },

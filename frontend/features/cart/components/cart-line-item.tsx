@@ -134,7 +134,7 @@ export function CartLineItem({
                       <span className="sr-only">{labels.originalPrice} </span>
                       {formatPrice(item.originalUnitPrice, currency)}
                     </span>
-                    {product?.sale && (
+                    {item.tierMinQuantity === null && product?.sale && (
                       <Badge className="bg-(--sale) text-white">
                         -{product.sale.percent}%
                       </Badge>
@@ -148,6 +148,11 @@ export function CartLineItem({
               </div>
             )}
 
+          {item.tierMinQuantity !== null && (
+            <p className="text-xs text-muted-foreground">
+              {formatTemplate(labels.tierNote, { n: item.tierMinQuantity })}
+            </p>
+          )}
           {status === "notEnoughStock" && maxQuantity !== null && (
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
               <span className="inline-flex items-center gap-1.5 font-medium">

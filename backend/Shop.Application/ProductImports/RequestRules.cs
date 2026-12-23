@@ -24,6 +24,19 @@ public static class RequestRules
             {
                 yield return (field, broken);
             }
+            else if (value is Array items)
+            {
+                for (var index = 0; index < items.Length; index++)
+                {
+                    if (items.GetValue(index) is { } item && item.GetType().Assembly == type.Assembly)
+                    {
+                        foreach (var inner in FindBroken(item, $"{field}[{index}]."))
+                        {
+                            yield return inner;
+                        }
+                    }
+                }
+            }
             else if (value is not null && value.GetType().Assembly == type.Assembly)
             {
                 foreach (var inner in FindBroken(value, $"{field}."))

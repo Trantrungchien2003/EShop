@@ -26,6 +26,27 @@ internal static class ProductMapper
         ApplyText(Language.En, request.En);
         ApplyPrice(CurrencyCode.Vnd, request.PriceVnd);
         ApplyPrice(CurrencyCode.Usd, request.PriceUsd);
+        var tiers = (request.PriceTiers ?? []).ToDictionary(t => (t.CurrencyCode, t.MinQuantity));
+        foreach (var current in product.PriceTiers.ToArray())
+        {
+            if (tiers.Remove((current.CurrencyCode, current.MinQuantity), out var tier))
+            {
+                current.Price = tier.Price;
+            }
+            else
+            {
+                product.PriceTiers.Remove(current);
+            }
+        }
+        foreach (var tier in tiers.Values)
+        {
+            product.PriceTiers.Add(new ProductPriceTier
+            {
+                CurrencyCode = tier.CurrencyCode,
+                MinQuantity = tier.MinQuantity,
+                Price = tier.Price
+            });
+        }
 
         void ApplyText(Language language, ProductText text)
         {
@@ -81,7 +102,8 @@ internal static class ProductMapper
             TextIn(Language.Vi),
             TextIn(Language.En),
             product.Version,
-            product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null);
+            product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null,
+            PriceTiers: ProductPriceTierDto.FromProduct(product));
 
         decimal? PriceIn(CurrencyCode currency) =>
             product.Prices.SingleOrDefault(item => item.CurrencyCode == currency)?.Price;

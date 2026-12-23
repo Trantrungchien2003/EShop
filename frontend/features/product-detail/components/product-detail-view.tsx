@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { WishlistButton } from "@/components/wishlist-button";
 import { formatFileSize } from "@/lib/format-file-size";
+import { tiersForCurrency } from "@/lib/catalog/price-tiers";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
@@ -69,6 +70,7 @@ export function ProductDetailView({
       : product.sale.priceUsd
     : null;
   const isQuoteOnly = product.isQuoteOnly || originalPrice === null;
+  const tiers = tiersForCurrency(product.priceTiers, currency);
   const hasSale =
     !isQuoteOnly &&
     product.sale !== null &&
@@ -188,6 +190,18 @@ export function ProductDetailView({
               <p className="text-3xl font-bold price text-primary">
                 {formatPrice(originalPrice, currency)}
               </p>
+            )}
+            {!isQuoteOnly && tiers.length > 0 && (
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                {tiers.map((tier) => (
+                  <li key={tier.minQuantity}>
+                    {formatTemplate(detail.tierPrice, {
+                      n: tier.minQuantity,
+                      price: formatPrice(tier.price, currency),
+                    })}
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
 

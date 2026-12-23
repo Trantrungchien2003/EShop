@@ -41,6 +41,39 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     }
 
     [Fact]
+    public async Task TierErrorsIdentifySubmittedRowAndFieldAsync()
+    {
+        var body = JsonSerializer.SerializeToNode(NewRequest(), JsonSerializerOptions.Web)!.AsObject();
+        body["priceTiers"] = JsonNode.Parse("""
+            [
+              {"currencyCode":"vnd","minQuantity":1,"price":100},
+              {"currencyCode":"vnd","minQuantity":3,"price":100},
+              {"currencyCode":"vnd","minQuantity":3,"price":90},
+              {"currencyCode":"vnd","minQuantity":4,"price":110},
+              {"currencyCode":"usd","minQuantity":3,"price":52.5},
+              {"currencyCode":"usd","minQuantity":4,"price":12.123},
+              {"currencyCode":"vnd","minQuantity":5,"price":80.5},
+              {"currencyCode":"vnd","minQuantity":6,"price":70},
+              {"currencyCode":"vnd","minQuantity":7,"price":60},
+              {"currencyCode":"vnd","minQuantity":8,"price":50},
+              {"currencyCode":"usd","minQuantity":10000,"price":1},
+              {"currencyCode":"usd","minQuantity":9,"price":0}
+            ]
+            """);
+        using var response = await _client.PostAsJsonAsync(_path, body);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("errors");
+        foreach (var index in new[] { 0, 2, 9, 10 })
+        {
+            Assert.True(errors.TryGetProperty($"priceTiers[{index}].minQuantity", out _));
+        }
+        foreach (var index in new[] { 3, 4, 5, 6, 11 })
+        {
+            Assert.True(errors.TryGetProperty($"priceTiers[{index}].price", out _));
+        }
+    }
+
+    [Fact]
     public async Task CreatedProductKeepsEveryFieldAsync()
     {
         var request = NewRequest() with

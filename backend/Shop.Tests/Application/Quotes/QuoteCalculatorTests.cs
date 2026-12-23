@@ -13,6 +13,22 @@ public class QuoteCalculatorTests
     private static readonly QuoteStore _store = new("Shop", "Address", "0912345678", "shop@example.com", null);
 
     [Fact]
+    public void PdfQuoteUsesCartTierInsteadOfSale()
+    {
+        var products = new Dictionary<int, ProductCardWithStockDto>
+        {
+            [1] = Product(1, 10, 100000, 20, salePercent: 10) with { PriceTiers = [new(CurrencyCode.Vnd, 3, 75000)] }
+        };
+        CartItemRequest[] items = [new(1, 4)];
+        var quote = Calculate(CurrencyCode.Vnd, products, items);
+        var cart = CartCalculator.Calculate(CurrencyCode.Vnd, items, products);
+        Assert.Equal(300000, quote.Total);
+        Assert.Equal(cart.Total, quote.Total);
+        Assert.Equal(0, Assert.Single(quote.Lines).DiscountPercent);
+        Assert.Null(quote.SaleEndsAt);
+    }
+
+    [Fact]
     public void PricesSaleAndRegularLinesLikeTheCart()
     {
         var saleEnd = new DateTimeOffset(2027, 1, 5, 17, 0, 0, TimeSpan.Zero);

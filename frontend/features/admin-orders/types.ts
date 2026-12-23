@@ -48,6 +48,7 @@ export type OrderDetailItem = {
   name: string;
   imageUrl: string | null;
   quantity: number;
+  tierMinQuantity: number | null;
   originalUnitPrice: number;
   discountPercent: number;
   unitPrice: number;

@@ -28,6 +28,8 @@ public class OrderItem
     /// <summary>The price before the sale, or the agreed price for a quote-only product.</summary>
     public required decimal OriginalUnitPrice { get; set; }
 
+    public int? TierMinQuantity { get; set; }
+
     /// <summary>Zero when the product was not on sale.</summary>
     public int DiscountPercent { get; set; }
 

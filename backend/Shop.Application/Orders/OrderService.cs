@@ -180,8 +180,8 @@ public class OrderService(
                         continue;
                     }
 
-                    if (CartCalculator.PriceFixedProduct(currency, card)
-                        is not var (originalUnitPrice, unitPrice, discountPercent))
+                    if (CartCalculator.PriceFixedProduct(currency, entry, item.Quantity)
+                        is not var (originalUnitPrice, unitPrice, discountPercent, tierMinQuantity))
                     {
                         errors[$"items[{index}].productId"] = ["The selected product is not available."];
                         continue;
@@ -195,7 +195,7 @@ public class OrderService(
                         entry.WarrantyMonths,
                         originalUnitPrice,
                         discountPercent,
-                        unitPrice));
+                        unitPrice, TierMinQuantity: tierMinQuantity));
                 }
             }
         }
@@ -526,7 +526,7 @@ public class OrderService(
             var product = line.Product!;
             var originalUnitPrice = line.OriginalUnitPrice!.Value;
             var unitPrice = line.UnitPrice!.Value;
-            var discountPercent = unitPrice < originalUnitPrice && product.Sale is { } sale
+            var discountPercent = line.TierMinQuantity is null && unitPrice < originalUnitPrice && product.Sale is { } sale
                 ? sale.Percent
                 : 0;
 
@@ -538,7 +538,7 @@ public class OrderService(
                 productsById[line.ProductId].WarrantyMonths,
                 originalUnitPrice,
                 discountPercent,
-                unitPrice, line.CodeDiscount ?? 0m));
+                unitPrice, line.CodeDiscount ?? 0m, line.TierMinQuantity));
         }
 
         return lines;
@@ -588,6 +588,7 @@ public class OrderService(
                 DiscountPercent = line.DiscountPercent,
                 UnitPrice = line.UnitPrice,
                 CodeDiscount = line.CodeDiscount,
+                TierMinQuantity = line.TierMinQuantity,
             });
         }
 
@@ -641,7 +642,7 @@ public class OrderService(
                     item.OriginalUnitPrice,
                     item.DiscountPercent,
                     item.UnitPrice,
-                    item.LineTotal, item.CodeDiscount)),
+                    item.LineTotal, item.CodeDiscount, item.TierMinQuantity)),
         ];
 
         return new(
@@ -702,5 +703,5 @@ public class OrderService(
         int WarrantyMonths,
         decimal OriginalUnitPrice,
         int DiscountPercent,
-        decimal UnitPrice, decimal CodeDiscount = 0m);
+        decimal UnitPrice, decimal CodeDiscount = 0m, int? TierMinQuantity = null);
 }

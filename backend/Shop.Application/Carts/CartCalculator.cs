@@ -69,6 +69,7 @@ public static class CartCalculator
             {
                 UnitPrice = price.UnitPrice,
                 CodeDiscount = price.CodeDiscount,
+                TierMinQuantity = price.CodeDiscount > 0 ? null : line.TierMinQuantity,
                 LineTotal = total,
                 LineSavings = line.OriginalUnitPrice * line.Quantity - total
             };
@@ -88,10 +89,11 @@ public static class CartCalculator
     /// Computes the original price, effective unit price and sale percentage for a fixed-price product card
     /// in the requested currency, regardless of stock. Returns null when the product is quote-only or unpriced.
     /// </summary>
-    public static (decimal OriginalUnitPrice, decimal UnitPrice, int DiscountPercent)? PriceFixedProduct(
-        CurrencyCode currency, ProductCardDto card)
+    public static (decimal OriginalUnitPrice, decimal UnitPrice, int DiscountPercent, int? TierMinQuantity)? PriceFixedProduct(
+        CurrencyCode currency, ProductCardWithStockDto entry, int quantity)
     {
-        ArgumentNullException.ThrowIfNull(card);
+        ArgumentNullException.ThrowIfNull(entry);
+        var card = entry.Card;
 
         if (card.IsQuoteOnly)
         {
@@ -111,7 +113,11 @@ public static class CartCalculator
         var unitPrice = hasDiscount ? salePrice!.Value : originalUnitPrice;
         var discountPercent = hasDiscount && card.Sale is { } sale ? sale.Percent : 0;
 
-        return (originalUnitPrice, unitPrice, discountPercent);
+        var tier = entry.PriceTiers.Where(t => t.CurrencyCode == currency && t.MinQuantity <= quantity)
+            .MaxBy(t => t.MinQuantity);
+        return tier is not null && tier.Price < unitPrice
+            ? (originalUnitPrice, tier.Price, 0, tier.MinQuantity)
+            : (originalUnitPrice, unitPrice, discountPercent, null);
     }
 
     private static CartSummaryItemDto CalculateLine(
@@ -148,7 +154,7 @@ public static class CartCalculator
                 LineSavings: null);
         }
 
-        if (PriceFixedProduct(currency, card) is not var (originalUnitPrice, unitPrice, _))
+        if (PriceFixedProduct(currency, entry, item.Quantity) is not var (originalUnitPrice, unitPrice, _, tierMinQuantity))
         {
             return new(
                 item.ProductId,
@@ -190,7 +196,7 @@ public static class CartCalculator
                 unitPrice,
                 originalUnitPrice,
                 lineTotal,
-                lineSavings, 0m);
+                lineSavings, 0m, tierMinQuantity);
         }
 
         return new(
@@ -202,6 +208,6 @@ public static class CartCalculator
             unitPrice,
             originalUnitPrice,
             lineTotal,
-            lineSavings, 0m);
+            lineSavings, 0m, tierMinQuantity);
     }
 }

@@ -19,7 +19,10 @@ export function readProductFieldErrors(
   let stock: string | null = null;
 
   for (const rawKey of Object.keys(errors)) {
-    const key = normalizeFieldKey(rawKey);
+    const key = normalizeFieldKey(rawKey.replace(/^\$\./, "")).replace(
+      /^(priceTiers\[\d+\]\.)(.+)$/,
+      (_, prefix, field) => prefix + normalizeFieldKey(field),
+    );
     fields.push(key);
 
     if (key === "tracksSerials") {

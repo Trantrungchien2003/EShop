@@ -93,6 +93,7 @@ public class ProductService(IProductRepository products, ProductValidator valida
             product.IsActive,
             PriceIn(CurrencyCode.Vnd),
             PriceIn(CurrencyCode.Usd),
+            ProductPriceTierDto.FromProduct(product),
             product.YouTubeVideoId is { } videoId ? YouTubeVideo.ToUrl(videoId) : null,
             product.Specs,
             TextIn(Language.Vi),

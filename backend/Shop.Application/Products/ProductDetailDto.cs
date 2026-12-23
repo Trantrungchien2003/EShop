@@ -21,6 +21,7 @@ public sealed record ProductDetailDto(
     bool IsQuoteOnly,
     decimal? PriceVnd,
     decimal? PriceUsd,
+    ProductPriceTierDto[] PriceTiers,
     ProductSaleDto? Sale,
     string? YouTubeVideoId,
     IReadOnlyList<ProductDownloadDto> Downloads);

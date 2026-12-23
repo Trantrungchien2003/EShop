@@ -367,6 +367,12 @@ export function BundleBuilder({
                   {category.products.map((product) => {
                     const chosenQuantity = quantityById.get(product.id);
                     const isChosen = chosenQuantity !== undefined;
+                    const line = summaryById.get(product.id);
+                    const tierPrice =
+                      line?.quantity === chosenQuantity &&
+                      line?.tierMinQuantity != null
+                        ? line.unitPrice
+                        : null;
                     const originalPrice =
                       currency === "VND" ? product.priceVnd : product.priceUsd;
                     const salePrice = product.sale
@@ -423,6 +429,10 @@ export function BundleBuilder({
                               {product.isQuoteOnly || originalPrice === null ? (
                                 <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-xs font-semibold text-primary">
                                   {labels.productQuoteOnly}
+                                </p>
+                              ) : tierPrice !== null ? (
+                                <p className="text-sm font-bold price text-(--sale)">
+                                  {formatPrice(tierPrice, summaryCurrency)}
                                 </p>
                               ) : hasSale &&
                                 salePrice !== null &&

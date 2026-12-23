@@ -166,6 +166,26 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
     }
 
     [Fact]
+    public async Task ImportPreservesTiersAndRejectsIncompatiblePricesAsync()
+    {
+        var sku = $"IMP{_id}-TIER";
+        await ImportAsync($"{NewHeader}\n{sku},Máy T {_id},Printer T {_id},{Category},{Brand},1000000,40");
+        await using (var scope = api.Services.CreateAsyncScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+            var product = await context.Products.SingleAsync(item => item.Sku == sku);
+            product.PriceTiers.Add(new ProductPriceTier { CurrencyCode = CurrencyCode.Vnd, MinQuantity = 5, Price = 800000 });
+            await context.SaveChangesAsync();
+        }
+
+        Assert.Equal(1, (await ImportAsync($"SKU,Giá VND\n{sku},900000")).UpdatedCount);
+        Assert.Equal(0, (await ImportAsync($"SKU,Giá VND\n{sku},700000")).UpdatedCount);
+        var saved = (await FindAsync(sku))!;
+        Assert.Equal(900000, saved.PriceVnd);
+        Assert.Equal(new ProductPriceTierDto(CurrencyCode.Vnd, 5, 800000), Assert.Single(saved.PriceTiers));
+    }
+
+    [Fact]
     public async Task ExistingSkuIsUpdatedAndNotDuplicatedAsync()
     {
         var sku = $"IMP{_id}-B";
@@ -464,6 +484,6 @@ public class ProductImportsControllerTests(ApiFixture api) : IClassFixture<ApiFi
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
         var id = await context.Products.Where(product => product.Sku == sku).Select(product => product.Id)
             .SingleOrDefaultAsync();
-        return id == 0 ? null : await _client.GetFromJsonAsync<ProductDto>(ToUri($"/api/admin/products/{id}"));
+        return id == 0 ? null : await _client.GetFromJsonAsync<ProductDto>(ToUri($"/api/admin/products/{id}"), _json);
     }
 }

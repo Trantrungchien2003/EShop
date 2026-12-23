@@ -15,6 +15,7 @@ public sealed record ProductDto(
     bool IsActive,
     decimal? PriceVnd,
     decimal? PriceUsd,
+    ProductPriceTierDto[] PriceTiers,
     string? VideoUrl,
     IReadOnlyDictionary<string, string[]> Specs,
     ProductText Vi,

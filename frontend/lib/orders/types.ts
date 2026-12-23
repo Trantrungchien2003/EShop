@@ -12,6 +12,7 @@ export type OrderTrackingItem = {
   sku: string;
   name: string;
   quantity: number;
+  tierMinQuantity: number | null;
   originalUnitPrice: number;
   discountPercent: number | null;
   unitPrice: number;

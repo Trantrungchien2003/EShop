@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type FormEvent } from "react";
 
+import { Button } from "@/components/ui/button";
+import type { PriceTier } from "@/lib/catalog/price-tiers";
 import { NameSlugFields } from "@/components/name-slug-fields";
 import { SaveBar } from "@/components/save-bar";
 import { SelectField } from "@/components/select-field";
@@ -58,6 +60,15 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
   const [priceVnd, setPriceVnd] = useState(
     product?.priceVnd != null ? String(product.priceVnd) : "",
   );
+  const [tiers, setTiers] = useState(() =>
+    (product?.priceTiers ?? []).map((tier, id) => ({
+      id,
+      currencyCode: tier.currencyCode,
+      minQuantity: String(tier.minQuantity),
+      price: String(tier.price),
+    })),
+  );
+  const nextTierId = useRef(tiers.length);
   const [priceUsd, setPriceUsd] = useState(
     product?.priceUsd != null ? String(product.priceUsd) : "",
   );
@@ -147,6 +158,13 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
       isQuoteOnly: quoteOnly,
       isActive: formData.has("isActive"),
       priceVnd: quoteOnly ? null : Number(formData.get("priceVnd")),
+      priceTiers: quoteOnly
+        ? []
+        : tiers.map(({ currencyCode, minQuantity, price }) => ({
+            currencyCode,
+            minQuantity: Number(minQuantity),
+            price: Number(price),
+          })),
       priceUsd: quoteOnly ? null : Number(formData.get("priceUsd")),
       videoUrl: String(formData.get("videoUrl") ?? "").trim() || null,
       specs: toSpecs(specRows),
@@ -405,6 +423,123 @@ export function ProductForm({ product, categories, brands }: ProductFormProps) {
               <p className="text-sm text-muted-foreground">
                 Hai giá nhập riêng, hệ thống không tự quy đổi.
               </p>
+              <fieldset className="space-y-3 border-t pt-4">
+                <legend className="pr-2 text-sm font-medium">
+                  Giá theo số lượng
+                </legend>
+                <p className="text-sm text-muted-foreground">
+                  Tối đa 5 mức cho mỗi loại tiền. Số lượng càng lớn, đơn giá
+                  càng thấp.
+                </p>
+                {tiers.map((tier, index) => {
+                  const field = "priceTiers[" + index + "].";
+                  function update(change: Partial<Omit<typeof tier, "id">>) {
+                    setTiers(
+                      tiers.map((row) =>
+                        row.id === tier.id ? { ...row, ...change } : row,
+                      ),
+                    );
+                  }
+                  return (
+                    <div
+                      key={tier.id}
+                      className="grid items-start gap-3 sm:grid-cols-[1fr_1fr_1.5fr_auto]"
+                    >
+                      <SelectField
+                        label="Tiền tệ"
+                        name={field + "currencyCode"}
+                        value={tier.currencyCode}
+                        onChange={(event) =>
+                          update({
+                            currencyCode: event.target
+                              .value as PriceTier["currencyCode"],
+                          })
+                        }
+                        error={
+                          invalidFields.includes(field + "currencyCode")
+                            ? "Chọn VND hoặc USD."
+                            : null
+                        }
+                      >
+                        <NativeSelectOption value="vnd">VND</NativeSelectOption>
+                        <NativeSelectOption value="usd">USD</NativeSelectOption>
+                      </SelectField>
+                      <TextField
+                        label="Mua từ"
+                        name={field + "minQuantity"}
+                        required
+                        type="number"
+                        min={2}
+                        max={9999}
+                        value={tier.minQuantity}
+                        onChange={(event) =>
+                          update({ minQuantity: event.target.value })
+                        }
+                        error={
+                          invalidFields.includes(field + "minQuantity")
+                            ? "Nhập từ 2 đến 9.999, không trùng và tối đa 5 mức mỗi loại tiền."
+                            : null
+                        }
+                      />
+                      <TextField
+                        label="Đơn giá"
+                        name={field + "price"}
+                        required
+                        type="number"
+                        min={tier.currencyCode === "vnd" ? 1 : 0.01}
+                        step={tier.currencyCode === "vnd" ? 1 : 0.01}
+                        value={tier.price}
+                        onChange={(event) =>
+                          update({ price: event.target.value })
+                        }
+                        error={
+                          invalidFields.includes(field + "price")
+                            ? "Đơn giá phải lớn hơn 0, thấp hơn giá bán và các mức có số lượng nhỏ hơn."
+                            : null
+                        }
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="sm:mt-6"
+                        aria-label={"Xóa mức giá " + (index + 1)}
+                        onClick={() => {
+                          setTiers(tiers.filter((row) => row.id !== tier.id));
+                          setInvalidFields(
+                            invalidFields.filter(
+                              (key) => !key.startsWith("priceTiers["),
+                            ),
+                          );
+                        }}
+                      >
+                        Xóa
+                      </Button>
+                    </div>
+                  );
+                })}
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={tiers.length >= 10}
+                  onClick={() =>
+                    setTiers([
+                      ...tiers,
+                      {
+                        id: nextTierId.current++,
+                        currencyCode:
+                          tiers.filter((row) => row.currencyCode === "vnd")
+                            .length >= 5
+                            ? "usd"
+                            : "vnd",
+                        minQuantity: "",
+                        price: "",
+                      },
+                    ])
+                  }
+                >
+                  Thêm mức giá
+                </Button>
+              </fieldset>
             </div>
           )}
         </fieldset>

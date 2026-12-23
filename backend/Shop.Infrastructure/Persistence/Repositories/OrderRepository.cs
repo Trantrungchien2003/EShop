@@ -235,7 +235,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                         info?.Stock ?? 0,
                         item.Id,
                         info?.TracksSerials ?? false,
-                        [.. item.Serials.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal)], item.CodeDiscount);
+                        [.. item.Serials.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal)], item.CodeDiscount, item.TierMinQuantity);
                 }),
         ];
 

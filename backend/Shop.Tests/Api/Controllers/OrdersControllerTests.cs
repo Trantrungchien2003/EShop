@@ -54,6 +54,37 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
     }
 
     [Fact]
+    public async Task PriceTiersRoundTripAndApplyToCartAndOrderAsync()
+    {
+        var key = $"tiers{NextNumber()}";
+        ProductPriceTierDto[] tiers = [new(CurrencyCode.Vnd, 3, 800000), new(CurrencyCode.Vnd, 5, 700000), new(CurrencyCode.Usd, 3, 35.25m)];
+        var product = await CreateProductAsync(await AddCategoryAsync(key), await AddBrandAsync(key), tiers: [tiers[2], tiers[1], tiers[0]]);
+        var saved = await _administrator.GetFromJsonAsync<ProductDto>(
+            new Uri($"/api/admin/products/{product.Id}", UriKind.Relative), _jsonOptions);
+        Assert.Equal(tiers, saved!.PriceTiers);
+        var detail = await _customer.GetFromJsonAsync<ProductDetailDto>(
+            new Uri($"/api/products/{product.Vi.Slug}", UriKind.Relative), _jsonOptions);
+        Assert.Equal(tiers, detail!.PriceTiers);
+        var request = CreateValidRequest(Guid.NewGuid(), [new(product.Id, 4)], 3200000);
+        using var summary = await _customer.PostAsJsonAsync(new Uri("/api/cart/summary", UriKind.Relative),
+            new CartSummaryRequest(Language.Vi, CurrencyCode.Vnd, request.Items), _jsonOptions);
+        var cart = await summary.Content.ReadFromJsonAsync<CartSummaryDto>(_jsonOptions);
+        Assert.Equal(3, Assert.Single(cart!.Items).TierMinQuantity);
+        Assert.Equal(3200000, cart.Total);
+        using var placed = await _customer.PostAsJsonAsync(_ordersPath, request, _jsonOptions);
+        Assert.Equal(HttpStatusCode.Created, placed.StatusCode);
+        var tracking = await placed.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions);
+        var line = Assert.Single(tracking!.Items);
+        Assert.Equal(3, line.TierMinQuantity);
+        Assert.Equal(0, line.DiscountPercent);
+        Assert.Equal(800000, line.UnitPrice);
+        Assert.Equal(1000000, line.OriginalUnitPrice);
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        Assert.Equal(3, (await context.OrderItems.SingleAsync(item => item.ProductId == product.Id)).TierMinQuantity);
+    }
+
+    [Fact]
     public async Task PlaceOrderStoresSaleDetailsLeavesStockUnchangedAndIgnoresRequestPricesAsync()
     {
         var key = $"sale{NextNumber()}";
@@ -698,7 +729,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         decimal priceVnd = 1_000_000m,
         decimal priceUsd = 40m,
         string? viName = null,
-        string? enName = null)
+        string? enName = null, ProductPriceTierDto[]? tiers = null)
     {
         var number = NextNumber();
         var request = new SaveProductRequest(
@@ -713,11 +744,11 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             isQuoteOnly ? null : priceUsd,
             [],
             new(viName ?? $"Sản phẩm đơn {number}", $"san-pham-don-{number}", string.Empty),
-            new(enName ?? $"Order product {number}", $"order-product-{number}", string.Empty));
+            new(enName ?? $"Order product {number}", $"order-product-{number}", string.Empty), PriceTiers: tiers);
         using var response = await _administrator.PostAsJsonAsync(
-            new Uri("/api/admin/products", UriKind.Relative), request);
+            new Uri("/api/admin/products", UriKind.Relative), request, _jsonOptions);
         response.EnsureSuccessStatusCode();
-        return (await response.Content.ReadFromJsonAsync<ProductDto>())!;
+        return (await response.Content.ReadFromJsonAsync<ProductDto>(_jsonOptions))!;
     }
 
     private async Task<int> AddCategoryAsync(string name)

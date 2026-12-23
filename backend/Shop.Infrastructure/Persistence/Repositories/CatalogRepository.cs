@@ -141,6 +141,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             .Include(item => item.Images)
             .Include(item => item.Downloads)
             .Include(item => item.Prices)
+            .Include(item => item.PriceTiers)
             .Include(item => item.Discounts.Where(discount => discount.StartAt <= now && discount.EndAt > now))
             .AsSplitQuery()
             .SingleOrDefaultAsync(item => item.Id == productId.Value, cancellationToken);
@@ -187,6 +188,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             product.IsQuoteOnly,
             priceVnd,
             priceUsd,
+            ProductPriceTierDto.FromProduct(product),
             ToSaleDto(product.IsQuoteOnly, priceVnd, priceUsd, activeSale),
             product.YouTubeVideoId,
             [
@@ -282,9 +284,19 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         var now = timeProvider.GetUtcNow();
         var products = context.Products.AsNoTracking()
             .Where(product => product.IsActive && ids.Contains(product.Id));
-        var rows = await ProjectCardRowsAsync(products, language, now, cancellationToken);
-        return rows.ToDictionary(row => row.Id,
-            row => new ProductCardWithStockDto(ToCardDto(row), row.Stock, row.WarrantyMonths));
+        var rows = await ProductsWithCards(products, language, now)
+            .Select(row => new
+            {
+                row.Card,
+                Tiers = row.Product.PriceTiers
+                    .Select(t => new ProductPriceTierDto(t.CurrencyCode, t.MinQuantity, t.Price)).ToArray()
+            })
+            .ToListAsync(cancellationToken);
+        return rows.ToDictionary(row => row.Card.Id,
+            row => new ProductCardWithStockDto(ToCardDto(row.Card), row.Card.Stock, row.Card.WarrantyMonths)
+            {
+                PriceTiers = row.Tiers
+            });
     }
 
     public async Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string[]>>> GetSpecsAsync(

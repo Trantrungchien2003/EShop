@@ -754,6 +754,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(50)")
                         .UseCollation("Latin1_General_100_CI_AS");
 
+                    b.Property<int?>("TierMinQuantity")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("UnitPrice")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -1120,6 +1123,32 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.ToTable("ProductPrices", t =>
                         {
                             t.HasCheckConstraint("CK_ProductPrices_Price", "[Price] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Shop.Domain.Products.ProductPriceTier", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CurrencyCode")
+                        .HasMaxLength(3)
+                        .IsUnicode(false)
+                        .HasColumnType("char(3)")
+                        .IsFixedLength();
+
+                    b.Property<int>("MinQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ProductId", "CurrencyCode", "MinQuantity");
+
+                    b.ToTable("ProductPriceTiers", t =>
+                        {
+                            t.HasCheckConstraint("CK_ProductPriceTiers_Price", "[Price] > 0");
                         });
                 });
 
@@ -1893,6 +1922,15 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shop.Domain.Products.ProductPriceTier", b =>
+                {
+                    b.HasOne("Shop.Domain.Products.Product", null)
+                        .WithMany("PriceTiers")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Shop.Domain.Products.ProductTranslation", b =>
                 {
                     b.HasOne("Shop.Domain.Products.Product", null)
@@ -2049,6 +2087,8 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Navigation("Downloads");
 
                     b.Navigation("Images");
+
+                    b.Navigation("PriceTiers");
 
                     b.Navigation("Prices");
 

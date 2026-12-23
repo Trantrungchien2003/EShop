@@ -61,6 +61,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
 
     public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
 
+    public DbSet<ProductPriceTier> ProductPriceTiers => Set<ProductPriceTier>();
+
     public DbSet<ProductTranslation> ProductTranslations => Set<ProductTranslation>();
 
     public DbSet<RepairTicket> RepairTickets => Set<RepairTicket>();

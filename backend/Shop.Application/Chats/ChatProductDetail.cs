@@ -7,5 +7,6 @@ public sealed record ChatProductDetail(
     string Description,
     string Compatibility,
     IReadOnlyDictionary<string, string[]> Specs,
+    Products.ProductPriceTierDto[] PriceTiers,
     int WarrantyMonths,
     IReadOnlyList<string> Documents);

@@ -10,6 +10,50 @@ public class CartCalculatorTests
 {
     private static readonly DateTimeOffset _saleEnd = new(2030, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
+    [Theory]
+    [InlineData(1, 16, null)]
+    [InlineData(2, 16, null)]
+    [InlineData(4, 14, 4)]
+    [InlineData(6, 14, 4)]
+    [InlineData(7, 12, 7)]
+    public void CheapestSaleOrEligibleTierWins(int quantity, int expected, int? minimum)
+    {
+        var product = Product(1, 10, 100000, 20, salePercent: 20) with
+        {
+            PriceTiers = [new(CurrencyCode.Usd, 7, 12), new(CurrencyCode.Usd, 2, 18),
+                new(CurrencyCode.Usd, 4, 14), new(CurrencyCode.Vnd, 4, 10)]
+        };
+        var price = CartCalculator.PriceFixedProduct(CurrencyCode.Usd, product, quantity)!.Value;
+        Assert.Equal(expected, price.UnitPrice);
+        Assert.Equal(minimum, price.TierMinQuantity);
+        Assert.Equal(minimum.HasValue ? 0 : 20, price.DiscountPercent);
+    }
+
+    [Theory]
+    [InlineData(20, 42, 3)]
+    [InlineData(40, 36, null)]
+    public void CodeCompetesWithTierAtOriginalPrice(int percent, int total, int? minimum)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var code = new DiscountCode
+        {
+            Code = "SAVE",
+            Kind = DiscountCodeKind.Percent,
+            Percent = percent,
+            StartAt = now,
+            EndAt = now.AddHours(1),
+            IsActive = true
+        };
+        var products = new Dictionary<int, ProductCardWithStockDto>
+        {
+            [1] = Product(1, 10, 100000, 20) with { PriceTiers = [new(CurrencyCode.Usd, 3, 14)] }
+        };
+        var cart = CartCalculator.Calculate(CurrencyCode.Usd, [new(1, 3)], products, code.Code, code, now);
+        Assert.Equal(total, cart.Total);
+        Assert.Equal(minimum, Assert.Single(cart.Items).TierMinQuantity);
+        Assert.Equal(minimum.HasValue, cart.DiscountCodeError?.Reason == DiscountCodeError.NotBetter);
+    }
+
     [Fact]
     public void CalculatesVndSaleAndRegularLinesAndTotals()
     {

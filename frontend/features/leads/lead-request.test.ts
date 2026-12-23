@@ -92,6 +92,7 @@ describe("extractQuoteProduct", () => {
         status: "quoteOnly",
         maxQuantity: null,
         unitPrice: null,
+        tierMinQuantity: null,
         originalUnitPrice: null,
         lineTotal: null,
         lineSavings: null,

@@ -48,6 +48,7 @@ export type ImportErrorCode =
   | "required"
   | "invalidNumber"
   | "invalidPrice"
+  | "priceTierConflict"
   | "invalidYesNo"
   | "invalidSku"
   | "invalidSlug"

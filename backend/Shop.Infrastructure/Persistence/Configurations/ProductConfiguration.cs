@@ -30,6 +30,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .HasForeignKey(translation => translation.ProductId);
         builder.HasMany(product => product.Prices).WithOne()
             .HasForeignKey(price => price.ProductId);
+        builder.HasMany(product => product.PriceTiers).WithOne()
+            .HasForeignKey(tier => tier.ProductId);
         builder.HasMany(product => product.Discounts).WithOne()
             .HasForeignKey(discount => discount.ProductId);
         builder.HasMany(product => product.Images).WithOne()

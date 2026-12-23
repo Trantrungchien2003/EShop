@@ -19,6 +19,7 @@ const SAMPLE_SUMMARY: CartSummary = {
       status: "available",
       maxQuantity: 5,
       unitPrice: 1200000,
+      tierMinQuantity: null,
       originalUnitPrice: 1500000,
       codeDiscount: null,
       lineTotal: 2400000,

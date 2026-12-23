@@ -25,4 +25,5 @@ public sealed record SaveProductRequest(
     [Required] ProductText En,
     byte[]? Version = null,
     [MaxLength(200)] string? VideoUrl = null,
-    bool? TracksSerials = null);
+    bool? TracksSerials = null,
+    ProductPriceTierDto[]? PriceTiers = null);

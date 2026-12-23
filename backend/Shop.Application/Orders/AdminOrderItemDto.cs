@@ -15,4 +15,5 @@ public sealed record AdminOrderItemDto(
     int Id,
     bool TracksSerials,
     IReadOnlyList<string> SerialNumbers,
-    decimal CodeDiscount);
+    decimal CodeDiscount,
+    int? TierMinQuantity = null);

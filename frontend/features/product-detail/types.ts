@@ -1,3 +1,5 @@
+import type { PriceTier } from "@/lib/catalog/price-tiers";
+
 import type { CatalogCategory, ProductSale } from "@/lib/catalog/types";
 
 export type ProductText = {
@@ -29,6 +31,7 @@ export type ProductDetail = {
   isQuoteOnly: boolean;
   priceVnd: number | null;
   priceUsd: number | null;
+  priceTiers: PriceTier[];
   sale: ProductSale | null;
   youTubeVideoId: string | null;
   downloads: ProductDownload[];

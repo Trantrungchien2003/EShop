@@ -119,6 +119,13 @@ export function CheckoutSummary({
                       count: item.quantity,
                     })}
                   </p>
+                  {item.tierMinQuantity !== null && (
+                    <p className="text-xs text-muted-foreground">
+                      {formatTemplate(labels.tierNote, {
+                        n: item.tierMinQuantity,
+                      })}
+                    </p>
+                  )}
                   {hasCodeDiscount && item.codeDiscount !== null && (
                     <p className="text-xs font-medium price text-(--sale)">
                       {formatTemplate(labels.itemCodeDiscount, {

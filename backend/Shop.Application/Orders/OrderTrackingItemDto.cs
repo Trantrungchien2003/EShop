@@ -9,4 +9,5 @@ public sealed record OrderTrackingItemDto(
     int DiscountPercent,
     decimal UnitPrice,
     decimal LineTotal,
-    decimal CodeDiscount);
+    decimal CodeDiscount,
+    int? TierMinQuantity = null);

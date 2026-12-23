@@ -44,7 +44,7 @@ public sealed class ChatTools(
             "whether it is in stock or quote-only, specs and page path."),
         AIFunctionFactory.Create(GetProductAsync, "get_product",
             "Gets one product by its slug or model code (SKU): description, specs, compatibility, warranty, price, " +
-            "sale, stock and the titles of its drivers and documents."),
+            "sale, quantity price tiers, stock and the titles of its drivers and documents."),
         AIFunctionFactory.Create(ListCategoriesAsync, "list_categories",
             "Lists the shop's product categories with their slugs."),
         AIFunctionFactory.Create(GetStoreContactAsync, "get_store_contact",
@@ -159,6 +159,7 @@ public sealed class ChatTools(
             description,
             text.Compatibility,
             product.Specs,
+            product.PriceTiers,
             product.WarrantyMonths,
             [.. product.Downloads.Select(download => download.Title)]);
     }

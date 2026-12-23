@@ -221,6 +221,7 @@
   },
   "product": {
     "quoteOnly": "Request a quote",
+    "tierNote": "Price for {n} or more",
     "originalPrice": "Original price",
     "outOfStock": "Out of stock",
     "compare": "Compare",
@@ -244,6 +245,7 @@
     "warranty": "{months}-month warranty",
     "savings": "Save {amount}",
     "saleEnds": "Sale ends {time} (Vietnam time)",
+    "tierPrice": "Buy {n} or more: {price} each",
     "quoteOnlyPrice": "Contact for a quote",
     "quoteOnlyNote": "Pricing changes daily. Our staff will provide a quote once we receive your request.",
     "quantity": "Quantity",

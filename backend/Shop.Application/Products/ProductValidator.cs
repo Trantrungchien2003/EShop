@@ -90,6 +90,7 @@ public class ProductValidator(
         Dictionary<string, string[]> errors = [];
         CheckPrice("priceVnd", CurrencyCode.Vnd, request.PriceVnd);
         CheckPrice("priceUsd", CurrencyCode.Usd, request.PriceUsd);
+        CheckTiers(request, errors);
         CheckSpecs(request.Specs, errors);
         return errors;
 
@@ -109,6 +110,51 @@ public class ProductValidator(
             else if (!Money.IsValidPrice(currency, price.Value))
             {
                 errors[field] = ["The price must be above zero, with no decimals in VND and at most two in USD."];
+            }
+        }
+    }
+
+    private static void CheckTiers(SaveProductRequest request, Dictionary<string, string[]> errors)
+    {
+        var tiers = request.PriceTiers ?? [];
+        Dictionary<CurrencyCode, SortedDictionary<int, decimal>> prices = [];
+        for (var index = 0; index < tiers.Length; index++)
+        {
+            var tier = tiers[index];
+            var field = $"priceTiers[{index}]";
+            if (tier is null || !Enum.IsDefined(tier.CurrencyCode))
+            {
+                errors[$"{field}.currencyCode"] = ["Choose VND or USD."];
+                continue;
+            }
+
+            if (!prices.TryGetValue(tier.CurrencyCode, out var amounts))
+            {
+                amounts = [];
+                prices.Add(tier.CurrencyCode, amounts);
+            }
+            if (amounts.Count >= 5 || tier.MinQuantity is < 2 or > 9999 || amounts.ContainsKey(tier.MinQuantity))
+            {
+                errors[$"{field}.minQuantity"] = ["Enter up to five distinct quantities from 2 to 9999 per currency."];
+                continue;
+            }
+
+            var original = tier.CurrencyCode == CurrencyCode.Vnd ? request.PriceVnd : request.PriceUsd;
+            if (request.IsQuoteOnly || original is null || tier.Price >= original
+                || !Money.IsValidPrice(tier.CurrencyCode, tier.Price))
+            {
+                errors[$"{field}.price"] = ["Enter a valid unit price below the product price."];
+            }
+            amounts.Add(tier.MinQuantity, tier.Price);
+        }
+
+        for (var index = 0; index < tiers.Length; index++)
+        {
+            var tier = tiers[index];
+            if (tier is not null && prices.TryGetValue(tier.CurrencyCode, out var amounts)
+                && amounts.Any(pair => pair.Key < tier.MinQuantity && pair.Value <= tier.Price))
+            {
+                errors[$"priceTiers[{index}].price"] = ["A larger quantity needs a lower price."];
             }
         }
     }

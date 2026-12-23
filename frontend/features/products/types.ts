@@ -1,3 +1,5 @@
+import type { PriceTier } from "@/lib/catalog/price-tiers";
+
 export type ProductText = {
   name: string;
   slug: string;
@@ -20,6 +22,7 @@ export type Product = {
   /** Both prices are null when quote-only. */
   priceVnd: number | null;
   priceUsd: number | null;
+  priceTiers: PriceTier[];
   videoUrl: string | null;
   specs: Record<string, string[]>;
   vi: ProductText;

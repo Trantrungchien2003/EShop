@@ -58,6 +58,8 @@ public class Product
 
     public ICollection<ProductPrice> Prices { get; } = [];
 
+    public ICollection<ProductPriceTier> PriceTiers { get; } = [];
+
     public ICollection<ProductDiscount> Discounts { get; } = [];
 
     public ICollection<ProductImage> Images { get; } = [];
