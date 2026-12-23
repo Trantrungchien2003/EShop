@@ -9,8 +9,12 @@ namespace Shop.Api.Controllers.Admin;
 [ApiController]
 [Route("api/admin/products")]
 [StaffOnly(RoleNames.Administrator)]
-public class ProductsController(ProductService products) : ControllerBase
+public class ProductsController(ProductService products, IAdminDeletionService deletion) : ControllerBase
 {
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
+        await deletion.DeleteProductAsync(id, ct) ? NoContent() : NotFound();
+
     [HttpGet]
     public Task<PagedResult<ProductSummaryDto>> SearchAsync(
         [FromQuery] ProductQuery query, CancellationToken cancellationToken) =>

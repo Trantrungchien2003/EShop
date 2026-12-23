@@ -1,3 +1,4 @@
+import { AdminDeleteButton } from "@/components/admin-delete-button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -24,5 +25,14 @@ async function EditBrand({ params }: Pick<EditBrandPageProps, "params">) {
     `/api/admin/brands/${encodeURIComponent(id)}`,
   );
   if (!brand) notFound();
-  return <BrandForm brand={brand} />;
+  return (
+    <div className="space-y-6">
+      <BrandForm brand={brand} />
+      <AdminDeleteButton
+        resource="brands"
+        id={brand.id}
+        confirmation={`Xóa thương hiệu “${brand.name}”?`}
+      />
+    </div>
+  );
 }

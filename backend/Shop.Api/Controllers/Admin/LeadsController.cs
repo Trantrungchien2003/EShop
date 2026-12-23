@@ -10,8 +10,12 @@ namespace Shop.Api.Controllers.Admin;
 [ApiController]
 [Route("api/admin/leads")]
 [StaffOnly(RoleNames.Sales)]
-public class LeadsController(LeadService leads, OrderService orders) : ControllerBase
+public class LeadsController(LeadService leads, OrderService orders, IAdminDeletionService deletion) : ControllerBase
 {
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
+        await deletion.DeleteLeadAsync(id, ct) ? NoContent() : NotFound();
+
     [HttpGet]
     public Task<PagedResult<AdminLeadSummaryDto>> SearchAsync(
         [FromQuery] AdminLeadQuery query, CancellationToken cancellationToken) =>

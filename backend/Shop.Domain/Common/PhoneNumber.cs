@@ -44,6 +44,16 @@ public static partial class PhoneNumber
             : null;
     }
 
+    public static string? NormalizePrefix(string text)
+    {
+        if (Normalize(text) is { } number) return number;
+        var prefix = StripFormatting(text);
+        if (prefix.StartsWith("00", StringComparison.Ordinal)) prefix = "+" + prefix[2..];
+        if (prefix.StartsWith("+84", StringComparison.Ordinal)) prefix = "0" + prefix[3..];
+        else if (prefix.StartsWith("84", StringComparison.Ordinal)) prefix = "0" + prefix[2..];
+        return prefix.Length > 0 && prefix.TrimStart('+').All(char.IsAsciiDigit) ? prefix : null;
+    }
+
     private static string StripFormatting(string text)
     {
         var result = new StringBuilder(text.Length);

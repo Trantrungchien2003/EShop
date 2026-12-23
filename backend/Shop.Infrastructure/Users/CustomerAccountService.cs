@@ -133,16 +133,21 @@ internal sealed class CustomerAccountService(
             return null;
         }
 
+        await SaveProfileAsync(signedIn.User, request.FullName, request.Phone);
+        return ToDto(signedIn.User);
+    }
+
+    internal async Task SaveProfileAsync(User user, string? name, string? number)
+    {
         var errors = new Dictionary<string, string[]>();
-        var fullName = CustomerFields.CleanFullName(request.FullName, errors);
-        var phone = CustomerFields.CleanPhone(request.Phone, errors);
+        var fullName = CustomerFields.CleanFullName(name, errors);
+        var phone = CustomerFields.CleanPhone(number, errors);
         if (errors.Count > 0)
         {
             throw new InvalidValueException(errors);
         }
 
         // Set directly: UserManager.SetPhoneNumberAsync would change the security stamp and end the session.
-        var user = signedIn.User;
         user.FullName = fullName;
         user.PhoneNumber = phone;
         var result = await _userManager.UpdateAsync(user);
@@ -152,7 +157,6 @@ internal sealed class CustomerAccountService(
         }
 
         ThrowIfFailed(result);
-        return ToDto(user);
     }
 
     public async Task<bool> ChangePasswordAsync(ChangePasswordRequest request)
@@ -213,6 +217,12 @@ internal sealed class CustomerAccountService(
             throw new InvalidValueException(IdentityErrors.MapPasswordErrors(result, "newPassword"));
         }
 
+        // A password reset must not lift an administrator's lock.
+        if (user.LockoutEnd == DateTimeOffset.MaxValue)
+        {
+            return;
+        }
+
         // Opening the emailed link proves more than a lockout after wrong passwords guards against.
         ThrowIfFailed(await _userManager.SetLockoutEndDateAsync(user, null));
         ThrowIfFailed(await _userManager.ResetAccessFailedCountAsync(user));
@@ -234,6 +244,13 @@ internal sealed class CustomerAccountService(
             throw new InvalidValueException(new Dictionary<string, string[]> { ["password"] = ["wrongPassword"] });
         }
 
+        await DeleteAccountAsync(user);
+        await SignOutAsync();
+        return true;
+    }
+
+    internal async Task DeleteAccountAsync(User user)
+    {
         // The shop keeps its orders for its records; they only lose the link to the account.
         await using (var transaction = await context.Database.BeginTransactionAsync())
         {
@@ -246,9 +263,6 @@ internal sealed class CustomerAccountService(
             ThrowIfFailed(await _userManager.DeleteAsync(user));
             await transaction.CommitAsync();
         }
-
-        await SignOutAsync();
-        return true;
     }
 
     private static CustomerDto ToDto(User user) => new(user.FullName ?? string.Empty, user.Email!, user.PhoneNumber, user.ResellerLevel);

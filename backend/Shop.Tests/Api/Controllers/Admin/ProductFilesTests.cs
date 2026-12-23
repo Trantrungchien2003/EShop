@@ -45,6 +45,34 @@ public class ProductFilesTests(ApiFixture api) : IClassFixture<ApiFixture>, IAsy
     }
 
     [Fact]
+    public async Task DeletingProductRemovesFilesAndReleasesCategoryAndBrandAsync()
+    {
+        var image = await UploadImageAsync();
+        var download = await UploadDriverAsync("Driver", "driver.zip");
+        var product = await GetProductAsync();
+        var path = ToUri($"/api/admin/products/{_productId}");
+        Uri[] parents = [ToUri($"/api/admin/categories/{product.CategoryId}"), ToUri($"/api/admin/brands/{product.BrandId}")];
+        using var sales = await api.CreateSignedInClientAsync(RoleNames.Sales);
+        Assert.Equal(HttpStatusCode.Forbidden, (await sales.DeleteAsync(path)).StatusCode);
+        foreach (var parent in parents)
+        {
+            Assert.Equal(HttpStatusCode.Forbidden, (await sales.DeleteAsync(parent)).StatusCode);
+            using var blocked = await _client.DeleteAsync(parent);
+            Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);
+            Assert.Equal("hasProducts", (await blocked.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("reason").GetString());
+        }
+        Assert.Equal(HttpStatusCode.NoContent, (await _client.DeleteAsync(path)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.DeleteAsync(path)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync(ToUri(image.Url))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync(ToUri(download.Url))).StatusCode);
+        foreach (var parent in parents)
+        {
+            Assert.Equal(HttpStatusCode.NoContent, (await _client.DeleteAsync(parent)).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await _client.DeleteAsync(parent)).StatusCode);
+        }
+    }
+
+    [Fact]
     public async Task UploadedImageIsPublicAsync()
     {
         var image = await UploadImageAsync();

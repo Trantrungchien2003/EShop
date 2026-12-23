@@ -1,3 +1,4 @@
+import { AdminDeleteButton } from "@/components/admin-delete-button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -24,5 +25,14 @@ async function EditCategory({ params }: Pick<EditCategoryPageProps, "params">) {
     `/api/admin/categories/${encodeURIComponent(id)}`,
   );
   if (!category) notFound();
-  return <CategoryForm category={category} />;
+  return (
+    <div className="space-y-6">
+      <CategoryForm category={category} />
+      <AdminDeleteButton
+        resource="categories"
+        id={category.id}
+        confirmation={`Xóa danh mục “${category.vi.name}”?`}
+      />
+    </div>
+  );
 }

@@ -19,6 +19,7 @@ import {
   Tag,
   Ticket,
   Handshake,
+  UserCog,
   Users,
   Warehouse,
   Wrench,
@@ -120,6 +121,12 @@ export const MENU_ITEMS: MenuItem[] = [
   { href: "/admin/banners", label: "Banner", icon: Images, allowed: [] },
   { href: "/admin/articles", label: "Bài viết", icon: Newspaper, allowed: [] },
   { href: "/admin/resellers", label: "Đại lý", icon: Handshake, allowed: [] },
+  {
+    href: "/admin/customer-accounts",
+    label: "Tài khoản khách",
+    icon: UserCog,
+    allowed: [],
+  },
   { href: "/admin/reports", label: "Báo cáo", icon: BarChart3, allowed: [] },
   { href: "/admin/staff", label: "Nhân viên", icon: Users, allowed: [] },
   {

@@ -290,6 +290,11 @@ public class StaffControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
         var accounts = (await _administrator.GetFromJsonAsync<List<StaffAccountDto>>(_staffPath))!;
         var currentAdmin = Assert.Single(accounts, item => item.IsCurrentUser);
 
+        var deletePath = new Uri($"/api/admin/staff/{currentAdmin.Id}", UriKind.Relative);
+        using var selfOnly = await _administrator.DeleteAsync(deletePath);
+        Assert.Equal(HttpStatusCode.Conflict, selfOnly.StatusCode);
+        Assert.Equal("self", await ReadReasonAsync(selfOnly));
+
         // Only one unlocked administrator exists -> 409 lastAdministrator.
         using (var lockLast = await _administrator.PostAsync(ActionPath(currentAdmin.Id, "lock"), null))
         {
@@ -308,6 +313,9 @@ public class StaffControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
         var secondAdmin = await CreateStaffAsync("second-admin@example.com", RoleNames.Administrator);
         try
         {
+            using var self = await _administrator.DeleteAsync(deletePath);
+            Assert.Equal(HttpStatusCode.Conflict, self.StatusCode);
+            Assert.Equal("self", await ReadReasonAsync(self));
             using (var lockSelf = await _administrator.PostAsync(ActionPath(currentAdmin.Id, "lock"), null))
             {
                 Assert.Equal(HttpStatusCode.BadRequest, lockSelf.StatusCode);
@@ -335,6 +343,38 @@ public class StaffControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
             using var demoteSecond = await _administrator.PutAsJsonAsync(
                 ActionPath(secondAdmin.Id, "role"), new ChangeStaffRoleRequest(RoleNames.Warehouse));
         }
+    }
+
+    [Fact]
+    public async Task EmailChangeRevokesSessionsAndHistoryPreventsDeletionAsync()
+    {
+        var member = await CreateStaffAsync("before@example.com", RoleNames.Sales);
+        using var session = api.CreateHttpsClient();
+        using var login = await session.PostAsJsonAsync(_signInPath, new SignInRequest(member.Email, member.Password));
+        login.EnsureSuccessStatusCode();
+        var path = ActionPath(member.Id, "email");
+        using var invalid = await _administrator.PutAsJsonAsync(path, new { email = "invalid" });
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+        await CreateCustomerAsync("taken@example.com");
+        using var taken = await _administrator.PutAsJsonAsync(path, new { email = "taken@example.com" });
+        Assert.Equal(HttpStatusCode.Conflict, taken.StatusCode);
+        Assert.Equal(["email"], await ReadFieldsAsync(taken));
+        using var changed = await _administrator.PutAsJsonAsync(path, new { email = "after@example.com" });
+        Assert.Equal(HttpStatusCode.NoContent, changed.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await session.GetAsync(_mePath)).StatusCode);
+        using var again = await session.PostAsJsonAsync(_signInPath, new SignInRequest("after@example.com", member.Password));
+        again.EnsureSuccessStatusCode();
+        using var note = await session.PostAsJsonAsync(new Uri("/api/admin/customers/notes", UriKind.Relative),
+            new { email = "buyer@example.com", text = "Contact" });
+        note.EnsureSuccessStatusCode();
+        using var blocked = await _administrator.DeleteAsync(new Uri($"/api/admin/staff/{member.Id}", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);
+        Assert.Equal("hasHistory", await ReadReasonAsync(blocked));
+        var unused = await CreateStaffAsync("unused@example.com", RoleNames.Warehouse);
+        var target = new Uri($"/api/admin/staff/{unused.Id}", UriKind.Relative);
+        Assert.Equal(HttpStatusCode.Forbidden, (await _sales.DeleteAsync(target)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await _administrator.DeleteAsync(target)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _administrator.DeleteAsync(target)).StatusCode);
     }
 
     [Fact]

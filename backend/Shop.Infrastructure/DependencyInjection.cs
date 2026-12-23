@@ -13,6 +13,7 @@ using Shop.Application.Banners;
 using Shop.Application.Brands;
 using Shop.Application.Categories;
 using Shop.Application.Chats;
+using Shop.Application.Common;
 using Shop.Application.Customers;
 using Shop.Application.DiscountCodes;
 using Shop.Application.Discounts;
@@ -194,7 +195,10 @@ public static class DependencyInjection
             options => options.TokenLifespan = CustomerAccountService.ResetLinkLifetime);
 
         services.AddScoped<IAuthService, AuthService>();
-        services.AddScoped<ICustomerAccountService, CustomerAccountService>();
+        services.AddScoped<IAdminDeletionService, AdminDeletionService>();
+        services.AddScoped<CustomerAccountService>();
+        services.AddScoped<ICustomerAccountService>(provider => provider.GetRequiredService<CustomerAccountService>());
+        services.AddScoped<ICustomerAccountAdminService, CustomerAccountAdminService>();
         services.AddScoped<IResellerService, ResellerService>();
         services.AddScoped<IStaffAccountService, StaffAccountService>();
         services.AddScoped<StaffAccountManager>();

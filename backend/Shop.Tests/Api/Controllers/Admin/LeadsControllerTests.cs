@@ -211,6 +211,10 @@ public class LeadsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
             Assert.Equal(HttpStatusCode.NoContent, cancel.StatusCode);
         }
 
+        using var refused = await _sales.DeleteAsync(LeadPath(leadId));
+        Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
+        Assert.Equal("hasOrder", (await refused.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("reason").GetString());
+
         var leadBeforeSecond = await GetLeadAsync(leadId);
         using var secondOrder = await _sales.PostAsJsonAsync(
             OrderPath(leadId),
@@ -378,6 +382,15 @@ public class LeadsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
     }
 
     private static int NextNumber() => Interlocked.Increment(ref _lastNumber);
+
+    [Fact]
+    public async Task SalesCanDeleteAnUnconvertedLeadAsync()
+    {
+        var id = await SubmitLeadAsync("Delete lead", "0987654321", "remove@example.com", "VN", Language.Vi, null, null);
+        Assert.Equal(HttpStatusCode.Forbidden, (await _warehouse.DeleteAsync(LeadPath(id))).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await _sales.DeleteAsync(LeadPath(id))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _sales.GetAsync(LeadPath(id))).StatusCode);
+    }
 
     private static Uri LeadPath(int id) => new($"/api/admin/leads/{id}", UriKind.Relative);
 

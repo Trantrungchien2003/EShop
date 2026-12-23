@@ -78,6 +78,11 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
                     ["reason"] = "alreadyConverted",
                 },
             },
+            DeleteConflictException conflict => new()
+            {
+                Status = StatusCodes.Status409Conflict,
+                Extensions = { ["reason"] = conflict.Reason },
+            },
             LastAdministratorException => new()
             {
                 Status = StatusCodes.Status409Conflict,

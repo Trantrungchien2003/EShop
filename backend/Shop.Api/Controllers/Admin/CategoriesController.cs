@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Authorization;
 using Shop.Application.Categories;
+using Shop.Application.Common;
 using Shop.Application.Users;
 
 namespace Shop.Api.Controllers.Admin;
@@ -8,8 +9,12 @@ namespace Shop.Api.Controllers.Admin;
 [ApiController]
 [Route("api/admin/categories")]
 [StaffOnly(RoleNames.Administrator)]
-public class CategoriesController(CategoryService categories) : ControllerBase
+public class CategoriesController(CategoryService categories, IAdminDeletionService deletion) : ControllerBase
 {
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
+        await deletion.DeleteCategoryAsync(id, ct) ? NoContent() : NotFound();
+
     [HttpGet]
     public Task<IReadOnlyList<CategoryDto>> GetAllAsync(CancellationToken cancellationToken) =>
         categories.GetAllAsync(cancellationToken);

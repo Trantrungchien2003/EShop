@@ -67,6 +67,37 @@ public class ReviewsControllerTests(CustomerApiFixture api) : IClassFixture<Cust
     }
 
     [Fact]
+    public async Task AdminDeletionKeepsOrderAndRemovesNotesAndReviewsAsync()
+    {
+        var productId = await api.CreateProductAsync();
+        var email = NewEmail();
+        using var buyer = api.CreateHttpsClient();
+        using var registration = await RegisterAsync(buyer, email);
+        registration.EnsureSuccessStatusCode();
+        var code = await PlaceOrderAsync(buyer, productId);
+        await CompleteAsync(code);
+        using var review = await PostAsync(buyer, productId);
+        review.EnsureSuccessStatusCode();
+        using var admin = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        using var note = await admin.PostAsJsonAsync(new Uri("/api/admin/customers/notes", UriKind.Relative), new { email, text = "Note" });
+        note.EnsureSuccessStatusCode();
+        using var refused = await admin.DeleteAsync(new Uri($"/api/admin/products/{productId}", UriKind.Relative));
+        await AssertConflictAsync(refused, "hasHistory");
+        await using var scope = api.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var id = await db.Users.Where(u => u.Email == email).Select(u => u.Id).SingleAsync();
+        var path = new Uri($"/api/admin/customer-accounts/{id}", UriKind.Relative);
+        var detail = await admin.GetFromJsonAsync<CustomerAccountDetail>(path, _jsonOptions);
+        Assert.Equal(1, detail!.OrderCount);
+        Assert.Equal(code, Assert.Single(detail.Orders).Code);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(path)).StatusCode);
+        Assert.Null((await db.Orders.SingleAsync(o => o.Code == code)).UserId);
+        Assert.False(await db.ProductReviews.AnyAsync(r => r.ProductId == productId));
+        Assert.False(await db.CustomerNotes.AnyAsync(n => n.Email == email));
+        Assert.False(await db.Users.AnyAsync(u => u.Id == id));
+    }
+
+    [Fact]
     public async Task OnlyBuyerWithCompletedOrderMayPostOnceAsync()
     {
         var productId = await api.CreateProductAsync();

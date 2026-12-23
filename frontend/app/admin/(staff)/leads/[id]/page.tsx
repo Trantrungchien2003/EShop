@@ -1,3 +1,4 @@
+import { AdminDeleteButton } from "@/components/admin-delete-button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -30,5 +31,15 @@ async function LeadDetailContent({
   ]);
   if (!lead) notFound();
 
-  return <LeadDetailView lead={lead} assignees={assignees ?? []} />;
+  return (
+    <div className="space-y-6">
+      <LeadDetailView lead={lead} assignees={assignees ?? []} />
+      <AdminDeleteButton
+        resource="leads"
+        id={lead.id}
+        confirmation={`Xóa yêu cầu của “${lead.name}”?`}
+        label="Xóa yêu cầu"
+      />
+    </div>
+  );
 }

@@ -12,6 +12,7 @@ import {
 import { useRouter } from "next/navigation";
 import { Fragment, useRef, useState, type FormEvent } from "react";
 
+import { StaffAccountActions } from "./staff-account-actions";
 import { SelectField } from "@/components/select-field";
 import { TextField } from "@/components/text-field";
 import { Badge } from "@/components/ui/badge";
@@ -503,6 +504,7 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
                       <KeyRoundIcon className="size-4" aria-hidden="true" />
                       Đặt lại mật khẩu
                     </Button>
+                    <StaffAccountActions account={account} />
                   </div>
 
                   {isConfirming && pendingAction && (
@@ -655,6 +657,7 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
                               />
                               Đặt lại mật khẩu
                             </Button>
+                            <StaffAccountActions account={account} />
                           </div>
                         </TableCell>
                       </TableRow>

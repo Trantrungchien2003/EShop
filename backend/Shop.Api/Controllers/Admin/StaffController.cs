@@ -9,6 +9,14 @@ namespace Shop.Api.Controllers.Admin;
 [StaffOnly(RoleNames.Administrator)]
 public class StaffController(IStaffAccountService staffAccounts) : ControllerBase
 {
+    [HttpPut("{id:int}/email")]
+    public async Task<IActionResult> ChangeEmailAsync(int id, ChangeStaffEmailRequest request, CancellationToken ct) =>
+        await staffAccounts.ChangeEmailAsync(id, request, ct) ? NoContent() : NotFound();
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
+        await staffAccounts.DeleteAsync(id, User.GetUserId(), ct) ? NoContent() : NotFound();
+
     [HttpGet]
     public Task<IReadOnlyList<StaffAccountDto>> GetAllAsync(CancellationToken cancellationToken) =>
         staffAccounts.GetAllAsync(User.GetUserId(), cancellationToken);

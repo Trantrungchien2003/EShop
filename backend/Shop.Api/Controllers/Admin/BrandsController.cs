@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Authorization;
 using Shop.Application.Brands;
+using Shop.Application.Common;
 using Shop.Application.Users;
 
 namespace Shop.Api.Controllers.Admin;
@@ -8,8 +9,12 @@ namespace Shop.Api.Controllers.Admin;
 [ApiController]
 [Route("api/admin/brands")]
 [StaffOnly(RoleNames.Administrator)]
-public class BrandsController(BrandService brands) : ControllerBase
+public class BrandsController(BrandService brands, IAdminDeletionService deletion) : ControllerBase
 {
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
+        await deletion.DeleteBrandAsync(id, ct) ? NoContent() : NotFound();
+
     [HttpGet]
     public Task<IReadOnlyList<BrandDto>> GetAllAsync(CancellationToken cancellationToken) =>
         brands.GetAllAsync(cancellationToken);

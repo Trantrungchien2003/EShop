@@ -79,13 +79,55 @@ internal sealed class StaffAccountService(
         var createResult = await userManager.CreateAsync(user, password);
         if (!createResult.Succeeded)
         {
-            ThrowForCreateFailure(createResult);
+            ThrowForAccountFailure(createResult);
         }
 
         ThrowIfFailed(await userManager.AddToRoleAsync(user, request.Role));
         await transaction.CommitAsync(cancellationToken);
 
         return new CreatedStaffAccountDto(user.Id, user.Email!, password);
+    }
+
+    public async Task<bool> ChangeEmailAsync(int id, ChangeStaffEmailRequest request, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        if (await FindStaffUserAsync(id) is not { } found) return false;
+        var email = request.Email.Trim();
+        if (await userManager.FindByEmailAsync(email) is { } other && other.Id != id)
+            throw new DuplicateValueException(["email"]);
+
+        // One Identity save normalizes both fields and revokes the old sessions atomically.
+        found.User.Email = email;
+        found.User.UserName = email;
+        try
+        {
+            var result = await userManager.UpdateSecurityStampAsync(found.User);
+            if (!result.Succeeded) ThrowForAccountFailure(result);
+        }
+        catch (DbUpdateException exception) when (exception.IsUniqueViolation())
+        {
+            throw new DuplicateValueException(["email"]);
+        }
+        return true;
+    }
+
+    public async Task<bool> DeleteAsync(int id, int currentUserId, CancellationToken ct)
+    {
+        if (id == currentUserId) throw new DeleteConflictException("self");
+        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        if (await FindStaffUserAsync(id) is not { } found) return false;
+        if (found.Roles.Contains(RoleNames.Administrator) && !await HasAnotherUnlockedAdministratorAsync(id, ct))
+            throw new LastAdministratorException();
+        try
+        {
+            ThrowIfFailed(await userManager.DeleteAsync(found.User));
+            await transaction.CommitAsync(ct);
+            return true;
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is Microsoft.Data.SqlClient.SqlException { Number: 547 })
+        {
+            throw new DeleteConflictException("hasHistory", exception);
+        }
     }
 
     public async Task<bool> ChangeRoleAsync(
@@ -244,7 +286,7 @@ internal sealed class StaffAccountService(
         }
     }
 
-    private static void ThrowForCreateFailure(IdentityResult result)
+    private static void ThrowForAccountFailure(IdentityResult result)
     {
         if (result.Errors.Any(error => error.Code is "DuplicateEmail" or "DuplicateUserName"))
         {

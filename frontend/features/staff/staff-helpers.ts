@@ -18,9 +18,14 @@ export const STAFF_ROLE_OPTIONS: readonly StaffRoleOption[] = [
   {
     value: "Sales",
     label: "Bán hàng",
-    description: "đơn hàng và yêu cầu báo giá",
+    description:
+      "đơn hàng, yêu cầu báo giá, khách hàng, đánh giá, hỏi đáp, trợ lý AI, serial và sửa chữa",
   },
-  { value: "Warehouse", label: "Kho", description: "xem tổng quan" },
+  {
+    value: "Warehouse",
+    label: "Kho",
+    description: "kho hàng, serial và sửa chữa",
+  },
 ];
 
 export type CreateStaffValues = {

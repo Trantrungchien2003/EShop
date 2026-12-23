@@ -1,3 +1,4 @@
+import { AdminDeleteButton } from "@/components/admin-delete-button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -44,6 +45,11 @@ async function EditProduct({ params }: Pick<EditProductPageProps, "params">) {
           accessories={product.accessories}
         />
       </div>
+      <AdminDeleteButton
+        resource="products"
+        id={product.id}
+        confirmation={`Xóa sản phẩm “${product.vi.name}”?`}
+      />
     </div>
   );
 }
