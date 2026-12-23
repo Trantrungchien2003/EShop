@@ -3,6 +3,7 @@ using Shop.Application.Brands;
 using Shop.Application.Carts;
 using Shop.Application.Categories;
 using Shop.Application.Chats;
+using Shop.Application.DiscountCodes;
 using Shop.Application.Discounts;
 using Shop.Application.Leads;
 using Shop.Application.Orders;
@@ -29,6 +30,7 @@ public static class DependencyInjection
             .AddScoped<CartService>()
             .AddScoped<CategoryMenuService>()
             .AddScoped<CategoryService>()
+            .AddScoped<DiscountCodeService>()
             .AddScoped<ChatService>()
             .AddScoped<DiscountService>()
             .AddScoped<LeadService>()

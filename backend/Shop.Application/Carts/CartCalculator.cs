@@ -1,5 +1,6 @@
 using Shop.Application.Products;
 using Shop.Domain.Common;
+using Shop.Domain.DiscountCodes;
 
 namespace Shop.Application.Carts;
 
@@ -11,7 +12,8 @@ public static class CartCalculator
     public static CartSummaryDto Calculate(
         CurrencyCode currency,
         IReadOnlyList<CartItemRequest> items,
-        IReadOnlyDictionary<int, ProductCardWithStockDto> productsById)
+        IReadOnlyDictionary<int, ProductCardWithStockDto> productsById,
+        string? requestedCode = null, DiscountCode? code = null, DateTimeOffset now = default)
     {
         List<CartSummaryItemDto> lines = new(items.Count);
         var subtotal = 0m;
@@ -34,9 +36,52 @@ public static class CartCalculator
             }
         }
 
-        var total = subtotal - savings;
-        var canCheckOut = lines.Count > 0 && allAvailable;
-        return new(currency, lines, subtotal, savings, total, canCheckOut);
+        var summary = new CartSummaryDto(currency, lines, subtotal, savings, subtotal - savings, lines.Count > 0 && allAvailable);
+        if (string.IsNullOrWhiteSpace(requestedCode))
+        {
+            return summary;
+        }
+        var error = code is null ? DiscountCodeError.NotFound : code.Check(now, currency, summary.Total);
+        if (error.HasValue)
+        {
+            return summary with { DiscountCodeError = new(error.Value, error == DiscountCodeError.BelowMinimum ? code?.Minimum(currency) : null) };
+        }
+
+        var available = lines.Where(line => line.Status == CartItemStatus.Available)
+            .Select(line => new DiscountCodePricing.Line(line.OriginalUnitPrice!.Value, line.UnitPrice!.Value, line.Quantity)).ToArray();
+        var pricing = DiscountCodePricing.Calculate(currency, code!, available);
+        if (pricing.Error is { } reason)
+        {
+            return summary with { DiscountCodeError = new(reason, null) };
+        }
+
+        var index = 0;
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var line = lines[i];
+            if (line.Status != CartItemStatus.Available)
+            {
+                continue;
+            }
+            var price = pricing.Prices[index++];
+            var total = price.UnitPrice * line.Quantity - price.CodeDiscount;
+            lines[i] = line with
+            {
+                UnitPrice = price.UnitPrice,
+                CodeDiscount = price.CodeDiscount,
+                LineTotal = total,
+                LineSavings = line.OriginalUnitPrice * line.Quantity - total
+            };
+        }
+
+        savings = lines.Where(line => line.Status == CartItemStatus.Available).Sum(line => line.LineSavings ?? 0);
+        return summary with
+        {
+            Savings = savings,
+            Total = subtotal - savings,
+            CodeDiscount = pricing.Amount,
+            DiscountCode = new(code!.Code, pricing.Amount)
+        };
     }
 
     /// <summary>
@@ -145,7 +190,7 @@ public static class CartCalculator
                 unitPrice,
                 originalUnitPrice,
                 lineTotal,
-                lineSavings);
+                lineSavings, 0m);
         }
 
         return new(
@@ -157,6 +202,6 @@ public static class CartCalculator
             unitPrice,
             originalUnitPrice,
             lineTotal,
-            lineSavings);
+            lineSavings, 0m);
     }
 }

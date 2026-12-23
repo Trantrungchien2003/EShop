@@ -1,11 +1,12 @@
 using Shop.Application.Common;
+using Shop.Application.DiscountCodes;
 using Shop.Domain.Common;
 using Shop.Domain.Orders;
 
 namespace Shop.Application.Orders;
 
 /// <summary>Handles staff order queries, status transitions with atomic stock updates, fees, payments and notes.</summary>
-public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvider)
+public class AdminOrderService(IOrderRepository orders, IDiscountCodeRepository codes, TimeProvider timeProvider)
 {
     private const int MaxStockConflictAttempts = 5;
 
@@ -152,6 +153,12 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
 
             var changedAt = timeProvider.GetUtcNow();
             order.ChangeStatus(nextStatus, request.ShippingFee, trimmedNote, userId, changedAt);
+            if (nextStatus == OrderStatus.Cancelled && order.DiscountCodeId is int codeId)
+            {
+                var code = await codes.FindAsync(codeId, cancellationToken);
+                code?.ReturnUse();
+            }
+
             if (nextStatus == OrderStatus.Completed)
             {
                 var startDate = VietnamTime.DateOf(changedAt);

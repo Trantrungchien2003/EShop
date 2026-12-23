@@ -13,4 +13,6 @@ public sealed record CustomerOrderSummaryDto(
     CurrencyCode Currency,
     decimal Total,
     int Quantity,
-    IReadOnlyList<string> ProductNames);
+    IReadOnlyList<string> ProductNames,
+    string? DiscountCode,
+    decimal DiscountAmount);

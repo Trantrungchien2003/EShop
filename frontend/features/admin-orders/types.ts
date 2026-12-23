@@ -51,6 +51,7 @@ export type OrderDetailItem = {
   originalUnitPrice: number;
   discountPercent: number;
   unitPrice: number;
+  codeDiscount: number;
   lineTotal: number;
   stock: number;
   warrantyMonths: number;
@@ -86,6 +87,8 @@ export type OrderDetail = {
   paymentStatus: PaymentStatus;
   items: OrderDetailItem[];
   itemsTotal: number;
+  discountCode: string | null;
+  discountAmount: number;
   shippingFee: number | null;
   total: number;
   paidAmount: number;

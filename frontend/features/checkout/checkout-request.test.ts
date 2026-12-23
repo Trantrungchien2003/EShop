@@ -26,13 +26,17 @@ const SAMPLE_SUMMARY: CartSummary = {
       maxQuantity: 5,
       unitPrice: 1200000,
       originalUnitPrice: 1500000,
+      codeDiscount: null,
       lineTotal: 2400000,
       lineSavings: 600000,
     },
   ],
   subtotal: 3000000,
+  codeDiscount: 0,
   savings: 600000,
   total: 2400000,
+  discountCode: null,
+  discountCodeError: null,
   canCheckOut: true,
 };
 
@@ -57,6 +61,8 @@ const SAMPLE_ORDER: OrderTracking = {
   paymentStatus: "unpaid",
   items: [],
   itemsTotal: 2400000,
+  discountCode: null,
+  discountAmount: 0,
   shippingFee: null,
   total: 2400000,
   amountDue: 2400000,
@@ -144,6 +150,32 @@ describe("resolveRequestId", () => {
     expect(changedItems.requestId).toBe("id-4");
     expect(createId).toHaveBeenCalledTimes(4);
   });
+
+  it("creates a new requestId when discountCode changes and includes applied code in payload", () => {
+    const createId = vi
+      .fn<() => string>()
+      .mockReturnValueOnce("id-1")
+      .mockReturnValueOnce("id-2");
+
+    const withCodeSummary: CartSummary = {
+      ...SAMPLE_SUMMARY,
+      codeDiscount: 200000,
+      total: 2200000,
+      discountCode: { code: "SALE10", amount: 200000 },
+    };
+    const withCodePayload = buildOrderSubmitPayload(
+      VALID_VALUES,
+      "vi",
+      withCodeSummary,
+      true,
+    );
+    expect(withCodePayload.discountCode).toBe("SALE10");
+    expect(basePayload.discountCode).toBeUndefined();
+
+    const first = resolveRequestId(null, basePayload, createId);
+    const second = resolveRequestId(first, withCodePayload, createId);
+    expect(second.requestId).toBe("id-2");
+  });
 });
 
 describe("parsePlaceOrderResponse", () => {
@@ -189,6 +221,41 @@ describe("parsePlaceOrderResponse", () => {
     expect(
       parsePlaceOrderResponse(409, {
         reason: "itemsUnavailable",
+        cart: blockedCart,
+      }),
+    ).toEqual({
+      status: "itemsUnavailable",
+      cart: blockedCart,
+    });
+  });
+
+  it("handles 409 discountCode with error reason and updated cart summary", () => {
+    const updatedCart: CartSummary = {
+      ...SAMPLE_SUMMARY,
+      total: 3000000,
+      discountCode: null,
+      discountCodeError: { reason: "ended", minimum: null },
+    };
+
+    expect(
+      parsePlaceOrderResponse(409, {
+        reason: "discountCode",
+        discountCodeError: { reason: "ended", minimum: null },
+        cart: updatedCart,
+      }),
+    ).toEqual({
+      status: "discountCode",
+      discountCodeError: { reason: "ended", minimum: null },
+      cart: updatedCart,
+    });
+  });
+
+  it("treats 409 discountCode with canCheckOut=false as itemsUnavailable", () => {
+    const blockedCart: CartSummary = { ...SAMPLE_SUMMARY, canCheckOut: false };
+    expect(
+      parsePlaceOrderResponse(409, {
+        reason: "discountCode",
+        discountCodeError: { reason: "usedUp", minimum: null },
         cart: blockedCart,
       }),
     ).toEqual({

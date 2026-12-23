@@ -24,9 +24,12 @@ public class OrderRejectedException : Exception
     }
 
     public OrderRejectedException(OrderRejectionReason reason, CartSummaryDto cart)
-        : base(reason == OrderRejectionReason.PriceChanged
-            ? "The order total changed. Review the updated cart and try again."
-            : "One or more items are no longer available.")
+        : base(reason switch
+        {
+            OrderRejectionReason.DiscountCode => "The discount code no longer applies.",
+            OrderRejectionReason.PriceChanged => "The order total changed. Review the updated cart and try again.",
+            _ => "One or more items are no longer available."
+        })
     {
         Reason = reason;
         Cart = cart;

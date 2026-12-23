@@ -11,7 +11,7 @@ const labelsFor = (roles: Parameters<typeof getMenuItems>[0]) =>
   getMenuItems(roles).map((item) => item.label);
 
 describe("getMenuItems", () => {
-  it("shows all 16 items to Administrator", () => {
+  it("shows all 17 items to Administrator", () => {
     expect(labelsFor(["Administrator"])).toEqual([
       "Tổng quan",
       "Đơn hàng",
@@ -25,6 +25,7 @@ describe("getMenuItems", () => {
       "Danh mục",
       "Thương hiệu",
       "Khuyến mãi",
+      "Mã giảm giá",
       "Báo cáo",
       "Nhân viên",
       "Thông tin cửa hàng",
@@ -103,6 +104,9 @@ describe("getMenuItems", () => {
     const serials = MENU_ITEMS.find((item) => item.href === "/admin/serials");
     const repairs = MENU_ITEMS.find((item) => item.href === "/admin/repairs");
     const reports = MENU_ITEMS.find((item) => item.href === "/admin/reports");
+    const discountCodes = MENU_ITEMS.find(
+      (item) => item.href === "/admin/discount-codes",
+    );
     const staff = MENU_ITEMS.find((item) => item.href === "/admin/staff");
     const account = MENU_ITEMS.find((item) => item.href === "/admin/account");
     expect(orders).toBeDefined();
@@ -113,6 +117,7 @@ describe("getMenuItems", () => {
     expect(serials).toBeDefined();
     expect(repairs).toBeDefined();
     expect(reports).toBeDefined();
+    expect(discountCodes).toBeDefined();
     expect(staff).toBeDefined();
     expect(account).toBeDefined();
     if (
@@ -124,6 +129,7 @@ describe("getMenuItems", () => {
       !serials ||
       !repairs ||
       !reports ||
+      !discountCodes ||
       !staff ||
       !account
     ) {
@@ -165,6 +171,10 @@ describe("getMenuItems", () => {
     expect(canOpen(reports, ["Administrator"])).toBe(true);
     expect(canOpen(reports, ["Sales"])).toBe(false);
     expect(canOpen(reports, ["Warehouse"])).toBe(false);
+
+    expect(canOpen(discountCodes, ["Administrator"])).toBe(true);
+    expect(canOpen(discountCodes, ["Sales"])).toBe(false);
+    expect(canOpen(discountCodes, ["Warehouse"])).toBe(false);
 
     expect(canOpen(staff, ["Administrator"])).toBe(true);
     expect(canOpen(staff, ["Sales"])).toBe(false);
@@ -220,6 +230,12 @@ describe("getActiveMenuHref", () => {
     );
     expect(getActiveMenuHref("/admin/orders/15", adminItems)).toBe(
       "/admin/orders",
+    );
+    expect(getActiveMenuHref("/admin/discount-codes", adminItems)).toBe(
+      "/admin/discount-codes",
+    );
+    expect(getActiveMenuHref("/admin/discount-codes/new", adminItems)).toBe(
+      "/admin/discount-codes",
     );
     expect(getActiveMenuHref("/admin/unknown", adminItems)).toBeNull();
   });

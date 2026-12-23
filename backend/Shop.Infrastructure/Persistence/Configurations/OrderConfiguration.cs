@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shop.Domain.DiscountCodes;
 using Shop.Domain.Orders;
 
 namespace Shop.Infrastructure.Persistence.Configurations;
@@ -30,6 +31,9 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(order => order.Note).HasMaxLength(1000);
         builder.HasIndex(order => new { order.Status, order.CreatedAt });
 
+        builder.Property(order => order.DiscountCode).HasMaxLength(30).IsUnicode(false);
+        builder.HasOne<DiscountCode>().WithMany()
+            .HasForeignKey(order => order.DiscountCodeId).OnDelete(DeleteBehavior.SetNull);
         builder.HasOne(order => order.Lead).WithMany()
             .HasForeignKey(order => order.LeadId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany(order => order.Items).WithOne()

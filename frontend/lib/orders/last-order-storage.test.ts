@@ -36,6 +36,8 @@ const SAMPLE_ORDER: OrderTracking = {
   paymentStatus: "unpaid",
   items: [],
   itemsTotal: 1290000,
+  discountCode: null,
+  discountAmount: 0,
   shippingFee: null,
   total: 1290000,
   amountDue: 1290000,

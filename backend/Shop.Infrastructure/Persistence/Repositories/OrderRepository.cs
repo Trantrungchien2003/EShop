@@ -41,6 +41,8 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                 order.PaymentStatus,
                 order.CurrencyCode,
                 order.Total,
+                order.DiscountCode,
+                order.DiscountAmount,
                 Items = order.Items
                     .OrderBy(item => item.Id)
                     .Select(item => new { item.ProductName, item.Quantity })
@@ -59,7 +61,9 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                 order.CurrencyCode,
                 order.Total,
                 order.Items.Sum(item => item.Quantity),
-                [.. order.Items.Select(item => item.ProductName)])),
+                [.. order.Items.Select(item => item.ProductName)],
+                order.DiscountCode,
+                order.DiscountAmount)),
         ];
     }
 
@@ -71,9 +75,10 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
             await context.SaveUniqueChangesAsync(cancellationToken);
             return true;
         }
-        catch (DuplicateValueException)
+        catch (Exception exception) when (exception is DuplicateValueException or DbUpdateConcurrencyException)
         {
-            DetachOrder(order);
+            // Discard the pending use too. The next attempt checks the latest code and prices.
+            context.ChangeTracker.Clear();
             return false;
         }
     }
@@ -230,7 +235,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                         info?.Stock ?? 0,
                         item.Id,
                         info?.TracksSerials ?? false,
-                        [.. item.Serials.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal)]);
+                        [.. item.Serials.Select(serial => serial.SerialNumber).Order(StringComparer.Ordinal)], item.CodeDiscount);
                 }),
         ];
 
@@ -273,7 +278,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
             order.AmountDue,
             order.LeadId,
             order.AllowedStatuses,
-            history);
+            history, order.DiscountCode, order.DiscountAmount);
     }
 
     public Task<Order?> FindForUpdateAsync(int id, CancellationToken cancellationToken) =>

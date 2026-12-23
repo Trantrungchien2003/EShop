@@ -95,12 +95,16 @@ describe("extractQuoteProduct", () => {
         originalUnitPrice: null,
         lineTotal: null,
         lineSavings: null,
+        codeDiscount: null,
       },
     ],
     subtotal: 0,
     savings: 0,
+    codeDiscount: 0,
     total: 0,
     canCheckOut: false,
+    discountCode: null,
+    discountCodeError: null,
   };
 
   it("extracts a visible quote-only product card", () => {

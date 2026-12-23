@@ -214,8 +214,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (one row) | 1 |
-| Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional) | 1 |
-| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (copied from the product when ordered, like the price; existing orders take the product's current value on migration) (phase 3) | 1 |
+| Orders | Code, RequestId, UserId (optional), CustomerName, Phone, Email (optional), Province, Address, Note, Language, ConsentAt, ShippingFee (empty until staff confirm it), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (optional); from phase 4 DiscountCodeId, DiscountCode (the text as entered, kept if the code is deleted) and DiscountAmount (what the code took off) | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (copied from the product when ordered, like the price; existing orders take the product's current value on migration) (phase 3); CodeDiscount (what the discount code took off this line, 0 when the product's own price was lower) (phase 4) | 1 |
 | OrderLogs | OrderId, Kind (status, shipping fee, payment or note), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (phone or email required), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId for a request sent from the AI chat (phase 2) | 1 |
 | ChatSessions, ChatMessages | Number (for staff; the id stays with the customer), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; each message: SessionId, Role, Content, CreatedAt | 2 |
@@ -226,7 +226,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 | Warranties | SerialId (unique), OrderItemId, StartDate, EndDate, CreatedAt | 3 |
 | RepairTickets | Code, RequestId, Language, SerialNumber (entered by the customer), SerialId (when found), ProductId, ProductText (described by the customer when there is no serial), Problem, CustomerName, Phone, Email (optional), ConsentAt, Status, StaffNote, ChatSessionId (for a request sent from the AI chat), CreatedAt, UpdatedAt, Version | 3 |
 | RepairTicketLogs | TicketId, Status, Note, UserId, CreatedAt | 3 |
-| Coupons, Reviews, Posts | per feature | 4 |
+| DiscountCodes | Code (unique, stored trimmed and uppercase), Kind (Percent or Amount), Percent, AmountVnd, AmountUsd, MinOrderVnd, MinOrderUsd, StartAt, EndAt, MaxUses (empty = no limit), UsedCount, IsActive, Note (for staff), CreatedAt, Version | 4 |
+| Reviews, Posts | per feature | 4 |
 
 ## 7. Main API
 
@@ -240,8 +241,9 @@ All money columns are `decimal(18,2)` in VND or USD.
 | GET /api/products/compare | Up to 4 visible products side by side: price, sale, in stock or not, brand, category, warranty and specs |
 | GET /api/products/{slug} | Product details |
 | GET /api/products/{id}/accessories | Visible accessories of a product |
-| POST /api/cart/summary | Current prices, totals and availability for the products in a cart |
-| POST /api/orders | Create an order |
+| POST /api/cart/summary | Current prices, totals and availability for the products in a cart; from phase 4 with an optional discount code, answered with what it takes off or why it does not apply (rate limited per minute) |
+| POST /api/orders | Create an order, with an optional discount code from phase 4 |
+| GET, POST /api/admin/discount-codes; GET, PUT, DELETE /api/admin/discount-codes/{id} | Discount codes (administrators): list with their uses, create, change, delete one that was never used (phase 4) |
 | POST /api/orders/lookup | Track an order by code and phone number (POST keeps the phone number out of addresses and logs) |
 | GET /api/store | Contact details of the store |
 | POST /api/leads | Send a quote request |
@@ -299,6 +301,8 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Sale price = original price × (100 − percent) / 100, rounded to the nearest 1,000 VND or 0.01 USD. The server recalculates it when the order is placed; if the price has changed since the cart was opened, the customer must confirm the new price.
 - A sale cannot start in the past. An upcoming sale can be changed or deleted; a running sale can only change its end time or be ended early; an ended sale stays as history. Creating one sale for many products saves all of them or none.
 - Price filters and sorting use the sale price.
+- Combining price reductions (decided by the shop on 2026-12-23): reductions never add up on the same product; the customer always gets the one that is best for them. A product's own price is the lowest of its sale price, from phase 4 its price for the quantity in the cart and, for a signed-in reseller, its reseller price. A discount code is weighed against the own price line by line: a percent code takes its percent off each line's original price; an amount code is shared over the lines in proportion to their value at original prices, the last line taking the rounding. Each line then pays the lower of its own price and its original price minus its share of the code. What the code saves beyond the own prices is its amount on the order; when it saves nothing, the code is refused because the current prices are already better.
+- Discount codes (phase 4): administrators create a code with a percent (1 to 90, for both currencies) or an amount in VND and/or USD (never converted), a start and an end, an optional minimum order per currency and an optional number of uses. Codes are case-insensitive, 3 to 30 letters, digits, "-" or "_", and unique. One code per order. The minimum is compared with the cart at its own prices, shipping excluded. A code is refused with its reason: not found or switched off, not started, ended, used up, below the minimum (with the minimum), not for this currency, or not better than the current prices. Placing the order checks the code again and uses it once; when it no longer applies the order is not saved and the customer sees the new total and why. Cancelling an order gives its use back. A used code cannot be deleted, only switched off or ended; changing a code never changes orders already placed. Codes apply to fixed-price products ordered by customers, not to quotes, PDF quotes or orders staff create from a quote request. The AI assistant never reveals or invents codes.
 - Hiding a category or brand removes it from menus and filters; its products stay on sale. To stop selling a product, hide the product itself.
 - Stock: stock is deducted when an order is confirmed and restored on cancellation. Every stock change, order confirmations and cancellations included, writes a `StockMovements` row in the same transaction. Stock always equals the sum of its movements and is never negative.
 - Stock migration to phase 3: each product that already has stock receives an `Opening` movement equal to its current stock.
@@ -362,9 +366,9 @@ Checked in a browser and with API tests on 2026-12-22. The reset email reaches c
 - [x] On a set of 30 sample questions, AI prices and specs match the database.
 - [x] Asked about a product not sold, the AI says so and invents nothing.
 - [x] A request for staff creates a notification.
-- [ ] Successful and failed test payments both update the order correctly.
+- [x] Successful and failed test payments both update the order correctly.
 
-The staff notification is checked with API tests: a request from the chat queues the staff email, which links the conversation by its number (2026-12-23). VNPay is checked with API tests that sign answers the way VNPay does; the payment criterion waits for a run against the VNPay sandbox with the shop's test account (#37).
+The staff notification is checked with API tests: a request from the chat queues the staff email, which links the conversation by its number (2026-12-23). VNPay was paid through its sandbox with the shop's test account on 2026-12-23: a successful payment marked the order paid once (reloading the result page added nothing), and a cancelled one left it unpaid until the customer paid again. The IPN address is entered in the merchant portal once the site has a public HTTPS address (#50).
 
 **Compare and wishlist (CU-14, brought forward from phase 4)**
 
@@ -393,13 +397,28 @@ Checked in a browser and with API tests on 2026-12-22.
 
 Checked in a browser and with API tests on 2026-12-23.
 
-**Phase 4:** write the criteria before the phase starts.
+**Phase 4**
+
+Order of work (decided by the shop on 2026-12-23): discount codes first.
+
+- [x] A valid discount code lowers the total by its rule; an invalid, ended, used-up or below-minimum one says why (#58).
+- [x] The order keeps the code and the amount it took off, and cancelling the order gives the use back (#58).
+- [ ] A code, a sale, a quantity price and a reseller price never add up on the same product; the customer pays the lowest (#58, #59, #60).
+- [ ] The server applies the quantity price for the quantity in the cart and the order, and the product page shows the tiers (#59).
+- [ ] A signed-in reseller sees and pays reseller prices; nobody else sees them, and they never appear in cached pages, the sitemap or structured data (#60).
+- [ ] Only a customer who received a product can review it, once; the product page shows the reviews and the average, and staff can hide a review (#56).
+- [ ] Customers ask questions on a product page with consent and a rate limit; only answered questions appear (#57).
+- [ ] Administrators write, preview, publish and hide articles in both languages, found in the sitemap with structured data (#61).
+- [ ] A promotion banner shows only between its start and end and follows the hero's rules (#62).
+- [ ] Sales staff find a customer by name, phone or email and see their orders, requests, chats, notes and follow-ups (#63).
+- [ ] The AI drafts a product description from the product's data only, and saving stays a staff action (#64).
+- [ ] With the shop's Zalo Official Account, customers who agree get order updates on Zalo (#65).
 
 ## 11. Open questions
 
 - Which countries will international orders ship to?
 - How many products at launch, and are photos and specs ready?
-- Once real customers arrive, does the AI assistant stay on Gemini's free tier or move to the paid tier (see section 9)?
+- The AI assistant stays on Gemini's free tier when real customers arrive (decided by the shop on 2026-12-23); the privacy policy and the chat notice already say Google may read the chats. Moving to the paid tier or Claude means changing both (see section 9).
 - Must inventory sync with software already in use? Working assumption until the shop confirms: EShop is the single source of stock; if sync with existing software is needed later, it will be done by importing stock movements.
 - Which products need serial numbers? Working assumption until the shop confirms: each product has its own "track serial numbers" setting, and the shop will specify which products need it.
 - Which e-invoice provider will the shop use? Working assumption until the shop confirms: e-invoices (the rest of AD-08) wait on that choice and are not part of this phase 3 design.

@@ -16,6 +16,8 @@ const SAMPLE_ORDER: OrderTracking = {
   items: [],
   itemsTotal: 1500000,
   shippingFee: null,
+  discountCode: null,
+  discountAmount: 0,
   total: 1500000,
   amountDue: 1500000,
   history: [

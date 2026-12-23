@@ -28,7 +28,14 @@ import {
   fetchCartSummary,
   prefetchCartSummary,
   type CartSummary,
+  type DiscountCodeError,
 } from "@/lib/cart/cart-summary";
+import {
+  clearDiscountCode,
+  normalizeDiscountCode,
+  readDiscountCode,
+  writeDiscountCode,
+} from "@/lib/cart/discount-code-storage";
 import { useCart } from "@/lib/cart/use-cart";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import { formatTemplate } from "@/lib/format-template";
@@ -51,6 +58,7 @@ import {
   type CheckoutFormValues,
   type RequestIdState,
 } from "../checkout-request";
+import { getDiscountCodeErrorMessage } from "../discount-code-error";
 import type { CheckoutLabels } from "../types";
 import { VIETNAM_PROVINCES } from "../vietnam-provinces";
 import { CheckoutAccountHint } from "./checkout-account-hint";
@@ -99,16 +107,19 @@ export function CheckoutView({
   labels,
 }: CheckoutViewProps) {
   // Start POST /api/cart/summary on the first browser render without changing the hydrated skeleton.
-  useState(() => {
+  const [initialDiscountCode] = useState<string | null>(() => {
     if (typeof window !== "undefined") {
       const storedItems = readCart();
+      const storedCode = readDiscountCode();
       if (storedItems.length > 0) {
         prefetchCartSummary({
           language: locale,
           currency: "VND",
           items: storedItems,
+          discountCode: storedCode,
         });
       }
+      return storedCode;
     }
     return null;
   });
@@ -130,6 +141,17 @@ export function CheckoutView({
   const [priceChange, setPriceChange] = useState<PriceChangeNotice | null>(
     null,
   );
+  const [activeDiscountCode, setActiveDiscountCode] = useState<string | null>(
+    initialDiscountCode,
+  );
+  const [discountCodeInput, setDiscountCodeInput] = useState(
+    initialDiscountCode ?? "",
+  );
+  const [discountInputError, setDiscountInputError] = useState<string | null>(
+    null,
+  );
+  const [submitDiscountError, setSubmitDiscountError] =
+    useState<DiscountCodeError | null>(null);
   const [unavailableAfterSubmit, setUnavailableAfterSubmit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -144,6 +166,7 @@ export function CheckoutView({
   const submittingRef = useRef(false);
   const requestIdStateRef = useRef<RequestIdState | null>(null);
   const priceAlertRef = useRef<HTMLDivElement>(null);
+  const discountAlertRef = useRef<HTMLDivElement>(null);
 
   const customerNameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -172,7 +195,7 @@ export function CheckoutView({
   }
 
   const cartKey = serializeCartItems(items);
-  const requestKey = `${locale}:VND:${cartKey}#${refreshNonce}`;
+  const requestKey = `${locale}:VND:${activeDiscountCode ?? ""}:${cartKey}#${refreshNonce}`;
   const isEmpty = isLoaded && items.length === 0;
 
   // Guard against bfcache restoring a finished or half-submitted checkout state.
@@ -181,6 +204,11 @@ export function CheckoutView({
       if (event.persisted) {
         submittingRef.current = false;
         requestIdStateRef.current = null;
+        const storedCode = readDiscountCode();
+        setActiveDiscountCode(storedCode);
+        setDiscountCodeInput(storedCode ?? "");
+        setDiscountInputError(null);
+        setSubmitDiscountError(null);
         setSubmitting(false);
         setIsRedirecting(false);
         setPriceChange(null);
@@ -230,11 +258,15 @@ export function CheckoutView({
         language: locale,
         currency: "VND",
         items: requestItems,
+        discountCode: activeDiscountCode,
         signal: controller.signal,
       })
         .then((summary) => {
           if (fetchId !== fetchIdRef.current || controller.signal.aborted) {
             return;
+          }
+          if (summary.discountCode) {
+            writeDiscountCode(summary.discountCode.code);
           }
           setFetchState({
             summary,
@@ -242,6 +274,7 @@ export function CheckoutView({
             errorKey: null,
           });
           setPriceChange(null);
+          setSubmitDiscountError(null);
           setUnavailableAfterSubmit(false);
         })
         .catch((error: unknown) => {
@@ -262,13 +295,19 @@ export function CheckoutView({
     return () => {
       controller.abort();
     };
-  }, [isLoaded, items, locale, requestKey, isRedirecting]);
+  }, [isLoaded, items, locale, activeDiscountCode, requestKey, isRedirecting]);
 
   useEffect(() => {
     if (priceChange) {
       priceAlertRef.current?.focus();
     }
   }, [priceChange]);
+
+  useEffect(() => {
+    if (submitDiscountError) {
+      discountAlertRef.current?.focus();
+    }
+  }, [submitDiscountError]);
 
   function focusField(fieldName: CheckoutFieldName) {
     const map: Record<CheckoutFieldName, HTMLElement | null> = {
@@ -324,6 +363,49 @@ export function CheckoutView({
     setRefreshNonce((nonce) => nonce + 1);
   }
 
+  function handleDiscountCodeInputChange(nextValue: string) {
+    setDiscountCodeInput(nextValue);
+    if (discountInputError) {
+      setDiscountInputError(null);
+    }
+    if (submitDiscountError) {
+      setSubmitDiscountError(null);
+    }
+  }
+
+  function handleApplyDiscountCode() {
+    if (submitting) return;
+
+    const normalized = normalizeDiscountCode(discountCodeInput);
+    if (!normalized) {
+      setDiscountInputError(labels.discountCodeEmpty);
+      return;
+    }
+
+    setDiscountInputError(null);
+    setSubmitDiscountError(null);
+    setPriceChange(null);
+    setDiscountCodeInput(normalized);
+    writeDiscountCode(normalized);
+
+    if (normalized === activeDiscountCode) {
+      setRefreshNonce((nonce) => nonce + 1);
+    } else {
+      setActiveDiscountCode(normalized);
+    }
+  }
+
+  function handleRemoveDiscountCode() {
+    if (submitting) return;
+
+    clearDiscountCode();
+    setActiveDiscountCode(null);
+    setDiscountCodeInput("");
+    setDiscountInputError(null);
+    setSubmitDiscountError(null);
+    setPriceChange(null);
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submittingRef.current) return;
@@ -362,6 +444,7 @@ export function CheckoutView({
     setFieldErrors({});
     setGeneralError(null);
     setPriceChange(null);
+    setSubmitDiscountError(null);
 
     const result = await placeOrder({
       ...payloadWithoutId,
@@ -372,6 +455,7 @@ export function CheckoutView({
       setIsRedirecting(true);
       const orderedIds = payloadWithoutId.items.map((item) => item.productId);
       removeCartItems(orderedIds);
+      clearDiscountCode();
       saveLastOrder(result.order, payloadWithoutId.phone);
       router.replace(`/${locale}/checkout/complete`);
       return;
@@ -397,6 +481,16 @@ export function CheckoutView({
         hasFieldErrors ? labels.validationSummary : labels.rejectedError,
       );
       focusFirstError(serverErrors);
+      return;
+    }
+
+    if (result.status === "discountCode") {
+      setFetchState({
+        summary: result.cart,
+        summaryKey: requestKey,
+        errorKey: null,
+      });
+      setSubmitDiscountError(result.discountCodeError);
       return;
     }
 
@@ -444,6 +538,28 @@ export function CheckoutView({
   }
 
   const currency: Currency = summary?.currency === "usd" ? "USD" : "VND";
+  const isUpdatingSummary =
+    !isEmpty &&
+    summary !== null &&
+    fetchState.summaryKey !== requestKey &&
+    !hasLoadError;
+  const submitDiscountMessage = submitDiscountError
+    ? getDiscountCodeErrorMessage(
+        submitDiscountError,
+        currency,
+        labels.discountCodeErrors,
+      )
+    : null;
+  const summaryDiscountError =
+    discountInputError ??
+    submitDiscountMessage ??
+    (summary?.discountCodeError
+      ? getDiscountCodeErrorMessage(
+          summary.discountCodeError,
+          currency,
+          labels.discountCodeErrors,
+        )
+      : null);
   const isBlocked =
     unavailableAfterSubmit || (summary !== null && !summary.canCheckOut);
   const selectedPaymentMethod: PaymentMethod = isAllowedPaymentMethod(
@@ -835,10 +951,32 @@ export function CheckoutView({
             summary={summary}
             currency={currency}
             labels={labels}
+            discountCodeInput={discountCodeInput}
+            discountCodeError={summaryDiscountError}
+            isApplyingDiscountCode={isUpdatingSummary}
+            disabled={submitting}
+            onDiscountCodeInputChange={handleDiscountCodeInputChange}
+            onApplyDiscountCode={handleApplyDiscountCode}
+            onRemoveDiscountCode={handleRemoveDiscountCode}
             className="min-w-0 lg:sticky lg:top-[calc(var(--shop-sticky-h)+1.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1"
           />
 
           <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-2">
+            {submitDiscountMessage && (
+              <div
+                ref={discountAlertRef}
+                tabIndex={-1}
+                role="alert"
+                className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <AlertTriangleIcon
+                  className="mt-0.5 size-5 shrink-0 text-amber-700"
+                  aria-hidden="true"
+                />
+                <p>{submitDiscountMessage}</p>
+              </div>
+            )}
+
             {priceChange && (
               <div
                 ref={priceAlertRef}
@@ -876,12 +1014,12 @@ export function CheckoutView({
               <Button
                 type="submit"
                 size="lg"
-                disabled={submitting}
+                disabled={submitting || isUpdatingSummary}
                 className="min-h-12 w-full cursor-pointer px-8 text-base font-semibold sm:w-auto"
               >
                 {submitting
                   ? labels.submitting
-                  : priceChange
+                  : priceChange || submitDiscountMessage
                     ? labels.acceptNewPriceAndSubmit
                     : labels.submit}
               </Button>

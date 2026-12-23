@@ -20,13 +20,17 @@ const SAMPLE_SUMMARY: CartSummary = {
       maxQuantity: 5,
       unitPrice: 1200000,
       originalUnitPrice: 1500000,
+      codeDiscount: null,
       lineTotal: 2400000,
       lineSavings: 600000,
     },
   ],
   subtotal: 3000000,
+  codeDiscount: 0,
   savings: 600000,
   total: 2400000,
+  discountCode: null,
+  discountCodeError: null,
   canCheckOut: true,
 };
 
@@ -348,5 +352,28 @@ describe("cart-summary prefetch", () => {
     );
 
     await expect(fetchCartSummary(BASE_PARAMS)).rejects.toThrow("503");
+  });
+
+  it("includes normalized discountCode in the request body and prefetch key", async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(createJsonResponse()));
+    vi.stubGlobal("fetch", fetchMock);
+
+    prefetchCartSummary({ ...BASE_PARAMS, discountCode: "  tet10 " });
+    await fetchCartSummary({ ...BASE_PARAMS, discountCode: "TET10" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith("/api/cart/summary", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        language: "vi",
+        currency: "vnd",
+        items: [{ productId: 10, quantity: 2 }],
+        discountCode: "TET10",
+      }),
+      signal: expect.any(AbortSignal),
+    });
+
+    await fetchCartSummary({ ...BASE_PARAMS, discountCode: "OTHER20" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

@@ -8,4 +8,5 @@ public sealed record OrderTrackingItemDto(
     decimal OriginalUnitPrice,
     int DiscountPercent,
     decimal UnitPrice,
-    decimal LineTotal);
+    decimal LineTotal,
+    decimal CodeDiscount);

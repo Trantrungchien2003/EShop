@@ -6,6 +6,25 @@ import type { Locale } from "@/lib/i18n/locales";
 export type CartItemStatus =
   "available" | "notEnoughStock" | "outOfStock" | "quoteOnly" | "unavailable";
 
+export type DiscountCodeErrorReason =
+  | "notFound"
+  | "notStarted"
+  | "ended"
+  | "usedUp"
+  | "belowMinimum"
+  | "notForCurrency"
+  | "notBetter";
+
+export type AppliedDiscountCode = {
+  code: string;
+  amount: number;
+};
+
+export type DiscountCodeError = {
+  reason: DiscountCodeErrorReason;
+  minimum: number | null;
+};
+
 export type CartSummaryItem = {
   productId: number;
   product: CatalogProduct | null;
@@ -14,6 +33,7 @@ export type CartSummaryItem = {
   maxQuantity: number | null;
   unitPrice: number | null;
   originalUnitPrice: number | null;
+  codeDiscount: number | null;
   lineTotal: number | null;
   lineSavings: number | null;
 };
@@ -22,8 +42,11 @@ export type CartSummary = {
   currency: "vnd" | "usd";
   items: CartSummaryItem[];
   subtotal: number;
+  codeDiscount: number;
   savings: number;
   total: number;
+  discountCode: AppliedDiscountCode | null;
+  discountCodeError: DiscountCodeError | null;
   canCheckOut: boolean;
 };
 
@@ -33,6 +56,7 @@ export type PrefetchCartSummaryParams = {
   language: Locale;
   currency: Currency;
   items: readonly CartItem[];
+  discountCode?: string | null;
 };
 
 export type FetchCartSummaryParams = PrefetchCartSummaryParams & {
@@ -47,15 +71,25 @@ type PrefetchedSummary = {
 
 const prefetchedSummaries = new Map<string, PrefetchedSummary>();
 
+function normalizeRequestDiscountCode(
+  discountCode?: string | null,
+): string | undefined {
+  if (!discountCode) return undefined;
+  const trimmed = discountCode.trim().toUpperCase();
+  return trimmed.length > 0 ? trimmed.slice(0, 30) : undefined;
+}
+
 function buildCartSummaryKey({
   language,
   currency,
   items,
+  discountCode,
 }: PrefetchCartSummaryParams): string {
   const serializedItems = items
     .map(({ productId, quantity }) => `${productId}:${quantity}`)
     .join(",");
-  return `${language}|${currency.toLowerCase()}|${serializedItems}`;
+  const normalizedCode = normalizeRequestDiscountCode(discountCode) ?? "";
+  return `${language}|${currency.toLowerCase()}|${normalizedCode}|${serializedItems}`;
 }
 
 function pruneExpiredPrefetches(now: number): void {
@@ -123,16 +157,28 @@ async function requestCartSummary({
   language,
   currency,
   items,
+  discountCode,
   signal,
 }: FetchCartSummaryParams): Promise<CartSummary> {
+  const normalizedCode = normalizeRequestDiscountCode(discountCode);
+  const body: {
+    language: Locale;
+    currency: string;
+    items: { productId: number; quantity: number }[];
+    discountCode?: string;
+  } = {
+    language,
+    currency: currency.toLowerCase(),
+    items: items.map(({ productId, quantity }) => ({ productId, quantity })),
+  };
+  if (normalizedCode) {
+    body.discountCode = normalizedCode;
+  }
+
   const response = await fetch("/api/cart/summary", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      language,
-      currency: currency.toLowerCase(),
-      items: items.map(({ productId, quantity }) => ({ productId, quantity })),
-    }),
+    body: JSON.stringify(body),
     signal,
   });
 
@@ -151,6 +197,7 @@ export function prefetchCartSummary({
   language,
   currency,
   items,
+  discountCode,
 }: PrefetchCartSummaryParams): void {
   if (items.length === 0) {
     return;
@@ -159,7 +206,7 @@ export function prefetchCartSummary({
   const now = Date.now();
   pruneExpiredPrefetches(now);
 
-  const key = buildCartSummaryKey({ language, currency, items });
+  const key = buildCartSummaryKey({ language, currency, items, discountCode });
   abortOtherPrefetches(key);
 
   if (prefetchedSummaries.has(key)) {
@@ -171,6 +218,7 @@ export function prefetchCartSummary({
     language,
     currency,
     items,
+    discountCode,
     signal: controller.signal,
   });
   // Swallow unconsumed or post-abort rejections so they never surface as unhandled rejections.
@@ -179,11 +227,12 @@ export function prefetchCartSummary({
   prefetchedSummaries.set(key, { promise, controller, createdAt: now });
 }
 
-/** Sends only product ids and quantities to the API; prices and totals always come from the server. */
+/** Sends only product ids, quantities, and an optional discount code; prices and totals always come from the server. */
 export function fetchCartSummary({
   language,
   currency,
   items,
+  discountCode,
   signal,
 }: FetchCartSummaryParams): Promise<CartSummary> {
   if (signal?.aborted) {
@@ -193,7 +242,7 @@ export function fetchCartSummary({
   const now = Date.now();
   pruneExpiredPrefetches(now);
 
-  const key = buildCartSummaryKey({ language, currency, items });
+  const key = buildCartSummaryKey({ language, currency, items, discountCode });
   abortOtherPrefetches(key);
 
   const prefetched = prefetchedSummaries.get(key);
@@ -202,7 +251,13 @@ export function fetchCartSummary({
     return withAbortSignal(prefetched.promise, prefetched.controller, signal);
   }
 
-  return requestCartSummary({ language, currency, items, signal });
+  return requestCartSummary({
+    language,
+    currency,
+    items,
+    discountCode,
+    signal,
+  });
 }
 
 export function resetCartSummaryPrefetchForTests(): void {

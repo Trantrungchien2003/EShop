@@ -64,6 +64,12 @@ public class Order
 
     public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
 
+    public int? DiscountCodeId { get; set; }
+
+    public string? DiscountCode { get; set; }
+
+    public decimal DiscountAmount { get; private set; }
+
     /// <summary>The quote request that staff created this order from.</summary>
     public int? LeadId { get; set; }
 
@@ -89,7 +95,11 @@ public class Order
 
     public bool CanChangeTo(OrderStatus next) => GetAllowedNextStatuses(Status).Contains(next);
 
-    public void RecalculateTotal() => Total = ItemsTotal + (ShippingFee ?? 0m);
+    public void RecalculateTotal()
+    {
+        DiscountAmount = Items.Sum(item => item.CodeDiscount);
+        Total = ItemsTotal + (ShippingFee ?? 0m);
+    }
 
     public void ChangeStatus(
         OrderStatus next, decimal? shippingFee, string? note, int userId, DateTimeOffset at)

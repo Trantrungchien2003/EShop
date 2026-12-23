@@ -28,4 +28,6 @@ public sealed record AdminOrderDetailDto(
     decimal AmountDue,
     int? LeadId,
     IReadOnlyList<OrderStatus> AllowedStatuses,
-    IReadOnlyList<AdminOrderLogDto> History);
+    IReadOnlyList<AdminOrderLogDto> History,
+    string? DiscountCode,
+    decimal DiscountAmount);

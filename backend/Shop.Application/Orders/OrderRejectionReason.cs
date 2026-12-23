@@ -4,4 +4,5 @@ public enum OrderRejectionReason
 {
     ItemsUnavailable,
     PriceChanged,
+    DiscountCode,
 }

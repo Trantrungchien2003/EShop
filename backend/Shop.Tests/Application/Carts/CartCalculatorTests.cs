@@ -1,6 +1,7 @@
 using Shop.Application.Carts;
 using Shop.Application.Products;
 using Shop.Domain.Common;
+using Shop.Domain.DiscountCodes;
 using Shop.Domain.Products;
 
 namespace Shop.Tests.Application.Carts;
@@ -170,6 +171,35 @@ public class CartCalculatorTests
         Assert.Equal(0m, summary.Savings);
         Assert.Equal(0m, summary.Total);
         Assert.False(summary.CanCheckOut);
+    }
+
+    [Fact]
+    public void MinimumAndNotBetterUseOnlyAvailableLinesAtOwnPrices()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var code = new DiscountCode
+        {
+            Code = "SAVE",
+            Kind = DiscountCodeKind.Percent,
+            Percent = 20,
+            MinOrderUsd = 17,
+            StartAt = now,
+            EndAt = now.AddHours(1),
+            IsActive = true
+        };
+        var products = new Dictionary<int, ProductCardWithStockDto>
+        {
+            [1] = Product(1, 3, 100000, 20, salePercent: 20),
+            [2] = Product(2, 0, 100000, 20)
+        };
+        CartSummaryDto Calculate() => CartCalculator.Calculate(CurrencyCode.Usd, [new(1, 1), new(2, 1)], products, code.Code, code, now);
+        Assert.Equal(new DiscountCodeErrorDto(DiscountCodeError.BelowMinimum, 17), Calculate().DiscountCodeError);
+        code.MinOrderUsd = 16;
+        var summary = Calculate();
+        Assert.Equal(new DiscountCodeErrorDto(DiscountCodeError.NotBetter, null), summary.DiscountCodeError);
+        Assert.Null(summary.DiscountCode);
+        Assert.Equal(16, summary.Total);
+        Assert.Null(summary.Items[1].CodeDiscount);
     }
 
     private static ProductCardWithStockDto Product(

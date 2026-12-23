@@ -15,6 +15,7 @@ export type OrderTrackingItem = {
   originalUnitPrice: number;
   discountPercent: number | null;
   unitPrice: number;
+  codeDiscount: number;
   lineTotal: number;
 };
 
@@ -42,6 +43,8 @@ export type OrderTracking = {
   paymentStatus: PaymentStatus;
   items: OrderTrackingItem[];
   itemsTotal: number;
+  discountCode: string | null;
+  discountAmount: number;
   shippingFee: number | null;
   total: number;
   amountDue: number;

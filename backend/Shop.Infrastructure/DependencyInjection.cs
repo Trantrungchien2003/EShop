@@ -12,6 +12,7 @@ using Shop.Application.Brands;
 using Shop.Application.Categories;
 using Shop.Application.Chats;
 using Shop.Application.Customers;
+using Shop.Application.DiscountCodes;
 using Shop.Application.Discounts;
 using Shop.Application.Files;
 using Shop.Application.Leads;
@@ -69,6 +70,7 @@ public static class DependencyInjection
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<IDiscountCodeRepository, DiscountCodeRepository>();
         services.AddScoped<IChatRepository, ChatRepository>();
         services.Configure<AiOptions>(configuration.GetSection(AiOptions.SectionName));
         services.AddSingleton<IChatClientProvider, AiChatClientProvider>();

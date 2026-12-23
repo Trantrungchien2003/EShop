@@ -1,4 +1,8 @@
-import type { CartSummary } from "@/lib/cart/cart-summary";
+import type {
+  CartSummary,
+  DiscountCodeError,
+  DiscountCodeErrorReason,
+} from "@/lib/cart/cart-summary";
 import { isValidEmail, isValidVietnamPhone } from "@/lib/contact-validation";
 import type { Locale } from "@/lib/i18n/locales";
 import type { OrderTracking, PaymentMethod } from "@/lib/orders/types";
@@ -66,6 +70,7 @@ export type OrderSubmitPayloadWithoutRequestId = {
   hasConsented: true;
   items: OrderSubmitItem[];
   expectedTotal: number;
+  discountCode?: string;
 };
 
 export type OrderSubmitPayload = OrderSubmitPayloadWithoutRequestId & {
@@ -76,6 +81,11 @@ export type PlaceOrderResult =
   | { status: "created"; order: OrderTracking }
   | { status: "invalid"; errors: Record<string, string[]> }
   | { status: "priceChanged"; cart: CartSummary }
+  | {
+      status: "discountCode";
+      discountCodeError: DiscountCodeError;
+      cart: CartSummary;
+    }
   | { status: "itemsUnavailable"; cart: CartSummary | null }
   | { status: "tooManyRequests" }
   | { status: "failed" };
@@ -116,6 +126,7 @@ export function resolveRequestId(
       quantity,
     })),
     expectedTotal: payload.expectedTotal,
+    discountCode: payload.discountCode ?? null,
   });
 
   return resolveSharedRequestId(previous, payloadKey, createId);
@@ -149,6 +160,8 @@ export function buildOrderSubmitPayload(
     ? values.paymentMethod
     : "cashOnDelivery";
 
+  const appliedCode = summary.discountCode?.code.trim() || undefined;
+
   return {
     language: locale,
     customerName: values.customerName.trim(),
@@ -165,6 +178,7 @@ export function buildOrderSubmitPayload(
       quantity,
     })),
     expectedTotal: summary.total,
+    ...(appliedCode ? { discountCode: appliedCode } : {}),
   };
 }
 
@@ -284,6 +298,39 @@ function isOrderTracking(value: unknown): value is OrderTracking {
   );
 }
 
+const DISCOUNT_CODE_ERROR_REASONS: ReadonlySet<string> = new Set<string>([
+  "notFound",
+  "notStarted",
+  "ended",
+  "usedUp",
+  "belowMinimum",
+  "notForCurrency",
+  "notBetter",
+]);
+
+function isDiscountCodeError(value: unknown): value is DiscountCodeError {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.reason === "string" &&
+    DISCOUNT_CODE_ERROR_REASONS.has(record.reason) &&
+    (record.minimum === null ||
+      record.minimum === undefined ||
+      typeof record.minimum === "number")
+  );
+}
+
+function normalizeDiscountCodeError(
+  value: DiscountCodeError,
+): DiscountCodeError {
+  return {
+    reason: value.reason as DiscountCodeErrorReason,
+    minimum: typeof value.minimum === "number" ? value.minimum : null,
+  };
+}
+
 /** Parses the HTTP status and JSON body returned by POST /api/orders. */
 export function parsePlaceOrderResponse(
   status: number,
@@ -302,11 +349,31 @@ export function parsePlaceOrderResponse(
   }
 
   if (status === 409 && typeof body === "object" && body !== null) {
-    const record = body as { reason?: unknown; cart?: unknown };
+    const record = body as {
+      reason?: unknown;
+      cart?: unknown;
+      discountCodeError?: unknown;
+    };
     const cart = isCartSummary(record.cart) ? record.cart : null;
 
     if (record.reason === "itemsUnavailable") {
       return { status: "itemsUnavailable", cart };
+    }
+
+    if (record.reason === "discountCode" && cart) {
+      if (!cart.canCheckOut) {
+        return { status: "itemsUnavailable", cart };
+      }
+      const rawError = isDiscountCodeError(record.discountCodeError)
+        ? record.discountCodeError
+        : isDiscountCodeError(cart.discountCodeError)
+          ? cart.discountCodeError
+          : { reason: "notFound" as const, minimum: null };
+      return {
+        status: "discountCode",
+        discountCodeError: normalizeDiscountCodeError(rawError),
+        cart,
+      };
     }
 
     if (record.reason === "priceChanged" && cart) {

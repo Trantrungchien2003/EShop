@@ -5,6 +5,7 @@ using Shop.Domain.Brands;
 using Shop.Domain.Categories;
 using Shop.Domain.Chats;
 using Shop.Domain.Common;
+using Shop.Domain.DiscountCodes;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 using Shop.Domain.Payments;
@@ -27,6 +28,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     private const string Collation = "Latin1_General_100_CI_AS";
 
     public DbSet<Brand> Brands => Set<Brand>();
+
+    public DbSet<DiscountCode> DiscountCodes => Set<DiscountCode>();
 
     public DbSet<Category> Categories => Set<Category>();
 

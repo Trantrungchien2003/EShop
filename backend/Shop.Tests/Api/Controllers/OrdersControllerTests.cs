@@ -585,6 +585,52 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         Assert.Null(usdTracked.BankTransfer);
     }
 
+    [Fact]
+    public async Task LastUseIsAtomicAndCancellationReturnsItAsync()
+    {
+        var product = await CreateProductAsync(await AddCategoryAsync("Code category"), await AddBrandAsync("Code brand"));
+        var now = DateTimeOffset.UtcNow;
+        using var created = await _administrator.PostAsJsonAsync(new Uri("/api/admin/discount-codes", UriKind.Relative),
+            new { code = "LAST10", kind = "percent", percent = 10, startAt = now.AddDays(-1), endAt = now.AddDays(1), isActive = true, maxUses = 1 });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var path = created.Headers.Location!;
+        var request = CreateValidRequest(Guid.NewGuid(), [new(product.Id, 2)], 1800000m) with { DiscountCode = " last10 " };
+        using var summary = await _customer.PostAsJsonAsync(new Uri("/api/cart/summary", UriKind.Relative),
+            new CartSummaryRequest(Language.Vi, CurrencyCode.Vnd, request.Items, request.DiscountCode), _jsonOptions);
+        var cart = await summary.Content.ReadFromJsonAsync<CartSummaryDto>(_jsonOptions);
+        Assert.Equal("LAST10", cart!.DiscountCode!.Code);
+        Assert.Equal(200000, cart.CodeDiscount);
+        Assert.Equal(1800000, cart.Total);
+
+        var other = request with { RequestId = Guid.NewGuid() };
+        var responses = await Task.WhenAll(_customer.PostAsJsonAsync(_ordersPath, request, _jsonOptions),
+            _customer.PostAsJsonAsync(_ordersPath, other, _jsonOptions));
+        using var winner = Assert.Single(responses, x => x.StatusCode == HttpStatusCode.Created);
+        using var loser = Assert.Single(responses, x => x.StatusCode == HttpStatusCode.Conflict);
+        var rejection = await loser.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("discountCode", rejection.GetProperty("reason").GetString());
+        Assert.Equal("usedUp", rejection.GetProperty("discountCodeError").GetProperty("reason").GetString());
+        Assert.Equal(2000000, rejection.GetProperty("cart").GetProperty("total").GetDecimal());
+        Assert.Equal(0, await CountOrdersByRequestIdAsync(loser == responses[0] ? request.RequestId : other.RequestId));
+        var tracking = await winner.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions);
+        Assert.Equal("LAST10", tracking!.DiscountCode);
+        Assert.Equal(200000, tracking.DiscountAmount);
+        Assert.Equal(200000, Assert.Single(tracking.Items).CodeDiscount);
+        Assert.Equal(1800000, tracking.Total);
+        Assert.Equal(1, (await _administrator.GetFromJsonAsync<JsonElement>(path)).GetProperty("usedCount").GetInt32());
+
+        await using var scope = api.Services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        var order = await context.Orders.SingleAsync(x => x.Code == tracking.Code);
+        using var cancelled = await _administrator.PostAsJsonAsync(new Uri($"/api/admin/orders/{order.Id}/status", UriKind.Relative),
+            new ChangeOrderStatusRequest(OrderStatus.Cancelled, order.Version, null, "Cancel"), _jsonOptions);
+        Assert.Equal(HttpStatusCode.NoContent, cancelled.StatusCode);
+        Assert.Equal(0, (await _administrator.GetFromJsonAsync<JsonElement>(path)).GetProperty("usedCount").GetInt32());
+        using var deleted = await _administrator.DeleteAsync(path);
+        Assert.Equal(HttpStatusCode.Conflict, deleted.StatusCode);
+        Assert.Equal("inUse", (await deleted.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("reason").GetString());
+    }
+
     private static int NextNumber() => Interlocked.Increment(ref _lastNumber);
 
     private static PlaceOrderRequest CreateValidRequest(

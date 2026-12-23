@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   Store,
   Tag,
+  Ticket,
   Users,
   Warehouse,
   Wrench,
@@ -86,6 +87,12 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   { href: "/admin/brands", label: "Thương hiệu", icon: Tag, allowed: [] },
   { href: "/admin/discounts", label: "Khuyến mãi", icon: Percent, allowed: [] },
+  {
+    href: "/admin/discount-codes",
+    label: "Mã giảm giá",
+    icon: Ticket,
+    allowed: [],
+  },
   { href: "/admin/reports", label: "Báo cáo", icon: BarChart3, allowed: [] },
   { href: "/admin/staff", label: "Nhân viên", icon: Users, allowed: [] },
   {

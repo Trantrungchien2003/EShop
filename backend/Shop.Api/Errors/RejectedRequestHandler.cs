@@ -109,6 +109,11 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
             return false;
         }
 
+        if (exception is OrderRejectedException { Reason: OrderRejectionReason.DiscountCode } rejection)
+        {
+            problem.Extensions["discountCodeError"] = rejection.Cart.DiscountCodeError;
+        }
+
         problem.Title = exception.Message;
         httpContext.Response.StatusCode = problem.Status!.Value;
         return await problemDetails.TryWriteAsync(
@@ -118,6 +123,7 @@ public class RejectedRequestHandler(IProblemDetailsService problemDetails) : IEx
     private static string FormatRejectionReason(OrderRejectionReason reason) => reason switch
     {
         OrderRejectionReason.ItemsUnavailable => "itemsUnavailable",
+        OrderRejectionReason.DiscountCode => "discountCode",
         OrderRejectionReason.PriceChanged => "priceChanged",
         _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, null),
     };

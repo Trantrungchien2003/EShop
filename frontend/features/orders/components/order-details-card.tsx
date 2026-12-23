@@ -51,6 +51,7 @@ export function OrderDetailsCard({
             const hasDiscount =
               item.unitPrice < item.originalUnitPrice ||
               (item.discountPercent !== null && item.discountPercent > 0);
+            const hasCodeDiscount = item.codeDiscount > 0;
 
             return (
               <li
@@ -99,6 +100,13 @@ export function OrderDetailsCard({
                       </>
                     )}
                   </div>
+                  {hasCodeDiscount && (
+                    <p className="text-xs font-medium price text-(--sale) sm:text-sm">
+                      {formatTemplate(labels.itemCodeDiscount, {
+                        amount: formatPrice(item.codeDiscount, currency),
+                      })}
+                    </p>
+                  )}
                 </div>
 
                 <p className="shrink-0 text-sm font-semibold price text-foreground sm:text-base">
@@ -150,14 +158,27 @@ export function OrderDetailsCard({
 
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-muted-foreground">{labels.itemsTotal}</dt>
-            <dd className="font-medium text-foreground">
+            <dd className="font-medium price text-foreground">
               {formatPrice(order.itemsTotal, currency)}
             </dd>
           </div>
 
+          {order.discountCode && (
+            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+              <dt className="min-w-0 break-words">
+                {formatTemplate(labels.discountCodeLine, {
+                  code: order.discountCode,
+                })}
+              </dt>
+              <dd className="shrink-0 font-medium price">
+                −{formatPrice(order.discountAmount, currency)}
+              </dd>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <dt className="text-muted-foreground">{labels.shippingFee}</dt>
-            <dd className="font-medium text-foreground">
+            <dd className="font-medium price text-foreground">
               {order.shippingFee === null
                 ? labels.shippingFeePending
                 : formatPrice(order.shippingFee, currency)}
@@ -166,12 +187,12 @@ export function OrderDetailsCard({
 
           <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
             <dt>{labels.total}</dt>
-            <dd>{formatPrice(order.total, currency)}</dd>
+            <dd className="price">{formatPrice(order.total, currency)}</dd>
           </div>
 
           <div className="flex items-baseline justify-between gap-4 rounded-lg bg-muted/50 px-3 py-2.5 text-base font-bold text-foreground">
             <dt>{labels.amountDue}</dt>
-            <dd className="text-primary">
+            <dd className="price text-primary">
               {formatPrice(order.amountDue, currency)}
             </dd>
           </div>

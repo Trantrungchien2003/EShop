@@ -232,6 +232,15 @@ export function OrderDetailView({
                               × {item.quantity}
                             </span>
                           </div>
+                          {item.codeDiscount > 0 && (
+                            <p className="text-xs font-medium text-destructive tabular-nums">
+                              Mã giảm giá: −
+                              {formatPrice(
+                                item.codeDiscount,
+                                fromApiCurrency(order.currency),
+                              )}
+                            </p>
+                          )}
                           <p
                             className={cn(
                               "text-xs",
@@ -400,9 +409,20 @@ export function OrderDetailView({
                             {item.quantity}
                           </TableCell>
                           <TableCell className="text-right font-medium tabular-nums">
-                            {formatPrice(
-                              item.lineTotal,
-                              fromApiCurrency(order.currency),
+                            <div>
+                              {formatPrice(
+                                item.lineTotal,
+                                fromApiCurrency(order.currency),
+                              )}
+                            </div>
+                            {item.codeDiscount > 0 && (
+                              <div className="text-xs font-normal text-destructive">
+                                Mã giảm giá: −
+                                {formatPrice(
+                                  item.codeDiscount,
+                                  fromApiCurrency(order.currency),
+                                )}
+                              </div>
                             )}
                           </TableCell>
                           <TableCell
@@ -432,6 +452,18 @@ export function OrderDetailView({
                     )}
                   </span>
                 </div>
+                {order.discountCode && (
+                  <div className="flex items-center justify-between gap-4 text-destructive">
+                    <span>Mã giảm giá ({order.discountCode})</span>
+                    <span className="font-medium tabular-nums">
+                      −
+                      {formatPrice(
+                        order.discountAmount,
+                        fromApiCurrency(order.currency),
+                      )}
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-muted-foreground">Phí vận chuyển</span>
                   <span className="tabular-nums">

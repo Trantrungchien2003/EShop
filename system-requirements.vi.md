@@ -214,8 +214,8 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 | Downloads | ProductId, Title, FileName, SizeBytes, Url | 1 |
 | ProductAccessories | ProductId, AccessoryId, SortOrder | 1 |
 | StoreSettings | StoreName, AddressVi, AddressEn, Phone, ZaloPhone, WhatsAppPhone, Email, TaxCode, NotificationEmail, BankBin, BankName, BankAccountNumber, BankAccountName (một dòng) | 1 |
-| Orders | Code, RequestId, UserId (có thể trống), CustomerName, Phone, Email (có thể trống), Province, Address, Note, Language, ConsentAt, ShippingFee (trống đến khi nhân viên xác nhận), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống) | 1 |
-| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (số tháng bảo hành chép từ sản phẩm lúc đặt đơn, như giá; đơn cũ lấy theo sản phẩm hiện tại khi chuyển đổi dữ liệu) (đợt 3) | 1 |
+| Orders | Code, RequestId, UserId (có thể trống), CustomerName, Phone, Email (có thể trống), Province, Address, Note, Language, ConsentAt, ShippingFee (trống đến khi nhân viên xác nhận), PaidAmount, Total, Status, PaymentMethod, PaymentStatus, CountryCode, CurrencyCode, LeadId (có thể trống); từ đợt 4 thêm DiscountCodeId, DiscountCode (mã như đã nhập, giữ lại khi mã bị xóa) và DiscountAmount (số tiền mã đã giảm) | 1 |
+| OrderItems | OrderId, ProductId, Sku, ProductName, Quantity, OriginalUnitPrice, DiscountPercent, UnitPrice; WarrantyMonths (số tháng bảo hành chép từ sản phẩm lúc đặt đơn, như giá; đơn cũ lấy theo sản phẩm hiện tại khi chuyển đổi dữ liệu) (đợt 3); CodeDiscount (số tiền mã giảm giá đã giảm trên dòng này, 0 khi giá riêng của sản phẩm thấp hơn) (đợt 4) | 1 |
 | OrderLogs | OrderId, Kind (trạng thái, phí vận chuyển, thanh toán hoặc ghi chú), Status, Amount, UserId, Note, CreatedAt | 1 |
 | Leads | RequestId, Language, Name, Phone, Email (bắt buộc số điện thoại hoặc email), CountryCode, Message, ProductId, Quantity, Source, Status, StaffNote, AssignedToId, ConsentAt, Version; ChatSessionId cho yêu cầu gửi từ khung chat AI (đợt 2) | 1 |
 | ChatSessions, ChatMessages | Number (số cho nhân viên; mã Id chỉ khách giữ), Language, Currency, UserMessageCount, HandoffReason, HandoffSummary, CreatedAt, UpdatedAt; mỗi tin nhắn: SessionId, Role, Content, CreatedAt | 2 |
@@ -226,7 +226,8 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 | Warranties | SerialId (duy nhất), OrderItemId, StartDate, EndDate, CreatedAt | 3 |
 | RepairTickets | Code, RequestId, Language, SerialNumber (khách nhập), SerialId (khi tìm thấy), ProductId, ProductText (khách tự mô tả khi không có serial), Problem, CustomerName, Phone, Email (không bắt buộc), ConsentAt, Status, StaffNote, ChatSessionId (cho yêu cầu gửi từ khung chat AI), CreatedAt, UpdatedAt, Version | 3 |
 | RepairTicketLogs | TicketId, Status, Note, UserId, CreatedAt | 3 |
-| Coupons, Reviews, Posts | theo chức năng | 4 |
+| DiscountCodes | Code (duy nhất, lưu đã cắt khoảng trắng và viết hoa), Kind (Percent hoặc Amount), Percent, AmountVnd, AmountUsd, MinOrderVnd, MinOrderUsd, StartAt, EndAt, MaxUses (trống = không giới hạn), UsedCount, IsActive, Note (cho nhân viên), CreatedAt, Version | 4 |
+| Reviews, Posts | theo chức năng | 4 |
 
 ## 7. API chính
 
@@ -240,8 +241,9 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 | GET /api/products/compare | Tối đa 4 sản phẩm đang hiện đặt cạnh nhau: giá, giảm giá, còn hàng hay không, thương hiệu, danh mục, bảo hành và thông số |
 | GET /api/products/{slug} | Chi tiết sản phẩm |
 | GET /api/products/{id}/accessories | Phụ kiện đang hiển thị của sản phẩm |
-| POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng |
-| POST /api/orders | Tạo đơn |
+| POST /api/cart/summary | Giá, tổng tiền và tình trạng hàng hiện tại của giỏ hàng; từ đợt 4 nhận thêm mã giảm giá (không bắt buộc) và trả về số tiền mã giảm hoặc lý do mã không dùng được (giới hạn số lần mỗi phút) |
+| POST /api/orders | Tạo đơn, từ đợt 4 kèm mã giảm giá (không bắt buộc) |
+| GET, POST /api/admin/discount-codes; GET, PUT, DELETE /api/admin/discount-codes/{id} | Mã giảm giá (quản trị viên): xem danh sách kèm số lần dùng, tạo, sửa, xóa mã chưa dùng lần nào (đợt 4) |
 | POST /api/orders/lookup | Tra cứu đơn bằng mã đơn và số điện thoại (dùng POST để số điện thoại không nằm trong địa chỉ và nhật ký) |
 | GET /api/store | Thông tin liên hệ của cửa hàng |
 | POST /api/leads | Gửi yêu cầu báo giá |
@@ -299,6 +301,8 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 - Giá đã giảm = giá gốc × (100 − %) / 100, làm tròn đến 1.000 VND hoặc 0,01 USD gần nhất. Server tính lại khi khách đặt hàng; nếu giá đã đổi so với lúc mở giỏ, khách phải xác nhận giá mới.
 - Đợt giảm giá không được bắt đầu trong quá khứ. Đợt sắp diễn ra được sửa hoặc xóa; đợt đang chạy chỉ được đổi giờ kết thúc hoặc kết thúc sớm; đợt đã kết thúc được giữ làm lịch sử. Tạo một đợt cho nhiều sản phẩm thì lưu tất cả hoặc không lưu sản phẩm nào.
 - Lọc và sắp xếp theo giá dùng giá đã giảm.
+- Kết hợp các mức giảm (cửa hàng quyết định ngày 23/12/2026): các mức giảm không bao giờ cộng dồn trên cùng một sản phẩm; khách luôn được mức có lợi nhất. Giá riêng của sản phẩm là giá thấp nhất trong giá khuyến mãi, từ đợt 4 thêm giá theo số lượng trong giỏ và, với đại lý đã đăng nhập, giá đại lý. Mã giảm giá được so với giá riêng theo từng dòng: mã theo phần trăm giảm phần trăm đó trên giá gốc của mỗi dòng; mã theo số tiền được chia cho các dòng theo tỉ lệ giá trị tính bằng giá gốc, dòng cuối nhận phần lẻ do làm tròn. Mỗi dòng trả mức thấp hơn giữa giá riêng và giá gốc trừ phần mã. Số tiền mã giảm thêm so với giá riêng là số tiền giảm của mã trên đơn; nếu mã không giảm thêm được gì thì mã bị từ chối vì giá hiện tại đã tốt hơn.
+- Mã giảm giá (đợt 4): quản trị viên tạo mã theo phần trăm (1 đến 90, dùng cho cả hai loại tiền) hoặc theo số tiền VND và/hoặc USD (không bao giờ quy đổi), có ngày bắt đầu, ngày kết thúc, đơn tối thiểu theo từng loại tiền (không bắt buộc) và số lần dùng (không bắt buộc). Mã không phân biệt chữ hoa thường, dài 3 đến 30 ký tự gồm chữ, số, "-" hoặc "_", và không trùng. Mỗi đơn dùng một mã. Đơn tối thiểu so với giỏ hàng tính theo giá riêng, không tính phí giao hàng. Mã bị từ chối kèm lý do: không có hoặc đã tắt, chưa bắt đầu, đã hết hạn, hết lượt dùng, chưa đủ đơn tối thiểu (kèm mức tối thiểu), không dùng cho loại tiền này, hoặc không tốt hơn giá hiện tại. Khi đặt đơn, mã được kiểm tra lại và tính một lượt dùng; nếu mã không còn dùng được thì đơn không được lưu và khách thấy tổng tiền mới cùng lý do. Hủy đơn trả lại lượt dùng. Mã đã dùng không xóa được, chỉ tắt hoặc cho hết hạn; sửa mã không làm thay đổi các đơn đã đặt. Mã chỉ áp dụng cho sản phẩm giá cố định khách tự đặt, không cho báo giá, báo giá PDF hay đơn nhân viên tạo từ yêu cầu báo giá. Trợ lý AI không bao giờ tiết lộ hay bịa mã.
 - Ẩn danh mục hoặc thương hiệu sẽ bỏ mục đó khỏi menu và bộ lọc; sản phẩm thuộc mục đó vẫn bán. Muốn ngừng bán một sản phẩm thì ẩn chính sản phẩm đó.
 - Tồn kho: tồn kho trừ khi xác nhận đơn và hoàn lại khi hủy đơn. Mọi thay đổi tồn kho, gồm cả xác nhận và hủy đơn, đều ghi một dòng `StockMovements` trong cùng giao dịch. Tồn kho luôn bằng tổng các lần nhập xuất và không bao giờ âm.
 - Chuyển sang đợt 3: mỗi sản phẩm đang có hàng nhận một dòng `Opening` bằng tồn hiện tại.
@@ -362,9 +366,9 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 - [x] Bộ 30 câu hỏi mẫu: giá và thông số AI trả lời khớp database.
 - [x] Hỏi sản phẩm không bán, AI nói không có và không bịa.
 - [x] Yêu cầu gặp nhân viên tạo được thông báo.
-- [ ] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
+- [x] Thanh toán thử thành công và thất bại đều cập nhật đúng đơn.
 
-Thông báo cho nhân viên đã được kiểm tra bằng test API: yêu cầu gửi từ chat đưa email cho nhân viên vào hàng đợi, email dẫn tới cuộc trò chuyện theo số của nó (23/12/2026). VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNPay ký; tiêu chí thanh toán chờ chạy thử trên sandbox VNPay bằng tài khoản thử của cửa hàng (#37).
+Thông báo cho nhân viên đã được kiểm tra bằng test API: yêu cầu gửi từ chat đưa email cho nhân viên vào hàng đợi, email dẫn tới cuộc trò chuyện theo số của nó (23/12/2026). Ngày 23/12/2026 đã thanh toán qua sandbox VNPay bằng tài khoản thử của cửa hàng: giao dịch thành công ghi đơn đã trả đúng một lần (tải lại trang kết quả không ghi thêm), giao dịch bị hủy giữ đơn chưa trả cho đến khi khách trả lại. Địa chỉ IPN sẽ nhập trong cổng merchant khi website có địa chỉ HTTPS công khai (#50).
 
 **So sánh và yêu thích (KH-14, làm sớm từ đợt 4)**
 
@@ -393,13 +397,28 @@ Thông báo cho nhân viên đã được kiểm tra bằng test API: yêu cầu
 
 Đã kiểm tra trên trình duyệt và bằng test API ngày 23/12/2026.
 
-**Đợt 4:** viết tiêu chí trước khi bắt đầu đợt.
+**Đợt 4**
+
+Thứ tự làm (cửa hàng quyết định ngày 23/12/2026): mã giảm giá trước.
+
+- [x] Mã giảm giá hợp lệ giảm tổng tiền theo quy tắc của mã; mã sai, hết hạn, hết lượt hoặc chưa đủ đơn tối thiểu đều nói rõ lý do (#58).
+- [x] Đơn hàng lưu mã và số tiền mã đã giảm, và hủy đơn trả lại lượt dùng (#58).
+- [ ] Mã giảm giá, giá khuyến mãi, giá theo số lượng và giá đại lý không bao giờ cộng dồn trên cùng một sản phẩm; khách trả mức thấp nhất (#58, #59, #60).
+- [ ] Server áp giá theo số lượng có trong giỏ và đơn, và trang sản phẩm hiện các mức giá (#59).
+- [ ] Đại lý đã đăng nhập thấy và trả giá đại lý; người khác không thấy, và giá đại lý không bao giờ nằm trong trang được lưu đệm, sitemap hay dữ liệu có cấu trúc (#60).
+- [ ] Chỉ khách đã nhận hàng mới đánh giá được sản phẩm, mỗi người một lần; trang sản phẩm hiện các đánh giá và điểm trung bình, và nhân viên ẩn được đánh giá (#56).
+- [ ] Khách đặt câu hỏi trên trang sản phẩm có xin đồng ý và giới hạn số lần; chỉ câu đã trả lời mới hiện (#57).
+- [ ] Quản trị viên viết, xem trước, đăng và ẩn bài viết bằng hai ngôn ngữ, có trong sitemap kèm dữ liệu có cấu trúc (#61).
+- [ ] Banner khuyến mãi chỉ hiện trong khoảng ngày của nó và theo quy tắc của banner chính (#62).
+- [ ] Nhân viên bán hàng tìm khách theo tên, số điện thoại hoặc email và thấy đơn, yêu cầu, cuộc trò chuyện, ghi chú và lịch chăm sóc (#63).
+- [ ] AI soạn mô tả sản phẩm chỉ từ dữ liệu của sản phẩm, và lưu vẫn do nhân viên bấm (#64).
+- [ ] Khi có Zalo Official Account của cửa hàng, khách đồng ý sẽ nhận cập nhật đơn qua Zalo (#65).
 
 ## 11. Cần chốt thêm
 
 - Đơn quốc tế giao tới những nước nào?
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
-- Khi có khách thật, trợ lý AI giữ gói miễn phí của Gemini hay chuyển sang gói trả phí (xem mục 9)?
+- Trợ lý AI giữ gói miễn phí của Gemini khi có khách thật (cửa hàng quyết định ngày 23/12/2026); chính sách bảo mật và lời nhắc trong khung chat đã nói Google có thể đọc các cuộc trò chuyện. Chuyển sang gói trả phí hoặc Claude thì phải sửa cả hai (xem mục 9).
 - Có cần đồng bộ kho với phần mềm đang dùng không? Giả định tạm dùng cho tới khi cửa hàng xác nhận: EShop là nơi duy nhất ghi tồn kho; nếu sau này cần đồng bộ với phần mềm đang dùng, sẽ làm bằng cách nhập các lần nhập xuất.
 - Những sản phẩm nào có số serial? Giả định tạm dùng cho tới khi cửa hàng xác nhận: mỗi sản phẩm có cài đặt "theo dõi số serial" riêng, và cửa hàng sẽ cho biết sản phẩm nào cần.
 - Cửa hàng chọn nhà cung cấp hóa đơn điện tử nào? Giả định tạm dùng cho tới khi cửa hàng xác nhận: hóa đơn điện tử (phần còn lại của QT-08) chờ cửa hàng chọn nhà cung cấp và không nằm trong thiết kế đợt 3 này.

@@ -14,4 +14,5 @@ public sealed record AdminOrderItemDto(
     int Stock,
     int Id,
     bool TracksSerials,
-    IReadOnlyList<string> SerialNumbers);
+    IReadOnlyList<string> SerialNumbers,
+    decimal CodeDiscount);

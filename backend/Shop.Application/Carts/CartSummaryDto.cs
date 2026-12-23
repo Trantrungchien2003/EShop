@@ -9,4 +9,7 @@ public sealed record CartSummaryDto(
     decimal Subtotal,
     decimal Savings,
     decimal Total,
-    bool CanCheckOut);
+    bool CanCheckOut,
+    decimal CodeDiscount = 0,
+    AppliedDiscountCodeDto? DiscountCode = null,
+    DiscountCodeErrorDto? DiscountCodeError = null);

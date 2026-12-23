@@ -1,11 +1,13 @@
 using Shop.Application.Carts;
 using Shop.Application.Common;
+using Shop.Application.DiscountCodes;
 using Shop.Application.Leads;
 using Shop.Application.Notifications;
 using Shop.Application.Payments;
 using Shop.Application.Products;
 using Shop.Application.Stores;
 using Shop.Domain.Common;
+using Shop.Domain.DiscountCodes;
 using Shop.Domain.Leads;
 using Shop.Domain.Orders;
 
@@ -14,6 +16,7 @@ namespace Shop.Application.Orders;
 /// <summary>Places customer orders, creates orders from leads and looks up customer-safe tracking information.</summary>
 public class OrderService(
     IOrderRepository orders,
+    IDiscountCodeRepository codes,
     ILeadRepository leads,
     ICatalogRepository catalog,
     IStoreSettingsRepository storeSettings,
@@ -48,23 +51,29 @@ public class OrderService(
         var validated = ValidateCustomerOrder(request, vnPay.IsEnabled);
         var currency = CountryCode.CurrencyFor(validated.CountryCode);
         var productIds = request.Items.Select(item => item.ProductId).ToArray();
-        var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, cancellationToken);
-        var cart = CartCalculator.Calculate(currency, request.Items, productsById);
-
-        if (!cart.CanCheckOut)
-        {
-            throw new OrderRejectedException(OrderRejectionReason.ItemsUnavailable, cart);
-        }
-
-        if (request.ExpectedTotal != cart.Total)
-        {
-            throw new OrderRejectedException(OrderRejectionReason.PriceChanged, cart);
-        }
-
-        var lines = BuildSnapshotsFromCart(cart, productsById);
-        var now = timeProvider.GetUtcNow();
+        var normalized = DiscountCode.Normalize(request.DiscountCode);
         for (var attempt = 0; attempt < MaxCodeAttempts; attempt++)
         {
+            var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, cancellationToken);
+            var code = normalized.Length == 0 ? null : await codes.FindByCodeAsync(normalized, cancellationToken);
+            var now = timeProvider.GetUtcNow();
+            var cart = CartCalculator.Calculate(currency, request.Items, productsById, normalized, code, now);
+            if (cart.DiscountCodeError != null)
+            {
+                throw new OrderRejectedException(OrderRejectionReason.DiscountCode, cart);
+            }
+
+            if (!cart.CanCheckOut)
+            {
+                throw new OrderRejectedException(OrderRejectionReason.ItemsUnavailable, cart);
+            }
+
+            if (request.ExpectedTotal != cart.Total)
+            {
+                throw new OrderRejectedException(OrderRejectionReason.PriceChanged, cart);
+            }
+
+            var lines = BuildSnapshotsFromCart(cart, productsById);
             var order = CreateOrder(
                 request.RequestId,
                 validated,
@@ -75,6 +84,9 @@ public class OrderService(
                 consentAt: now,
                 createdAt: now,
                 createdByUserId: null);
+            order.DiscountCodeId = code?.Id;
+            order.DiscountCode = code?.Code;
+            code?.Use();
             if (await orders.TryAddAsync(order, cancellationToken))
             {
                 QueueOrderPlaced(order.Id);
@@ -526,7 +538,7 @@ public class OrderService(
                 productsById[line.ProductId].WarrantyMonths,
                 originalUnitPrice,
                 discountPercent,
-                unitPrice));
+                unitPrice, line.CodeDiscount ?? 0m));
         }
 
         return lines;
@@ -575,6 +587,7 @@ public class OrderService(
                 OriginalUnitPrice = line.OriginalUnitPrice,
                 DiscountPercent = line.DiscountPercent,
                 UnitPrice = line.UnitPrice,
+                CodeDiscount = line.CodeDiscount,
             });
         }
 
@@ -628,7 +641,7 @@ public class OrderService(
                     item.OriginalUnitPrice,
                     item.DiscountPercent,
                     item.UnitPrice,
-                    item.LineTotal)),
+                    item.LineTotal, item.CodeDiscount)),
         ];
 
         return new(
@@ -646,7 +659,7 @@ public class OrderService(
             order.AmountDue,
             BuildHistory(order.Logs),
             bankTransfer,
-            OnlinePaymentRules.CanPay(order, vnPay.IsEnabled));
+            OnlinePaymentRules.CanPay(order, vnPay.IsEnabled), order.DiscountCode, order.DiscountAmount);
     }
 
     private static List<OrderHistoryEntryDto> BuildHistory(IEnumerable<OrderLog> logs)
@@ -689,5 +702,5 @@ public class OrderService(
         int WarrantyMonths,
         decimal OriginalUnitPrice,
         int DiscountPercent,
-        decimal UnitPrice);
+        decimal UnitPrice, decimal CodeDiscount = 0m);
 }

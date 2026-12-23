@@ -108,6 +108,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("SignIn:AttemptsPerMinute", $"{SignInsPerMinute}");
         builder.UseSetting("RateLimits:ChangePasswordPerMinute", $"{ChangePasswordsPerMinute}");
         builder.UseSetting("RateLimits:OrdersPerMinute", $"{OrdersPerMinute}");
+        builder.UseSetting("RateLimits:CartSummariesPerMinute", "10000");
         builder.UseSetting("RateLimits:LookupsPerMinute", $"{LookupsPerMinute}");
         builder.UseSetting("RateLimits:WarrantyLookupsPerMinute", $"{WarrantyLookupsPerMinute}");
         builder.UseSetting("RateLimits:LeadsPerMinute", $"{LeadsPerMinute}");

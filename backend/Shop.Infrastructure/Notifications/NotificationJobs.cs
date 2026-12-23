@@ -94,9 +94,13 @@ public class NotificationJobs(
         {
             text.AppendLine(
                 CultureInfo.InvariantCulture,
-                $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}");
+                $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}{LineDiscount(order, item)}");
         }
 
+        if (order.DiscountCode != null)
+        {
+            text.AppendLine(DiscountLabel(order, false));
+        }
         text.AppendLine(CultureInfo.InvariantCulture, $"Tổng tiền: {total}");
         text.AppendLine(CultureInfo.InvariantCulture, $"Xem chi tiết: {adminUrl}");
 
@@ -116,10 +120,14 @@ public class NotificationJobs(
         {
             html.Append(
                 CultureInfo.InvariantCulture,
-                $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}</li>");
+                $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}{Encode(LineDiscount(order, item))}</li>");
         }
 
         html.Append("</ul>");
+        if (order.DiscountCode != null)
+        {
+            html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(DiscountLabel(order, false))}</p>");
+        }
         html.Append(CultureInfo.InvariantCulture, $"<p><strong>Tổng tiền:</strong> {Encode(total)}</p>");
         html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(adminUrl)}\">{Encode(adminUrl)}</a></p>");
         html.Append("</body></html>");
@@ -160,9 +168,13 @@ public class NotificationJobs(
             {
                 text.AppendLine(
                     CultureInfo.InvariantCulture,
-                    $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}");
+                    $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}{LineDiscount(order, item)}");
             }
 
+            if (order.DiscountCode != null)
+            {
+                text.AppendLine(DiscountLabel(order, true));
+            }
             text.AppendLine(CultureInfo.InvariantCulture, $"Total: {total}");
             text.AppendLine("The shipping fee will be confirmed and communicated separately by our staff.");
             text.AppendLine(CultureInfo.InvariantCulture, $"Track your order with your order code and phone number at: {trackingUrl}");
@@ -174,10 +186,14 @@ public class NotificationJobs(
             {
                 html.Append(
                     CultureInfo.InvariantCulture,
-                    $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}</li>");
+                    $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}{Encode(LineDiscount(order, item))}</li>");
             }
 
             html.Append("</ul>");
+            if (order.DiscountCode != null)
+            {
+                html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(DiscountLabel(order, true))}</p>");
+            }
             html.Append(CultureInfo.InvariantCulture, $"<p><strong>Total:</strong> {Encode(total)}</p>");
             html.Append("<p>The shipping fee will be confirmed and communicated separately by our staff.</p>");
             html.Append(CultureInfo.InvariantCulture, $"<p>Track your order with your order code and phone number: <a href=\"{Encode(trackingUrl)}\">{Encode(trackingUrl)}</a></p>");
@@ -190,9 +206,13 @@ public class NotificationJobs(
             {
                 text.AppendLine(
                     CultureInfo.InvariantCulture,
-                    $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}");
+                    $"- {item.ProductName} ({item.Sku}) x {item.Quantity}: {FormatMoney(order.CurrencyCode, item.LineTotal)}{LineDiscount(order, item)}");
             }
 
+            if (order.DiscountCode != null)
+            {
+                text.AppendLine(DiscountLabel(order, false));
+            }
             text.AppendLine(CultureInfo.InvariantCulture, $"Tổng tiền hàng: {total}");
             text.AppendLine("Phí vận chuyển sẽ được nhân viên xác nhận và thông báo sau.");
             text.AppendLine(CultureInfo.InvariantCulture, $"Theo dõi đơn hàng bằng mã đơn hàng và số điện thoại tại: {trackingUrl}");
@@ -204,10 +224,14 @@ public class NotificationJobs(
             {
                 html.Append(
                     CultureInfo.InvariantCulture,
-                    $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}</li>");
+                    $"<li>{Encode(item.ProductName)} ({Encode(item.Sku)}) &times; {item.Quantity}: {Encode(FormatMoney(order.CurrencyCode, item.LineTotal))}{Encode(LineDiscount(order, item))}</li>");
             }
 
             html.Append("</ul>");
+            if (order.DiscountCode != null)
+            {
+                html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(DiscountLabel(order, false))}</p>");
+            }
             html.Append(CultureInfo.InvariantCulture, $"<p><strong>Tổng tiền hàng:</strong> {Encode(total)}</p>");
             html.Append("<p>Phí vận chuyển sẽ được nhân viên xác nhận và thông báo sau.</p>");
             html.Append(CultureInfo.InvariantCulture, $"<p>Theo dõi đơn hàng bằng mã đơn hàng và số điện thoại tại: <a href=\"{Encode(trackingUrl)}\">{Encode(trackingUrl)}</a></p>");
@@ -475,6 +499,12 @@ public class NotificationJobs(
     private static string Encode(string value) => WebUtility.HtmlEncode(value);
 
     private static string SanitizeHeader(string value) => SmtpEmailSender.SanitizeHeader(value);
+
+    private static string DiscountLabel(Order order, bool english) =>
+        $"{(english ? "Discount code" : "Mã giảm giá")} {order.DiscountCode}: -{FormatMoney(order.CurrencyCode, order.DiscountAmount)}";
+
+    private static string LineDiscount(Order order, OrderItem item) =>
+        item.CodeDiscount > 0 ? $" ({order.DiscountCode}: -{FormatMoney(order.CurrencyCode, item.CodeDiscount)})" : string.Empty;
 
     private static string FormatMoney(CurrencyCode currency, decimal amount) => currency switch
     {

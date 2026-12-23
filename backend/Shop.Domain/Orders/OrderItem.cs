@@ -33,5 +33,7 @@ public class OrderItem
 
     public required decimal UnitPrice { get; set; }
 
-    public decimal LineTotal => UnitPrice * Quantity;
+    public decimal CodeDiscount { get; init; }
+
+    public decimal LineTotal => UnitPrice * Quantity - CodeDiscount;
 }

@@ -20,4 +20,5 @@ public sealed record PlaceOrderRequest(
     [Required, EnumDataType(typeof(PaymentMethod))] PaymentMethod? PaymentMethod,
     [property: JsonRequired] bool HasConsented,
     [Required, MaxLength(CartService.MaxItems)] CartItemRequest[] Items,
-    [property: JsonRequired] decimal ExpectedTotal);
+    [property: JsonRequired] decimal ExpectedTotal,
+    [MaxLength(30)] string? DiscountCode = null);
