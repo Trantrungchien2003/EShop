@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n/locales";
 
 const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
 const VIETNAM_OFFSET = "+07:00";
+const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const ENGLISH_MONTHS = [
   "Jan",
@@ -38,6 +39,55 @@ function getVietnamParts(iso: string) {
 export function formatVietnamTime(iso: string): string {
   const { year, month, day, hour, minute } = getVietnamParts(iso);
   return `${hour}:${minute} ${day}/${month}/${year}`;
+}
+
+function parseIsoDateParts(date: string) {
+  const match = ISO_DATE_PATTERN.exec(date.trim());
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    utcDate.getUTCFullYear() !== year ||
+    utcDate.getUTCMonth() !== month - 1 ||
+    utcDate.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return {
+    year: match[1],
+    month: match[2],
+    monthIndex: month - 1,
+    day: match[3],
+    dayNumber: day,
+  };
+}
+
+/** Formats a "yyyy-MM-dd" Vietnam calendar date as "dd/MM/yyyy", e.g. "23/12/2026". */
+export function formatVietnamDate(date: string): string {
+  const parts = parseIsoDateParts(date);
+  if (!parts) return date;
+  return `${parts.day}/${parts.month}/${parts.year}`;
+}
+
+/**
+ * Formats a "yyyy-MM-dd" Vietnam calendar date for customer display:
+ * - vi: "23/12/2026"
+ * - en: "23 Dec 2026"
+ */
+export function formatVietnamDateForLocale(
+  date: string,
+  locale: Locale,
+): string {
+  if (locale === "vi") return formatVietnamDate(date);
+  const parts = parseIsoDateParts(date);
+  if (!parts) return date;
+  return `${parts.dayNumber} ${ENGLISH_MONTHS[parts.monthIndex]} ${parts.year}`;
 }
 
 /**

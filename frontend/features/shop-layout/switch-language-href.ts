@@ -16,6 +16,7 @@ const SHARED_PATHS = new Set([
   "/checkout/complete",
   "/payment-result",
   "/order-tracking",
+  "/warranty-check",
   "/about",
   "/contact",
   "/policies/warranty",
@@ -40,7 +41,7 @@ function formatQuery(search: string): string {
  * translated slug and query string; product pages keep the slug and drop the query
  * so the destination page can redirect to the translated slug; shared customer paths
  * (/search, /on-sale, /bundle-builder, /quote-request, /cart, /checkout,
- * /checkout/complete, /payment-result, /order-tracking, the account and sign-in pages) keep
+ * /checkout/complete, /payment-result, /order-tracking, /warranty-check, the account and sign-in pages) keep
  * their path and query string, and so does an order in the account; other
  * pages go to the other language's home.
  */

@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Shop.Domain.Orders;
+using Shop.Domain.Warranties;
 
 namespace Shop.Domain.Stock;
 
@@ -19,6 +20,7 @@ public partial class Serial
     public int? RemovalMovementId { get; private set; }
     public StockMovement? RemovalMovement { get; private set; }
     public int? OrderItemId { get; private set; }
+    public Warranty? Warranty { get; private set; }
     public DateTimeOffset CreatedAt { get; private init; }
     public byte[] Version { get; private set; } = [];
 
@@ -68,6 +70,16 @@ public partial class Serial
 
         OrderItemId = item.Id;
         Status = SerialStatus.Sold;
+    }
+
+    public void StartWarranty(int months, DateOnly startDate, DateTimeOffset createdAt)
+    {
+        if (Status != SerialStatus.Sold || OrderItemId is not { } itemId || Warranty is not null)
+        {
+            throw new InvalidOperationException("Only a sold serial without a warranty can start one.");
+        }
+
+        Warranty = new Warranty(Id, itemId, startDate, months, createdAt);
     }
 
     public void ReturnToStock()

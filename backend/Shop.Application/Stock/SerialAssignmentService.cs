@@ -13,7 +13,7 @@ public class SerialAssignmentService(
 
     public Task<SerialLookupDto?> LookupAsync(string serialNumber, CancellationToken cancellationToken) =>
         Serial.Normalize(serialNumber) is { } number
-            ? serials.LookupAsync(number, cancellationToken)
+            ? serials.LookupAsync(number, VietnamTime.Today(timeProvider), cancellationToken)
             : Task.FromResult<SerialLookupDto?>(null);
 
     public async Task<SerialAssignmentDto?> AssignAsync(

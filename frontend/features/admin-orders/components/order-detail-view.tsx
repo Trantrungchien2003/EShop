@@ -27,6 +27,7 @@ import { formatOrderHistoryEntry } from "../order-history";
 import {
   buildTelHref,
   formatFullAddress,
+  formatOrderItemWarranty,
   getLanguageLabel,
   PAYMENT_METHOD_LABELS,
 } from "../order-labels";
@@ -201,6 +202,9 @@ export function OrderDetailView({
                           <p className="text-xs text-muted-foreground">
                             {item.sku}
                           </p>
+                          <p className="text-xs text-muted-foreground">
+                            {formatOrderItemWarranty(item.warrantyMonths)}
+                          </p>
                         </div>
                       </div>
 
@@ -335,6 +339,9 @@ export function OrderDetailView({
                                 </div>
                                 <div className="text-xs text-muted-foreground">
                                   {item.sku}
+                                </div>
+                                <div className="text-xs text-muted-foreground">
+                                  {formatOrderItemWarranty(item.warrantyMonths)}
                                 </div>
                                 {lowStock && (
                                   <div className="flex items-center gap-1 text-xs font-medium text-destructive">

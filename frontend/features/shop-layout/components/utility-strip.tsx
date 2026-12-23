@@ -4,6 +4,7 @@ import {
   FileTextIcon,
   PackageSearchIcon,
   PhoneIcon,
+  ShieldCheckIcon,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ type UtilityStripProps = {
   labels: {
     navLabel: string;
     orderTracking: string;
+    warrantyCheck: string;
     quoteRequest: string;
     bundleBuilder: string;
     callStore: string;
@@ -63,6 +65,18 @@ export function UtilityStrip({ locale, labels }: UtilityStripProps) {
                   aria-hidden="true"
                 />
                 <span>{labels.orderTracking}</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`/${locale}/warranty-check`}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-[#2b4763] transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+              >
+                <ShieldCheckIcon
+                  className="size-3.5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span>{labels.warrantyCheck}</span>
               </Link>
             </li>
             <li>

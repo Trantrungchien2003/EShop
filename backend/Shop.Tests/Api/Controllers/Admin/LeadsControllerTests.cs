@@ -151,8 +151,16 @@ public class LeadsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, I
             created = (await response.Content.ReadFromJsonAsync<CreatedOrderDto>(_jsonOptions))!;
         }
 
+        await using (var scope = api.Services.CreateAsyncScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+            await context.Products.Where(product => product.Id == quoteProduct.Id || product.Id == fixedOnSale.Id)
+                .ExecuteUpdateAsync(update => update.SetProperty(product => product.WarrantyMonths, 0));
+        }
+
         var orderDetail = (await _sales.GetFromJsonAsync<AdminOrderDetailDto>(
             new Uri($"/api/admin/orders/{created.Id}", UriKind.Relative), _jsonOptions))!;
+        Assert.All(orderDetail.Items, item => Assert.Equal(12, item.WarrantyMonths));
         Assert.Equal(leadId, orderDetail.LeadId);
         Assert.Equal(Language.En, orderDetail.Language);
         Assert.Equal(CurrencyCode.Usd, orderDetail.Currency);

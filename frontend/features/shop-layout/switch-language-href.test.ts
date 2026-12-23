@@ -173,6 +173,13 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/en/order-tracking/", "", "en", CATEGORIES),
     ).toBe("/vi/order-tracking");
+
+    expect(
+      getSwitchLanguageHref("/vi/warranty-check", "", "vi", CATEGORIES),
+    ).toBe("/en/warranty-check");
+    expect(
+      getSwitchLanguageHref("/en/warranty-check/", "", "en", CATEGORIES),
+    ).toBe("/vi/warranty-check");
   });
 
   it("keeps the account and sign-in pages, with the page to come back to", () => {
@@ -310,6 +317,9 @@ describe("getSwitchLanguageHref", () => {
     expect(
       getSwitchLanguageHref("/en/order-tracking/extra", "", "en", CATEGORIES),
     ).toBe("/vi");
+    expect(
+      getSwitchLanguageHref("/vi/warranty-check/extra", "", "vi", CATEGORIES),
+    ).toBe("/en");
     expect(
       getSwitchLanguageHref(
         "/vi/categories/may-in-hoa-don/extra",

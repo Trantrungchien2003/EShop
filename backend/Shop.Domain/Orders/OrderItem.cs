@@ -23,6 +23,8 @@ public class OrderItem
 
     public required int Quantity { get; set; }
 
+    public int WarrantyMonths { get; init; }
+
     /// <summary>The price before the sale, or the agreed price for a quote-only product.</summary>
     public required decimal OriginalUnitPrice { get; set; }
 

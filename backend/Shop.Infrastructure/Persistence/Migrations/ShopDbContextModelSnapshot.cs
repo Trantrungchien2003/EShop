@@ -662,6 +662,9 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("WarrantyMonths")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("OrderId");
@@ -1271,6 +1274,39 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Shop.Domain.Warranties.Warranty", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("OrderItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SerialId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderItemId");
+
+                    b.HasIndex("SerialId")
+                        .IsUnique();
+
+                    b.ToTable("Warranties");
+                });
+
             modelBuilder.Entity("Shop.Domain.Wishlists.WishlistItem", b =>
                 {
                     b.Property<int>("Id")
@@ -1659,6 +1695,21 @@ namespace Shop.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
+            modelBuilder.Entity("Shop.Domain.Warranties.Warranty", b =>
+                {
+                    b.HasOne("Shop.Domain.Orders.OrderItem", null)
+                        .WithMany()
+                        .HasForeignKey("OrderItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shop.Domain.Stock.Serial", null)
+                        .WithOne("Warranty")
+                        .HasForeignKey("Shop.Domain.Warranties.Warranty", "SerialId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Shop.Domain.Wishlists.WishlistItem", b =>
                 {
                     b.HasOne("Shop.Domain.Products.Product", "Product")
@@ -1713,6 +1764,11 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Navigation("StockMovements");
 
                     b.Navigation("Translations");
+                });
+
+            modelBuilder.Entity("Shop.Domain.Stock.Serial", b =>
+                {
+                    b.Navigation("Warranty");
                 });
 #pragma warning restore 612, 618
         }

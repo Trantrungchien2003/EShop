@@ -191,6 +191,7 @@
     "quoteRequest": "Yêu cầu báo giá",
     "bundleBuilder": "Tự chọn bộ thiết bị",
     "orderTracking": "Tra cứu đơn hàng",
+    "warrantyCheck": "Tra cứu bảo hành",
     "taxCode": "Mã số thuế",
     "copyright": "© EShop"
   },
@@ -636,6 +637,29 @@
     "vnPayNotPayable": "Đơn hàng hiện chưa thể thanh toán online. Hệ thống đang tải lại thông tin mới nhất.",
     "vnPayTooManyRequests": "Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.",
     "vnPayFailed": "Không thể kết nối cổng thanh toán VNPay lúc này. Vui lòng thử lại sau."
+  },
+  "warrantyCheck": {
+    "title": "Tra cứu bảo hành",
+    "description": "Kiểm tra thời hạn và trạng thái bảo hành sản phẩm bằng số serial in trên tem máy.",
+    "breadcrumb": "Tra cứu bảo hành",
+    "intro": "Nhập số serial in trên tem máy để kiểm tra thời hạn bảo hành sản phẩm.",
+    "serialLabel": "Số serial",
+    "serialPlaceholder": "Ví dụ: SN20260001",
+    "serialHint": "Số serial (S/N) được in trên tem dán ở mặt dưới hoặc mặt sau thân máy.",
+    "submit": "Tra cứu bảo hành",
+    "submitting": "Đang tra cứu…",
+    "serialRequired": "Vui lòng nhập số serial.",
+    "serialInvalid": "Số serial chưa đúng định dạng. Chỉ gồm chữ cái không dấu, số và các ký tự . _ / -.",
+    "notFound": "Không tìm thấy thông tin bảo hành cho số serial này. Kiểm tra lại số serial hoặc liên hệ cửa hàng.",
+    "contactLink": "Liên hệ cửa hàng",
+    "tooManyRequests": "Bạn đã tra cứu quá nhiều lần. Vui lòng thử lại sau một phút.",
+    "lookupError": "Không thể tra cứu bảo hành lúc này. Vui lòng thử lại sau.",
+    "skuLabel": "Mã sản phẩm",
+    "resultSerialLabel": "Số serial",
+    "startDateLabel": "Ngày bắt đầu",
+    "endDateLabel": "Ngày hết hạn",
+    "statusCovered": "Còn bảo hành",
+    "statusExpired": "Đã hết bảo hành"
   },
   "paymentResult": {
     "title": "Kết quả thanh toán",

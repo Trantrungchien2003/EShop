@@ -53,6 +53,7 @@ export type OrderDetailItem = {
   unitPrice: number;
   lineTotal: number;
   stock: number;
+  warrantyMonths: number;
   tracksSerials: boolean;
   serialNumbers: string[];
 };

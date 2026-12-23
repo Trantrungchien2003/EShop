@@ -283,7 +283,8 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         var products = context.Products.AsNoTracking()
             .Where(product => product.IsActive && ids.Contains(product.Id));
         var rows = await ProjectCardRowsAsync(products, language, now, cancellationToken);
-        return rows.ToDictionary(row => row.Id, row => new ProductCardWithStockDto(ToCardDto(row), row.Stock));
+        return rows.ToDictionary(row => row.Id,
+            row => new ProductCardWithStockDto(ToCardDto(row), row.Stock, row.WarrantyMonths));
     }
 
     public async Task<IReadOnlyDictionary<int, IReadOnlyDictionary<string, string[]>>> GetSpecsAsync(
@@ -444,6 +445,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
                     .Select(price => (decimal?)price.Price).FirstOrDefault(),
                 IsQuoteOnly = product.IsQuoteOnly,
                 Stock = product.Stock,
+                WarrantyMonths = product.WarrantyMonths,
                 Sale = product.Discounts
                     .Where(discount => discount.StartAt <= now && discount.EndAt > now)
                     .OrderBy(discount => discount.Id)
@@ -639,6 +641,8 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         public bool IsQuoteOnly { get; init; }
 
         public int Stock { get; init; }
+
+        public int WarrantyMonths { get; init; }
 
         public ActiveSale? Sale { get; init; }
     }

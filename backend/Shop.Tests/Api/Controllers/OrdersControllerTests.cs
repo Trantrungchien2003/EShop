@@ -103,7 +103,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
               "expectedTotal": {{expectedTotal.ToString(CultureInfo.InvariantCulture)}},
               "items": [
                 { "productId": {{onSale.Id}}, "quantity": 2, "unitPrice": 1, "originalUnitPrice": 1, "discountPercent": 99 },
-                { "productId": {{regular.Id}}, "quantity": 1, "unitPrice": 1, "total": 1 }
+                { "productId": {{regular.Id}}, "quantity": 1, "unitPrice": 1, "total": 1, "warrantyMonths": 99 }
               ]
             }
             """;
@@ -141,12 +141,15 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
 
         await using var scope = api.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+        await context.Products.Where(product => product.Id == regular.Id)
+            .ExecuteUpdateAsync(update => update.SetProperty(product => product.WarrantyMonths, 24));
         var savedOrder = await context.Orders
             .Include(order => order.Items)
             .Include(order => order.Logs)
             .AsSplitQuery()
             .SingleAsync(order => order.RequestId == requestId);
         Assert.Equal(expectedTotal, savedOrder.Total);
+        Assert.All(savedOrder.Items, item => Assert.Equal(12, item.WarrantyMonths));
         Assert.Equal("0912345678", savedOrder.Phone);
         Assert.Single(savedOrder.Logs);
         Assert.Null(savedOrder.Logs.Single().UserId);

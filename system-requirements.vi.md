@@ -386,7 +386,7 @@ VNPay đã được kiểm tra bằng test API ký kết quả giống cách VNP
 - [x] Nhập kho sản phẩm theo dõi serial cần đúng một serial cho mỗi đơn vị, và một serial không bao giờ được nhập hai lần.
 - [x] Đơn hàng không chuyển sang đang giao được cho tới khi mỗi dòng có sản phẩm theo dõi serial đã được gán đủ serial; nhân viên tra được sản phẩm và mã đơn của bất kỳ serial nào, không kèm thông tin khách.
 - [ ] Nhân viên thấy danh sách sản phẩm có tồn bằng hoặc dưới ngưỡng sắp hết, và email hằng ngày chỉ gửi danh sách này khi có ít nhất một sản phẩm.
-- [ ] Khách tra cứu serial thì thấy sản phẩm và thời hạn bảo hành, không bao giờ thấy thông tin người mua.
+- [x] Khách tra cứu serial thì thấy sản phẩm và thời hạn bảo hành, không bao giờ thấy thông tin người mua.
 - [ ] Khách gửi được yêu cầu sửa chữa và theo dõi bằng mã phiếu với số điện thoại; nhân viên thấy máy còn bảo hành hay không và mọi lần đổi trạng thái đều được ghi nhật ký.
 - [ ] Khi trợ lý AI chuyển khách cho nhân viên vì máy hỏng, yêu cầu bảo hành hoặc sửa chữa, nút chuyển mở form yêu cầu sửa chữa kèm tóm tắt thay vì form báo giá.
 - [ ] Nhân viên kho chỉ mở được các trang kho, serial và sửa chữa, và thấy danh sách đơn chờ serial mà không thấy tên, số điện thoại hay địa chỉ của khách; test phân quyền quản trị kiểm tra mọi đường dẫn mới.

@@ -11,6 +11,7 @@ using Shop.Domain.Payments;
 using Shop.Domain.Products;
 using Shop.Domain.Stock;
 using Shop.Domain.Stores;
+using Shop.Domain.Warranties;
 using Shop.Domain.Wishlists;
 using Shop.Infrastructure.Persistence.Converters;
 using Shop.Infrastructure.Users;
@@ -63,6 +64,8 @@ public class ShopDbContext(DbContextOptions<ShopDbContext> options)
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     public DbSet<StoreSettings> StoreSettings => Set<StoreSettings>();
+
+    public DbSet<Warranty> Warranties => Set<Warranty>();
 
     public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
 

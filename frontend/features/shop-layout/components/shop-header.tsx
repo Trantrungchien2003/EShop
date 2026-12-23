@@ -129,6 +129,7 @@ export async function ShopHeader() {
         labels={{
           navLabel: site.quickLinksNav,
           orderTracking: footer.orderTracking,
+          warrantyCheck: footer.warrantyCheck,
           quoteRequest: footer.quoteRequest,
           bundleBuilder: site.bundleBuilder,
           callStore: site.callStore,

@@ -55,7 +55,7 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                 orders.ClearTrackedChanges();
             }
 
-            var order = nextStatus is OrderStatus.Shipping or OrderStatus.Cancelled
+            var order = nextStatus is OrderStatus.Shipping or OrderStatus.Cancelled or OrderStatus.Completed
                 ? await orders.FindForSerialUpdateAsync(id, cancellationToken)
                 : await orders.FindForUpdateAsync(id, cancellationToken);
             if (order is null)
@@ -150,7 +150,20 @@ public class AdminOrderService(IOrderRepository orders, TimeProvider timeProvide
                 }
             }
 
-            order.ChangeStatus(nextStatus, request.ShippingFee, trimmedNote, userId, timeProvider.GetUtcNow());
+            var changedAt = timeProvider.GetUtcNow();
+            order.ChangeStatus(nextStatus, request.ShippingFee, trimmedNote, userId, changedAt);
+            if (nextStatus == OrderStatus.Completed)
+            {
+                var startDate = VietnamTime.DateOf(changedAt);
+                foreach (var item in order.Items.Where(item => item.WarrantyMonths > 0))
+                {
+                    foreach (var serial in item.Serials)
+                    {
+                        serial.StartWarranty(item.WarrantyMonths, startDate, changedAt);
+                    }
+                }
+            }
+
             orders.RequireVersion(order, request.Version!);
 
             try

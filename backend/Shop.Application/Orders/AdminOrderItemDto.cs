@@ -6,6 +6,7 @@ public sealed record AdminOrderItemDto(
     string Name,
     string? ImageUrl,
     int Quantity,
+    int WarrantyMonths,
     decimal OriginalUnitPrice,
     int DiscountPercent,
     decimal UnitPrice,

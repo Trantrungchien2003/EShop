@@ -132,6 +132,7 @@ public class StockOrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixtu
         Assert.Equal("sold", sold.GetProperty("status").GetString());
         Assert.Equal(order.Id, sold.GetProperty("orderId").GetInt32());
         Assert.Equal(order.Code, sold.GetProperty("orderCode").GetString());
+        Assert.Equal(JsonValueKind.Null, sold.GetProperty("warranty").ValueKind);
         Assert.Equal(printer.Id, sold.GetProperty("productId").GetInt32());
         Assert.Equal(printer.Vi.Name, sold.GetProperty("productName").GetString());
     }
@@ -248,7 +249,7 @@ public class StockOrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixtu
     private async Task<JsonElement> LookupAsync(string number)
     {
         var json = await _sales.GetFromJsonAsync<JsonElement>(new Uri($"/api/admin/serials/{number}", UriKind.Relative));
-        AssertFields(json, "serialNumber", "productId", "sku", "productName", "status", "orderId", "orderCode", "receivedAt");
+        AssertFields(json, "serialNumber", "productId", "sku", "productName", "status", "orderId", "orderCode", "receivedAt", "warranty");
         return json;
     }
 

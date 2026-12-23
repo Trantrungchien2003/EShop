@@ -61,7 +61,7 @@ public class OrderService(
             throw new OrderRejectedException(OrderRejectionReason.PriceChanged, cart);
         }
 
-        var lines = BuildSnapshotsFromCart(cart);
+        var lines = BuildSnapshotsFromCart(cart, productsById);
         var now = timeProvider.GetUtcNow();
         for (var attempt = 0; attempt < MaxCodeAttempts; attempt++)
         {
@@ -156,7 +156,8 @@ public class OrderService(
                         continue;
                     }
 
-                    lines.Add(new(item.ProductId, card.Sku, card.Name, item.Quantity, agreedPrice, 0, agreedPrice));
+                    lines.Add(new(item.ProductId, card.Sku, card.Name, item.Quantity, entry.WarrantyMonths,
+                        agreedPrice, 0, agreedPrice));
                 }
                 else
                 {
@@ -179,6 +180,7 @@ public class OrderService(
                         card.Sku,
                         card.Name,
                         item.Quantity,
+                        entry.WarrantyMonths,
                         originalUnitPrice,
                         discountPercent,
                         unitPrice));
@@ -503,7 +505,8 @@ public class OrderService(
         }
     }
 
-    private static List<OrderItemSnapshot> BuildSnapshotsFromCart(CartSummaryDto cart)
+    private static List<OrderItemSnapshot> BuildSnapshotsFromCart(
+        CartSummaryDto cart, IReadOnlyDictionary<int, ProductCardWithStockDto> productsById)
     {
         List<OrderItemSnapshot> lines = new(cart.Items.Count);
         foreach (var line in cart.Items)
@@ -520,6 +523,7 @@ public class OrderService(
                 product.Sku,
                 product.Name,
                 line.Quantity,
+                productsById[line.ProductId].WarrantyMonths,
                 originalUnitPrice,
                 discountPercent,
                 unitPrice));
@@ -567,6 +571,7 @@ public class OrderService(
                 Sku = line.Sku,
                 ProductName = line.ProductName,
                 Quantity = line.Quantity,
+                WarrantyMonths = line.WarrantyMonths,
                 OriginalUnitPrice = line.OriginalUnitPrice,
                 DiscountPercent = line.DiscountPercent,
                 UnitPrice = line.UnitPrice,
@@ -681,6 +686,7 @@ public class OrderService(
         string Sku,
         string ProductName,
         int Quantity,
+        int WarrantyMonths,
         decimal OriginalUnitPrice,
         int DiscountPercent,
         decimal UnitPrice);

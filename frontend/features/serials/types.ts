@@ -30,6 +30,12 @@ export type AssignSerialsResponse = {
 
 export type SerialStatus = "inStock" | "sold" | "removed";
 
+export type SerialWarrantyInfo = {
+  startDate: string;
+  endDate: string;
+  isCovered: boolean;
+};
+
 export type SerialLookupResult = {
   serialNumber: string;
   productId: number;
@@ -39,4 +45,5 @@ export type SerialLookupResult = {
   orderId: number | null;
   orderCode: string | null;
   receivedAt: string;
+  warranty: SerialWarrantyInfo | null;
 };

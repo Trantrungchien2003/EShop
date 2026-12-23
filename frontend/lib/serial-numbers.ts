@@ -15,9 +15,12 @@ export type ParsedSerialLines = {
   duplicates: string[];
 };
 
-/** Normalizes a serial number by trimming whitespace and uppercasing. */
+/**
+ * Normalizes a serial number by trimming whitespace and uppercasing a-z only, so a
+ * character such as "ß" stays invalid instead of becoming "SS", as in Serial.Normalize.
+ */
 export function normalizeSerialNumber(value: string): string {
-  return value.trim().toUpperCase();
+  return value.trim().replace(/[a-z]/g, (letter) => letter.toUpperCase());
 }
 
 /** Checks whether a serial number is valid after normalization. */

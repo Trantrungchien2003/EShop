@@ -386,7 +386,7 @@ Checked in a browser and with API tests on 2026-12-22.
 - [x] Receiving a product with serial numbers takes one serial per unit, and a serial is never entered twice.
 - [x] An order cannot ship until each item with serial numbers has its serials; staff find the product and order code of any serial, without the customer's details.
 - [ ] Staff see the products at or below their low-stock level, and a daily email lists them only when there are some.
-- [ ] A customer looks up a serial and sees the product and warranty dates, never the buyer's details.
+- [x] A customer looks up a serial and sees the product and warranty dates, never the buyer's details.
 - [ ] A customer sends a repair request and follows it with its code and phone number; staff see whether the device is under warranty and every status change is logged.
 - [ ] When the AI assistant hands a customer over to staff for a faulty device, warranty claim or repair request, the handoff button opens the repair request form pre-filled with the summary instead of the quote form.
 - [ ] Warehouse staff can open only the stock, serial and repair pages, and see the list of orders awaiting serials without the customer's name, phone number or address; the admin access test covers every new route.

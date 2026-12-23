@@ -17,6 +17,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/on-sale",
   "/bundle-builder",
   "/quote-request",
+  "/warranty-check",
   "/about",
   "/contact",
   "/policies/warranty",

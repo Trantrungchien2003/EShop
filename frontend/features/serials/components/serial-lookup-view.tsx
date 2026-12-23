@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { isValidSerialNumber } from "@/lib/serial-numbers";
 import { cn } from "@/lib/utils";
-import { formatVietnamTime } from "@/lib/vietnam-time";
+import { formatVietnamDate, formatVietnamTime } from "@/lib/vietnam-time";
 
 import { SERIAL_LOOKUP_PATH } from "../serial-filters";
 import { getSerialStatusLabel } from "../serial-messages";
@@ -162,6 +162,46 @@ export function SerialLookupView({
                 </dd>
               </div>
             </dl>
+
+            <div className="mt-4 space-y-3 border-t border-border pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold">Bảo hành</h2>
+                {result.warranty && (
+                  <Badge
+                    variant={
+                      result.warranty.isCovered ? "default" : "secondary"
+                    }
+                  >
+                    {result.warranty.isCovered
+                      ? "Còn bảo hành"
+                      : "Hết bảo hành"}
+                  </Badge>
+                )}
+              </div>
+
+              {result.warranty ? (
+                <dl className="grid gap-4 text-sm sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <dt className="text-muted-foreground">Từ ngày</dt>
+                    <dd className="mt-0.5 tabular-nums">
+                      {formatVietnamDate(result.warranty.startDate)}
+                    </dd>
+                  </div>
+
+                  <div className="min-w-0">
+                    <dt className="text-muted-foreground">Đến ngày</dt>
+                    <dd className="mt-0.5 tabular-nums">
+                      {formatVietnamDate(result.warranty.endDate)}
+                    </dd>
+                  </div>
+                </dl>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Chưa có bảo hành (đơn chưa hoàn thành hoặc sản phẩm không có
+                  bảo hành).
+                </p>
+              )}
+            </div>
           </CardContent>
         </Card>
       )}

@@ -16,6 +16,12 @@ describe("normalizeSerialNumber", () => {
     expect(normalizeSerialNumber("\t  abc123 \r\n")).toBe("ABC123");
     expect(normalizeSerialNumber("   ")).toBe("");
   });
+
+  it("uppercases only a-z, so other letters stay invalid as on the server", () => {
+    expect(normalizeSerialNumber("aß1")).toBe("Aß1");
+    expect(isValidSerialNumber("aß1")).toBe(false);
+    expect(isValidSerialNumber("ı1")).toBe(false);
+  });
 });
 
 describe("isValidSerialNumber", () => {

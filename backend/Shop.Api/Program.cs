@@ -13,8 +13,8 @@ using Shop.Infrastructure.Chats.Checks;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Enums are written as text, for example "unchanged". The second call is for the OpenAPI document.
-var enumConverter = new JsonStringEnumConverter(JsonNamingPolicy.CamelCase);
+// Enums are text both ways, for example "unchanged"; a number is refused. The second call is for the OpenAPI document.
+var enumConverter = new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false);
 builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(enumConverter))
     .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = InvalidModelResponse.Create);

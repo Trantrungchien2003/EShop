@@ -32,3 +32,22 @@ describe("dictionary spec labels", () => {
     }
   });
 });
+
+function collectObjectKeyPaths(value: unknown, prefix = ""): string[] {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return [];
+  }
+  const paths: string[] = [];
+  for (const [key, child] of Object.entries(value)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    paths.push(path);
+    paths.push(...collectObjectKeyPaths(child, path));
+  }
+  return paths.sort();
+}
+
+describe("dictionary key parity", () => {
+  it("keeps vi.json and en.json keys identical", () => {
+    expect(collectObjectKeyPaths(en)).toEqual(collectObjectKeyPaths(vi));
+  });
+});

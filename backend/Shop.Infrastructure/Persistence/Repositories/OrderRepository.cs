@@ -222,6 +222,7 @@ public class OrderRepository(ShopDbContext context, IUserLookupRepository users)
                         item.ProductName,
                         info?.ImageUrl,
                         item.Quantity,
+                        item.WarrantyMonths,
                         item.OriginalUnitPrice,
                         item.DiscountPercent,
                         item.UnitPrice,

@@ -199,6 +199,6 @@ public class CartCalculatorTests
             isQuoteOnly,
             sale);
 
-        return new(card, stock);
+        return new(card, stock, WarrantyMonths: 0);
     }
 }

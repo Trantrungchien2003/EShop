@@ -78,3 +78,9 @@ export function formatFullAddress(
   ].filter(Boolean);
   return parts.join(", ");
 }
+
+/** Formats an order item's snapshot warranty term in Vietnamese. */
+export function formatOrderItemWarranty(warrantyMonths: number): string {
+  if (warrantyMonths > 0) return `Bảo hành: ${warrantyMonths} tháng`;
+  return "Không bảo hành";
+}

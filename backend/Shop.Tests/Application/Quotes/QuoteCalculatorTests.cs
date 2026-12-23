@@ -148,6 +148,6 @@ public class QuoteCalculatorTests
             isQuoteOnly,
             sale);
 
-        return new(card, stock);
+        return new(card, stock, WarrantyMonths: 0);
     }
 }

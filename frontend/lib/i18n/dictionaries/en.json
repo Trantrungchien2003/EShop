@@ -191,6 +191,7 @@
     "quoteRequest": "Request a quote",
     "bundleBuilder": "Build a set",
     "orderTracking": "Track order",
+    "warrantyCheck": "Warranty check",
     "taxCode": "Tax code",
     "copyright": "© EShop"
   },
@@ -636,6 +637,29 @@
     "vnPayNotPayable": "This order cannot be paid online right now. Reloading the latest order details.",
     "vnPayTooManyRequests": "Too many attempts. Please wait a minute and try again.",
     "vnPayFailed": "Could not connect to VNPay right now. Please try again later."
+  },
+  "warrantyCheck": {
+    "title": "Warranty check",
+    "description": "Check your product warranty dates and status using the serial number printed on the device label.",
+    "breadcrumb": "Warranty check",
+    "intro": "Enter the serial number printed on the device label to check your warranty coverage.",
+    "serialLabel": "Serial number",
+    "serialPlaceholder": "e.g. SN20260001",
+    "serialHint": "The serial number (S/N) is printed on the label on the bottom or back of the device.",
+    "submit": "Check warranty",
+    "submitting": "Checking…",
+    "serialRequired": "Please enter a serial number.",
+    "serialInvalid": "Invalid serial number format. Use letters, digits, and . _ / - only.",
+    "notFound": "No warranty information was found for this serial number. Please check the serial number or contact the store.",
+    "contactLink": "Contact the store",
+    "tooManyRequests": "You have made too many lookups. Please try again in a minute.",
+    "lookupError": "Could not check warranty right now. Please try again later.",
+    "skuLabel": "SKU",
+    "resultSerialLabel": "Serial number",
+    "startDateLabel": "Start date",
+    "endDateLabel": "Expiration date",
+    "statusCovered": "Under warranty",
+    "statusExpired": "Warranty expired"
   },
   "paymentResult": {
     "title": "Payment result",
