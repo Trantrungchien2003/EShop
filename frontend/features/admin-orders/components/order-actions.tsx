@@ -89,13 +89,14 @@ export function OrderActions({ order }: OrderActionsProps) {
     setFeedback(null);
     setErrorState(EMPTY_ERROR_STATE);
     if (panel === "confirm") {
+      // Starts empty, so a fee is always typed: 0 has to be entered on purpose for free shipping.
       setShippingFeeInput(
         order.shippingFee !== null
           ? formatMoneyForInput(
               order.shippingFee,
               fromApiCurrency(order.currency),
             )
-          : "0",
+          : "",
       );
     } else if (panel === "shippingFee") {
       setShippingFeeInput(
