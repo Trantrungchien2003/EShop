@@ -83,7 +83,10 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       >
         {copied ? (
           <>
-            <CheckIcon className="size-4 text-emerald-700" aria-hidden="true" />
+            <CheckIcon
+              className="size-4 text-emerald-700 dark:text-emerald-400"
+              aria-hidden="true"
+            />
             <span>Đã sao chép</span>
           </>
         ) : (

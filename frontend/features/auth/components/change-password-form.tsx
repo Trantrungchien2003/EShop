@@ -285,7 +285,7 @@ export function ChangePasswordForm({ email, roles }: ChangePasswordFormProps) {
             <p
               role="status"
               aria-live="polite"
-              className="flex items-start gap-1.5 text-sm font-medium text-emerald-700"
+              className="flex items-start gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
             >
               <CheckCircle2Icon
                 className="mt-0.5 size-4 shrink-0"

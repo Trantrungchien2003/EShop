@@ -12,7 +12,7 @@ type SignInPageProps = PageProps<"/admin/sign-in">;
 
 export default function SignInPage({ searchParams }: SignInPageProps) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-muted/40 p-4">
+    <main className="admin-sign-in-backdrop flex min-h-dvh items-center justify-center p-4">
       <Suspense>
         <SignIn searchParams={searchParams} />
       </Suspense>

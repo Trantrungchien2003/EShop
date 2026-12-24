@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import type { Role } from "@/lib/auth/roles";
+import { cn } from "@/lib/utils";
 
 import { getActiveMenuHref, getMenuItems } from "../menu-items";
 
@@ -24,13 +25,17 @@ export function AdminMenu({ roles }: { roles: Role[] }) {
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={
+                className={cn(
+                  "relative flex min-h-10 items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0",
                   current
-                    ? "flex min-h-10 items-center gap-2 rounded-md bg-sidebar-accent px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-accent-foreground transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
-                    : "flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:min-h-0"
-                }
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-(--admin-glow) before:absolute before:inset-y-1.5 before:left-0 before:w-0.75 before:rounded-full before:bg-primary max-md:before:hidden"
+                    : "text-sidebar-foreground/75 hover:bg-white/5 hover:text-sidebar-accent-foreground",
+                )}
               >
-                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <Icon
+                  className={cn("size-4 shrink-0", current && "text-primary")}
+                  aria-hidden="true"
+                />
                 <span>{item.label}</span>
               </Link>
             </li>

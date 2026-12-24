@@ -229,7 +229,7 @@ export function ProductPicker({
                     disabled={disabled}
                     aria-label={`Bỏ chọn ${item.sku}`}
                     onClick={() => handleToggleProduct(item)}
-                    className="rounded-full p-0.5 hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
+                    className="rounded-full p-0.5 hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50 dark:hover:bg-white/10"
                   >
                     <X className="size-3" />
                   </button>

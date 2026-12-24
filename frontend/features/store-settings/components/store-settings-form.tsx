@@ -296,9 +296,9 @@ export function StoreSettingsForm({ initialSettings }: StoreSettingsFormProps) {
             Tài khoản nhận chuyển khoản
           </legend>
 
-          <p className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+          <p className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200">
             <AlertTriangleIcon
-              className="mt-0.5 size-4 shrink-0 text-amber-700"
+              className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400"
               aria-hidden="true"
             />
             <span>Kiểm tra kỹ: khách chuyển tiền vào tài khoản này.</span>
@@ -388,7 +388,7 @@ export function StoreSettingsForm({ initialSettings }: StoreSettingsFormProps) {
             <p
               role="status"
               aria-live="polite"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
             >
               <CheckCircle2Icon
                 className="size-4 shrink-0"

@@ -113,7 +113,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-xs tabular-nums",
                   isActive
-                    ? "bg-primary-foreground/20 text-primary-foreground"
+                    ? "bg-black/25 text-primary-foreground"
                     : "bg-muted text-muted-foreground",
                 )}
               >

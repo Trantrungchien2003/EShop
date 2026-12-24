@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     // Browser extensions change <html> before React loads; this ignores only that tag.
-    <html lang="vi" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="vi"
+      className={`${inter.variable} dark admin-theme`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh">{children}</body>
     </html>
   );

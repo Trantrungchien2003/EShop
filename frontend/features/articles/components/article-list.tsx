@@ -125,7 +125,7 @@ export function ArticleList({ data, filters }: ArticleListProps) {
                     className={cn(
                       "rounded-full px-2 py-1 text-xs",
                       item.isPublished
-                        ? "bg-emerald-100 text-emerald-900"
+                        ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
                         : "bg-muted",
                     )}
                   >

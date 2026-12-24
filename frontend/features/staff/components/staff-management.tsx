@@ -82,7 +82,7 @@ function ConfirmationPanel({
     <div
       role="region"
       aria-label="Xác nhận thao tác"
-      className="space-y-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+      className="space-y-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
     >
       <p className="break-words">{copy.message}</p>
       <div className="flex flex-wrap gap-2">
@@ -296,12 +296,12 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
           role="region"
           aria-live="polite"
           aria-label="Mật khẩu mới"
-          className="space-y-3 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-emerald-950"
+          className="space-y-3 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
         >
           <div className="space-y-1">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <CheckCircle2Icon
-                className="size-5 shrink-0 text-emerald-700"
+                className="size-5 shrink-0 text-emerald-700 dark:text-emerald-400"
                 aria-hidden="true"
               />
               <span>{oneTimePassword.title}</span>
@@ -312,7 +312,7 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
             </p>
           </div>
 
-          <div className="rounded-md border border-emerald-300 bg-background px-3 py-2 font-mono text-base break-all select-all">
+          <div className="rounded-md border border-emerald-300 bg-background px-3 py-2 font-mono text-base break-all select-all dark:border-emerald-800">
             {oneTimePassword.password}
           </div>
 
@@ -368,10 +368,10 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
         <p
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+          className="flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
         >
           <CheckCircle2Icon
-            className="mt-0.5 size-4 shrink-0 text-emerald-700"
+            className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
             aria-hidden="true"
           />
           <span className="break-words">{actionSuccess}</span>
@@ -407,7 +407,12 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
                       {account.isLocked ? (
                         <Badge variant="destructive">Đã khóa</Badge>
                       ) : (
-                        <Badge>Đang hoạt động</Badge>
+                        <Badge
+                          variant="outline"
+                          className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+                        >
+                          Đang hoạt động
+                        </Badge>
                       )}
                       {account.isLocked && (
                         <span className="text-xs text-muted-foreground">
@@ -576,7 +581,12 @@ export function StaffManagement({ accounts }: { accounts: StaffAccount[] }) {
                             {account.isLocked ? (
                               <Badge variant="destructive">Đã khóa</Badge>
                             ) : (
-                              <Badge>Đang hoạt động</Badge>
+                              <Badge
+                                variant="outline"
+                                className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+                              >
+                                Đang hoạt động
+                              </Badge>
                             )}
                             {account.isLocked && (
                               <p className="text-xs text-muted-foreground">

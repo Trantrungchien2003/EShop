@@ -350,7 +350,9 @@ export function ProductForm({
               }
               error={stockError}
               className={
-                tracksSerials ? "bg-muted text-muted-foreground" : undefined
+                tracksSerials
+                  ? "bg-muted text-muted-foreground dark:bg-muted"
+                  : undefined
               }
               onChange={(event) => handleStockChange(event.target.value)}
             />

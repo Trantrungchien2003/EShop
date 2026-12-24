@@ -236,7 +236,12 @@ export function ProductImportScreen() {
               </h2>
 
               <div className="flex flex-wrap gap-2">
-                <Badge>{step.data.createdCount} thêm mới</Badge>
+                <Badge
+                  variant="outline"
+                  className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+                >
+                  {step.data.createdCount} thêm mới
+                </Badge>
                 <Badge variant="secondary">
                   {step.data.updatedCount} cập nhật
                 </Badge>

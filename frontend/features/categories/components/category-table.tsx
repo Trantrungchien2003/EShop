@@ -61,7 +61,12 @@ export function CategoryTable({ categories }: { categories: Category[] }) {
                 </TableCell>
                 <TableCell>
                   {category.isActive ? (
-                    <Badge>Hiển thị</Badge>
+                    <Badge
+                      variant="outline"
+                      className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+                    >
+                      Hiển thị
+                    </Badge>
                   ) : (
                     <Badge variant="secondary">Đã ẩn</Badge>
                   )}

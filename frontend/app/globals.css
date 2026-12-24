@@ -117,7 +117,176 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Customer pages: Vietnamese tech retail red & white palette. Admin keeps the default tokens. */
+/*
+ * Staff area: dark charcoal panels with the ACHOEN red (#d70018) as the accent (#67). The admin <html> carries
+ * `dark admin-theme`, so dialogs and menus rendered in <body> get it too and shadcn's `dark:` variants apply.
+ * Contrast on --card (#17171b): foreground 16:1, muted text 7:1, --primary-text 6.5:1. White on --primary is 5.4:1.
+ * Red text on dark needs the lighter shade, so `text-primary` reads --primary-text below.
+ */
+.admin-theme {
+  color-scheme: dark;
+  --background: #0e0e10;
+  --foreground: #f4f4f5;
+  --card: #17171b;
+  --card-foreground: #f4f4f5;
+  --popover: #1c1c21;
+  --popover-foreground: #f4f4f5;
+  --primary: #d70018;
+  --primary-hover: #b80015;
+  --primary-foreground: #ffffff;
+  --primary-text: #ff6b77;
+  --secondary: #24242a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #1f1f24;
+  --muted-foreground: #a1a1aa;
+  --accent: #26262d;
+  --accent-foreground: #f4f4f5;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #ff5c6a;
+  --chart-1: #ff5c6a;
+  --chart-2: #a1a1aa;
+  --chart-3: #f59e0b;
+  --chart-4: #34d399;
+  --chart-5: #60a5fa;
+  --sidebar: #121215;
+  --sidebar-foreground: #e4e4e7;
+  --sidebar-primary: #d70018;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(215 0 24 / 0.16);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #ff5c6a;
+  /* The soft red glow of the reference look, used sparingly: the active menu item, primary buttons, key figures. */
+  --admin-glow:
+    0 0 0 1px rgb(255 92 106 / 0.22), 0 8px 28px -10px rgb(215 0 24 / 0.6);
+}
+
+.admin-theme .text-primary,
+.admin-theme .hover\:text-primary:hover {
+  color: var(--primary-text);
+}
+
+.admin-theme
+  [data-slot="button"].bg-primary:not(:disabled):is(:hover, :focus-visible) {
+  box-shadow: var(--admin-glow);
+}
+
+/* The admin sign-in page: a still red glow at the top of the dark page. */
+.admin-sign-in-backdrop {
+  background:
+    radial-gradient(
+      56rem 32rem at 50% -8rem,
+      rgb(215 0 24 / 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      28rem 20rem at 100% 100%,
+      rgb(215 0 24 / 0.08),
+      transparent 70%
+    ),
+    var(--background);
+}
+
+/*
+ * Floating-label field, adapted from Uiverse.io by alexruix (MIT, see THIRD_PARTY_NOTICES.md): the label sits in the
+ * field and moves up when the field has focus or a value. It stays a real <label>, so it is always visible and named.
+ * The input needs placeholder=" " for :placeholder-shown.
+ */
+.admin-float-field {
+  position: relative;
+}
+
+.admin-float-field > input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 1.35rem 0.875rem 0.4rem;
+  border: 1.5px solid var(--input);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition:
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-float-field > input:hover {
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.admin-float-field > input:focus {
+  /* Transparent rather than none, so forced-colors mode still draws it. */
+  outline: 2px solid transparent;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgb(255 92 106 / 0.22);
+}
+
+.admin-float-field > input:autofill {
+  -webkit-text-fill-color: var(--foreground);
+  box-shadow: inset 0 0 0 100px var(--popover);
+  caret-color: var(--foreground);
+}
+
+.admin-float-field > input:autofill:focus {
+  box-shadow:
+    inset 0 0 0 100px var(--popover),
+    0 0 0 3px rgb(255 92 106 / 0.22);
+}
+
+.admin-float-field > label {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transform-origin: left center;
+  translate: 0 -50%;
+  transition:
+    top 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    scale 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-float-field
+  > input:is(:focus, :not(:placeholder-shown), :autofill)
+  + label {
+  top: 0.95rem;
+  scale: 0.8;
+}
+
+.admin-float-field > input:focus + label {
+  color: var(--primary-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-float-field > input,
+  .admin-float-field > label {
+    transition: none;
+  }
+}
+
+/* The overview chart draws its line once when it appears; with reduced motion it is simply there. */
+.admin-chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: admin-line-draw 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes admin-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-chart-line {
+    animation: none;
+  }
+}
+
+/* Customer pages: Vietnamese tech retail red & white palette. */
 .shop-theme {
   --background: #f4f4f4;
   --foreground: #1f1f1f;

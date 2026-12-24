@@ -285,7 +285,7 @@ export function LeadOrderForm({
         onSubmit={handleSubmit}
         className="space-y-6"
       >
-        <Card>
+        <Card className="overflow-visible">
           <CardHeader>
             <CardTitle>Sản phẩm trong đơn</CardTitle>
           </CardHeader>
