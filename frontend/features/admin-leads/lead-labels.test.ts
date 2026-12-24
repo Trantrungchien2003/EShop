@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COUNTRY_OPTIONS_VI, getCurrencyForCountry } from "./countries";
+import { getCountryOptionsVi, getCurrencyForCountry } from "./countries";
 import { buildContactLinks, getLeadSourceLabel } from "./lead-labels";
 
 describe("buildContactLinks", () => {
@@ -52,7 +52,7 @@ describe("getLeadSourceLabel", () => {
 
 describe("countries helpers", () => {
   it("puts Vietnam first and maps VN to VND and other countries to USD", () => {
-    expect(COUNTRY_OPTIONS_VI[0]?.code).toBe("VN");
+    expect(getCountryOptionsVi()[0]?.code).toBe("VN");
     expect(getCurrencyForCountry("VN")).toBe("VND");
     expect(getCurrencyForCountry("vn")).toBe("VND");
     expect(getCurrencyForCountry("US")).toBe("USD");

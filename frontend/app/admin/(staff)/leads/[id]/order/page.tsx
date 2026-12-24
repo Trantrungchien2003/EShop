@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { RoleGate } from "@/features/admin-layout/components/role-gate";
 import { LeadOrderForm } from "@/features/admin-leads/components/lead-order-form";
+import { getCountryOptionsVi } from "@/features/admin-leads/countries";
 import { LEADS_PATH } from "@/features/admin-leads/lead-filters";
 import type { LeadDetail, OrderProduct } from "@/features/admin-leads/types";
 import { getFromApi } from "@/lib/api/server-api";
@@ -90,6 +91,7 @@ async function LeadOrderContent({
       lead={lead}
       initialProduct={initialProduct}
       missingInitialProduct={missingInitialProduct}
+      countries={getCountryOptionsVi()}
     />
   );
 }

@@ -283,8 +283,12 @@ export function getCurrencyForCountry(countryCode: string): Currency {
   return countryCode.trim().toUpperCase() === "VN" ? "VND" : "USD";
 }
 
-/** All countries localized in Vietnamese, with Vietnam ("VN") first. */
-export const COUNTRY_OPTIONS_VI: readonly CountryOption[] = (() => {
+/**
+ * All countries localized in Vietnamese, with Vietnam ("VN") first. Call it on the server and pass the list down:
+ * Node and the browser ship different region names (Node calls HK "Đặc khu Hành chính Hồng Kông, Trung Quốc"),
+ * so a list built in both places breaks hydration.
+ */
+export function getCountryOptionsVi(): CountryOption[] {
   const vietnam: CountryOption = {
     code: "VN",
     name: getCountryNameVi("VN"),
@@ -299,4 +303,4 @@ export const COUNTRY_OPTIONS_VI: readonly CountryOption[] = (() => {
     .sort((first, second) => first.name.localeCompare(second.name, "vi"));
 
   return [vietnam, ...others];
-})();
+}

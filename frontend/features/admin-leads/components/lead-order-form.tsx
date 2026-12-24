@@ -21,7 +21,7 @@ import { formatPrice } from "@/lib/format-price";
 import { cn } from "@/lib/utils";
 
 import {
-  COUNTRY_OPTIONS_VI,
+  type CountryOption,
   getCurrencyForCountry,
   normalizeCountryCode,
 } from "../countries";
@@ -48,6 +48,8 @@ type LeadOrderFormProps = {
   lead: LeadDetail;
   initialProduct: OrderProduct | null;
   missingInitialProduct: boolean;
+  /** Built on the server by getCountryOptionsVi, so the names match after hydration. */
+  countries: readonly CountryOption[];
 };
 
 const EMPTY_FIELD_ERRORS: LeadOrderFieldErrors = { lineErrors: {} };
@@ -75,6 +77,7 @@ export function LeadOrderForm({
   lead,
   initialProduct,
   missingInitialProduct,
+  countries,
 }: LeadOrderFormProps) {
   const router = useRouter();
   const bankTransferId = useId();
@@ -502,7 +505,7 @@ export function LeadOrderForm({
                 className="[&_select]:min-h-10 sm:[&_select]:min-h-8"
                 onChange={(event) => handleCountryChange(event.target.value)}
               >
-                {COUNTRY_OPTIONS_VI.map((country) => (
+                {countries.map((country) => (
                   <NativeSelectOption key={country.code} value={country.code}>
                     {country.name}
                   </NativeSelectOption>
