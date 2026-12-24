@@ -450,6 +450,8 @@ Order of work (decided by the shop on 2026-12-23): discount codes first.
 - [ ] With the shop's Zalo Official Account, customers who agree get order updates on Zalo (#65).
 - [x] Administrators manage customer accounts, change staff emails and delete staff, categories, brands, products and quote requests that have no history; the rest say why (#68).
 
+Checked again together in a browser and with API tests on 2026-12-24, on the build that holds every phase 4 change (#66). The Zalo criterion waits for the shop's Zalo Official Account (#65).
+
 ## 11. Open questions
 
 - Which countries will international orders ship to?

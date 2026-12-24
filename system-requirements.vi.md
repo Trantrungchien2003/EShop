@@ -450,6 +450,8 @@ Thứ tự làm (cửa hàng quyết định ngày 23/12/2026): mã giảm giá 
 - [ ] Khi có Zalo Official Account của cửa hàng, khách đồng ý sẽ nhận cập nhật đơn qua Zalo (#65).
 - [x] Quản trị viên quản lý tài khoản khách, đổi email nhân viên và xóa nhân viên, danh mục, thương hiệu, sản phẩm và yêu cầu báo giá chưa có lịch sử; những cái còn lại nói lý do (#68).
 
+Đã kiểm tra lại cùng lúc trên trình duyệt và bằng test API ngày 24/12/2026, trên bản có mọi thay đổi của đợt 4 (#66). Tiêu chí Zalo chờ cửa hàng có Zalo Official Account (#65).
+
 ## 11. Cần chốt thêm
 
 - Đơn quốc tế giao tới những nước nào?
