@@ -16,7 +16,7 @@ import { NativeSelectOption } from "@/components/ui/native-select";
 import { VisibleField } from "@/components/visible-field";
 import { getSaveErrorMessage, saveToApi } from "@/lib/api/save-to-api";
 
-import { readProductFieldErrors } from "../product-errors";
+import { readProductFieldErrors, readSlugError } from "../product-errors";
 import { PRODUCTS_PATH } from "../product-filters";
 import {
   buildDraftRequest,
@@ -206,7 +206,8 @@ export function ProductForm({
     setStockError(null);
     setTracksSerialsError(null);
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const facts = buildDraftRequest(formData, specRows);
     const quoteOnly = facts.isQuoteOnly;
     const body = {
@@ -270,10 +271,17 @@ export function ProductForm({
       setInvalidFields(mapped.fields);
       setStockError(mapped.stock);
       setTracksSerialsError(mapped.tracksSerials);
+      const refusedSlug = (["vi", "en"] as const).find((language) =>
+        readSlugError(mapped.fields, language),
+      );
       if (mapped.stock) {
         stockRef.current?.focus();
       } else if (mapped.tracksSerials) {
         tracksSerialsRef.current?.focus();
+      } else if (refusedSlug) {
+        form
+          .querySelector<HTMLInputElement>(`[name="${refusedSlug}.slug"]`)
+          ?.focus();
       }
     }
     setSaving(false);
@@ -663,6 +671,7 @@ export function ProductForm({
             defaultSlug={product?.vi.slug}
             nameMaxLength={200}
             isSlugTaken={duplicateFields.includes("vi.slug")}
+            slugError={readSlugError(invalidFields, "vi")}
           />
           {draftAvailable && (
             <div className="space-y-2 text-sm">
@@ -725,6 +734,7 @@ export function ProductForm({
             defaultSlug={product?.en.slug}
             nameMaxLength={200}
             isSlugTaken={duplicateFields.includes("en.slug")}
+            slugError={readSlugError(invalidFields, "en")}
           />
           <TextareaField
             label="Mô tả"

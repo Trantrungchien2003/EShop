@@ -1,6 +1,26 @@
 import { describe, expect, it } from "vitest";
 
-import { readProductFieldErrors } from "./product-errors";
+import {
+  RESERVED_SLUG_ERROR,
+  readProductFieldErrors,
+  readSlugError,
+} from "./product-errors";
+
+describe("readSlugError", () => {
+  it("shows the refused slug under its own language only", () => {
+    const { fields } = readProductFieldErrors(
+      { "en.slug": ["This address is reserved for the shop."] },
+      { isNew: true, tracksSerials: false },
+    );
+    expect(readSlugError(fields, "en")).toBe(RESERVED_SLUG_ERROR);
+    expect(readSlugError(fields, "vi")).toBeUndefined();
+  });
+
+  it("reads the key whatever its case", () => {
+    expect(readSlugError(["vi.Slug"], "vi")).toBe(RESERVED_SLUG_ERROR);
+    expect(readSlugError(["vi.name"], "vi")).toBeUndefined();
+  });
+});
 
 describe("readProductFieldErrors", () => {
   it("keeps the tier row and normalizes JSON and validation fields", () => {

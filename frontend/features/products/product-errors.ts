@@ -38,3 +38,21 @@ export function readProductFieldErrors(
 
   return { fields, tracksSerials, stock };
 }
+
+/**
+ * The browser already checks the slug's characters and length, so the API refuses a slug of the form
+ * only when it is one of ProductSlugs.Reserved, the literal routes under /api/products.
+ */
+export const RESERVED_SLUG_ERROR =
+  "Đường dẫn này dành riêng cho hệ thống. Vui lòng chọn đường dẫn khác.";
+
+/** The message under the slug of one language when the API refused it, or undefined. */
+export function readSlugError(
+  fields: readonly string[],
+  language: "vi" | "en",
+): string | undefined {
+  const name = `${language}.slug`;
+  return fields.some((field) => field.toLowerCase() === name)
+    ? RESERVED_SLUG_ERROR
+    : undefined;
+}
