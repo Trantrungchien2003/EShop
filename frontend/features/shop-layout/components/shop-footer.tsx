@@ -3,6 +3,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
 
 import { AchoenLogo } from "@/components/achoen-logo";
+import { LogoLink } from "@/components/logo-link";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import { getDictionary, getLocale } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
@@ -143,13 +144,13 @@ export async function ShopFooter() {
       <div className="page-width pt-12 pb-32 sm:pb-24 lg:pb-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-12 lg:gap-x-6 xl:gap-x-8">
           <div className="col-span-2 min-w-0 space-y-3 lg:col-span-4">
-            <Link
+            <LogoLink
               href={`/${locale}`}
               className="achoen-logo-trigger inline-flex min-h-11 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-footer focus-visible:outline-none sm:min-h-10"
             >
               <AchoenLogo autoPlay={false} className="h-11 w-auto sm:h-12" />
               <span className="sr-only">{site.name}</span>
-            </Link>
+            </LogoLink>
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
               {site.description}
             </p>

@@ -3,6 +3,7 @@ import { cn } from "cn";
 import Link from "next/link";
 
 import { AchoenLogo } from "@/components/achoen-logo";
+import { LogoLink } from "@/components/logo-link";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
@@ -118,13 +119,13 @@ export async function ShopHeader() {
       {/* Sticky Brand Red header: logo, Categories mega menu, Deliver to, search, cart, account, theme, language. */}
       <header className="shop-sticky-header sticky top-0 z-40 bg-primary text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
         <div className="page-width flex flex-wrap items-center justify-between gap-x-1 gap-y-2 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
-          <Link
+          <LogoLink
             href={`/${locale}`}
             className="achoen-logo-trigger order-1 inline-flex min-h-11 shrink-0 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none sm:min-h-10"
           >
             <AchoenLogo className="h-[30px] w-auto min-[400px]:h-10 sm:h-11 lg:h-[52px]" />
             <span className="sr-only">{site.name}</span>
-          </Link>
+          </LogoLink>
 
           <div className="order-3 flex w-full min-w-0 items-center gap-2 lg:order-2 lg:w-auto lg:flex-1 lg:gap-3">
             <Suspense
