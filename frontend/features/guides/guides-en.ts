@@ -3,6 +3,11 @@ import type { Guides } from "./types";
 export const GUIDES_EN: Guides = {
   "printer-setup": {
     slug: "printer-setup",
+    video: {
+      youTubeId: "tK3H3MXlsm0",
+      title: "OCOM OCBP-T4201 T4301 Print Guide for Labels with Gaps",
+      channel: "OCOM Technologies Limited",
+    },
     title: "Set up a thermal receipt or label printer",
     description:
       "Load paper, connect the cables, run a test print, install the driver and select your receipt or label printer in your POS software.",
@@ -68,6 +73,11 @@ export const GUIDES_EN: Guides = {
   },
   "barcode-scanner-setup": {
     slug: "barcode-scanner-setup",
+    video: {
+      youTubeId: "aAZ5E2L0qqs",
+      title: "How to use a barcode scanner with a computer",
+      channel: "Jepower Guangzhou",
+    },
     title: "Set up a barcode scanner",
     description:
       "Connect a wired or wireless scanner, test a barcode and adjust the settings using the configuration codes in the manual.",
@@ -115,6 +125,11 @@ export const GUIDES_EN: Guides = {
   },
   "pos-terminal-setup": {
     slug: "pos-terminal-setup",
+    video: {
+      youTubeId: "JxqqoO4yiJA",
+      title: "How to install the self-service kiosk",
+      channel: "OCOM Technologies Limited",
+    },
     title: "Set up a POS terminal",
     description:
       "Position the terminal, connect the printer, scanner and cash drawer, complete the initial setup, install your POS software and print a test receipt.",
@@ -271,6 +286,12 @@ export const GUIDES_EN: Guides = {
   },
   ultraviewer: {
     slug: "ultraviewer",
+    video: {
+      youTubeId: "FgSgdTMWg4E",
+      title:
+        "How to install and use UltraViewer for remote control (in Vietnamese)",
+      channel: "Kiến thức Tin học",
+    },
     title: "Install UltraViewer for remote support",
     description:
       "Download and install UltraViewer from the official website and share your ID and password with ACHOEN staff for remote setup help.",

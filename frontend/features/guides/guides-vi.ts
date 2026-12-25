@@ -3,6 +3,11 @@ import type { Guides } from "./types";
 export const GUIDES_VI: Guides = {
   "printer-setup": {
     slug: "printer-setup",
+    video: {
+      youTubeId: "tK3H3MXlsm0",
+      title: "Hướng dẫn in tem có khe hở trên máy OCOM OCBP-T4201 và T4301",
+      channel: "OCOM Technologies Limited",
+    },
     title: "Lắp đặt máy in nhiệt (hóa đơn và tem nhãn)",
     description:
       "Các bước lắp giấy, nối cáp, in thử, cài driver và chọn máy in trong phần mềm bán hàng cho máy in hóa đơn và máy in tem nhãn.",
@@ -67,6 +72,11 @@ export const GUIDES_VI: Guides = {
   },
   "barcode-scanner-setup": {
     slug: "barcode-scanner-setup",
+    video: {
+      youTubeId: "aAZ5E2L0qqs",
+      title: "Cách dùng máy quét mã vạch với máy tính",
+      channel: "Jepower Guangzhou",
+    },
     title: "Lắp đặt máy quét mã vạch",
     description:
       "Cắm máy quét có dây hoặc không dây, quét thử và cài đặt bằng mã cấu hình trong sách hướng dẫn.",
@@ -114,6 +124,11 @@ export const GUIDES_VI: Guides = {
   },
   "pos-terminal-setup": {
     slug: "pos-terminal-setup",
+    video: {
+      youTubeId: "JxqqoO4yiJA",
+      title: "Cách lắp máy kiosk tự phục vụ",
+      channel: "OCOM Technologies Limited",
+    },
     title: "Lắp đặt máy POS bán hàng",
     description:
       "Đặt máy, nối máy in, máy quét và ngăn kéo, bật máy lần đầu, cài phần mềm bán hàng và in thử.",
@@ -269,6 +284,11 @@ export const GUIDES_VI: Guides = {
   },
   ultraviewer: {
     slug: "ultraviewer",
+    video: {
+      youTubeId: "FgSgdTMWg4E",
+      title: "Cách cài và sử dụng UltraViewer điều khiển máy tính từ xa",
+      channel: "Kiến thức Tin học",
+    },
     title: "Cài UltraViewer để được hỗ trợ từ xa",
     description:
       "Tải và cài UltraViewer từ trang chính thức, gửi ID và mật khẩu cho nhân viên ACHOEN để được hỗ trợ cài đặt từ xa.",
