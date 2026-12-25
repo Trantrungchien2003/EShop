@@ -338,13 +338,13 @@ export function RegisterForm({ locale, labels }: RegisterFormProps) {
                 clearFieldError("hasConsented");
                 if (alert) setAlert(null);
               }}
-              className="mt-1 size-5 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-4"
+              className="ui-checkbox mt-0.5"
             />
             <span>
               {consentBefore}
               <Link
                 href={`/${locale}/policies/privacy`}
-                className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="font-medium text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {labels.privacyPolicy}
               </Link>
@@ -373,7 +373,7 @@ export function RegisterForm({ locale, labels }: RegisterFormProps) {
             checked={rememberMe}
             disabled={submitting}
             onChange={(event) => setRememberMe(event.target.checked)}
-            className="mt-1 size-5 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-4"
+            className="ui-checkbox mt-0.5"
           />
           <span>{labels.rememberMe}</span>
         </label>
@@ -392,7 +392,7 @@ export function RegisterForm({ locale, labels }: RegisterFormProps) {
         {labels.haveAccount}{" "}
         <Link
           href={getSignInHref(locale, "sign-in", returnUrl)}
-          className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {labels.signInTab}
         </Link>

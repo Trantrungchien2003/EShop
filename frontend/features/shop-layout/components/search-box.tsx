@@ -69,12 +69,12 @@ export function SearchBoxForm({
         maxLength={MAX_SEARCH_LENGTH}
         defaultValue={initialQuery}
         placeholder={labels.placeholder}
-        className="h-11 min-w-0 flex-1 rounded-l-lg rounded-r-none border-0 bg-white pl-4 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-white/75"
+        className="h-11 min-w-0 flex-1 rounded-l-lg rounded-r-none border-0 bg-card pl-4 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-white/75 dark:bg-card"
       />
       <Button
         type="submit"
         aria-label={labels.submit}
-        className="h-11 min-w-12 shrink-0 rounded-l-none rounded-r-lg border-l border-border bg-white px-3.5 text-primary hover:bg-[#fff5f5] hover:text-(--primary-hover) focus-visible:ring-3 focus-visible:ring-white/75"
+        className="h-11 min-w-12 shrink-0 rounded-l-none rounded-r-lg border-l border-border bg-card px-3.5 text-primary-text hover:bg-accent hover:text-primary-hover-text focus-visible:ring-3 focus-visible:ring-white/75 dark:hover:bg-muted"
       >
         <SearchIcon className="size-5" aria-hidden="true" />
       </Button>

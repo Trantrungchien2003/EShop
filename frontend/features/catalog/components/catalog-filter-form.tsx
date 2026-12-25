@@ -80,7 +80,7 @@ function CheckboxGroup({
                 name={name}
                 value={option.value}
                 defaultChecked={selectedSet.has(option.value)}
-                className="size-4 shrink-0 rounded border-input accent-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="ui-checkbox"
               />
               <span className="truncate">{option.label}</span>
             </span>
@@ -136,7 +136,7 @@ export function CatalogFilterForm({
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold select-none focus-visible:rounded-[14px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2">
           <SlidersHorizontalIcon
-            className="size-4 text-primary"
+            className="size-4 text-primary-text"
             aria-hidden="true"
           />
           <span>{labels.filters}</span>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="346" rx="228" ry="15" fill="#000000" opacity="0.08"/>
+
+  <!-- Laptop screen lid -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="48" width="384" height="252" rx="16" fill="#3a3f47"/>
+    <rect x="144" y="64" width="352" height="220" rx="6" fill="#cfe6f7"/>
+    <polygon points="154,64 206,64 144,142 144,96" fill="#ffffff" opacity="0.45" stroke="none"/>
+    <circle cx="320" cy="56" r="3" fill="#50565f" stroke="none"/>
+  </g>
+
+  <!-- Schematic settings window -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="174" y="80" width="292" height="188" rx="10" fill="#ffffff"/>
+    <!-- Window title bar -->
+    <path d="M 184 80 H 456 A 10 10 0 0 1 466 90 V 106 H 174 V 90 A 10 10 0 0 1 184 80 Z" fill="#eef1f4"/>
+    <circle cx="192" cy="93" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="206" cy="93" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="220" cy="93" r="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Active setting row highlight -->
+    <rect x="192" y="122" width="256" height="66" rx="10" fill="#ffd6da" stroke="none"/>
+
+    <!-- Cash drawer schematic icon -->
+    <g transform="translate(206, 134)">
+      <rect x="0" y="0" width="60" height="32" rx="5" fill="#3a3f47"/>
+      <polygon points="4,28 56,28 62,42 -2,42" fill="#50565f"/>
+      <circle cx="30" cy="14" r="4" fill="#c9d1da" stroke="none"/>
+    </g>
+
+    <!-- Label bars beside drawer icon -->
+    <rect x="282" y="142" width="70" height="9" rx="4" fill="#3a3f47" stroke="none"/>
+    <rect x="282" y="159" width="48" height="7" rx="3" fill="#50565f" opacity="0.6" stroke="none"/>
+
+    <!-- Toggle switch ON in ACHOEN red -->
+    <rect x="372" y="138" width="62" height="34" rx="17" fill="#d70018"/>
+    <circle cx="417" cy="155" r="12" fill="#ffffff"/>
+
+    <!-- Two secondary gray bar rows below -->
+    <rect x="196" y="206" width="168" height="12" rx="6" fill="#c9d1da" stroke="none"/>
+    <rect x="394" y="204" width="40" height="16" rx="8" fill="#dfe4ea" stroke="none"/>
+    <circle cx="404" cy="212" r="5" fill="#ffffff" stroke="none"/>
+
+    <rect x="196" y="234" width="136" height="12" rx="6" fill="#dfe4ea" stroke="none"/>
+    <rect x="394" y="232" width="40" height="16" rx="8" fill="#dfe4ea" stroke="none"/>
+    <circle cx="404" cy="240" r="5" fill="#ffffff" stroke="none"/>
+  </g>
+
+  <!-- Laptop base -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 88 300 H 552 L 538 330 A 10 10 0 0 1 529 336 H 111 A 10 10 0 0 1 102 330 Z" fill="#dfe4ea"/>
+    <path d="M 278 300 H 362 L 356 312 H 284 Z" fill="#c9d1da"/>
+  </g>
+</svg>

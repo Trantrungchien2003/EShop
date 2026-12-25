@@ -18,14 +18,15 @@ export function VisibleField({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <input
           id={id}
           type="checkbox"
+          role="switch"
           name="isActive"
           defaultChecked={defaultChecked}
           aria-describedby={hintId}
-          className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="ui-switch"
         />
         <Label htmlFor={id}>{label}</Label>
       </div>

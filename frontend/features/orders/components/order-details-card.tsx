@@ -79,7 +79,7 @@ export function OrderDetailsCard({
                     <span
                       className={
                         hasDiscount
-                          ? "font-semibold price text-(--sale)"
+                          ? "font-semibold price text-sale-text"
                           : "price text-muted-foreground"
                       }
                     >
@@ -101,7 +101,7 @@ export function OrderDetailsCard({
                     )}
                   </div>
                   {hasCodeDiscount && (
-                    <p className="text-xs font-medium price text-(--sale) sm:text-sm">
+                    <p className="text-xs font-medium price text-sale-text sm:text-sm">
                       {formatTemplate(labels.itemCodeDiscount, {
                         amount: formatPrice(item.codeDiscount, currency),
                       })}
@@ -164,7 +164,7 @@ export function OrderDetailsCard({
           </div>
 
           {order.discountCode && (
-            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+            <div className="flex items-baseline justify-between gap-4 text-sale-text">
               <dt className="min-w-0 break-words">
                 {formatTemplate(labels.discountCodeLine, {
                   code: order.discountCode,
@@ -192,7 +192,7 @@ export function OrderDetailsCard({
 
           <div className="flex items-baseline justify-between gap-4 rounded-lg bg-muted/50 px-3 py-2.5 text-base font-bold text-foreground">
             <dt>{labels.amountDue}</dt>
-            <dd className="price text-primary">
+            <dd className="price text-primary-text">
               {formatPrice(order.amountDue, currency)}
             </dd>
           </div>

@@ -106,8 +106,8 @@ export function CompareButton({
           className={cn(
             "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
             isCompared
-              ? "border-primary bg-muted text-primary"
-              : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
+              ? "border-primary bg-muted text-primary-text"
+              : "border-border bg-card text-foreground hover:border-border-strong hover:text-primary-text",
           )}
         >
           {isCompared ? (
@@ -123,7 +123,9 @@ export function CompareButton({
             role={notice.kind === "error" ? "alert" : "status"}
             className={cn(
               "mt-1.5 text-xs leading-snug font-medium",
-              notice.kind === "error" ? "text-destructive" : "text-primary",
+              notice.kind === "error"
+                ? "text-destructive"
+                : "text-primary-text",
             )}
           >
             {notice.message}
@@ -143,8 +145,8 @@ export function CompareButton({
         className={cn(
           "inline-flex min-h-11 max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:px-2.5",
           isCompared
-            ? "bg-muted text-primary"
-            : "text-muted-foreground hover:bg-muted/70 hover:text-primary",
+            ? "bg-muted text-primary-text"
+            : "text-muted-foreground hover:bg-muted/70 hover:text-primary-text",
         )}
       >
         {isCompared ? (
@@ -159,7 +161,7 @@ export function CompareButton({
         <p
           role={notice.kind === "error" ? "alert" : "status"}
           className={cn(
-            "pointer-events-none absolute bottom-[calc(100%+6px)] left-0 z-30 w-36 rounded-lg border bg-white px-2.5 py-1.5 text-left text-xs leading-snug font-medium shadow-md sm:w-44",
+            "pointer-events-none absolute bottom-[calc(100%+6px)] left-0 z-30 w-36 rounded-lg border bg-card px-2.5 py-1.5 text-left text-xs leading-snug font-medium shadow-md sm:w-44",
             notice.kind === "error"
               ? "border-destructive/40 text-destructive"
               : "border-primary/35 text-foreground",

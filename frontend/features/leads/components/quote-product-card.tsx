@@ -24,7 +24,7 @@ export function QuoteProductCard({
       aria-label={heading}
       className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-xs"
     >
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-lg border border-border bg-white sm:size-24">
+      <div className="stay-light relative size-20 shrink-0 overflow-hidden rounded-lg border border-border bg-image-well sm:size-24">
         {product.imageUrl ? (
           <Image
             src={product.imageUrl}
@@ -50,7 +50,7 @@ export function QuoteProductCard({
         <h2 className="text-base font-semibold break-words text-card-foreground sm:text-lg">
           <Link
             href={`/${locale}/products/${product.slug}`}
-            className="inline-flex min-h-10 items-center text-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+            className="inline-flex min-h-10 items-center text-foreground underline-offset-4 hover:text-primary-text hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
           >
             {product.name}
           </Link>

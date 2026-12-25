@@ -31,7 +31,7 @@ export function FollowUps({
                 href={profileHref(item)}
                 className="grid gap-1 py-3 hover:bg-muted/40 sm:grid-cols-[1fr_auto]"
               >
-                <span className="font-medium break-all text-primary">
+                <span className="font-medium break-all text-primary-text">
                   {item.phone ?? item.email} {item.name && " · " + item.name}
                 </span>
                 <span
@@ -54,7 +54,7 @@ export function FollowUps({
         {overview && (
           <Link
             href="/admin/customers"
-            className="mt-4 inline-block font-medium text-primary hover:underline"
+            className="mt-4 inline-block font-medium text-primary-text hover:underline"
           >
             Xem tất cả lịch chăm sóc
           </Link>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="316" cy="348" rx="196" ry="15" fill="#000000" opacity="0.08"/>
+
+  <!-- Subtle attention halo behind paper roll drop zone -->
+  <circle cx="324" cy="146" r="64" fill="#ffd6da"/>
+
+  <!-- Thermal printer body with open lid -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Open top lid tilted back-left -->
+    <polygon points="186,192 128,84 224,62 282,168" fill="#50565f"/>
+    <polygon points="186,192 128,84 114,92 172,200" fill="#3a3f47"/>
+    <line x1="158" y1="108" x2="218" y2="94" stroke="#3a3f47" stroke-width="4"/>
+
+    <!-- Back interior wall of paper bay -->
+    <polygon points="186,192 384,192 424,220 226,220" fill="#2b2f36"/>
+
+    <!-- Printer lower body side & front -->
+    <polygon points="172,200 226,220 226,336 172,312" fill="#3a3f47"/>
+    <rect x="226" y="220" width="208" height="116" rx="10" fill="#50565f"/>
+    <rect x="226" y="264" width="208" height="72" rx="10" fill="#3a3f47"/>
+    <rect x="242" y="220" width="176" height="44" fill="#2b2f36"/>
+
+    <!-- Rubber feet -->
+    <rect x="240" y="336" width="24" height="8" rx="3" fill="#2b2f36"/>
+    <rect x="394" y="336" width="24" height="8" rx="3" fill="#2b2f36"/>
+  </g>
+
+  <!-- Paper roll being dropped into bay (unrolling from bottom toward front) -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Paper tail extending out the front -->
+    <path d="M 326 190 L 478 214 L 538 250 L 486 274 L 414 232 L 288 216 Z" fill="#ffffff"/>
+    <line x1="436" y1="224" x2="492" y2="254" stroke="#dfe4ea" stroke-width="3"/>
+    <!-- Cylinder body -->
+    <path d="M 278 122 L 360 122 A 34 38 0 0 1 360 198 L 278 198 Z" fill="#ffffff"/>
+    <!-- Roll front face -->
+    <ellipse cx="278" cy="160" rx="34" ry="38" fill="#eef1f4"/>
+    <ellipse cx="278" cy="160" rx="22" ry="25" fill="none" stroke="#c9d1da" stroke-width="2"/>
+    <ellipse cx="278" cy="160" rx="11" ry="13" fill="#3a3f47"/>
+  </g>
+
+  <!-- Front printer bezel lip overlapping lower part of paper bay -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 226 248 H 434 V 326 A 10 10 0 0 1 424 336 H 236 A 10 10 0 0 1 226 326 Z" fill="#3a3f47"/>
+    <rect x="246" y="264" width="168" height="10" rx="4" fill="#50565f" stroke="none"/>
+    <circle cx="394" cy="296" r="5" fill="#dfe4ea" stroke="none"/>
+    <circle cx="412" cy="296" r="5" fill="#c9d1da" stroke="none"/>
+  </g>
+
+  <!-- Curved red arrow showing roll drop-in direction -->
+  <path d="M 324 54 C 362 56 382 76 382 104" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="382,118 372,100 392,100" fill="#d70018"/>
+
+  <!-- Small red arrow indicating pulling extra paper out the front -->
+  <path d="M 488 188 L 548 220" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="560,226 540,226 549,210" fill="#d70018"/>
+</svg>

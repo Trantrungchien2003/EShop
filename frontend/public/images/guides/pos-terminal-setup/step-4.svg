@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="356" rx="164" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Desktop POS terminal -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stand neck & base -->
+    <polygon points="282,276 358,276 374,334 266,334" fill="#50565f"/>
+    <rect x="224" y="330" width="192" height="22" rx="8" fill="#3a3f47"/>
+
+    <!-- Bezel -->
+    <rect x="136" y="48" width="368" height="232" rx="16" fill="#3a3f47"/>
+    <!-- Screen -->
+    <rect x="152" y="64" width="336" height="200" rx="8" fill="#cfe6f7"/>
+    <!-- White card panel inside screen -->
+    <rect x="180" y="78" width="280" height="172" rx="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Subtle red halo behind app icon -->
+  <circle cx="320" cy="128" r="46" fill="#ffd6da"/>
+
+  <!-- Rounded-square red app icon with white shopping cart -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="282" y="90" width="76" height="76" rx="18" fill="#d70018" stroke="#2b2f36" stroke-width="3"/>
+    <!-- White shopping cart silhouette -->
+    <path d="M 297 110 H 306 L 312 138 H 338 L 343 118 H 309" stroke="#ffffff" stroke-width="4" fill="none"/>
+    <circle cx="316" cy="149" r="4.5" fill="#ffffff"/>
+    <circle cx="335" cy="149" r="4.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Red downward download arrow -->
+  <line x1="320" y1="176" x2="320" y2="198" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="320,210 309,195 331,195" fill="#d70018"/>
+
+  <!-- Download progress bar -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="206" y="218" width="228" height="18" rx="9" fill="#eef1f4"/>
+    <rect x="208" y="220" width="152" height="14" rx="7" fill="#d70018" stroke="none"/>
+  </g>
+</svg>

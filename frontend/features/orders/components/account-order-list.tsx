@@ -213,7 +213,7 @@ export function AccountOrderList({ locale, labels }: AccountOrderListProps) {
                           fromApiCurrency(order.currency),
                         )}
                       </span>
-                      <span className="font-medium text-primary">
+                      <span className="font-medium text-primary-text">
                         {labels.viewOrder}
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export function AccountOrderList({ locale, labels }: AccountOrderListProps) {
         {guestBefore}
         <Link
           href={`/${locale}/order-tracking`}
-          className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="font-medium text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {labels.trackingLink}
         </Link>

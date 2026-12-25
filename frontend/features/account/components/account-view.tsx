@@ -97,17 +97,17 @@ export function AccountView({ locale, labels, orders }: AccountViewProps) {
         <div className="min-w-0 space-y-6">
           <Link
             href={getWishlistHref(locale)}
-            className="group flex items-center justify-between gap-3 tile-3d p-4 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            className="group flex items-center justify-between gap-3 tile-3d p-4 transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
           >
             <span className="flex min-w-0 items-center gap-3">
               <span
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary-text"
                 aria-hidden="true"
               >
                 <HeartIcon className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold text-foreground group-hover:text-primary">
+                <span className="block font-semibold text-foreground group-hover:text-primary-text">
                   {labels.wishlistHeading}
                 </span>
                 <span className="block text-sm text-muted-foreground">
@@ -116,7 +116,7 @@ export function AccountView({ locale, labels, orders }: AccountViewProps) {
               </span>
             </span>
             <ChevronRightIcon
-              className="size-5 shrink-0 text-muted-foreground transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
+              className="size-5 shrink-0 text-muted-foreground transition-[translate] duration-150 group-hover:translate-x-0.5 group-hover:text-primary-text motion-reduce:transition-none"
               aria-hidden="true"
             />
           </Link>

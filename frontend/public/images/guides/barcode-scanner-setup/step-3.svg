@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="446" cy="306" rx="138" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="308" cy="356" rx="74" ry="11" fill="#000000" opacity="0.08"/>
+  <ellipse cx="128" cy="348" rx="64" ry="10" fill="#000000" opacity="0.08"/>
+
+  <!-- Laptop in background showing scanned barcode digits -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="326" y="48" width="240" height="202" rx="14" fill="#3a3f47"/>
+    <rect x="340" y="62" width="212" height="174" rx="6" fill="#cfe6f7"/>
+    <!-- Document / input window on screen -->
+    <rect x="354" y="84" width="184" height="128" rx="8" fill="#ffffff"/>
+    <path d="M 362 84 H 530 A 8 8 0 0 1 538 92 V 104 H 354 V 92 A 8 8 0 0 1 362 84 Z" fill="#eef1f4"/>
+    <!-- Highlight box behind barcode digits -->
+    <rect x="364" y="116" width="164" height="30" rx="5" fill="#ffd6da" stroke="none"/>
+    <!-- Base -->
+    <path d="M 306 250 H 586 L 574 282 A 8 8 0 0 1 566 288 H 326 A 8 8 0 0 1 318 282 Z" fill="#dfe4ea"/>
+  </g>
+  <!-- Scanned digits on screen -->
+  <text x="446" y="137" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#2b2f36">8938505970012</text>
+  <!-- New-line cursor + enter arrow -->
+  <line x1="374" y1="162" x2="374" y2="184" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 412 164 V 176 H 390" stroke="#d70018" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="384,176 394,170 394,182" fill="#d70018"/>
+
+  <!-- Product box with barcode label -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Box top -->
+    <polygon points="244,234 274,210 388,210 358,234" fill="#f3e7d7"/>
+    <!-- Box side -->
+    <polygon points="358,234 388,210 388,324 358,348" fill="#d9c3a3"/>
+    <!-- Box front -->
+    <rect x="244" y="234" width="114" height="114" rx="4" fill="#e9d8c2"/>
+    <!-- White barcode label -->
+    <rect x="258" y="256" width="86" height="62" rx="4" fill="#ffffff"/>
+  </g>
+
+  <!-- Vertical black barcode stripes -->
+  <g fill="#2b2f36">
+    <rect x="268" y="266" width="4" height="42"/>
+    <rect x="275" y="266" width="2" height="42"/>
+    <rect x="281" y="266" width="6" height="42"/>
+    <rect x="291" y="266" width="3" height="42"/>
+    <rect x="298" y="266" width="5" height="42"/>
+    <rect x="307" y="266" width="2" height="42"/>
+    <rect x="313" y="266" width="6" height="42"/>
+    <rect x="323" y="266" width="3" height="42"/>
+    <rect x="330" y="266" width="4" height="42"/>
+  </g>
+
+  <!-- Red laser beam cone and crisp horizontal scan line -->
+  <polygon points="184,216 264,282 264,292 178,256" fill="#ffd6da" opacity="0.65"/>
+  <line x1="184" y1="238" x2="262" y2="287" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+  <line x1="254" y1="287" x2="348" y2="287" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Handheld barcode scanner on left -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 130 242 L 146 246 L 142 264 L 126 260 Z" fill="#d70018"/>
+    <path d="M 98 238 L 130 238 L 118 340 A 9 9 0 0 1 109 348 H 99 A 9 9 0 0 1 90 338 Z" fill="#3a3f47"/>
+    <path d="M 76 196 C 76 178 94 170 118 172 L 178 184 C 188 186 194 196 192 206 L 180 250 C 178 260 168 264 158 262 L 94 246 C 82 242 76 232 76 220 Z" fill="#3a3f47"/>
+    <path d="M 88 180 L 176 194 L 178 210 L 88 198 Z" fill="#50565f" stroke="none"/>
+    <polygon points="178,192 190,196 178,252 166,248" fill="#cfe6f7"/>
+  </g>
+</svg>

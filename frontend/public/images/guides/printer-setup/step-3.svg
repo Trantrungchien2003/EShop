@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="358" rx="190" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Printer rear view -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="108" y="54" width="424" height="186" rx="18" fill="#3a3f47"/>
+    <rect x="124" y="68" width="392" height="32" rx="8" fill="#50565f" stroke="none"/>
+    <!-- Recessed port bay -->
+    <rect x="136" y="106" width="368" height="114" rx="10" fill="#eef1f4"/>
+    <!-- Rubber feet -->
+    <rect x="142" y="240" width="32" height="10" rx="3" fill="#2b2f36"/>
+    <rect x="466" y="240" width="32" height="10" rx="3" fill="#2b2f36"/>
+  </g>
+
+  <!-- Highlight halo on USB port -->
+  <circle cx="320" cy="176" r="40" fill="#ffd6da"/>
+
+  <!-- Port labels -->
+  <text x="196" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#2b2f36">DC</text>
+  <text x="320" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#d70018">USB</text>
+  <text x="444" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#2b2f36">LAN</text>
+
+  <!-- Ports -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- DC port -->
+    <circle cx="196" cy="176" r="20" fill="#3a3f47"/>
+    <circle cx="196" cy="176" r="10" fill="#2b2f36"/>
+    <circle cx="192" cy="174" r="2" fill="#eef1f4" stroke="none"/>
+    <circle cx="200" cy="174" r="2" fill="#eef1f4" stroke="none"/>
+    <circle cx="196" cy="181" r="2" fill="#eef1f4" stroke="none"/>
+
+    <!-- USB-B port -->
+    <polygon points="306,158 334,158 340,164 340,192 300,192 300,164" fill="#3a3f47"/>
+    <rect x="310" y="170" width="20" height="10" rx="2" fill="#eef1f4"/>
+
+    <!-- LAN RJ45 port -->
+    <path d="M 424 158 H 464 V 192 H 452 V 198 H 436 V 192 H 424 Z" fill="#3a3f47"/>
+    <line x1="432" y1="164" x2="432" y2="174" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="440" y1="164" x2="440" y2="174" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="448" y1="164" x2="448" y2="174" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="456" y1="164" x2="456" y2="174" stroke="#c9d1da" stroke-width="2"/>
+  </g>
+
+  <!-- Three cables plugging in from below -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- DC plug + cable -->
+    <path d="M 196 312 C 196 346 164 352 146 356" fill="none" stroke-width="5"/>
+    <rect x="182" y="266" width="28" height="44" rx="6" fill="#50565f"/>
+    <rect x="188" y="250" width="16" height="16" rx="2" fill="#c9d1da"/>
+    <line x1="188" y1="280" x2="204" y2="280" stroke="#2b2f36" stroke-width="2.5"/>
+    <line x1="188" y1="288" x2="204" y2="288" stroke="#2b2f36" stroke-width="2.5"/>
+
+    <!-- USB plug + cable -->
+    <line x1="320" y1="312" x2="320" y2="362" stroke-width="5"/>
+    <rect x="304" y="264" width="32" height="46" rx="6" fill="#3a3f47"/>
+    <rect x="310" y="246" width="20" height="18" rx="2" fill="#eef1f4"/>
+    <line x1="312" y1="282" x2="328" y2="282" stroke="#c9d1da" stroke-width="2.5"/>
+    <line x1="312" y1="290" x2="328" y2="290" stroke="#c9d1da" stroke-width="2.5"/>
+
+    <!-- LAN RJ45 plug + cable -->
+    <path d="M 444 312 C 444 346 476 352 494 356" fill="none" stroke-width="5"/>
+    <rect x="428" y="266" width="32" height="44" rx="6" fill="#50565f"/>
+    <rect x="432" y="248" width="24" height="18" rx="2" fill="#cfe6f7"/>
+    <rect x="440" y="256" width="8" height="14" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <!-- Red directional arrows showing plug-in -->
+  <line x1="320" y1="234" x2="320" y2="210" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="320,200 311,214 329,214" fill="#d70018"/>
+  <line x1="196" y1="236" x2="196" y2="216" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="196,206 188,219 204,219" fill="#d70018"/>
+  <line x1="444" y1="236" x2="444" y2="216" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="444,206 436,219 452,219" fill="#d70018"/>
+</svg>

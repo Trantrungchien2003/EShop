@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="292" cy="356" rx="158" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Desktop POS terminal -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stand neck & base -->
+    <polygon points="254,274 330,274 346,332 238,332" fill="#50565f"/>
+    <rect x="196" y="328" width="192" height="22" rx="8" fill="#3a3f47"/>
+
+    <!-- Bezel -->
+    <rect x="116" y="54" width="352" height="224" rx="16" fill="#3a3f47"/>
+    <!-- Bright illuminated screen -->
+    <rect x="132" y="70" width="320" height="192" rx="8" fill="#cfe6f7"/>
+    <!-- Diagonal white screen shine -->
+    <polygon points="148,70 202,70 132,162 132,108" fill="#ffffff" opacity="0.55" stroke="none"/>
+    <polygon points="218,70 240,70 132,208 132,184" fill="#ffffff" opacity="0.35" stroke="none"/>
+
+    <!-- Wi-Fi icon in top-right corner of screen -->
+    <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round">
+      <path d="M 406 94 A 24 24 0 0 1 438 94"/>
+      <path d="M 412 102 A 15 15 0 0 1 432 102"/>
+      <circle cx="422" cy="110" r="3" fill="#2b2f36" stroke="none"/>
+    </g>
+
+    <!-- Globe icon in center of screen -->
+    <circle cx="292" cy="134" r="34" fill="#ffffff"/>
+    <ellipse cx="292" cy="134" rx="16" ry="34" fill="none"/>
+    <line x1="258" y1="134" x2="326" y2="134"/>
+    <path d="M 264 116 Q 292 124 320 116"/>
+    <path d="M 264 152 Q 292 144 320 152"/>
+
+    <!-- Large red circular button with arrow -->
+    <circle cx="292" cy="212" r="28" fill="#d70018"/>
+    <line x1="280" y1="212" x2="302" y2="212" stroke="#ffffff" stroke-width="4"/>
+    <polyline points="295,202 305,212 295,222" stroke="#ffffff" stroke-width="4"/>
+  </g>
+
+  <!-- Highlight halo around side power button -->
+  <circle cx="472" cy="218" r="26" fill="#ffd6da"/>
+  <!-- Side power button on right edge of POS bezel -->
+  <rect x="466" y="202" width="12" height="32" rx="4" fill="#d70018" stroke="#2b2f36" stroke-width="3"/>
+
+  <!-- Small press arcs above button -->
+  <path d="M 462 184 A 24 24 0 0 1 482 184" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Simple flat hand pressing the side power button -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 578 260 L 538 260 C 516 260 504 248 498 232 L 484 226 C 476 222 478 210 488 210 L 516 212 C 518 198 530 192 542 200 L 560 212 C 568 216 574 216 578 216 Z" fill="#f1c9a5"/>
+    <line x1="516" y1="232" x2="538" y2="232" stroke="#2b2f36" stroke-width="2.5"/>
+    <line x1="520" y1="244" x2="540" y2="244" stroke="#2b2f36" stroke-width="2.5"/>
+    <rect x="570" y="210" width="38" height="56" rx="6" fill="#dfe4ea"/>
+  </g>
+</svg>

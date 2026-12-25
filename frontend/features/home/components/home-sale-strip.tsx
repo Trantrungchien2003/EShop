@@ -31,14 +31,15 @@ type HomeSaleStripProps = {
 const MAPLE_LEAF_PATH =
   "M12 2l2.1 2.7 3.5-1.5-1.1 3.3 2.8 1.5-3.4 1.1.3 2.4-2.9-1.6-1.3 2-1.3-2-2.9 1.6.3-2.4-3.4-1.1 2.8-1.5-1.1-3.3 3.5 1.5z";
 
-/** Static autumn maple leaf backdrop echoing the ACHOEN emblem without looping motion. */
+/** Static diagonal texture, radial product glow and autumn maple leaf backdrop without looping motion. */
 function SaleBannerBackdrop() {
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgb(255_255_255/0.16),transparent_48%),radial-gradient(circle_at_88%_88%,rgb(255_255_255/0.1),transparent_45%)]" />
+      <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,rgb(255_255_255/0.06)_0_1px,transparent_1px_14px)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgb(255_255_255/0.16),transparent_48%),radial-gradient(ellipse_55%_85%_at_76%_50%,rgb(255_255_255/0.22),transparent_68%)]" />
       <svg
         viewBox="0 0 24 24"
         className="absolute -top-4 left-[34%] size-24 -rotate-18 text-white/[0.08]"
@@ -132,10 +133,13 @@ export async function HomeSaleStrip({
 
               <Link
                 href={`/${locale}/on-sale`}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-primary press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none sm:min-h-10"
+                className="group stay-light inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-primary-text press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none sm:min-h-10"
               >
                 <span>{seeAllLabel}</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
+                <ArrowRightIcon
+                  className="size-4 shrink-0 motion-safe:transition-[translate] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>
@@ -165,7 +169,7 @@ export async function HomeSaleStrip({
                     <Link
                       href={`/${locale}/products/${item.slug}`}
                       className={cn(
-                        "group relative flex h-full rounded-xl bg-white text-foreground shadow-xs transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-3 focus-visible:ring-white/90 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                        "group relative flex h-full rounded-xl bg-card text-foreground shadow-xs transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-3 focus-visible:ring-white/90 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                         useHorizontalCards
                           ? "flex-row items-center gap-3 p-2.5 sm:p-3"
                           : "flex-col gap-1.5 p-2.5",
@@ -173,7 +177,7 @@ export async function HomeSaleStrip({
                     >
                       <div
                         className={cn(
-                          "relative shrink-0 overflow-hidden bg-white",
+                          "stay-light relative shrink-0 overflow-hidden bg-image-well dark:rounded-lg",
                           useHorizontalCards
                             ? "size-20 sm:size-22"
                             : "h-20 w-full",
@@ -206,7 +210,7 @@ export async function HomeSaleStrip({
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <span
                           className={cn(
-                            "text-xs leading-snug font-medium text-foreground group-hover:text-primary",
+                            "text-xs leading-snug font-medium text-foreground group-hover:text-primary-text",
                             useHorizontalCards
                               ? "line-clamp-2 sm:text-[13px]"
                               : "line-clamp-1",
@@ -217,7 +221,7 @@ export async function HomeSaleStrip({
 
                         {displayPrice.kind === "sale" ? (
                           <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                            <span className="text-sm font-extrabold price text-(--sale)">
+                            <span className="text-sm font-extrabold price text-sale-text">
                               {formatPrice(displayPrice.price, currency)}
                             </span>
                             <span className="text-[11px] price text-muted-foreground line-through">
@@ -228,7 +232,7 @@ export async function HomeSaleStrip({
                             </span>
                           </div>
                         ) : displayPrice.kind === "regular" ? (
-                          <span className="mt-auto text-sm font-extrabold price text-primary">
+                          <span className="mt-auto text-sm font-extrabold price text-primary-text">
                             {formatPrice(displayPrice.price, currency)}
                           </span>
                         ) : null}

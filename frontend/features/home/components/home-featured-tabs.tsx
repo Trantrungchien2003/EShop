@@ -29,7 +29,11 @@ import {
   type FeaturedTabKey,
 } from "../featured-tabs";
 import { formatProductCount } from "../home-helpers";
-import { HomeSectionHeading, SEE_ALL_LINK_CLASS } from "./home-section-heading";
+import {
+  HomeSectionHeading,
+  SEE_ALL_ARROW_CLASS,
+  SEE_ALL_LINK_CLASS,
+} from "./home-section-heading";
 
 type HomeFeaturedTabsProps = {
   locale: Locale;
@@ -73,10 +77,10 @@ function CategoryDiscoveryCard({
   return (
     <Link
       href={category.href}
-      className="group relative flex h-full flex-col overflow-hidden tile-3d transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#d0d0d0] hover:shadow-[0_8px_20px_-8px_rgb(0_0_0/0.14)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+      className="group relative flex h-full flex-col overflow-hidden tile-3d transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/30 hover:shadow-[0_12px_26px_-12px_rgb(15_41_66/0.16),0_4px_10px_-6px_rgb(15_41_66/0.08)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:hover:border-primary-text/30 dark:hover:shadow-[0_12px_28px_-12px_rgb(215_0_24/0.34),0_0_0_1px_rgb(255_92_106/0.14)]"
     >
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fff9f9_0%,#ffffff_100%)] p-4 pt-9 sm:p-5 sm:pt-10">
-        <span className="absolute top-2.5 left-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-[#fff0f1] px-2.5 py-0.5 text-[11px] font-bold text-primary">
+      <div className="stay-light relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fff9f9_0%,#ffffff_100%)] p-4 pt-9 sm:p-5 sm:pt-10">
+        <span className="absolute top-2.5 left-2.5 z-10 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-[#fff0f1] px-2.5 py-0.5 text-[11px] font-bold text-primary-text">
           {badgeLabel}
         </span>
 
@@ -87,7 +91,7 @@ function CategoryDiscoveryCard({
             width={category.visual.width}
             height={category.visual.height}
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
-            className="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_12px_10px_rgb(0_0_0/0.14)] transition-[translate] duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+            className="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_12px_10px_rgb(0_0_0/0.14)] motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.04]"
           />
         ) : category.visual?.kind === "product" ? (
           <Image
@@ -95,18 +99,18 @@ function CategoryDiscoveryCard({
             alt=""
             fill
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
-            className="object-contain p-4 pt-9 sm:p-5 sm:pt-10"
+            className="object-contain p-4 pt-9 motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.04] sm:p-5 sm:pt-10"
           />
         ) : (
           <CategoryIcon
             slug={category.enSlug || category.slug}
-            className="size-12 text-primary/40"
+            className="size-12 text-primary-text/40"
           />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 border-t border-border bg-white p-3 sm:p-4">
-        <h3 className="line-clamp-2 min-h-[2.6em] text-sm leading-snug font-bold text-card-foreground transition-colors group-hover:text-primary motion-reduce:transition-none sm:text-[15px]">
+      <div className="flex flex-1 flex-col gap-1.5 border-t border-border bg-card p-3 sm:p-4">
+        <h3 className="line-clamp-2 min-h-[2.6em] text-sm leading-snug font-bold text-card-foreground transition-colors group-hover:text-primary-text motion-reduce:transition-none sm:text-[15px]">
           {category.name}
         </h3>
         <p className="text-xs font-medium text-muted-foreground">
@@ -114,7 +118,7 @@ function CategoryDiscoveryCard({
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-border/80 bg-card px-3 py-2.5 text-sm font-bold text-primary sm:px-4">
+      <div className="flex items-center justify-between gap-2 border-t border-border/80 bg-card px-3 py-2.5 text-sm font-bold text-primary-text sm:px-4">
         <span>{actionLabel}</span>
         <ArrowRightIcon
           className="size-4 shrink-0 transition-[translate] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
@@ -230,12 +234,12 @@ export function HomeFeaturedTabs({
         id="home-featured-title"
         title={heading}
         action={
-          <Link
-            href={seeAllHref}
-            className={cn(SEE_ALL_LINK_CLASS, "min-h-11 sm:min-h-9")}
-          >
+          <Link href={seeAllHref} className={SEE_ALL_LINK_CLASS}>
             <span>{labels.seeAll}</span>
-            <ArrowRightIcon className="size-4" aria-hidden="true" />
+            <ArrowRightIcon
+              className={SEE_ALL_ARROW_CLASS}
+              aria-hidden="true"
+            />
           </Link>
         }
       />
@@ -260,12 +264,12 @@ export function HomeFeaturedTabs({
               onClick={() => selectTab(index)}
               onKeyDown={handleTabKeyDown}
               className={cn(
-                "min-h-11 shrink-0 cursor-pointer rounded-xl border px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
+                "min-h-11 shrink-0 cursor-pointer rounded-xl border px-4 text-sm font-bold whitespace-nowrap transition-[border-color,background-color,color,box-shadow,translate] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:translate-y-px motion-reduce:transition-none sm:min-h-10",
                 isSelected
-                  ? "border-primary bg-primary text-white"
+                  ? "border-primary bg-primary text-white shadow-[0_6px_16px_-8px_rgb(215_0_24/0.55)]"
                   : tab.key === "onSale"
-                    ? "border-primary/30 bg-[#fff5f5] text-primary hover:border-primary/60"
-                    : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
+                    ? "border-primary/30 bg-accent text-primary-text hover:border-primary/55 hover:bg-primary/10 hover:text-primary-hover-text active:bg-primary/15 active:text-primary-hover-text dark:border-primary-text/35 dark:hover:border-primary-text/60 dark:hover:bg-primary/20"
+                    : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-accent hover:text-primary-text active:bg-primary/15 active:text-primary-hover-text dark:hover:border-primary-text/45 dark:active:bg-primary/25",
               )}
             >
               {tab.label}
@@ -286,10 +290,10 @@ export function HomeFeaturedTabs({
             aria-pressed={selectedCategoryId === null}
             onClick={() => selectCategory(null)}
             className={cn(
-              "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
+              "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-[border-color,background-color,color,translate] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-safe:active:translate-y-px motion-reduce:transition-none sm:min-h-8",
               selectedCategoryId === null
-                ? "border-primary bg-muted text-primary"
-                : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
+                ? "border-primary bg-accent text-primary-text shadow-2xs dark:border-primary-text/65 dark:bg-primary/20"
+                : "border-border bg-card text-foreground shadow-2xs hover:border-primary/40 hover:bg-accent hover:text-primary-text active:border-primary/60 active:bg-primary/15 active:text-primary-hover-text dark:hover:border-primary-text/45 dark:active:bg-primary/25",
             )}
           >
             {labels.allCategories}
@@ -304,10 +308,10 @@ export function HomeFeaturedTabs({
                 aria-pressed={isPressed}
                 onClick={() => selectCategory(category.id)}
                 className={cn(
-                  "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8",
+                  "inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold whitespace-nowrap transition-[border-color,background-color,color,translate] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-safe:active:translate-y-px motion-reduce:transition-none sm:min-h-8",
                   isPressed
-                    ? "border-primary bg-muted text-primary"
-                    : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
+                    ? "border-primary bg-accent text-primary-text shadow-2xs dark:border-primary-text/65 dark:bg-primary/20"
+                    : "border-border bg-card text-foreground shadow-2xs hover:border-primary/40 hover:bg-accent hover:text-primary-text active:border-primary/60 active:bg-primary/15 active:text-primary-hover-text dark:hover:border-primary-text/45 dark:active:bg-primary/25",
                 )}
               >
                 {category.name}
@@ -376,10 +380,13 @@ export function HomeFeaturedTabs({
 
               <Link
                 href={seeAllHref}
-                className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-primary press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none"
+                className="group stay-light inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-primary-text press-3d hover:bg-[#fff5f5] focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none"
               >
                 <span>{labels.seeAll}</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
+                <ArrowRightIcon
+                  className={SEE_ALL_ARROW_CLASS}
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>

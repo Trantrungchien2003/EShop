@@ -47,7 +47,7 @@ function CustomerPrice({
     return () => controller.abort();
   }, [productId, currency, level]);
   return price == null ? null : (
-    <p className="font-semibold text-primary">
+    <p className="font-semibold text-primary-text">
       {formatTemplate(label, { price: formatPrice(price, currency) })}
     </p>
   );

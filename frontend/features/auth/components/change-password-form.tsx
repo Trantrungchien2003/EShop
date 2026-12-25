@@ -92,7 +92,7 @@ function PasswordInputField({
           }
           aria-pressed={visible}
           onClick={onToggleVisibility}
-          className="absolute top-1/2 right-0.5 flex min-h-10 min-w-10 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:min-h-7 sm:min-w-8"
+          className="absolute top-1/2 right-0.5 flex min-h-10 min-w-10 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:min-h-7 sm:min-w-8"
         >
           {visible ? (
             <EyeOffIcon className="size-4" aria-hidden="true" />

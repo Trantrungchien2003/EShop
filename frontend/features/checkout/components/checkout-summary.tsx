@@ -91,7 +91,7 @@ export function CheckoutSummary({
                 key={item.productId}
                 className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
               >
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-border bg-white">
+                <div className="stay-light relative size-16 shrink-0 overflow-hidden rounded-lg border border-border bg-image-well">
                   {item.product?.imageUrl ? (
                     <Image
                       src={item.product.imageUrl}
@@ -132,7 +132,7 @@ export function CheckoutSummary({
                     </p>
                   )}
                   {hasCodeDiscount && item.codeDiscount !== null && (
-                    <p className="text-xs font-medium price text-(--sale)">
+                    <p className="text-xs font-medium price text-sale-text">
                       {formatTemplate(labels.itemCodeDiscount, {
                         amount: formatPrice(item.codeDiscount, currency),
                       })}
@@ -145,7 +145,7 @@ export function CheckoutSummary({
                     <p
                       className={
                         hasReduction
-                          ? "text-sm font-bold price text-(--sale)"
+                          ? "text-sm font-bold price text-sale-text"
                           : "text-sm font-semibold price text-foreground"
                       }
                     >
@@ -175,7 +175,7 @@ export function CheckoutSummary({
           {appliedCode ? (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2">
               <span
-                className="inline-flex min-w-0 items-center gap-1.5 text-sm font-semibold text-primary"
+                className="inline-flex min-w-0 items-center gap-1.5 text-sm font-semibold text-primary-text"
                 aria-label={formatTemplate(labels.discountCodeAppliedLabel, {
                   code: appliedCode.code,
                 })}
@@ -265,7 +265,7 @@ export function CheckoutSummary({
           </div>
 
           {hasCodeDiscountTotal && (
-            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+            <div className="flex items-baseline justify-between gap-4 text-sale-text">
               <dt className="min-w-0 break-words">
                 {formatTemplate(labels.discountCodeLine, {
                   code: appliedCode.code,
@@ -278,7 +278,7 @@ export function CheckoutSummary({
           )}
 
           {summary.savings > 0 && !hasCodeDiscountTotal && (
-            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+            <div className="flex items-baseline justify-between gap-4 text-sale-text">
               <dt>{labels.savings}</dt>
               <dd className="font-medium price">
                 −{formatPrice(summary.savings, currency)}
@@ -287,7 +287,7 @@ export function CheckoutSummary({
           )}
 
           {hasCodeDiscountTotal && summary.savings > appliedCode.amount && (
-            <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+            <div className="flex items-baseline justify-between gap-4 text-sale-text">
               <dt>{labels.totalSavings}</dt>
               <dd className="font-medium price">
                 {formatPrice(summary.savings, currency)}
@@ -304,7 +304,7 @@ export function CheckoutSummary({
 
           <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
             <dt>{labels.total}</dt>
-            <dd className="price text-primary">
+            <dd className="price text-primary-text">
               {formatPrice(summary.total, currency)}
             </dd>
           </div>

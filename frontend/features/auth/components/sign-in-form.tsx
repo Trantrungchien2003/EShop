@@ -124,7 +124,7 @@ export function SignInForm({ returnUrl }: { returnUrl: string }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-linear-to-r from-[#d70018] to-[#c2410c] px-6 text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgb(215_0_24/0.65)] transition-[filter,opacity,box-shadow] duration-150 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70018] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 motion-reduce:transition-none"
+                className="button-sheen inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-linear-to-r from-[#d70018] to-[#c2410c] px-6 text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgb(215_0_24/0.65)] transition-[filter,opacity,box-shadow] duration-150 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70018] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 motion-reduce:transition-none"
               >
                 {submitting ? "Đang đăng nhập…" : "Đăng nhập"}
               </button>

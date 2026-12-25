@@ -35,7 +35,7 @@ export function StatusBars({ title, note, counts }: StatusBarsProps) {
           <li key={status}>
             <Link
               href={`/admin/orders?status=${status}`}
-              className="group block rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group -mx-2 block rounded-md px-2 py-1 transition-colors duration-150 hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none dark:hover:bg-white/[0.045]"
             >
               <span className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="group-hover:underline">{label}</span>
@@ -45,7 +45,7 @@ export function StatusBars({ title, note, counts }: StatusBarsProps) {
               </span>
               <span
                 aria-hidden="true"
-                className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/6"
+                className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-foreground/8"
               >
                 <span
                   className="block h-full rounded-full bg-(--chart-1)"

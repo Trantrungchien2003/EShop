@@ -114,7 +114,7 @@ export function ForgotPasswordForm({
           className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm leading-relaxed text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <CheckCircle2Icon
-            className="mt-0.5 size-5 shrink-0 text-primary"
+            className="mt-0.5 size-5 shrink-0 text-primary-text"
             aria-hidden="true"
           />
           <p>{labels.forgotSent}</p>
@@ -190,7 +190,7 @@ export function ForgotPasswordForm({
       <p className="text-center text-sm">
         <Link
           href={`/${locale}/sign-in`}
-          className="font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {labels.backToSignIn}
         </Link>

@@ -3,6 +3,7 @@ import { cn } from "cn";
 import Link from "next/link";
 
 import { AchoenLogo } from "@/components/achoen-logo";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
 import { getMegaMenuCategories } from "@/lib/catalog/get-catalog-data";
@@ -114,14 +115,14 @@ export async function ShopHeader() {
         }}
       />
 
-      {/* Sticky Brand Red header: logo, Categories mega menu, Deliver to, search, cart, account, language. */}
-      <header className="sticky top-0 z-40 bg-primary text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
-        <div className="page-width flex flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2.5 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
+      {/* Sticky Brand Red header: logo, Categories mega menu, Deliver to, search, cart, account, theme, language. */}
+      <header className="shop-sticky-header sticky top-0 z-40 bg-primary text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
+        <div className="page-width flex flex-wrap items-center justify-between gap-x-1 gap-y-2 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
           <Link
             href={`/${locale}`}
             className="achoen-logo-trigger order-1 inline-flex min-h-11 shrink-0 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none sm:min-h-10"
           >
-            <AchoenLogo className="h-10 w-auto sm:h-11 lg:h-[52px]" />
+            <AchoenLogo className="h-[30px] w-auto min-[400px]:h-10 sm:h-11 lg:h-[52px]" />
             <span className="sr-only">{site.name}</span>
           </Link>
 
@@ -161,7 +162,7 @@ export async function ShopHeader() {
             </div>
           </div>
 
-          <div className="order-2 flex min-w-0 items-center gap-0.5 sm:gap-1 lg:order-3 lg:shrink-0 lg:gap-1.5">
+          <div className="order-2 flex min-w-0 items-center gap-0 sm:gap-1 lg:order-3 lg:shrink-0 lg:gap-1.5">
             <div className="lg:hidden">
               <Suspense fallback={<RegionSelectSkeleton />}>
                 <RegionSelectServer
@@ -198,6 +199,11 @@ export async function ShopHeader() {
               }}
             />
 
+            <ThemeSwitch
+              label={site.themeSwitch}
+              className="focus-visible:outline-white max-sm:[--toggle-size:7.8px]"
+            />
+
             <Suspense
               fallback={
                 <Link
@@ -206,7 +212,7 @@ export async function ShopHeader() {
                   aria-label={site.switchLanguage}
                   className={cn(
                     buttonVariants({ variant: "ghost" }),
-                    "min-h-11 min-w-11 font-semibold text-white hover:bg-white/15 hover:text-white sm:min-h-10 sm:min-w-10",
+                    "min-h-11 min-w-11 font-semibold text-white hover:bg-white/15 hover:text-white focus-visible:ring-white/75 sm:min-h-10 sm:min-w-10",
                   )}
                 >
                   {otherLocale.toUpperCase()}

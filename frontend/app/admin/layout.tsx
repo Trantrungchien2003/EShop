@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import "@/app/globals.css";
 import { inter } from "@/lib/admin-font";
+import { THEME_SCRIPT } from "@/lib/theme/theme-script";
 
 export const metadata: Metadata = {
   title: { default: "Quản trị EShop", template: "%s | Quản trị EShop" },
@@ -10,12 +11,15 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    // Browser extensions change <html> before React loads; this ignores only that tag.
+    // The theme script and browser extensions change <html> before React loads; this ignores only that tag.
     <html
       lang="vi"
-      className={`${inter.variable} dark admin-theme`}
+      className={`${inter.variable} admin-theme`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

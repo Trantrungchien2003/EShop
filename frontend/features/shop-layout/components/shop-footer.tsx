@@ -10,6 +10,12 @@ import { getPublicStore } from "@/lib/store/get-public-store";
 
 import { getFooterStoreDetails } from "../contact-links";
 
+const FOOTER_HEADING_CLASS =
+  "text-xs font-bold tracking-[0.1em] text-white/95 uppercase";
+
+const FOOTER_LINK_CLASS =
+  "inline-flex min-h-11 items-center text-sm text-white/75 underline-offset-4 decoration-white/60 transition-colors duration-150 hover:text-white hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8";
+
 async function FooterStoreInfo({
   locale,
   taxCodeLabel,
@@ -88,15 +94,15 @@ async function FooterCategories({
   if (categories.length === 0) return null;
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-sm font-semibold text-white">{heading}</h2>
+    <div className="space-y-3.5">
+      <h2 className={FOOTER_HEADING_CLASS}>{heading}</h2>
       <nav aria-label={heading}>
-        <ul className="space-y-1">
+        <ul className="space-y-0.5">
           {categories.map((category) => (
             <li key={category.id}>
               <Link
                 href={`/${locale}/categories/${category[locale].slug}`}
-                className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                className={FOOTER_LINK_CLASS}
               >
                 {category[locale].name}
               </Link>
@@ -110,32 +116,36 @@ async function FooterCategories({
 
 function FooterCategoriesSkeleton({ heading }: { heading: string }) {
   return (
-    <div className="space-y-3" aria-busy="true">
-      <h2 className="text-sm font-semibold text-white">{heading}</h2>
+    <div className="space-y-3.5 overflow-hidden" aria-busy="true">
+      <h2 className={FOOTER_HEADING_CLASS}>{heading}</h2>
       <div className="space-y-2.5 pt-1" aria-hidden="true">
-        <div className="h-4 w-32 animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
-        <div className="h-4 w-36 animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
-        <div className="h-4 w-28 animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
-        <div className="h-4 w-40 animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
+        <div className="h-4 w-32 max-w-full animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
+        <div className="h-4 w-36 max-w-full animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
+        <div className="h-4 w-28 max-w-full animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
+        <div className="h-4 w-40 max-w-full animate-pulse rounded bg-white/15 motion-reduce:animate-none" />
       </div>
     </div>
   );
 }
 
 export async function ShopFooter() {
-  const [locale, { footer, site }] = await Promise.all([
+  const [locale, { footer, guides, site }] = await Promise.all([
     getLocale(),
     getDictionary(),
   ]);
 
   return (
-    <footer className="border-t-2 border-primary bg-[#1f1f1f] text-white">
+    <footer className="bg-footer text-white">
+      <div
+        aria-hidden="true"
+        className="h-0.5 w-full bg-[linear-gradient(90deg,#d70018_0%,#e04819_65%,#ea580c_100%)]"
+      />
       <div className="page-width pt-12 pb-32 sm:pb-24 lg:pb-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12">
-          <div className="col-span-2 space-y-3 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-12 lg:gap-x-6 xl:gap-x-8">
+          <div className="col-span-2 min-w-0 space-y-3 lg:col-span-4">
             <Link
               href={`/${locale}`}
-              className="achoen-logo-trigger inline-flex min-h-11 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f1f1f] focus-visible:outline-none sm:min-h-10"
+              className="achoen-logo-trigger inline-flex min-h-11 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-footer focus-visible:outline-none sm:min-h-10"
             >
               <AchoenLogo autoPlay={false} className="h-11 w-auto sm:h-12" />
               <span className="sr-only">{site.name}</span>
@@ -148,7 +158,7 @@ export async function ShopFooter() {
             </Suspense>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-2">
             <Suspense
               fallback={
                 <FooterCategoriesSkeleton heading={footer.categoriesHeading} />
@@ -161,16 +171,14 @@ export async function ShopFooter() {
             </Suspense>
           </div>
 
-          <div className="space-y-3 lg:col-span-3">
-            <h2 className="text-sm font-semibold text-white">
-              {footer.policiesHeading}
-            </h2>
+          <div className="min-w-0 space-y-3.5 lg:col-span-2">
+            <h2 className={FOOTER_HEADING_CLASS}>{footer.policiesHeading}</h2>
             <nav aria-label={footer.policiesHeading}>
-              <ul className="space-y-1">
+              <ul className="space-y-0.5">
                 <li>
                   <Link
                     href={`/${locale}/policies/warranty`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.warranty}
                   </Link>
@@ -178,7 +186,7 @@ export async function ShopFooter() {
                 <li>
                   <Link
                     href={`/${locale}/policies/returns`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.returns}
                   </Link>
@@ -186,7 +194,7 @@ export async function ShopFooter() {
                 <li>
                   <Link
                     href={`/${locale}/policies/shipping-payment`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.shippingPayment}
                   </Link>
@@ -194,7 +202,7 @@ export async function ShopFooter() {
                 <li>
                   <Link
                     href={`/${locale}/policies/privacy`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.privacy}
                   </Link>
@@ -203,104 +211,105 @@ export async function ShopFooter() {
             </nav>
           </div>
 
-          <div className="space-y-3 lg:col-span-2">
-            <h2 className="text-sm font-semibold text-white">
-              {footer.linksHeading}
-            </h2>
+          <div className="col-span-2 min-w-0 space-y-3.5 lg:col-span-4">
+            <h2 className={FOOTER_HEADING_CLASS}>{footer.linksHeading}</h2>
             <nav aria-label={footer.linksHeading}>
-              <ul className="space-y-1">
-                <li>
-                  <Link
-                    href={`/${locale}`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
-                  >
+              {/* Two-column layout keeps the links balanced with room for additional entries. */}
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5 lg:gap-x-4">
+                <li className="min-w-0">
+                  <Link href={`/${locale}`} className={FOOTER_LINK_CLASS}>
                     {footer.home}
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href={`/${locale}/about`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
-                  >
+                <li className="min-w-0">
+                  <Link href={`/${locale}/about`} className={FOOTER_LINK_CLASS}>
                     {footer.about}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/articles`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.articles}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/contact`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.contact}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/on-sale`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {site.onSale}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/search`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.search}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/bundle-builder`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.bundleBuilder}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/quote-request`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.quoteRequest}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/order-tracking`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.orderTracking}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/warranty-check`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.warrantyCheck}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
+                  <Link
+                    href={`/${locale}/guides`}
+                    className={FOOTER_LINK_CLASS}
+                  >
+                    {guides.title}
+                  </Link>
+                </li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/repair-request`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.repairRequest}
                   </Link>
                 </li>
-                <li>
+                <li className="min-w-0">
                   <Link
                     href={`/${locale}/repair-tracking`}
-                    className="inline-flex min-h-10 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                    className={FOOTER_LINK_CLASS}
                   >
                     {footer.repairTracking}
                   </Link>
@@ -310,7 +319,7 @@ export async function ShopFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/15 pt-6">
+        <div className="mt-10 border-t border-white/12 pt-6">
           <p className="text-sm text-white/75">{footer.copyright}</p>
         </div>
       </div>

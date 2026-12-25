@@ -648,11 +648,11 @@ export function CheckoutView({
       ) : isBlocked ? (
         <section
           role="alert"
-          className="space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-950"
+          className="space-y-4 rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
         >
           <div className="flex items-start gap-3">
             <AlertTriangleIcon
-              className="mt-0.5 size-5 shrink-0 text-amber-700"
+              className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-300"
               aria-hidden="true"
             />
             <div className="space-y-1.5">
@@ -819,7 +819,7 @@ export function CheckoutView({
               </legend>
 
               <div className="space-y-3">
-                <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50">
+                <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring">
                   <input
                     ref={paymentRef}
                     type="radio"
@@ -835,7 +835,7 @@ export function CheckoutView({
                   <div className="min-w-0 flex-1 space-y-1">
                     <span className="flex items-center gap-2 text-sm font-semibold text-foreground sm:text-base">
                       <BanknoteIcon
-                        className="size-4 shrink-0 text-primary"
+                        className="size-4 shrink-0 text-primary-text"
                         aria-hidden="true"
                       />
                       <span>{labels.cashOnDelivery}</span>
@@ -847,7 +847,7 @@ export function CheckoutView({
                 </label>
 
                 {acceptsBankTransfer && (
-                  <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50">
+                  <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring">
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -862,7 +862,7 @@ export function CheckoutView({
                     <div className="min-w-0 flex-1 space-y-1">
                       <span className="flex items-center gap-2 text-sm font-semibold text-foreground sm:text-base">
                         <QrCodeIcon
-                          className="size-4 shrink-0 text-primary"
+                          className="size-4 shrink-0 text-primary-text"
                           aria-hidden="true"
                         />
                         <span>{labels.bankTransfer}</span>
@@ -875,7 +875,7 @@ export function CheckoutView({
                 )}
 
                 {acceptsVnPay && (
-                  <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none">
+                  <label className="flex min-h-14 cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors hover:bg-muted/40 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring motion-reduce:transition-none">
                     <input
                       type="radio"
                       name="paymentMethod"
@@ -888,7 +888,7 @@ export function CheckoutView({
                     <div className="min-w-0 flex-1 space-y-1">
                       <span className="flex items-center gap-2 text-sm font-semibold text-foreground sm:text-base">
                         <CreditCardIcon
-                          className="size-4 shrink-0 text-primary"
+                          className="size-4 shrink-0 text-primary-text"
                           aria-hidden="true"
                         />
                         <span>{labels.vnPay}</span>
@@ -931,7 +931,7 @@ export function CheckoutView({
                   onChange={(event) =>
                     updateField("hasConsented", event.target.checked)
                   }
-                  className="mt-1 size-5 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-4"
+                  className="ui-checkbox mt-0.5"
                 />
                 <span>{labels.consentLabel}</span>
               </label>
@@ -967,10 +967,10 @@ export function CheckoutView({
                 ref={discountAlertRef}
                 tabIndex={-1}
                 role="alert"
-                className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
               >
                 <AlertTriangleIcon
-                  className="mt-0.5 size-5 shrink-0 text-amber-700"
+                  className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-300"
                   aria-hidden="true"
                 />
                 <p>{submitDiscountMessage}</p>
@@ -982,10 +982,10 @@ export function CheckoutView({
                 ref={priceAlertRef}
                 tabIndex={-1}
                 role="alert"
-                className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
               >
                 <AlertTriangleIcon
-                  className="mt-0.5 size-5 shrink-0 text-amber-700"
+                  className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-300"
                   aria-hidden="true"
                 />
                 <p>
@@ -1026,7 +1026,7 @@ export function CheckoutView({
 
               <Link
                 href={`/${locale}/cart`}
-                className="inline-flex min-h-10 items-center justify-center rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+                className="inline-flex min-h-10 items-center justify-center rounded-lg text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
               >
                 {labels.backToCart}
               </Link>

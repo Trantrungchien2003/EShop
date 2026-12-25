@@ -150,7 +150,7 @@ export function ProductCarousel({
             disabled={!scrollState.canPrev}
             onClick={() => scrollByDirection(-1)}
             className={cn(
-              "absolute top-1/2 left-1.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-md transition-[opacity,background-color] hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 motion-reduce:transition-none sm:inline-flex",
+              "absolute top-1/2 left-1.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-md transition-[opacity,background-color] hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 motion-reduce:transition-none sm:inline-flex dark:bg-card dark:hover:bg-muted",
             )}
           >
             <ChevronLeftIcon className="size-5" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function ProductCarousel({
             disabled={!scrollState.canNext}
             onClick={() => scrollByDirection(1)}
             className={cn(
-              "absolute top-1/2 right-1.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-foreground shadow-md transition-[opacity,background-color] hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 motion-reduce:transition-none sm:inline-flex",
+              "absolute top-1/2 right-1.5 z-20 hidden size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-md transition-[opacity,background-color] hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 motion-reduce:transition-none sm:inline-flex dark:bg-card dark:hover:bg-muted",
             )}
           >
             <ChevronRightIcon className="size-5" aria-hidden="true" />

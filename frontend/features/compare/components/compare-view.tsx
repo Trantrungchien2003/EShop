@@ -317,7 +317,7 @@ export function CompareView({
               aria-checked={differencesOnly && products.length >= 2}
               disabled={products.length < 2}
               onClick={() => setDifferencesOnly((value) => !value)}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-white px-3.5 text-sm font-semibold text-foreground transition-colors hover:border-[#d0d0d0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 text-sm font-semibold text-foreground transition-colors hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10"
             >
               <span
                 aria-hidden="true"
@@ -325,7 +325,7 @@ export function CompareView({
                   "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent transition-colors motion-reduce:transition-none",
                   differencesOnly && products.length >= 2
                     ? "bg-primary"
-                    : "bg-[#d4d4d4]",
+                    : "ui-switch-off",
                 )}
               >
                 <span
@@ -344,7 +344,7 @@ export function CompareView({
               type="button"
               variant="outline"
               onClick={handleClearAll}
-              className="min-h-11 cursor-pointer bg-white px-4 sm:min-h-10"
+              className="min-h-11 cursor-pointer bg-card px-4 sm:min-h-10"
             >
               {labels.clearAll}
             </Button>
@@ -368,7 +368,7 @@ export function CompareView({
             type="button"
             variant="outline"
             onClick={handleRetry}
-            className="min-h-11 cursor-pointer bg-white px-5 sm:min-h-10"
+            className="min-h-11 cursor-pointer bg-card px-5 sm:min-h-10"
           >
             {labels.retry}
           </Button>
@@ -377,7 +377,7 @@ export function CompareView({
 
       {!hasError && isEmpty && (
         <section className="space-y-4 tile-3d px-6 py-12 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-primary">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-primary-text">
             <ScaleIcon className="size-7" aria-hidden="true" />
           </div>
           <div className="mx-auto max-w-md space-y-1.5">
@@ -406,7 +406,7 @@ export function CompareView({
                 <tr className="border-b border-border">
                   <th
                     scope="col"
-                    className="sticky left-0 z-10 w-28 min-w-28 border-r border-border bg-[#fafafa] px-3 py-4 align-bottom text-xs font-bold tracking-wide text-muted-foreground uppercase shadow-[2px_0_6px_-4px_rgb(0_0_0/0.12)] sm:w-44 sm:min-w-44 sm:px-4"
+                    className="sticky left-0 z-10 w-28 min-w-28 border-r border-border bg-muted px-3 py-4 align-bottom text-xs font-bold tracking-wide text-muted-foreground uppercase shadow-[2px_0_6px_-4px_rgb(0_0_0/0.12)] sm:w-44 sm:min-w-44 sm:px-4"
                   >
                     {labels.productColumn}
                   </th>
@@ -419,7 +419,7 @@ export function CompareView({
                       <th
                         key={product.id}
                         scope="col"
-                        className="min-w-[196px] border-r border-border bg-white p-3 align-top font-normal last:border-r-0 sm:min-w-[224px] sm:p-4"
+                        className="min-w-[196px] border-r border-border bg-card p-3 align-top font-normal last:border-r-0 sm:min-w-[224px] sm:p-4"
                       >
                         <div className="flex h-full flex-col gap-3">
                           <div className="flex items-center justify-between gap-2">
@@ -442,7 +442,7 @@ export function CompareView({
                             href={`/${locale}/products/${product.slug}`}
                             tabIndex={-1}
                             aria-hidden="true"
-                            className="relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-white"
+                            className="stay-light relative mx-auto block aspect-square w-full max-w-36 overflow-hidden rounded-xl bg-image-well"
                           >
                             {product.imageUrl ? (
                               <Image
@@ -467,19 +467,19 @@ export function CompareView({
 
                           <Link
                             href={`/${locale}/products/${product.slug}`}
-                            className="line-clamp-2 min-h-[2.6em] text-sm leading-snug font-bold text-foreground hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-[15px]"
+                            className="line-clamp-2 min-h-[2.6em] text-sm leading-snug font-bold text-foreground hover:text-primary-text hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-[15px]"
                           >
                             {product.name}
                           </Link>
 
                           <div>
                             {price.kind === "quote" ? (
-                              <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2.5 py-0.5 text-xs font-semibold text-primary sm:text-sm">
+                              <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2.5 py-0.5 text-xs font-semibold text-primary-text sm:text-sm">
                                 {labels.quoteOnly}
                               </p>
                             ) : price.kind === "sale" ? (
                               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                <span className="text-lg font-bold price text-(--sale)">
+                                <span className="text-lg font-bold price text-sale-text">
                                   {formatPrice(price.price, currency)}
                                 </span>
                                 <span className="text-xs price text-muted-foreground line-through">
@@ -490,7 +490,7 @@ export function CompareView({
                                 </span>
                               </div>
                             ) : (
-                              <p className="text-lg font-bold price text-primary">
+                              <p className="text-lg font-bold price text-primary-text">
                                 {formatPrice(price.price, currency)}
                               </p>
                             )}
@@ -502,7 +502,7 @@ export function CompareView({
                                 href={`/${locale}/quote-request?product=${product.id}`}
                                 className={cn(
                                   buttonVariants({ variant: "outline" }),
-                                  "min-h-11 w-full border-primary/50 bg-white font-semibold text-primary hover:bg-muted sm:min-h-10",
+                                  "min-h-11 w-full border-primary/50 bg-card font-semibold text-primary-text hover:bg-muted sm:min-h-10 dark:border-primary/50 dark:bg-card dark:hover:bg-muted",
                                 )}
                               >
                                 {labels.requestQuote}
@@ -511,7 +511,7 @@ export function CompareView({
                               <button
                                 type="button"
                                 onClick={() => handleAddToCart(product.id)}
-                                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
+                                className="button-sheen inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-10"
                               >
                                 <ShoppingCartIcon
                                   className="size-4 shrink-0"
@@ -534,7 +534,7 @@ export function CompareView({
                               (feedback.kind === "added" ? (
                                 <div
                                   role="status"
-                                  className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-emerald-700"
+                                  className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
                                 >
                                   <span className="inline-flex items-center gap-1">
                                     <CheckIcon
@@ -545,7 +545,7 @@ export function CompareView({
                                   </span>
                                   <Link
                                     href={`/${locale}/cart`}
-                                    className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                                    className="inline-flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                                   >
                                     {labels.viewCart}
                                   </Link>
@@ -582,13 +582,13 @@ export function CompareView({
                     return (
                       <tr
                         key={row.key}
-                        className={isEven ? "bg-[#fafafa]" : "bg-white"}
+                        className={isEven ? "bg-muted" : "bg-card"}
                       >
                         <th
                           scope="row"
                           className={cn(
                             "sticky left-0 z-10 w-28 min-w-28 border-r border-border px-3 py-3 align-top text-xs font-semibold break-words text-muted-foreground shadow-[2px_0_6px_-4px_rgb(0_0_0/0.12)] sm:w-44 sm:min-w-44 sm:px-4 sm:text-sm",
-                            isEven ? "bg-[#f2f2f2]" : "bg-[#fafafa]",
+                            isEven ? "bg-secondary" : "bg-muted",
                           )}
                         >
                           {row.label}
@@ -603,7 +603,7 @@ export function CompareView({
                                 className="border-r border-border px-3 py-3 align-top last:border-r-0 sm:px-4"
                               >
                                 {product.inStock ? (
-                                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
                                     <CircleCheckIcon
                                       className="size-4 shrink-0"
                                       aria-hidden="true"

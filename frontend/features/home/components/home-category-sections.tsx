@@ -14,6 +14,10 @@ import { getRegion } from "@/lib/region/get-region";
 import { getCurrency } from "@/lib/region/region";
 
 import { formatProductCount } from "../home-helpers";
+import {
+  SEE_ALL_ARROW_CLASS,
+  SEE_ALL_LINK_CLASS,
+} from "./home-section-heading";
 
 type HomeCategorySectionsProps = {
   locale: Locale;
@@ -78,9 +82,9 @@ export async function HomeCategorySections({
           >
             <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[260px_minmax(0,1fr)]">
               {/* Tall left promo panel on desktop (>= 1024px) */}
-              <div className="hidden flex-col justify-between overflow-hidden rounded-xl border border-t-3 border-border border-t-primary bg-[linear-gradient(180deg,#fff7f7_0%,#ffffff_45%,#fafafa_100%)] p-5 shadow-xs lg:flex">
+              <div className="hidden flex-col justify-between overflow-hidden rounded-xl border border-t-3 border-border border-t-primary bg-[linear-gradient(180deg,var(--accent)_0%,var(--card)_45%,var(--muted)_100%)] p-5 shadow-xs lg:flex">
                 <div className="space-y-2" aria-hidden="true">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#fff0f1] text-primary">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent text-primary-text">
                     <CategoryIcon
                       slug={category.en.slug || categorySlug}
                       className="size-5"
@@ -99,7 +103,7 @@ export async function HomeCategorySections({
                   aria-hidden="true"
                 >
                   {cutout ? (
-                    <div className="relative flex h-40 w-44 items-center justify-center">
+                    <div className="relative flex h-40 w-44 items-center justify-center dark:rounded-2xl dark:bg-image-well dark:p-2">
                       <Image
                         src={cutout.src}
                         alt=""
@@ -110,7 +114,7 @@ export async function HomeCategorySections({
                       />
                     </div>
                   ) : fallbackImageUrl ? (
-                    <div className="relative aspect-square w-36 overflow-hidden rounded-xl border border-border bg-white shadow-xs">
+                    <div className="stay-light relative aspect-square w-36 overflow-hidden rounded-xl border border-border bg-image-well shadow-xs">
                       <Image
                         src={fallbackImageUrl}
                         alt=""
@@ -129,16 +133,19 @@ export async function HomeCategorySections({
                 <Link
                   href={categoryHref}
                   aria-label={seeAllAriaLabel}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="group button-sheen inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <span>{labels.seeAll}</span>
-                  <ArrowRightIcon className="size-4" aria-hidden="true" />
+                  <ArrowRightIcon
+                    className={SEE_ALL_ARROW_CLASS}
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
 
               {/* Right content column (slim header + quick filters + product carousel) */}
               <div className="flex min-w-0 flex-col gap-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-3.5 py-2.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white lg:hidden"
@@ -169,10 +176,13 @@ export async function HomeCategorySections({
                   <Link
                     href={categoryHref}
                     aria-label={seeAllAriaLabel}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-primary transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                    className={SEE_ALL_LINK_CLASS}
                   >
                     <span>{labels.seeAll}</span>
-                    <ArrowRightIcon className="size-4" aria-hidden="true" />
+                    <ArrowRightIcon
+                      className={SEE_ALL_ARROW_CLASS}
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
 
@@ -185,10 +195,10 @@ export async function HomeCategorySections({
                       >
                         <Link
                           href={chip.href}
-                          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-white px-3 text-xs font-semibold whitespace-nowrap text-foreground transition-colors hover:border-[#d0d0d0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+                          className="group inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-card px-3 text-xs font-semibold whitespace-nowrap text-foreground shadow-2xs transition-[border-color,background-color,color,translate] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/40 hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:border-primary/60 active:bg-primary/15 active:text-primary-hover-text motion-safe:active:translate-y-px motion-reduce:transition-none sm:min-h-8 dark:hover:border-primary-text/45 dark:active:bg-primary/25"
                         >
                           <span>{chip.value}</span>
-                          <span className="text-[11px] font-medium text-muted-foreground">
+                          <span className="text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-primary-text motion-reduce:transition-none">
                             ({chip.count})
                           </span>
                         </Link>

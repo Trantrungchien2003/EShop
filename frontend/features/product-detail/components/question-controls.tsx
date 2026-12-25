@@ -112,7 +112,7 @@ export function QuestionForm({ productId, locale, labels }: Props) {
         </label>
         <label className="flex items-start gap-2">
           <input
-            className="mt-1 accent-primary"
+            className="ui-checkbox mt-0.5"
             type="checkbox"
             name="hasConsented"
             required

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="364" rx="116" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Smartphone body -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="206" y="34" width="228" height="324" rx="28" fill="#3a3f47"/>
+    <!-- Speaker notch -->
+    <rect x="292" y="46" width="56" height="7" rx="3.5" fill="#50565f" stroke="none"/>
+
+    <!-- Screen -->
+    <rect x="220" y="60" width="200" height="274" rx="14" fill="#eef1f4"/>
+
+    <!-- Chat top header bar -->
+    <path d="M 234 60 H 406 A 14 14 0 0 1 420 74 V 98 H 220 V 74 A 14 14 0 0 1 234 60 Z" fill="#dfe4ea"/>
+    <circle cx="244" cy="79" r="11" fill="#c9d1da" stroke="#2b2f36" stroke-width="2"/>
+    <rect x="264" y="72" width="76" height="7" rx="3.5" fill="#50565f" opacity="0.55" stroke="none"/>
+    <rect x="264" y="83" width="48" height="5" rx="2.5" fill="#c9d1da" stroke="none"/>
+
+    <!-- Subtle glow around outgoing red message bubble -->
+    <rect x="242" y="110" width="166" height="100" rx="18" fill="#ffd6da" stroke="none"/>
+
+    <!-- Outgoing red chat bubble (right-aligned) -->
+    <path d="M 262 118 H 388 A 14 14 0 0 1 402 132 V 192 L 410 206 L 388 202 H 262 A 14 14 0 0 1 248 188 V 132 A 14 14 0 0 1 262 118 Z" fill="#d70018"/>
+    <line x1="268" y1="162" x2="382" y2="162" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+
+    <!-- Incoming gray reply bubble (left-aligned) -->
+    <path d="M 248 226 H 352 A 14 14 0 0 1 366 240 V 264 A 14 14 0 0 1 352 278 H 248 L 230 284 L 234 268 V 240 A 14 14 0 0 1 248 226 Z" fill="#dfe4ea"/>
+    <!-- Gray text placeholder bar inside reply -->
+    <rect x="252" y="247" width="60" height="10" rx="5" fill="#c9d1da" stroke="none"/>
+
+    <!-- Green checkmark inside reply bubble -->
+    <circle cx="338" cy="252" r="14" fill="#1f9d55" stroke="#2b2f36" stroke-width="2.5"/>
+    <polyline points="331,253 336,258 345,247" stroke="#ffffff" stroke-width="3" fill="none"/>
+
+    <!-- Bottom chat composer bar -->
+    <rect x="232" y="298" width="142" height="24" rx="12" fill="#ffffff" stroke="#c9d1da" stroke-width="2"/>
+    <circle cx="394" cy="310" r="12" fill="#d70018" stroke="none"/>
+    <polygon points="390,305 401,310 390,315" fill="#ffffff" stroke="none"/>
+
+    <!-- Home indicator bar -->
+    <rect x="294" y="344" width="52" height="5" rx="2.5" fill="#50565f" stroke="none"/>
+  </g>
+
+  <!-- Digits & password dots inside outgoing red bubble -->
+  <text x="325" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#ffffff">123 456 789</text>
+  <text x="325" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="20" letter-spacing="5" fill="#ffffff">••••</text>
+</svg>

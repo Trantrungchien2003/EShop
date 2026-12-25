@@ -187,7 +187,7 @@ async function CatalogResults({
               key={chip.key}
               href={chip.href}
               aria-label={`${catalog.removeFilter}: ${chip.label}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:border-[#d0d0d0] hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:border-border-strong hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-8"
             >
               <span>{chip.label}</span>
               <XIcon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -195,7 +195,7 @@ async function CatalogResults({
           ))}
           <Link
             href={clearHref}
-            className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+            className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
           >
             {catalog.clearAll}
           </Link>

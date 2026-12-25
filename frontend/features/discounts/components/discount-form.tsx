@@ -345,7 +345,7 @@ export function DiscountForm(props: DiscountFormProps) {
                       setStartMode("now");
                       setStartAtError(null);
                     }}
-                    className="size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                   />
                   <Label htmlFor={startNowId}>Bắt đầu ngay</Label>
                 </div>
@@ -358,7 +358,7 @@ export function DiscountForm(props: DiscountFormProps) {
                     checked={startMode === "scheduled"}
                     disabled={saving}
                     onChange={() => setStartMode("scheduled")}
-                    className="size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                   />
                   <Label htmlFor={startScheduledId}>Hẹn giờ</Label>
                 </div>

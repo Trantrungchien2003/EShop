@@ -607,7 +607,7 @@ export function LeadOrderForm({
                     setPaymentMethod("bankTransfer");
                     clearTopError("paymentMethod");
                   }}
-                  className="mt-1 size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="mt-1 size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                 />
                 <span className="space-y-0.5 text-sm">
                   <span className="block font-medium">
@@ -636,7 +636,7 @@ export function LeadOrderForm({
                     setPaymentMethod("cashOnDelivery");
                     clearTopError("paymentMethod");
                   }}
-                  className="mt-1 size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="mt-1 size-4 accent-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                 />
                 <span className="space-y-0.5 text-sm">
                   <span className="block font-medium">

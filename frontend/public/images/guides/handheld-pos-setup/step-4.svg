@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="360" rx="164" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Attention halo behind mini paper roll -->
+  <circle cx="330" cy="134" r="56" fill="#ffd6da"/>
+
+  <!-- Close-up of handheld POS top integrated printer -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Open top printer compartment lid hinged back-left -->
+    <polygon points="212,174 156,74 236,52 292,150" fill="#50565f"/>
+    <polygon points="212,174 156,74 142,82 198,182" fill="#3a3f47"/>
+    <rect x="190" y="96" width="54" height="10" rx="4" transform="rotate(-14 190 96)" fill="#2b2f36" stroke="none"/>
+
+    <!-- Handheld lower body extending downward (close-up crop feel) -->
+    <path d="M 192 182 H 416 V 326 A 24 24 0 0 1 392 350 H 216 A 24 24 0 0 1 192 326 Z" fill="#3a3f47"/>
+    <!-- Visible upper glass screen of the handheld -->
+    <rect x="214" y="256" width="180" height="78" rx="10" fill="#cfe6f7"/>
+    <polygon points="228,256 270,256 226,334 214,334 214,284" fill="#ffffff" opacity="0.5" stroke="none"/>
+
+    <!-- Recessed open paper cavity on top head -->
+    <rect x="210" y="168" width="188" height="74" rx="12" fill="#2b2f36"/>
+  </g>
+
+  <!-- Compact paper roll being dropped into handheld printer bay -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mini paper cylinder -->
+    <path d="M 284 106 H 352 A 28 32 0 0 1 352 170 H 284 Z" fill="#ffffff"/>
+    <ellipse cx="284" cy="138" rx="28" ry="32" fill="#eef1f4"/>
+    <ellipse cx="284" cy="138" rx="9" ry="11" fill="#3a3f47"/>
+  </g>
+
+  <!-- Front printer rim overlapping bottom of bay -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 192 212 H 416 V 244 H 192 Z" fill="#50565f"/>
+    <line x1="234" y1="228" x2="374" y2="228" stroke="#2b2f36" stroke-width="4"/>
+  </g>
+
+  <!-- Paper tail emerging cleanly over the front rim toward right -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 338 170 L 464 188 L 516 218 L 468 242 L 404 206 L 306 190 Z" fill="#ffffff"/>
+    <line x1="422" y1="198" x2="474" y2="226" stroke="#dfe4ea" stroke-width="3"/>
+  </g>
+
+  <!-- Red curved arrow indicating paper drop-in & pull-out direction -->
+  <path d="M 442 146 L 518 182" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="530,188 510,188 518,172" fill="#d70018"/>
+
+  <!-- Small red downward drop arrow above roll -->
+  <line x1="318" y1="54" x2="318" y2="86" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="318,98 308,82 328,82" fill="#d70018"/>
+</svg>

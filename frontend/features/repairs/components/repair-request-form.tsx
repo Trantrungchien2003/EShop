@@ -357,7 +357,7 @@ export function RepairRequestForm({
   if (submitted) {
     return (
       <div className="space-y-5 rounded-xl border border-border bg-card p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:p-8">
-        <div className="inline-flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+        <div className="inline-flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
           <CircleCheckIcon className="size-6" aria-hidden="true" />
         </div>
 
@@ -379,7 +379,7 @@ export function RepairRequestForm({
             <p className="text-xs font-semibold text-muted-foreground uppercase">
               {labels.ticketCodeLabel}
             </p>
-            <p className="font-mono text-2xl font-extrabold tracking-wide break-all text-primary sm:text-3xl">
+            <p className="font-mono text-2xl font-extrabold tracking-wide break-all text-primary-text sm:text-3xl">
               {submittedCode}
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -575,13 +575,13 @@ export function RepairRequestForm({
               onChange={(event) =>
                 updateField("hasConsented", event.target.checked)
               }
-              className="mt-1 size-5 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-4"
+              className="ui-checkbox mt-0.5"
             />
             <span className="min-w-0">
               {consentParts[0]}
               <Link
                 href={`/${locale}/policies/privacy`}
-                className="font-semibold text-primary underline underline-offset-4 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {labels.privacyPolicy}
               </Link>
@@ -627,7 +627,7 @@ export function RepairRequestForm({
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:bg-[#fff5f5] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
                   >
                     {renderContactIcon(link.kind)}
                     <span>{getContactLabel(link.kind, labels)}</span>
@@ -635,7 +635,7 @@ export function RepairRequestForm({
                 ))}
                 <Link
                   href={`/${locale}/contact`}
-                  className="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 text-xs font-semibold text-primary transition-colors hover:bg-[#fff5f5] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-xs font-semibold text-primary-text transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
                 >
                   {labels.contactPageLink}
                 </Link>

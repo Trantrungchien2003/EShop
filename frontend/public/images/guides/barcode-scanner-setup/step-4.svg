@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="404" cy="348" rx="176" ry="13" fill="#000000" opacity="0.08"/>
+  <ellipse cx="128" cy="346" rx="64" ry="10" fill="#000000" opacity="0.08"/>
+
+  <!-- Open manual booklet -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hard cover backing -->
+    <rect x="234" y="66" width="340" height="274" rx="10" fill="#50565f"/>
+    <!-- Left page -->
+    <path d="M 244 74 H 394 C 400 74 404 78 404 84 V 330 C 404 324 398 320 390 320 H 244 Z" fill="#eef1f4"/>
+    <!-- Right page -->
+    <path d="M 404 84 C 404 78 408 74 414 74 H 564 V 320 H 418 C 410 320 404 324 404 330 Z" fill="#ffffff"/>
+    <!-- Left page schematic content -->
+    <rect x="266" y="100" width="110" height="58" rx="6" fill="#dfe4ea"/>
+    <rect x="266" y="176" width="106" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+    <rect x="266" y="194" width="90" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+    <rect x="266" y="212" width="102" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+    <rect x="266" y="242" width="110" height="52" rx="6" fill="#dfe4ea"/>
+  </g>
+
+  <!-- Three configuration barcodes stacked vertically on right page -->
+  <!-- Top barcode -->
+  <rect x="430" y="96" width="112" height="54" rx="6" fill="#eef1f4" stroke="#c9d1da" stroke-width="2"/>
+  <g fill="#2b2f36">
+    <rect x="444" y="106" width="4" height="34"/>
+    <rect x="452" y="106" width="7" height="34"/>
+    <rect x="464" y="106" width="3" height="34"/>
+    <rect x="472" y="106" width="6" height="34"/>
+    <rect x="484" y="106" width="2" height="34"/>
+    <rect x="490" y="106" width="7" height="34"/>
+    <rect x="502" y="106" width="4" height="34"/>
+    <rect x="510" y="106" width="6" height="34"/>
+    <rect x="522" y="106" width="4" height="34"/>
+  </g>
+
+  <!-- Middle barcode with light red attention halo -->
+  <rect x="422" y="164" width="128" height="68" rx="10" fill="#ffd6da"/>
+  <rect x="430" y="172" width="112" height="52" rx="6" fill="#ffffff" stroke="#d70018" stroke-width="2.5"/>
+  <g fill="#2b2f36">
+    <rect x="444" y="182" width="6" height="32"/>
+    <rect x="454" y="182" width="3" height="32"/>
+    <rect x="462" y="182" width="7" height="32"/>
+    <rect x="474" y="182" width="4" height="32"/>
+    <rect x="483" y="182" width="3" height="32"/>
+    <rect x="491" y="182" width="8" height="32"/>
+    <rect x="504" y="182" width="3" height="32"/>
+    <rect x="512" y="182" width="5" height="32"/>
+    <rect x="522" y="182" width="4" height="32"/>
+  </g>
+
+  <!-- Bottom barcode -->
+  <rect x="430" y="248" width="112" height="54" rx="6" fill="#eef1f4" stroke="#c9d1da" stroke-width="2"/>
+  <g fill="#2b2f36">
+    <rect x="444" y="258" width="3" height="34"/>
+    <rect x="452" y="258" width="6" height="34"/>
+    <rect x="463" y="258" width="5" height="34"/>
+    <rect x="473" y="258" width="2" height="34"/>
+    <rect x="480" y="258" width="7" height="34"/>
+    <rect x="492" y="258" width="4" height="34"/>
+    <rect x="501" y="258" width="6" height="34"/>
+    <rect x="512" y="258" width="3" height="34"/>
+    <rect x="520" y="258" width="6" height="34"/>
+  </g>
+
+  <!-- Red laser beam shooting onto the middle barcode -->
+  <polygon points="184,180 434,194 434,202 182,216" fill="#ffd6da" opacity="0.6"/>
+  <line x1="184" y1="198" x2="546" y2="198" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Handheld barcode scanner on left -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 128 228 L 146 232 L 142 250 L 124 246 Z" fill="#d70018"/>
+    <path d="M 96 226 L 130 226 L 118 336 A 9 9 0 0 1 109 344 H 99 A 9 9 0 0 1 90 334 Z" fill="#3a3f47"/>
+    <path d="M 72 178 C 72 160 90 152 114 154 L 176 164 C 186 166 192 174 190 186 L 182 228 C 180 238 170 242 160 240 L 92 228 C 80 226 72 216 72 204 Z" fill="#3a3f47"/>
+    <path d="M 84 162 L 174 172 L 176 188 L 84 180 Z" fill="#50565f" stroke="none"/>
+    <polygon points="176,170 188,174 180,230 168,228" fill="#cfe6f7"/>
+  </g>
+</svg>

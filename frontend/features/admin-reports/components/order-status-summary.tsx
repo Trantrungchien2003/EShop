@@ -38,7 +38,7 @@ export function OrderStatusSummary({ orders }: OrderStatusSummaryProps) {
             >
               <Link
                 href={`/admin/orders?status=${status}`}
-                className="inline-flex min-h-11 items-center text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-0"
+                className="inline-flex min-h-11 items-center text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
               >
                 {label}
               </Link>

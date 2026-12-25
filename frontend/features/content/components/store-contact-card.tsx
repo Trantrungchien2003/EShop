@@ -50,7 +50,7 @@ export async function StoreContactList({
       {details.storeName && (
         <p className="flex items-start gap-2.5 font-semibold text-foreground">
           <Building2Icon
-            className="mt-0.5 size-4 shrink-0 text-primary"
+            className="mt-0.5 size-4 shrink-0 text-primary-text"
             aria-hidden="true"
           />
           <span className="min-w-0 flex-1 break-words">
@@ -64,7 +64,7 @@ export async function StoreContactList({
           {details.address && (
             <div className="flex items-start gap-2.5">
               <MapPinIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
@@ -81,7 +81,7 @@ export async function StoreContactList({
           {details.phone && details.phoneHref && (
             <div className="flex items-start gap-2.5">
               <PhoneIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export async function StoreContactList({
                 <dd>
                   <a
                     href={details.phoneHref}
-                    className="inline-flex min-h-10 items-center font-medium break-all text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                    className="inline-flex min-h-10 items-center font-medium break-all text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                   >
                     {details.phone}
                   </a>
@@ -103,7 +103,7 @@ export async function StoreContactList({
           {details.zaloPhone && details.zaloHref && (
             <div className="flex items-start gap-2.5">
               <MessageCircleIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
@@ -115,7 +115,7 @@ export async function StoreContactList({
                     href={details.zaloHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center font-medium break-all text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                    className="inline-flex min-h-10 items-center font-medium break-all text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                   >
                     {details.zaloPhone} ({labels.chatZalo})
                   </a>
@@ -127,7 +127,7 @@ export async function StoreContactList({
           {details.whatsAppPhone && details.whatsAppHref && (
             <div className="flex items-start gap-2.5">
               <MessageCircleIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
@@ -139,7 +139,7 @@ export async function StoreContactList({
                     href={details.whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center font-medium break-all text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                    className="inline-flex min-h-10 items-center font-medium break-all text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                   >
                     {details.whatsAppPhone} ({labels.chatWhatsApp})
                   </a>
@@ -151,7 +151,7 @@ export async function StoreContactList({
           {details.email && details.emailHref && (
             <div className="flex items-start gap-2.5">
               <MailIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
@@ -161,7 +161,7 @@ export async function StoreContactList({
                 <dd>
                   <a
                     href={details.emailHref}
-                    className="inline-flex min-h-10 items-center font-medium break-all text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                    className="inline-flex min-h-10 items-center font-medium break-all text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                   >
                     {details.email}
                   </a>
@@ -173,7 +173,7 @@ export async function StoreContactList({
           {details.taxCode && (
             <div className="flex items-start gap-2.5">
               <FileTextIcon
-                className="mt-0.5 size-4 shrink-0 text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">

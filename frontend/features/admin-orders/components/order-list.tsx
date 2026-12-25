@@ -194,7 +194,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                     <div className="min-w-0">
                       <Link
                         href={`${ORDERS_PATH}/${order.id}`}
-                        className="font-mono text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="font-mono text-sm font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {order.code}
                       </Link>
@@ -212,7 +212,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                     <p>
                       <a
                         href={buildTelHref(order.phone)}
-                        className="inline-flex min-h-10 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="inline-flex min-h-10 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {order.phone}
                       </a>
@@ -270,7 +270,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                     <TableCell>
                       <Link
                         href={`${ORDERS_PATH}/${order.id}`}
-                        className="font-mono font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="font-mono font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {order.code}
                       </Link>
@@ -284,7 +284,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                       </div>
                       <a
                         href={buildTelHref(order.phone)}
-                        className="text-xs text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="text-xs text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {order.phone}
                       </a>

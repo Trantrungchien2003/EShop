@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="144" cy="348" rx="86" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="424" cy="354" rx="164" ry="14" fill="#000000" opacity="0.08"/>
+
+  <!-- Cable linking printer and cash drawer -->
+  <path d="M 212 316 C 242 316 250 264 282 264" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Thermal receipt printer printing a receipt -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Emerging receipt -->
+    <path d="M 98 220 V 88 L 110 96 L 122 88 L 134 96 L 146 88 L 158 96 L 170 88 L 182 96 L 190 90 V 220 Z" fill="#ffffff"/>
+    <line x1="112" y1="118" x2="176" y2="118" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="112" y1="136" x2="164" y2="136" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="112" y1="154" x2="172" y2="154" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="112" y1="172" x2="156" y2="172" stroke="#c9d1da" stroke-width="4"/>
+
+    <!-- Printer body -->
+    <rect x="68" y="214" width="152" height="122" rx="14" fill="#3a3f47"/>
+    <path d="M 82 214 H 206 A 14 14 0 0 1 220 228 V 256 H 68 V 228 A 14 14 0 0 1 82 214 Z" fill="#50565f"/>
+    <rect x="90" y="220" width="108" height="8" rx="4" fill="#2b2f36"/>
+    <circle cx="192" cy="282" r="5" fill="#c9d1da" stroke="none"/>
+    <rect x="86" y="336" width="22" height="6" rx="2" fill="#2b2f36"/>
+    <rect x="180" y="336" width="22" height="6" rx="2" fill="#2b2f36"/>
+  </g>
+
+  <!-- Cash drawer popping open forward -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer stationary metal housing -->
+    <polygon points="282,198 312,174 522,174 552,198" fill="#50565f"/>
+    <rect x="282" y="198" width="270" height="62" rx="6" fill="#3a3f47"/>
+
+    <!-- Popped-out tray -->
+    <polygon points="288,242 546,242 574,328 260,328" fill="#50565f"/>
+
+    <!-- Tray compartments -->
+    <polygon points="298,252 356,252 346,314 276,314" fill="#3a3f47"/>
+    <polygon points="364,252 414,252 412,314 356,314" fill="#3a3f47"/>
+    <polygon points="422,252 472,252 480,314 422,314" fill="#3a3f47"/>
+    <polygon points="480,252 536,252 558,314 488,314" fill="#3a3f47"/>
+
+    <!-- Simple blank banknotes (no denominations) inside compartments -->
+    <polygon points="300,264 352,264 344,306 286,306" fill="#eef1f4"/>
+    <line x1="302" y1="285" x2="342" y2="285" stroke="#c9d1da" stroke-width="3"/>
+
+    <polygon points="368,264 410,264 408,306 362,306" fill="#ffffff"/>
+    <circle cx="387" cy="285" r="7" fill="#dfe4ea" stroke="none"/>
+
+    <polygon points="426,264 468,264 474,306 426,306" fill="#eef1f4"/>
+    <line x1="432" y1="285" x2="466" y2="285" stroke="#c9d1da" stroke-width="3"/>
+
+    <!-- Coins in rightmost tray -->
+    <circle cx="512" cy="282" r="10" fill="#e9d8c2"/>
+    <circle cx="526" cy="296" r="10" fill="#dfe4ea"/>
+
+    <!-- Front lip & lock of open drawer -->
+    <rect x="260" y="324" width="314" height="22" rx="4" fill="#3a3f47"/>
+    <circle cx="417" cy="335" r="6" fill="#c9d1da"/>
+  </g>
+
+  <!-- Red pop-open motion lines beside cash drawer -->
+  <g stroke="#d70018" stroke-width="4" stroke-linecap="round">
+    <line x1="252" y1="292" x2="234" y2="306"/>
+    <line x1="248" y1="318" x2="226" y2="324"/>
+    <line x1="582" y1="292" x2="600" y2="306"/>
+    <line x1="586" y1="318" x2="608" y2="324"/>
+  </g>
+
+  <!-- Red pop-out directional arrow below front edge -->
+  <line x1="417" y1="350" x2="417" y2="362" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="417,372 407,358 427,358" fill="#d70018"/>
+
+  <!-- Subtle red print motion ticks near top of receipt -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <line x1="144" y1="62" x2="144" y2="76"/>
+    <line x1="120" y1="68" x2="126" y2="78"/>
+    <line x1="168" y1="68" x2="162" y2="78"/>
+  </g>
+</svg>

@@ -98,7 +98,7 @@ async function CustomerProfile({ searchParams }: Props) {
     <div className="max-w-5xl space-y-6">
       <header className="space-y-2">
         <Link
-          className="text-sm text-primary hover:underline"
+          className="text-sm text-primary-text hover:underline"
           href="/admin/customers"
         >
           Khách hàng
@@ -131,7 +131,7 @@ async function CustomerProfile({ searchParams }: Props) {
               href={"/admin/orders/" + o.id}
               className="flex flex-wrap items-center gap-2 hover:underline"
             >
-              <span className="font-medium text-primary">{o.code}</span>
+              <span className="font-medium text-primary-text">{o.code}</span>
               <OrderStatusBadge status={o.status} />
               <span className="ml-auto">
                 {formatPrice(o.total, fromApiCurrency(o.currency))}
@@ -150,7 +150,7 @@ async function CustomerProfile({ searchParams }: Props) {
               href={"/admin/leads/" + l.id}
               className="flex flex-wrap items-center gap-2 hover:underline"
             >
-              <span className="font-medium text-primary">
+              <span className="font-medium text-primary-text">
                 #{l.id} · {l.productName ?? getLeadSourceLabel(l.source)}
               </span>
               <LeadStatusBadge status={l.status} />
@@ -165,7 +165,7 @@ async function CustomerProfile({ searchParams }: Props) {
           {chats.map((c) => (
             <Link
               key={c.number}
-              className="block text-primary hover:underline"
+              className="block text-primary-text hover:underline"
               href={"/admin/chats/" + c.number}
             >
               #{c.number} · {getHandoffReasonLabel(c.handoffReason)} ·{" "}
@@ -178,7 +178,7 @@ async function CustomerProfile({ searchParams }: Props) {
           {related.map((c) => (
             <Link
               key={profileHref(c)}
-              className="block break-all text-primary hover:underline"
+              className="block break-all text-primary-text hover:underline"
               href={profileHref(c)}
             >
               {c.phone ?? c.email}

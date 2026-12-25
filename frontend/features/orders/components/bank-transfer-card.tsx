@@ -29,7 +29,7 @@ export function BankTransferCard({ order, labels }: BankTransferCardProps) {
       >
         <div className="flex items-center gap-2">
           <QrCodeIcon
-            className="size-5 shrink-0 text-primary"
+            className="size-5 shrink-0 text-primary-text"
             aria-hidden="true"
           />
           <h2
@@ -42,7 +42,7 @@ export function BankTransferCard({ order, labels }: BankTransferCardProps) {
 
         <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
           <div className="flex justify-center md:justify-start">
-            <div className="inline-block rounded-xl border border-border bg-white p-3 shadow-xs">
+            <div className="stay-light inline-block rounded-xl border border-border bg-image-well p-3 shadow-xs">
               <QRCodeSVG
                 value={bankTransfer.qrPayload}
                 size={224}
@@ -103,7 +103,7 @@ export function BankTransferCard({ order, labels }: BankTransferCardProps) {
                   <dt className="text-sm text-muted-foreground">
                     {labels.transferAmount}
                   </dt>
-                  <dd className="text-base font-bold text-primary">
+                  <dd className="text-base font-bold text-primary-text">
                     {formattedAmount}
                   </dd>
                 </div>
@@ -137,10 +137,10 @@ export function BankTransferCard({ order, labels }: BankTransferCardProps) {
               </div>
             </dl>
 
-            <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-950">
+            <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200">
               <p className="font-medium">{labels.keepContentNotice}</p>
               {order.shippingFee === null && (
-                <p className="text-amber-900">
+                <p className="text-amber-900 dark:text-amber-300">
                   {labels.amountExcludesShipping}
                 </p>
               )}
@@ -162,7 +162,7 @@ export function BankTransferCard({ order, labels }: BankTransferCardProps) {
         className="flex items-start gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm text-foreground"
       >
         <InfoIcon
-          className="mt-0.5 size-5 shrink-0 text-primary"
+          className="mt-0.5 size-5 shrink-0 text-primary-text"
           aria-hidden="true"
         />
         <div className="space-y-1">

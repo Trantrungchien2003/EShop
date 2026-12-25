@@ -38,15 +38,15 @@ function getStatusBadgeClass(status: RepairStatus): string {
   switch (status) {
     case "ready":
     case "returned":
-      return "border-emerald-200 bg-emerald-50 text-emerald-800";
+      return "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
     case "checking":
     case "repairing":
-      return "border-amber-200 bg-amber-50 text-amber-900";
+      return "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200";
     case "rejected":
     case "cancelled":
       return "border-border bg-muted text-muted-foreground";
     default:
-      return "border-border bg-[#fff5f5] text-primary";
+      return "border-border bg-accent text-primary-text";
   }
 }
 
@@ -281,9 +281,9 @@ export function RepairTrackingView({
                           aria-current={isCurrent ? "step" : undefined}
                           className={
                             isCurrent
-                              ? "flex items-center gap-2 rounded-lg border-2 border-primary bg-[#fff5f5] p-2.5 sm:flex-col sm:items-start"
+                              ? "flex items-center gap-2 rounded-lg border-2 border-primary bg-accent p-2.5 sm:flex-col sm:items-start"
                               : isReached
-                                ? "flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5 sm:flex-col sm:items-start"
+                                ? "flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5 sm:flex-col sm:items-start dark:border-emerald-900 dark:bg-emerald-950/60"
                                 : "flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-2.5 sm:flex-col sm:items-start"
                           }
                         >
@@ -291,8 +291,8 @@ export function RepairTrackingView({
                             <CheckCircle2Icon
                               className={
                                 isCurrent
-                                  ? "size-4 shrink-0 text-primary"
-                                  : "size-4 shrink-0 text-emerald-700"
+                                  ? "size-4 shrink-0 text-primary-text"
+                                  : "size-4 shrink-0 text-emerald-700 dark:text-emerald-300"
                               }
                               aria-hidden="true"
                             />
@@ -362,7 +362,7 @@ export function RepairTrackingView({
                   {lookupState.ticket.isUnderWarranty === true ? (
                     <Badge
                       variant="outline"
-                      className="border-emerald-200 bg-emerald-50 text-emerald-800"
+                      className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
                     >
                       {labels.warrantyCovered}
                     </Badge>
@@ -444,7 +444,7 @@ export function RepairTrackingView({
           <span className="font-medium">{labels.newRequestPrompt}</span>
           <Link
             href={`/${locale}/repair-request`}
-            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+            className="inline-flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
           >
             {labels.newRequestLink}
           </Link>

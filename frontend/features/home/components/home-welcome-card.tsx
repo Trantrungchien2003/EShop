@@ -65,7 +65,7 @@ export function HomeWelcomeCard({
       <div className="space-y-3 tile-3d p-4">
         <div className="flex items-center gap-2.5">
           <span
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-primary"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-primary-text"
             aria-hidden="true"
           >
             <CircleUserRoundIcon className="size-5" />
@@ -85,14 +85,14 @@ export function HomeWelcomeCard({
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={accountHref}
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="button-sheen inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <PackageIcon className="size-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{labels.orders}</span>
           </Link>
           <Link
             href={accountHref}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-input bg-white px-3 text-xs font-bold text-primary transition-colors hover:bg-[#fff5f5] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-input bg-card px-3 text-xs font-bold text-primary-text transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
           >
             <span className="truncate">{labels.account}</span>
           </Link>
@@ -105,7 +105,7 @@ export function HomeWelcomeCard({
     <div className="space-y-3 tile-3d p-4">
       <div className="flex items-start gap-2.5">
         <span
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-primary"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-primary-text"
           aria-hidden="true"
         >
           <UserRoundIcon className="size-5" />
@@ -123,13 +123,13 @@ export function HomeWelcomeCard({
       <div className="grid grid-cols-2 gap-2">
         <Link
           href={getSignInHref(locale, "sign-in", currentUrl)}
-          className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-3 text-xs font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="button-sheen inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-3 text-xs font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {labels.signIn}
         </Link>
         <Link
           href={getSignInHref(locale, "register", currentUrl)}
-          className="inline-flex min-h-10 items-center justify-center rounded-xl border border-input bg-white px-3 text-xs font-bold text-primary transition-colors hover:bg-[#fff5f5] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+          className="inline-flex min-h-10 items-center justify-center rounded-xl border border-input bg-card px-3 text-xs font-bold text-primary-text transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
         >
           {labels.register}
         </Link>

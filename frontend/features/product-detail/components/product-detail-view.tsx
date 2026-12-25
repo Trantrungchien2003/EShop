@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import {
+  BookOpenIcon,
   CircleCheckIcon,
   CircleXIcon,
   DownloadIcon,
@@ -15,6 +16,7 @@ import { WishlistButton } from "@/components/wishlist-button";
 import { formatFileSize } from "@/lib/format-file-size";
 import { tiersForCurrency } from "@/lib/catalog/price-tiers";
 import { formatPrice, type Currency } from "@/lib/format-price";
+import { getGuideSlugForCategory } from "@/lib/guides/guide-slugs";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "cn";
@@ -68,6 +70,12 @@ export function ProductDetailView({
   } = dictionary;
 
   const text = product[locale];
+  const guideSlug = product.category
+    ? getGuideSlugForCategory([
+        product.category.vi.slug,
+        product.category.en.slug,
+      ])
+    : null;
   const description = text.description.trim();
   const specRows = getVisibleSpecEntries(product.specs, specLabels, specValues);
   const compatibilityItems = parseCompatibilityLines(text.compatibility);
@@ -146,13 +154,13 @@ export function ProductDetailView({
               <span className="inline-flex items-center gap-2">
                 {detail.brand}:{" "}
                 {product.brandLogoUrl && (
-                  <span className="relative inline-block h-6 w-16">
+                  <span className="relative inline-block h-6 w-16 overflow-hidden dark:rounded dark:bg-image-well">
                     <Image
                       src={product.brandLogoUrl}
                       alt=""
                       fill
                       sizes="64px"
-                      className="object-contain object-left"
+                      className="object-contain object-left dark:object-center dark:p-0.5"
                     />
                   </span>
                 )}
@@ -172,7 +180,7 @@ export function ProductDetailView({
           <div className="space-y-2 rounded-xl border border-border bg-card p-4">
             {isQuoteOnly ? (
               <>
-                <p className="text-xl font-semibold text-primary">
+                <p className="text-xl font-semibold text-primary-text">
                   {detail.quoteOnlyPrice}
                 </p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -182,7 +190,7 @@ export function ProductDetailView({
             ) : hasSale && product.sale && salePrice !== null ? (
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="text-3xl font-bold price text-(--sale)">
+                  <span className="text-3xl font-bold price text-sale-text">
                     {formatPrice(salePrice, currency)}
                   </span>
                   <span className="text-base price text-muted-foreground line-through">
@@ -195,7 +203,7 @@ export function ProductDetailView({
                     -{product.sale.percent}%
                   </Badge>
                 </div>
-                <p className="text-sm font-medium text-(--sale)">
+                <p className="text-sm font-medium text-sale-text">
                   {formatTemplate(detail.savings, {
                     amount: formatPrice(originalPrice - salePrice, currency),
                   })}
@@ -210,7 +218,7 @@ export function ProductDetailView({
                 </p>
               </div>
             ) : (
-              <p className="text-3xl font-bold price text-primary">
+              <p className="text-3xl font-bold price text-primary-text">
                 {formatPrice(originalPrice, currency)}
               </p>
             )}
@@ -238,7 +246,7 @@ export function ProductDetailView({
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             {product.inStock ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
                 <CircleCheckIcon
                   className="size-4 shrink-0"
                   aria-hidden="true"
@@ -451,6 +459,42 @@ export function ProductDetailView({
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {guideSlug && (
+        <section className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-3">
+            <BookOpenIcon
+              aria-hidden="true"
+              className="mt-0.5 size-6 shrink-0"
+            />
+            <div className="space-y-1">
+              <h2 className="text-lg font-bold tracking-tight">
+                {detail.guideHeading}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {detail.guideDescription}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col items-start gap-x-5 sm:flex-row sm:items-center">
+            <Link
+              href={`/${locale}/guides/${guideSlug}`}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "min-h-11 px-4",
+              )}
+            >
+              {detail.viewGuide}
+            </Link>
+            <Link
+              href={`/${locale}/guides/ultraviewer`}
+              className="inline-flex min-h-11 items-center rounded text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              {detail.remoteGuide}
+            </Link>
+          </div>
         </section>
       )}
 

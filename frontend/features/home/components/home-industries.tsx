@@ -56,7 +56,7 @@ export function HomeIndustries({
             <article key={key} className="flex flex-col tile-3d p-5">
               <div className="mb-3 flex items-center gap-3">
                 <span
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#fff0f1] text-primary"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary-text"
                   aria-hidden="true"
                 >
                   <Icon className="size-5" />
@@ -75,7 +75,7 @@ export function HomeIndustries({
                   <li key={link.query}>
                     <Link
                       href={buildIndustrySearchHref(locale, link.query)}
-                      className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-muted px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-[#fff0f1] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-muted px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
                     >
                       <span>{link.label}</span>
                       <ArrowRightIcon

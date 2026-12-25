@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
+import type { Theme } from "@/lib/theme/theme-script";
+import { useTheme } from "@/lib/theme/use-theme";
+
 import {
   EFFECTS_STORAGE_KEY,
   getPreferenceAfterToggle,
@@ -36,13 +39,45 @@ const STAR_SEED = 20261225;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
+type BackdropPalette = {
+  starColors: readonly [string, string, string];
+  lineColor: string;
+  alphaMin: number;
+  alphaRange: number;
+  glowInner: string;
+  glowMid: string;
+  glowOuter: string;
+};
+
 // Each star keeps one of these and its opacity goes through globalAlpha, so no colour text is built per frame.
-const STAR_COLORS = [
-  "rgb(255, 245, 238)", // #fff5ee warm white
-  "rgb(255, 179, 107)", // #ffb36b orange
-  "rgb(255, 77, 94)", // #ff4d5e red
-] as const;
-const LINE_COLOR = "rgb(255, 179, 107)";
+const BACKDROP_PALETTES: Record<Theme, BackdropPalette> = {
+  dark: {
+    starColors: [
+      "rgb(255, 245, 238)", // #fff5ee warm white
+      "rgb(255, 179, 107)", // #ffb36b orange
+      "rgb(255, 77, 94)", // #ff4d5e red
+    ],
+    lineColor: "rgb(255, 179, 107)",
+    alphaMin: 0.35,
+    alphaRange: 0.55,
+    glowInner: "rgba(215, 0, 24, 0.18)",
+    glowMid: "rgba(234, 88, 12, 0.09)",
+    glowOuter: "rgba(234, 88, 12, 0)",
+  },
+  light: {
+    starColors: [
+      "rgb(37, 99, 160)", // sea blue
+      "rgb(56, 145, 205)", // light blue
+      "rgb(215, 0, 24)", // ACHOEN red
+    ],
+    lineColor: "rgb(37, 99, 160)",
+    alphaMin: 0.25,
+    alphaRange: 0.35,
+    glowInner: "rgba(56, 145, 205, 0.16)",
+    glowMid: "rgba(215, 0, 24, 0.06)",
+    glowOuter: "rgba(215, 0, 24, 0)",
+  },
+};
 
 const preferenceListeners = new Set<() => void>();
 // After localStorage refuses a write (full or blocked), the choice lives here, so the button still works.
@@ -106,9 +141,13 @@ function subscribeAnimated(listener: () => void): () => void {
   preferenceListeners.add(listener);
 
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === EFFECTS_STORAGE_KEY) {
-      listener();
-    }
+    if (event.key !== null && event.key !== EFFECTS_STORAGE_KEY) return;
+    isStorageRefused = false;
+    memoryPreference =
+      event.newValue === "on" || event.newValue === "off"
+        ? event.newValue
+        : null;
+    listener();
   };
 
   window.addEventListener("storage", handleStorage);
@@ -141,7 +180,11 @@ function createSeededRandom(seed: number): () => number {
   };
 }
 
-function createStars(width: number, height: number): Star[] {
+function createStars(
+  width: number,
+  height: number,
+  palette: BackdropPalette,
+): Star[] {
   const count = getStarCount(width, height);
   const nextRandom = createSeededRandom(STAR_SEED);
   const stars: Star[] = [];
@@ -153,10 +196,10 @@ function createStars(width: number, height: number): Star[] {
     const colorRoll = nextRandom();
     const fill =
       colorRoll < 0.62
-        ? STAR_COLORS[0]
+        ? palette.starColors[0]
         : colorRoll < 0.85
-          ? STAR_COLORS[1]
-          : STAR_COLORS[2];
+          ? palette.starColors[1]
+          : palette.starColors[2];
 
     const angle = nextRandom() * Math.PI * 2;
     const speed = (3 + nextRandom() * 8) * depth;
@@ -169,7 +212,7 @@ function createStars(width: number, height: number): Star[] {
       fill,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      baseAlpha: 0.35 + depthNorm * 0.55,
+      baseAlpha: palette.alphaMin + depthNorm * palette.alphaRange,
       twinkleSpeed: 0.7 + nextRandom() * 1.4,
       twinklePhase: nextRandom() * Math.PI * 2,
       offsetX: 0,
@@ -182,6 +225,7 @@ function createStars(width: number, height: number): Star[] {
 
 export function CosmicBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const theme = useTheme();
   const isMounted = useSyncExternalStore(
     subscribeNoop,
     getClientMounted,
@@ -194,7 +238,7 @@ export function CosmicBackdrop() {
   );
 
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted || theme === null) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -204,10 +248,11 @@ export function CosmicBackdrop() {
 
     const canvasEl: HTMLCanvasElement = canvas;
     const ctx: CanvasRenderingContext2D = context;
+    const palette = BACKDROP_PALETTES[theme];
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let stars = createStars(width, height);
+    let stars = createStars(width, height, palette);
     let rafId: number | null = null;
     let resizeTimerId: number | null = null;
     let lastTimestamp = performance.now();
@@ -228,7 +273,7 @@ export function CosmicBackdrop() {
       canvasEl.width = Math.round(width * dpr);
       canvasEl.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = createStars(width, height);
+      stars = createStars(width, height, palette);
     }
 
     function drawStaticFrame(): void {
@@ -269,24 +314,20 @@ export function CosmicBackdrop() {
           glowY,
           GLOW_RADIUS,
         );
-        glow.addColorStop(
-          0,
-          `rgba(215, 0, 24, ${(0.18 * pointerFade).toFixed(3)})`,
-        );
-        glow.addColorStop(
-          0.45,
-          `rgba(234, 88, 12, ${(0.09 * pointerFade).toFixed(3)})`,
-        );
-        glow.addColorStop(1, "rgba(234, 88, 12, 0)");
+        glow.addColorStop(0, palette.glowInner);
+        glow.addColorStop(0.45, palette.glowMid);
+        glow.addColorStop(1, palette.glowOuter);
+        ctx.globalAlpha = pointerFade;
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(glowX, glowY, GLOW_RADIUS, 0, Math.PI * 2);
         ctx.fill();
+        ctx.globalAlpha = 1;
       }
 
       const margin = 12;
       const pushEase = 1 - Math.exp(-dt * 7);
-      ctx.strokeStyle = LINE_COLOR;
+      ctx.strokeStyle = palette.lineColor;
       ctx.lineWidth = 0.75;
 
       for (const star of stars) {
@@ -447,7 +488,7 @@ export function CosmicBackdrop() {
         );
       }
     };
-  }, [isMounted, isAnimated]);
+  }, [isMounted, isAnimated, theme]);
 
   function handleToggle(): void {
     writeSavedPreference(
@@ -467,14 +508,14 @@ export function CosmicBackdrop() {
         <button
           type="button"
           onClick={handleToggle}
-          className="fixed right-4 bottom-4 z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-neutral-950/80 px-3.5 py-2 text-xs font-medium text-neutral-100 shadow-lg shadow-black/40 backdrop-blur-md transition-colors hover:border-white/35 hover:bg-neutral-900/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb36b] motion-reduce:transition-none sm:min-h-9"
+          className="fixed right-4 bottom-4 z-20 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-neutral-300 bg-white/85 px-3.5 py-2 text-xs font-medium text-neutral-800 shadow-lg shadow-black/10 backdrop-blur-md transition-colors hover:border-neutral-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70018] motion-reduce:transition-none sm:min-h-9 dark:border-white/20 dark:bg-neutral-950/80 dark:text-neutral-100 dark:shadow-black/40 dark:hover:border-white/35 dark:hover:bg-neutral-900/90 dark:focus-visible:outline-[#ffb36b]"
         >
           <span
             aria-hidden="true"
             className={
               isAnimated
-                ? "size-2 rounded-full bg-[#ff4d5e]"
-                : "size-2 rounded-full bg-neutral-500"
+                ? "size-2 rounded-full bg-[#d70018] dark:bg-[#ff4d5e]"
+                : "size-2 rounded-full bg-neutral-400 dark:bg-neutral-500"
             }
           />
           {isAnimated ? "Tắt hiệu ứng nền" : "Bật hiệu ứng nền"}

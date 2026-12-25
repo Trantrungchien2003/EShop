@@ -113,7 +113,7 @@ export function OrderStatusSteps({
                 isCurrent
                   ? "flex items-start gap-3 rounded-lg border-2 border-primary bg-primary/5 p-3 sm:flex-col sm:gap-2"
                   : isReached
-                    ? "flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 sm:flex-col sm:gap-2"
+                    ? "flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 sm:flex-col sm:gap-2 dark:border-emerald-900 dark:bg-emerald-950/60"
                     : "flex items-start gap-3 rounded-lg border border-border bg-muted/20 p-3 sm:flex-col sm:gap-2"
               }
             >
@@ -122,8 +122,8 @@ export function OrderStatusSteps({
                   <CheckCircle2Icon
                     className={
                       isCurrent
-                        ? "size-5 shrink-0 text-primary"
-                        : "size-5 shrink-0 text-emerald-700"
+                        ? "size-5 shrink-0 text-primary-text"
+                        : "size-5 shrink-0 text-emerald-700 dark:text-emerald-300"
                     }
                     aria-hidden="true"
                   />

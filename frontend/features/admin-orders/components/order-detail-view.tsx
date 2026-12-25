@@ -115,13 +115,13 @@ export function OrderDetailView({
                   <dd className="mt-1 flex flex-wrap items-center gap-2">
                     <a
                       href={buildTelHref(order.phone)}
-                      className="inline-flex min-h-10 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-8"
+                      className="inline-flex min-h-10 items-center font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
                     >
                       {order.phone}
                     </a>
                     <CopyButton value={order.phone} label="số điện thoại" />
                     <Link
-                      className="text-xs text-primary hover:underline"
+                      className="text-xs text-primary-text hover:underline"
                       href={
                         "/admin/customers/profile?phone=" +
                         encodeURIComponent(order.phone)
@@ -138,7 +138,7 @@ export function OrderDetailView({
                     <dd className="mt-0.5 break-all">
                       <a
                         href={`mailto:${order.email}`}
-                        className="text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {order.email}
                       </a>

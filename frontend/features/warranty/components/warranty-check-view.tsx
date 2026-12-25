@@ -289,7 +289,7 @@ export function WarrantyCheckView({ locale, labels }: WarrantyCheckViewProps) {
           <span className="font-medium">{labels.troublePrompt}</span>
           <Link
             href={`/${locale}/repair-request`}
-            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-(--primary-hover) focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+            className="inline-flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
           >
             {labels.repairRequestLink}
           </Link>

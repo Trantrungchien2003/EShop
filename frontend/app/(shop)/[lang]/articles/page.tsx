@@ -47,7 +47,7 @@ async function Content({ searchParams }: Props) {
             key={value}
             href={path + (value ? "?kind=" + value : "")}
             aria-current={kind === value ? "page" : undefined}
-            className="inline-flex min-h-11 items-center rounded-xl border bg-white px-4 text-sm font-semibold hover:border-primary aria-current:border-primary aria-current:bg-primary aria-current:text-white sm:min-h-10"
+            className="inline-flex min-h-11 items-center rounded-xl border bg-card px-4 text-sm font-semibold hover:border-primary aria-current:border-primary aria-current:bg-primary aria-current:text-white sm:min-h-10"
           >
             {t[value || "all"]}
           </Link>
@@ -77,12 +77,12 @@ async function Content({ searchParams }: Props) {
               )}
               <div className="space-y-3 p-5 wrap-anywhere">
                 <div className="flex flex-wrap justify-between gap-2 text-[13px] text-muted-foreground">
-                  <span className="font-semibold text-primary">
+                  <span className="font-semibold text-primary-text">
                     {t[item.kind]}
                   </span>
                   <ArticleDate value={item.publishedAt} locale={locale} />
                 </div>
-                <h2 className="text-xl font-bold group-hover:text-primary">
+                <h2 className="text-xl font-bold group-hover:text-primary-text">
                   {item.title}
                 </h2>
                 <p className="line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">
@@ -96,13 +96,13 @@ async function Content({ searchParams }: Props) {
       {pages > 1 && (
         <nav className="flex items-center justify-center gap-4 text-sm font-semibold">
           {page > 1 && (
-            <Link className="p-3 text-primary" href={href(page - 1)}>
+            <Link className="p-3 text-primary-text" href={href(page - 1)}>
               {t.previous}
             </Link>
           )}
           {page} / {pages}
           {page < pages && (
-            <Link className="p-3 text-primary" href={href(page + 1)}>
+            <Link className="p-3 text-primary-text" href={href(page + 1)}>
               {t.next}
             </Link>
           )}

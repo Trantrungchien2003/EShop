@@ -342,7 +342,7 @@ export function ProductPicker({
                   disabled={disabled || eligibleOnPage.length === 0}
                   aria-label="Chọn tất cả trong trang"
                   onChange={handleToggleAllOnPage}
-                  className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="ui-checkbox"
                 />
               </TableHead>
               <TableHead>
@@ -372,7 +372,7 @@ export function ProductPicker({
                       disabled={rowDisabled}
                       aria-label={`Chọn ${product.sku}`}
                       onChange={() => handleToggleProduct(product)}
-                      className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                      className="ui-checkbox"
                     />
                   </TableCell>
                   <TableCell className="min-w-52 whitespace-normal">

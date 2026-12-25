@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="306" cy="360" rx="108" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Short receipt printing out of the top integrated printer -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 248 128 V 44 L 260 52 L 272 44 L 284 52 L 296 44 L 308 52 L 320 44 L 332 52 L 344 44 L 356 52 L 364 46 V 128 Z" fill="#ffffff"/>
+    <line x1="266" y1="68" x2="346" y2="68" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="266" y1="84" x2="334" y2="84" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="266" y1="100" x2="342" y2="100" stroke="#c9d1da" stroke-width="4"/>
+  </g>
+
+  <!-- Handheld POS body -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="218" y="116" width="176" height="234" rx="22" fill="#3a3f47"/>
+    <!-- Integrated top printer head strip -->
+    <path d="M 240 116 H 372 A 22 22 0 0 1 394 138 V 148 H 218 V 138 A 22 22 0 0 1 240 116 Z" fill="#50565f"/>
+    <rect x="242" y="122" width="128" height="8" rx="4" fill="#2b2f36"/>
+
+    <!-- Screen -->
+    <rect x="234" y="152" width="144" height="178" rx="10" fill="#cfe6f7"/>
+    <rect x="248" y="168" width="116" height="146" rx="8" fill="#ffffff"/>
+
+    <!-- Printer icon centered on screen -->
+    <g transform="translate(274, 186)">
+      <rect x="12" y="0" width="40" height="20" rx="2" fill="#eef1f4"/>
+      <rect x="0" y="18" width="64" height="36" rx="8" fill="#3a3f47"/>
+      <rect x="14" y="40" width="36" height="24" rx="2" fill="#ffffff"/>
+      <line x1="22" y1="50" x2="42" y2="50" stroke="#c9d1da" stroke-width="3"/>
+      <line x1="22" y1="57" x2="38" y2="57" stroke="#c9d1da" stroke-width="3"/>
+      <circle cx="50" cy="29" r="3.5" fill="#d70018" stroke="none"/>
+    </g>
+
+    <!-- Progress / status bar below icon -->
+    <rect x="266" y="274" width="80" height="10" rx="5" fill="#dfe4ea" stroke="none"/>
+    <rect x="266" y="292" width="56" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+  </g>
+
+  <!-- Green circular checkmark badge -->
+  <circle cx="442" cy="112" r="32" fill="#1f9d55" stroke="#2b2f36" stroke-width="3"/>
+  <polyline points="427,113 437,123 458,101" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

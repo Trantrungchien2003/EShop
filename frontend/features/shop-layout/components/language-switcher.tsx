@@ -40,7 +40,7 @@ export function LanguageSwitcher({
       aria-label={label}
       className={cn(
         buttonVariants({ variant: "ghost" }),
-        "min-h-11 min-w-11 font-semibold text-white hover:bg-white/15 hover:text-white focus-visible:ring-white/60 sm:min-h-10 sm:min-w-10",
+        "min-h-11 min-w-11 font-semibold text-white hover:bg-white/15 hover:text-white focus-visible:ring-white/75 sm:min-h-10 sm:min-w-10",
       )}
     >
       {otherLocale.toUpperCase()}

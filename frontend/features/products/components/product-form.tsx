@@ -376,11 +376,12 @@ export function ProductForm({
             />
           </div>
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <input
                 ref={tracksSerialsRef}
                 id={tracksSerialsId}
                 type="checkbox"
+                role="switch"
                 name="tracksSerials"
                 checked={tracksSerials}
                 disabled={saving}
@@ -393,7 +394,7 @@ export function ProductForm({
                 onChange={(event) =>
                   handleTracksSerialsChange(event.target.checked)
                 }
-                className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="ui-switch"
               />
               <Label htmlFor={tracksSerialsId}>Theo dõi số serial</Label>
             </div>
@@ -432,10 +433,11 @@ export function ProductForm({
         <fieldset className="space-y-4 rounded-lg border border-border p-4">
           <legend className="px-1 text-sm font-medium">Giá bán</legend>
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <input
                 id={quoteOnlyId}
                 type="checkbox"
+                role="switch"
                 name="isQuoteOnly"
                 checked={isQuoteOnly}
                 aria-describedby={
@@ -447,7 +449,7 @@ export function ProductForm({
                 onChange={(event) =>
                   handleQuoteOnlyChange(event.target.checked)
                 }
-                className="size-4 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="ui-switch"
               />
               <Label htmlFor={quoteOnlyId}>Chỉ báo giá</Label>
             </div>

@@ -40,7 +40,7 @@ export function ArticleView({
       className="mx-auto max-w-5xl space-y-6 py-2 text-foreground sm:py-4"
     >
       <header className="mx-auto max-w-[70ch] space-y-4 text-base wrap-anywhere">
-        <p className="text-sm font-bold text-primary">
+        <p className="text-sm font-bold text-primary-text">
           {dictionary.articles[article.kind]}
         </p>
         <h1 className="text-2xl leading-tight font-extrabold tracking-tight sm:text-4xl">

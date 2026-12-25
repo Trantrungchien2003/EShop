@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T07:00:00.000Z",
+  "generatedAt": "2026-12-25T12:00:00.000Z",
   "title": "Design System: ACHOEN",
   "extensions": {
     "colorMeta": {
       "page-ground": {
         "role": "neutral",
         "displayName": "Page Ground",
-        "canonical": "#f4f4f4",
-        "oklch": "oklch(96.7% 0.000 89.9)",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
         "tonalRamp": [
           "#0b0b0b",
           "#252525",
@@ -17,7 +17,39 @@
           "#828282",
           "#a5a5a5",
           "#c9c9c9",
-          "#f4f4f4"
+          "#ffffff"
+        ]
+      },
+      "page-ground-top": {
+        "role": "neutral",
+        "displayName": "Page Ground Top (Light)",
+        "canonical": "#dff0fc",
+        "oklch": "oklch(94.6% 0.024 238.4)",
+        "tonalRamp": [
+          "#010810",
+          "#17232c",
+          "#34424b",
+          "#54636d",
+          "#768690",
+          "#9aaab6",
+          "#c0d0dc",
+          "#dff0fc"
+        ]
+      },
+      "page-ground-mid": {
+        "role": "neutral",
+        "displayName": "Page Ground Mid (Light)",
+        "canonical": "#eef7fd",
+        "oklch": "oklch(97.1% 0.013 236.6)",
+        "tonalRamp": [
+          "#04080b",
+          "#1c2327",
+          "#3a4146",
+          "#5a6267",
+          "#7c848a",
+          "#a1a9af",
+          "#c6cfd5",
+          "#eef7fd"
         ]
       },
       "card-white": {
@@ -55,49 +87,49 @@
       "surface-muted": {
         "role": "neutral",
         "displayName": "Surface Muted",
-        "canonical": "#f2f2f2",
-        "oklch": "oklch(96.1% 0.000 89.9)",
+        "canonical": "#f1f5f8",
+        "oklch": "oklch(96.8% 0.006 239.8)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#cfcfcf",
-          "#f2f2f2"
+          "#060809",
+          "#1f2224",
+          "#3d4043",
+          "#5d6163",
+          "#808486",
+          "#a4a8ab",
+          "#caced1",
+          "#f1f5f8"
         ]
       },
       "hairline-gray": {
         "role": "neutral",
         "displayName": "Hairline Gray",
-        "canonical": "#e5e5e5",
-        "oklch": "oklch(92.2% 0.000 89.9)",
+        "canonical": "#e2e8ee",
+        "oklch": "oklch(92.8% 0.010 247.9)",
         "tonalRamp": [
-          "#141414",
-          "#303030",
-          "#4d4d4d",
-          "#6b6b6b",
-          "#8a8a8a",
-          "#ababab",
-          "#cccccc",
-          "#e5e5e5"
+          "#05080b",
+          "#1e2226",
+          "#3c4045",
+          "#5c6166",
+          "#7e8489",
+          "#a3a8ae",
+          "#c9ced4",
+          "#e2e8ee"
         ]
       },
       "border-hover": {
         "role": "neutral",
         "displayName": "Border Hover",
-        "canonical": "#d0d0d0",
-        "oklch": "oklch(85.8% 0.000 89.9)",
+        "canonical": "#c9d3dc",
+        "oklch": "oklch(86.2% 0.017 245.1)",
         "tonalRamp": [
-          "#141414",
-          "#303030",
-          "#4d4d4d",
-          "#6b6b6b",
-          "#8a8a8a",
-          "#a8a8a8",
-          "#c0c0c0",
-          "#d0d0d0"
+          "#03080d",
+          "#1b2329",
+          "#394148",
+          "#596269",
+          "#7b848d",
+          "#9fa9b2",
+          "#c9d3dc",
+          "#edf6ff"
         ]
       },
       "ink-primary": {
@@ -212,6 +244,134 @@
           "#fff0f1"
         ]
       },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (Dark)",
+        "canonical": "#0c0809",
+        "oklch": "oklch(14.0% 0.008 0.3)",
+        "tonalRamp": [
+          "#0c0809",
+          "#252021",
+          "#433e3f",
+          "#645f60",
+          "#878183",
+          "#aca6a7",
+          "#d2cccd",
+          "#faf3f5"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card (Dark)",
+        "canonical": "#171213",
+        "oklch": "oklch(18.9% 0.008 4.4)",
+        "tonalRamp": [
+          "#171213",
+          "#252021",
+          "#443e3f",
+          "#655e60",
+          "#888182",
+          "#ada6a7",
+          "#d3cbcd",
+          "#fbf3f4"
+        ]
+      },
+      "night-popover": {
+        "role": "neutral",
+        "displayName": "Night Popover (Dark)",
+        "canonical": "#1d1718",
+        "oklch": "oklch(21.2% 0.010 6.6)",
+        "tonalRamp": [
+          "#0b0607",
+          "#1d1718",
+          "#453e3f",
+          "#665e5f",
+          "#898182",
+          "#aea5a7",
+          "#d4cbcc",
+          "#fbf2f4"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface (Dark)",
+        "canonical": "#241c1d",
+        "oklch": "oklch(23.6% 0.013 9.6)",
+        "tonalRamp": [
+          "#0c0606",
+          "#241c1d",
+          "#463d3e",
+          "#675e5f",
+          "#8b8081",
+          "#afa5a6",
+          "#d6cacc",
+          "#fdf2f3"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink (Dark)",
+        "canonical": "#f3efee",
+        "oklch": "oklch(95.5% 0.005 34.3)",
+        "tonalRamp": [
+          "#090706",
+          "#242120",
+          "#423f3e",
+          "#635f5f",
+          "#868281",
+          "#aaa7a6",
+          "#d1cdcc",
+          "#f3efee"
+        ]
+      },
+      "night-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Night Ink Secondary (Dark)",
+        "canonical": "#b4aaa8",
+        "oklch": "oklch(74.6% 0.012 31.1)",
+        "tonalRamp": [
+          "#0b0605",
+          "#27201e",
+          "#463e3c",
+          "#675e5c",
+          "#8a817f",
+          "#b4aaa8",
+          "#d5cbc9",
+          "#fdf2f0"
+        ]
+      },
+      "night-red-text": {
+        "role": "primary",
+        "displayName": "Night Red Text (Dark)",
+        "canonical": "#ff6b77",
+        "oklch": "oklch(71.4% 0.180 18.0)",
+        "tonalRamp": [
+          "#170002",
+          "#46010e",
+          "#7b0220",
+          "#af1b37",
+          "#da4959",
+          "#ff6b77",
+          "#feb9ba",
+          "#fff1f1"
+        ]
+      },
+      "night-footer": {
+        "role": "neutral",
+        "displayName": "Night Footer (Dark)",
+        "canonical": "#070505",
+        "oklch": "oklch(11.9% 0.005 17.9)",
+        "tonalRamp": [
+          "#070505",
+          "#242121",
+          "#423f3f",
+          "#635f5f",
+          "#868282",
+          "#aba6a6",
+          "#d1cccc",
+          "#f8f4f4"
+        ]
+      },
       "autumn-maple": {
         "role": "accent",
         "displayName": "Autumn Maple (Logo)",
@@ -284,7 +444,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings, led by a vertical Brand Red accent bar."
+        "purpose": "Section headings, led by a vertical Brand Red accent bar and paired with a pill 'See all' link."
       },
       "title": {
         "displayName": "Title",
@@ -292,11 +452,11 @@
       },
       "price": {
         "displayName": "Price",
-        "purpose": "Bold Brand Red selling prices and countdown digits with tabular numerals."
+        "purpose": "Bold tokenised red selling prices (#d70018 light, #ff6b77 dark) and countdown digits with tabular numerals."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Descriptions, benefits, and policy copy."
+        "purpose": "Descriptions, benefits, installation steps, and policy copy."
       },
       "label": {
         "displayName": "Label",
@@ -307,22 +467,27 @@
       {
         "name": "card-rest",
         "value": "0 1px 2px rgb(0 0 0 / 0.04)",
-        "purpose": "Default flat elevation for white cards, tiles, and panels."
+        "purpose": "Default flat elevation for bg-card surfaces (#ffffff light, #171213 dark), tiles, and panels."
       },
       {
         "name": "card-hover",
-        "value": "0 8px 20px -8px rgb(0 0 0 / 0.14)",
-        "purpose": "Subtle neutral shadow on product card hover alongside a #d0d0d0 border."
+        "value": "0 12px 26px -12px rgb(15 41 66 / 0.16), 0 4px 10px -6px rgb(15 41 66 / 0.08)",
+        "purpose": "Soft cool-gray shadow with a ~28% brand-red border on product card hover/focus-within in light theme; dark theme pairs a faint red glow with a 30% #ff6b77 edge."
+      },
+      {
+        "name": "button-primary-hover",
+        "value": "0 8px 20px -8px rgb(215 0 24 / 0.55)",
+        "purpose": "Soft Brand Red glow on filled primary button hover alongside the button-sheen streak."
       },
       {
         "name": "header-bar",
-        "value": "0 4px 12px -6px rgb(0 0 0 / 0.28)",
-        "purpose": "Subtle drop shadow beneath the sticky #d70018 header bar."
+        "value": "0 10px 26px -10px rgb(0 0 0 / 0.34), 0 4px 10px -6px rgb(0 0 0 / 0.2)",
+        "purpose": "Scroll-driven shadow beneath the sticky #d70018 header bar inside @supports (animation-timeline: scroll()); absent where unsupported or under reduced motion."
       },
       {
         "name": "button-rest",
         "value": "0 1px 2px rgb(0 0 0 / 0.08)",
-        "purpose": "Clean subtle shadow for primary action buttons; flattens on press."
+        "purpose": "Clean subtle shadow for primary action buttons; flattens with a 1px press on active."
       }
     ],
     "motion": [
@@ -338,8 +503,23 @@
       },
       {
         "name": "card-hover",
-        "value": "150-180ms ease-out",
-        "purpose": "Subtle border darken (#e5e5e5 to #d0d0d0) and soft neutral shadow on product card hover; disabled under reduced motion."
+        "value": "150-300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Product card hover/focus-within tints the edge to brand red (~28% light, #ff6b77 30% dark), lifts the card 2px via translate, and scales the photo to 1.04 inside its white well; motion disabled under reduced motion."
+      },
+      {
+        "name": "button-sheen",
+        "value": "1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single light streak sweeping across a filled red primary button on hover or keyboard focus (never loops, off under reduced motion, not on disabled buttons)."
+      },
+      {
+        "name": "theme-switch",
+        "value": "500ms cubic-bezier(0, -0.02, 0.4, 1.25)",
+        "purpose": "Sun turns into moon over a sky with clouds and stars when pressed; all transitions disable under reduced motion."
+      },
+      {
+        "name": "header-scroll-shadow",
+        "value": "CSS scroll-driven animation inside @supports (no script)",
+        "purpose": "Reveals a soft shadow under the sticky red header once the page scrolls; disabled where unsupported or under reduced motion."
       },
       {
         "name": "slide-push",
@@ -396,15 +576,15 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Flat crisp Brand Red primary action button (#d70018, hover #b80014).",
+      "description": "Flat Brand Red primary button (#d70018, hover #b80014, white text 5.4:1 in both themes) with a soft red hover glow (0 8px 20px -8px rgb(215 0 24 / 0.55)), 1px active press, and the button-sheen 1s streak (Uiverse.io 'angry-quail-96' by elijahgummer, MIT) on hover or keyboard focus; never loops, off under reduced motion, not on disabled buttons. Never named 'shimmer'.",
       "html": "<button class=\"ds-btn-primary\">Xem sản phẩm</button>",
-      "css": ".ds-btn-primary { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #ffffff; background: #d70018; border: none; border-radius: 12px; height: 44px; padding: 0 20px; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); transition: background-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-btn-primary:hover { background: #b80014; } .ds-btn-primary:focus-visible { outline: 3px solid rgb(215 0 24 / 0.45); outline-offset: 2px; } .ds-btn-primary:active { box-shadow: none; }"
+      "css": ".ds-btn-primary { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #ffffff; background: #d70018; border: none; border-radius: 12px; height: 44px; padding: 0 20px; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), translate 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #b80014; box-shadow: 0 8px 20px -8px rgb(215 0 24 / 0.55); } .ds-btn-primary:focus-visible { outline: 3px solid rgb(215 0 24 / 0.45); outline-offset: 2px; } .ds-btn-primary:active { box-shadow: none; translate: 0 1px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "White secondary action paired with a primary button.",
+      "description": "Card-coloured secondary action paired with a primary button. Uses #ffffff with #d70018 text in light theme; dark theme uses #171213 with #ff6b77 text and rgb(255 255 255 / 0.1) border (or stays white with stay-light when placed on red banners).",
       "html": "<button class=\"ds-btn-secondary\">Đang giảm giá</button>",
       "css": ".ds-btn-secondary { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #d70018; background: #ffffff; border: 1px solid rgb(215 0 24 / 0.4); border-radius: 12px; height: 44px; padding: 0 20px; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-secondary:hover { background: #fff5f5; } .ds-btn-secondary:focus-visible { outline: 3px solid rgb(215 0 24 / 0.45); outline-offset: 2px; }"
     },
@@ -412,44 +592,69 @@
       "name": "Header Search Field",
       "kind": "input",
       "refersTo": "search-input",
-      "description": "Crisp white search field with integrated Brand Red search button on the solid red header.",
+      "description": "Theme-following search field on the sticky #d70018 header (white #ffffff with #1f1f1f ink and #d70018 button in light theme; #171213 with #f3efee ink and #ff6b77 button in dark theme). Standard form inputs use #808d9a borders in light (3.4:1 on white) and rgb(255 255 255 / 0.36) in dark (3.3:1 on #171213).",
       "html": "<form class=\"ds-search\" role=\"search\" onsubmit=\"return false\"><input class=\"ds-search-input\" placeholder=\"Tìm kiếm sản phẩm...\" aria-label=\"Tìm kiếm sản phẩm\" /><button class=\"ds-search-button\" aria-label=\"Tìm kiếm\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg></button></form>",
-      "css": ".ds-search { display: flex; max-width: 420px; padding: 12px; background: #d70018; border-radius: 12px; } .ds-search-input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; color: #1f1f1f; background: #ffffff; border: none; border-radius: 8px 0 0 8px; } .ds-search-input::placeholder { color: #6b6b6b; } .ds-search-input:focus-visible { outline: 3px solid rgb(255 255 255 / 0.75); outline-offset: 0; } .ds-search-button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 44px; color: #d70018; background: #ffffff; border: none; border-left: 1px solid #e5e5e5; border-radius: 0 8px 8px 0; cursor: pointer; } .ds-search-button:hover { background: #fff5f5; color: #b80014; }"
+      "css": ".ds-search { display: flex; max-width: 420px; padding: 12px; background: #d70018; border-radius: 12px; } .ds-search-input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; color: #1f1f1f; background: #ffffff; border: none; border-radius: 8px 0 0 8px; } .ds-search-input::placeholder { color: #6b6b6b; } .ds-search-input:focus-visible { outline: 3px solid rgb(255 255 255 / 0.75); outline-offset: 0; } .ds-search-button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 44px; color: #d70018; background: #ffffff; border: none; border-left: 1px solid #e2e8ee; border-radius: 0 8px 8px 0; cursor: pointer; } .ds-search-button:hover { background: #fff5f5; color: #b80014; }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "custom",
+      "refersTo": "header-bar",
+      "description": "Sun-to-moon sky switch (frontend/components/theme-switch.tsx, adapted from Uiverse.io 'strong-squid-82' by Galahhad, MIT). A <button role='switch'> about 56x25px inside a 44px touch target: day sky #3d7eae with clouds and sun; dark theme switches to night sky #1b1416 with stars and moon. Sits in the customer header red bar next to the language switcher, in the staff top bar, and at the top right of the staff sign-in page; no transitions under reduced motion.",
+      "html": "<button class=\"ds-theme-switch\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"Chuyển giao diện tối\"><span class=\"ds-theme-track\"><span class=\"ds-theme-sun\"></span></span></button>",
+      "css": ".ds-theme-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 4px; background: transparent; border: 0; cursor: pointer; } .ds-theme-track { position: relative; display: block; width: 56px; height: 25px; border-radius: 9999px; background: #3d7eae; outline: 1px solid #ffffff; overflow: hidden; } .ds-theme-sun { position: absolute; top: 2px; left: 3px; width: 21px; height: 21px; border-radius: 9999px; background: #ecca2f; }"
+    },
+    {
+      "name": "Checkbox & On/Off Switch",
+      "kind": "input",
+      "refersTo": "button-primary",
+      "description": "Custom form controls adapted from Uiverse.io (MIT). Checkbox (.ui-checkbox, 'dangerous-puma-90' by ke1221): Brand Red fill with turning white tick, 2px edge (#7d8b97 light, rgb(255 255 255 / 0.55) dark), native fallback in forced-colors. On/off switch (.ui-switch, input role='switch', 'quiet-panther-93' by namecho): knob stretches while pressed, Brand Red track when on; for settings that turn something on or off, not consents or filters.",
+      "html": "<div class=\"ds-toggles\"><label class=\"ds-toggle-label\"><input class=\"ds-checkbox\" type=\"checkbox\" checked /><span>Đồng ý</span></label><label class=\"ds-toggle-label\"><input class=\"ds-switch\" type=\"checkbox\" role=\"switch\" checked /><span>Hiển thị</span></label></div>",
+      "css": ".ds-toggles { display: flex; align-items: center; gap: 20px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; color: #1f1f1f; } .ds-toggle-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .ds-checkbox { appearance: none; width: 18px; height: 18px; border-radius: 4px; border: 2px solid #7d8b97; background: #ffffff; position: relative; cursor: pointer; } .ds-checkbox:checked { background: #d70018; border-color: #d70018; } .ds-switch { appearance: none; width: 44px; height: 24px; border-radius: 9999px; background: #808d9a; position: relative; cursor: pointer; } .ds-switch:checked { background: #d70018; } .ds-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9999px; background: #ffffff; } .ds-switch:checked::before { transform: translateX(20px); }"
     },
     {
       "name": "Product Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Flat 12px-rounded white card with #e5e5e5 border, soft hover elevation, bold #d70018 selling price, and #6b6b6b struck-through original price.",
+      "description": "Flat 12px-rounded bg-card surface (#ffffff with #e2e8ee border in light; #171213 with rgb(255 255 255 / 0.1) border in dark), white square photo well (bg-image-well + stay-light) in both themes, bold tokenised red selling price (#d70018 light, #ff6b77 dark), and secondary-ink struck-through original price. Hover/focus-within tints the border red (~28% light, #ff6b77 30% dark), adds a soft cool-gray shadow (faint red glow in dark), lifts 2px, and scales the photo to 1.04 inside the white well (off under reduced motion).",
       "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-photo\"><span class=\"ds-badge\">-15%</span><span class=\"ds-card-device\"></span></span><span class=\"ds-card-body\"><span class=\"ds-card-name\">Máy in hóa đơn OCOM OCPP-80A</span><span class=\"ds-card-price\"><span class=\"ds-sale\">1.352.000 ₫</span><s>1.590.000 ₫</s></span></span></a>",
-      "css": ".ds-card { display: flex; flex-direction: column; width: 220px; overflow: hidden; text-decoration: none; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: border-color 150ms ease-out, box-shadow 180ms ease-out; } .ds-card:hover { border-color: #d0d0d0; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.14); } .ds-card:focus-visible { outline: 2px solid #d70018; outline-offset: 2px; } .ds-card-photo { position: relative; display: flex; align-items: center; justify-content: center; height: 180px; background: #ffffff; } .ds-card-device { width: 110px; height: 96px; border-radius: 10px; background: linear-gradient(160deg, #3b4652, #12171d); } .ds-badge { position: absolute; top: 10px; left: 10px; padding: 2px 8px; border-radius: 9999px; background: #d70018; color: #ffffff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-card-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid #e5e5e5; } .ds-card-name { min-height: 2.6em; font-size: 14px; font-weight: 500; line-height: 1.3; color: #1f1f1f; } .ds-card-price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-sale { font-size: 18px; font-weight: 700; color: #d70018; } .ds-card-price s { font-size: 12px; color: #6b6b6b; }"
+      "css": ".ds-card { display: flex; flex-direction: column; width: 220px; overflow: hidden; text-decoration: none; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #ffffff; border: 1px solid #e2e8ee; border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover { border-color: rgb(215 0 24 / 0.28); box-shadow: 0 12px 26px -12px rgb(15 41 66 / 0.16), 0 4px 10px -6px rgb(15 41 66 / 0.08); translate: 0 -2px; } .ds-card:focus-visible { outline: 2px solid #d70018; outline-offset: 2px; } .ds-card-photo { position: relative; display: flex; align-items: center; justify-content: center; height: 180px; background: #ffffff; } .ds-card-device { width: 110px; height: 96px; border-radius: 10px; background: linear-gradient(160deg, #3b4652, #12171d); transition: scale 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover .ds-card-device { scale: 1.04; } .ds-badge { position: absolute; top: 10px; left: 10px; padding: 2px 8px; border-radius: 9999px; background: #d70018; color: #ffffff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-card-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid #e2e8ee; } .ds-card-name { min-height: 2.6em; font-size: 14px; font-weight: 500; line-height: 1.3; color: #1f1f1f; } .ds-card-price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-sale { font-size: 18px; font-weight: 700; color: #d70018; } .ds-card-price s { font-size: 12px; color: #6b6b6b; }"
     },
     {
       "name": "Featured Tab",
       "kind": "chip",
       "refersTo": "tab-selected",
-      "description": "Flat pill/rounded tabs; selected tab fills with Brand Red and white text.",
+      "description": "Flat 12px-rounded tabs and filter chips with clear hover and active states in both themes; unselected tabs use bg-card (#ffffff light, #171213 dark), while the selected tab fills with Brand Red (#d70018) and white text. Section headings pair with a small pill 'See all' link whose arrow nudges 2px on hover.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Đang giảm giá</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Bán chạy</button></div>",
-      "css": ".ds-tabs { display: flex; gap: 8px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-tab { min-height: 40px; padding: 0 16px; font-family: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; color: #1f1f1f; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 12px; cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-tab:hover { border-color: #d0d0d0; color: #d70018; } .ds-tab:focus-visible { outline: 2px solid #d70018; outline-offset: 2px; } .ds-tab[aria-selected=\"true\"] { color: #ffffff; background: #d70018; border-color: #d70018; }"
+      "css": ".ds-tabs { display: flex; gap: 8px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; } .ds-tab { min-height: 40px; padding: 0 16px; font-family: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; color: #1f1f1f; background: #ffffff; border: 1px solid #e2e8ee; border-radius: 12px; cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-tab:hover { border-color: #c9d3dc; color: #d70018; } .ds-tab:focus-visible { outline: 2px solid #d70018; outline-offset: 2px; } .ds-tab[aria-selected=\"true\"] { color: #ffffff; background: #d70018; border-color: #d70018; }"
     },
     {
       "name": "Sale Countdown",
       "kind": "custom",
       "refersTo": "sale-badge",
-      "description": "Time left until the earliest active sale ends, shown in white digit blocks on the Brand Red gradient hero sale slide and full-width sale promo banner alongside up to 4 real on-sale mini product cards.",
+      "description": "Time left until the earliest active sale ends, shown in white stay-light digit blocks with a thin light edge and faint inner shadow on the Brand Red gradient hero sale slide and full-width sale banner (textured with a fine diagonal stripe repeating-linear-gradient at opacity 0.06 and soft white radial light behind product photos).",
       "html": "<div class=\"ds-countdown\" role=\"timer\"><span class=\"ds-countdown-label\">Kết thúc sau</span><span class=\"ds-digit\"><b>12</b><small>ngày</small></span><span class=\"ds-digit\"><b>04</b><small>giờ</small></span><span class=\"ds-digit\"><b>35</b><small>phút</small></span></div>",
-      "css": ".ds-countdown { display: inline-flex; align-items: center; gap: 6px; padding: 12px 16px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #ffffff; background: linear-gradient(135deg, #d70018 0%, #b80014 60%, #8f0010 100%); border-radius: 12px; } .ds-countdown-label { margin-right: 4px; font-size: 14px; font-weight: 600; } .ds-digit { display: inline-flex; flex-direction: column; align-items: center; min-width: 36px; padding: 4px 8px; color: #1f1f1f; background: #ffffff; border-radius: 8px; } .ds-digit b { font-size: 16px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-digit small { font-size: 10px; line-height: 1.25; font-weight: 500; color: #6b6b6b; }"
+      "css": ".ds-countdown { display: inline-flex; align-items: center; gap: 6px; padding: 12px 16px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #ffffff; background: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 12px), linear-gradient(135deg, #d70018 0%, #b80014 60%, #9e0012 100%); border-radius: 12px; } .ds-countdown-label { margin-right: 4px; font-size: 14px; font-weight: 600; } .ds-digit { display: inline-flex; flex-direction: column; align-items: center; min-width: 36px; padding: 4px 8px; color: #1f1f1f; background: #ffffff; border: 1px solid rgb(255 255 255 / 0.6); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08); border-radius: 8px; } .ds-digit b { font-size: 16px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-digit small { font-size: 10px; line-height: 1.25; font-weight: 500; color: #6b6b6b; }"
+    },
+    {
+      "name": "Illustrations (Installation Guides)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Guide step cards on /{lang}/guides pair a large red step number (text-primary-text), heading, and short copy with a 16:10 custom SVG illustration (frontend/public/images/guides) inside a white well (bg-image-well + stay-light), alternating sides on wide screens and stacking on phones. SVGs use flat line art (#2b2f36 3px round-join strokes, #eef1f4/#dfe4ea/#c9d1da light fills, #3a3f47/#50565f dark bodies, #cfe6f7 glass, #d70018 only for the step action with #ffd6da halos, #1f9d55 only for done ticks, soft ground shadow, no words or logos, only digits and USB/LAN/DK/DC port labels). Dark theme switches the card shell to #171213 while keeping the 16:10 illustration well white.",
+      "html": "<div class=\"ds-guide-step\"><div class=\"ds-guide-well\"><span class=\"ds-guide-action\"></span></div><div class=\"ds-guide-copy\"><span class=\"ds-guide-num\">01</span><strong class=\"ds-guide-title\">Kết nối dây nguồn và cáp USB</strong><p class=\"ds-guide-text\">Cắm dây DC và cáp USB vào mặt sau thiết bị.</p></div></div>",
+      "css": ".ds-guide-step { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: center; max-width: 440px; padding: 16px; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #ffffff; border: 1px solid #e2e8ee; border-radius: 12px; } .ds-guide-well { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid #e2e8ee; border-radius: 10px; } .ds-guide-action { width: 44px; height: 28px; border-radius: 6px; background: #eef1f4; border: 3px solid #2b2f36; box-shadow: 0 0 0 6px #ffd6da; } .ds-guide-copy { display: flex; flex-direction: column; gap: 4px; } .ds-guide-num { font-size: 24px; font-weight: 800; line-height: 1; color: #d70018; font-variant-numeric: tabular-nums; } .ds-guide-title { font-size: 15px; font-weight: 700; color: #1f1f1f; } .ds-guide-text { margin: 0; font-size: 13px; color: #6b6b6b; }"
     }
   ],
   "narrative": {
     "northStar": "The Crisp Red Counter",
-    "overview": "ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available POS hardware and clear prices. The visual world is flat, calm, and high-contrast: a neutral light gray page ground (#f4f4f4), pure white 12px-rounded cards framed by hairline #e5e5e5 borders, dark charcoal typography (#1f1f1f), and Brand Red (#d70018) anchoring the sticky header, primary actions, wishlist hearts, and bold selling prices.\n\nThe storefront identity is anchored by the custom inline SVG ACHOEN emblem: bold typography beneath an autumn maple-leaf canopy (red-orange, rust brown, amber gold) with a curled black cat with amber eyes resting on fallen maple leaves below. Nothing on the storefront is fabricated: prices, discounts, countdowns, and best sellers come directly from the API.",
+    "overview": "ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning across both a light and a dark theme. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available POS hardware and clear prices. Both customer (.shop-theme) and staff (.admin-theme) pages switch via data-theme=\"light\"|\"dark\" on <html>, set before the first paint by an inline script (frontend/lib/theme/theme-script.ts) from localStorage \"theme\" or the device's colour scheme. The light theme pairs a sea-blue-to-white page fade (#dff0fc -> #eef7fd -> #ffffff) with flat white 12px-rounded cards (#e2e8ee borders); the dark theme uses warm black (#0c0809) with dark-red and burnt-orange glows and #171213 charcoal cards. Brand Red (#d70018) anchors the sticky header, filled primary actions, badges, and wishlist hearts in both themes, while red text reads tokenised --primary-text (#d70018 light, #ff6b77 dark).\n\nThe storefront identity is anchored by the custom inline SVG ACHOEN emblem: bold typography beneath an autumn maple-leaf canopy (red-orange, rust brown, amber gold) with a curled black cat with amber eyes resting on fallen maple leaves below. Nothing on the storefront is fabricated: prices, discounts, countdowns, and best sellers come directly from the API.",
     "keyCharacteristics": [
-      "Dense Vietnamese retail layout: white utility strip, sticky Brand Red (#d70018) header with ACHOEN emblem, Categories mega menu, Deliver-to selector, white search box, cart, account, and language switch; 3-column home hero (hover/focus-visible prev/next arrows, no pause button); Brand Red gradient sale banner with up to 4 real on-sale mini product cards; Featured product tabs with a left Brand Red promo panel and category discovery filler cards; per-category promo + carousels; industry solutions; brands; consultation band; and dark #1f1f1f footer.",
-      "Neutral light gray ground (#f4f4f4) with flat 12px white cards framed by 1px #e5e5e5 borders and soft hover shadow (no 3D tilt or blue pedestals).",
-      "Brand Red (#d70018, hover #b80014) for the sticky header, primary CTAs, selling prices, discount badges, active tabs, section bars, and wishlist hearts.",
-      "Be Vietnam Pro throughout customer pages with tabular numerals (tnum) on every price and countdown digit.",
-      "Pure CSS ACHOEN emblem animation (falling autumn leaves + dancing curled black cat) that stops within 4.8s on load (WCAG 2.2.2), replays on hover/focus, and stays still under prefers-reduced-motion: reduce."
+      "Dense Vietnamese retail layout: theme-aware utility strip, sticky Brand Red (#d70018) header with ACHOEN emblem, Categories mega menu, Deliver-to selector, theme-following search box, cart, account, sun-to-moon theme switch, and language switcher; 3-column home hero (category rail with 3px red active/hover bar, tabbed slide banner with hover/focus-visible prev/next arrows and no pause button); textured Brand Red gradient sale banner with up to 4 real on-sale mini product cards; Featured product tabs with a left Brand Red promo panel and category discovery filler cards; per-category promo + carousels; industry solutions; brands; consultation band; installation guides (/{lang}/guides) with custom SVG step illustrations; and dark footer (#1f1f1f light, #070505 dark) topped with a 2px red-to-orange gradient line.",
+      "Two themes on customer and staff pages: light mode uses a sea-blue page fade to white (#dff0fc -> #eef7fd -> #ffffff for customers; #d4ebfa -> #e8f4fc -> #ffffff for staff) with flat white cards; dark mode uses warm black (#0c0809 customer; #0e0e10 staff) with dark-red and burnt-orange glows and charcoal cards. No 3D tilt, blue pedestals, or thick colored bottom edges.",
+      "White image wells (#ffffff, bg-image-well + stay-light) preserve product photos, brand logos, banner pictures, video posters, guide illustrations, and dark-theme device cut-outs across both themes.",
+      "Brand Red (#d70018, hover #b80014, white text 5.4:1) on the sticky header, filled primary buttons, discount badges, active tabs, section bars, and wishlist hearts, paired with tokenised red text (text-primary-text, text-sale-text, text-primary-hover-text: #d70018 light, #ff6b77 dark, #c40016 staff light).",
+      "Be Vietnam Pro throughout customer pages (Inter on staff pages) with tabular numerals (tnum) on every price and countdown digit.",
+      "Pure CSS ACHOEN emblem animation (falling autumn leaves + dancing curled black cat) that stops within 4.8s on load (WCAG 2.2.2), replays on hover/focus, and stays still under prefers-reduced-motion: reduce, alongside interactive Uiverse.io controls (theme switch, button-sheen, .ui-checkbox, .ui-switch)."
     ],
     "rules": [
       {
@@ -459,12 +664,17 @@
       },
       {
         "name": "The Primary Red Rule",
-        "body": "Brand Red (#d70018, hover #b80014) carries the storefront identity across the sticky header, primary buttons, active states, wishlist hearts, selling prices, and discount badges. Surrounding surfaces stay neutral (#f4f4f4, #ffffff, #e5e5e5, #1f1f1f, #6b6b6b) so every pair meets WCAG AA contrast.",
+        "body": "Brand Red (#d70018, hover #b80014, white text 5.4:1) carries the storefront identity across the sticky header, filled primary buttons (bg-primary), active states, wishlist hearts, and discount badges in both themes. Red text (prices, links, active text) uses tokenised --primary-text (#d70018 customer light, #ff6b77 dark at 6.5:1 on #171213, #c40016 staff light), text-sale-text, and text-primary-hover-text so every pair meets WCAG AA contrast.",
         "section": "colors"
       },
       {
         "name": "The Scannable Price Rule",
-        "body": "Selling prices on product cards, product detail pages, mega-menus, bundle items, and comparison tables are set in bold Brand Red (#d70018) with tabular numerals; original prices when discounted sit beside them in struck-through #6b6b6b; discount percentages use a #d70018 pill with white text.",
+        "body": "Selling prices on product cards, product detail pages, mega-menus, bundle items, and comparison tables are set in bold text-primary-text / text-sale-text (#d70018 light, #ff6b77 dark) with tabular numerals; original prices when discounted sit beside them in struck-through secondary ink (#6b6b6b light, #b4aaa8 dark); discount percentages use a #d70018 pill with white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The White Well Rule",
+        "body": "Product photos, brand logos, banner pictures, video posters, and guide illustrations keep a #ffffff white well (bg-image-well) in both themes, and transparent hardware cut-outs receive a white well in the dark theme so dark devices stay legible. Any box that stays white in the dark theme (photo wells, white pills and buttons on red) carries stay-light to pin the light-theme text tokens inside it.",
         "section": "colors"
       },
       {
@@ -479,29 +689,33 @@
       },
       {
         "name": "The Purposeful Motion Rule",
-        "body": "Only the ACHOEN header logo (<= 4.8s on load) and the hero banner slides (5s interval pausing on hover, keyboard focus, or hidden tab; hover/focus-visible prev/next arrows) animate automatically. Featured tab switches fade gently in 200ms, and cards stay flat with a soft neutral shadow on hover instead of 3D tilt.",
+        "body": "Only the ACHOEN header logo (<= 4.8s on load) and the hero banner slides (5s interval pausing on hover, keyboard focus, or hidden tab; hover/focus-visible prev/next arrows) animate automatically. button-sheen sweeps once (1s) on hover or focus and never loops; the theme switch animates only when pressed; product cards rise 2px and scale their photo to 1.04 on hover/focus-within (150-300ms, cubic-bezier(0.16,1,0.3,1)) with no 3D tilt; featured tabs fade in 200ms.",
         "section": "elevation"
       },
       {
         "name": "The Stillness Rule",
-        "body": "Under prefers-reduced-motion: reduce, the ACHOEN logo stays completely still, hover transitions disable, hero slides cross-fade in 150ms, hero prev/next arrows fade opacity without sliding, featured tabs swap instantly, countdowns cross-fade, and the cart count flashes softly without scaling.",
+        "body": "Under prefers-reduced-motion: reduce, the ACHOEN logo stays completely still, button-sheen turns off, the theme switch drops transitions, product card rise and photo scale disable, the sticky header scroll shadow disables, hero slides cross-fade in 150ms, hero prev/next arrows fade opacity without sliding, featured tabs swap instantly, countdowns cross-fade, and the cart count flashes softly without scaling.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** place customer content on the #f4f4f4 ground inside flat #ffffff 12px cards with 1px #e5e5e5 borders.",
-      "**Do** use Brand Red (#d70018, hover #b80014) for the header, primary actions, active states, wishlist hearts, discount badges, and bold selling prices.",
-      "**Do** verify WCAG AA contrast (>= 4.5:1) for all text on red, gray, and white surfaces.",
+      "**Do** place content inside card-coloured flat 12px cards (bg-card) with 1px var(--border) borders, never a hard-coded light-only white surface.",
+      "**Do** keep product photos, brand logos, banner pictures, video posters, guide illustrations, and dark-theme device cut-outs on bg-image-well, and add stay-light to any box that stays white in the dark theme.",
+      "**Do** use bg-primary (#d70018, hover #b80014, white text 5.4:1) for the header, filled primary actions, active states, wishlist hearts, and discount badges, and use text-primary-text / text-sale-text / text-primary-hover-text for red text and selling prices.",
+      "**Do** verify WCAG AA contrast (>= 4.5:1) for text and WCAG 1.4.11 (>= 3:1) for input and control edges in both light and dark themes.",
       "**Do** set every price and countdown value with tabular numerals (.price).",
       "**Do** keep the ACHOEN logo auto-animation strictly <= 5 seconds, replayable on hover/focus, and still under prefers-reduced-motion: reduce.",
       "**Do** pull all prices, discounts, countdowns, best sellers, and contact details from the API."
     ],
     "donts": [
-      "**Don't** reintroduce sky-blue surfaces, 3D card tilt, blue pedestals, or thick colored bottom edges on customer pages.",
-      "**Don't** nest cards inside cards; divide grouped items with 1px #e5e5e5 hairlines.",
+      "**Don't** use sky blue for cards, buttons, text, or icons: the light theme's sea blue is only the page ground fading to white.",
+      "**Don't** reintroduce 3D card tilt, blue pedestals, or thick colored bottom edges on customer pages.",
+      "**Don't** name a CSS utility shimmer: shadcn's stylesheet already ships a shimmer utility that clips the background to the text and strips red from buttons (use button-sheen for the hover/focus streak).",
+      "**Don't** nest cards inside cards; divide grouped items with 1px var(--border) hairlines.",
+      "**Don't** use .ui-switch for consents or filters; reserve it for settings that turn something on or off.",
       "**Don't** copy logos, copy, images, or exact layouts from third-party retailers.",
       "**Don't** add infinite auto-playing animations (the hero banner, pausing on hover, focus, or hidden tab, is the sole continuous motion; the logo stops after <= 5s).",
-      "**Don't** apply customer .shop-theme red styling to admin pages (app/admin, features/admin-*)."
+      "**Don't** apply customer .shop-theme styling to admin pages (app/admin, features/admin-*, which use .admin-theme)."
     ]
   }
 }

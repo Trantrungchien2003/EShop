@@ -4,6 +4,11 @@
 
 The floating-label field of the admin sign-in page (`.admin-float-field` in `app/globals.css`) is adapted from the input "slippery-snail-18" by alexruix on Uiverse.io (https://uiverse.io, source in the `uiverse-io/galaxy` repository).
 
+- Theme switch (`components/theme-switch.tsx`, `.theme-switch` in `app/globals.css`): adapted from "strong-squid-82" by Galahhad (https://uiverse.io/Galahhad/strong-squid-82, MIT, uiverse.io).
+- Button hover streak (`@utility button-sheen` in `app/globals.css`): adapted from "angry-quail-96" by elijahgummer (https://uiverse.io/elijahgummer/angry-quail-96, MIT, uiverse.io).
+- Checkbox (`.ui-checkbox` in `app/globals.css`): adapted from "dangerous-puma-90" by ke1221 (https://uiverse.io/ke1221/dangerous-puma-90, MIT, uiverse.io).
+- On/off switch (`.ui-switch` in `app/globals.css`): adapted from "quiet-panther-93" by namecho (https://uiverse.io/namecho/quiet-panther-93, MIT, uiverse.io).
+
 MIT License
 
 Copyright (c) 2023 Uiverse.io

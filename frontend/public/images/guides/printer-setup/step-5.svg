@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="346" rx="228" ry="15" fill="#000000" opacity="0.08"/>
+
+  <!-- Laptop screen lid -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="48" width="384" height="252" rx="16" fill="#3a3f47"/>
+    <rect x="144" y="64" width="352" height="220" rx="6" fill="#cfe6f7"/>
+    <!-- Subtle screen glare -->
+    <polygon points="154,64 206,64 144,142 144,96" fill="#ffffff" opacity="0.45" stroke="none"/>
+    <circle cx="320" cy="56" r="3" fill="#50565f" stroke="none"/>
+  </g>
+
+  <!-- Schematic installer window -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="174" y="82" width="292" height="184" rx="10" fill="#ffffff"/>
+    <!-- Title bar -->
+    <path d="M 184 82 H 456 A 10 10 0 0 1 466 92 V 108 H 174 V 92 A 10 10 0 0 1 184 82 Z" fill="#eef1f4"/>
+    <circle cx="192" cy="95" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="206" cy="95" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="220" cy="95" r="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Small printer icon in top-right of window -->
+    <g transform="translate(392,120)">
+      <rect x="10" y="0" width="32" height="16" rx="2" fill="#ffffff"/>
+      <rect x="0" y="14" width="52" height="28" rx="6" fill="#3a3f47"/>
+      <rect x="12" y="32" width="28" height="16" rx="2" fill="#eef1f4"/>
+      <circle cx="40" cy="23" r="2.5" fill="#c9d1da" stroke="none"/>
+    </g>
+
+    <!-- Checklist row 1 -->
+    <rect x="196" y="124" width="20" height="20" rx="4" fill="#eef1f4"/>
+    <polyline points="200,134 205,139 213,129" stroke="#1f9d55" stroke-width="3.5"/>
+    <rect x="228" y="130" width="136" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Checklist row 2 -->
+    <rect x="196" y="156" width="20" height="20" rx="4" fill="#eef1f4"/>
+    <polyline points="200,166 205,171 213,161" stroke="#1f9d55" stroke-width="3.5"/>
+    <rect x="228" y="162" width="112" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Checklist row 3 -->
+    <rect x="196" y="188" width="20" height="20" rx="4" fill="#eef1f4"/>
+    <polyline points="200,198 205,203 213,193" stroke="#1f9d55" stroke-width="3.5"/>
+    <rect x="228" y="194" width="150" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Progress bar (70% red) -->
+    <rect x="196" y="226" width="248" height="18" rx="9" fill="#eef1f4"/>
+    <rect x="198" y="228" width="174" height="14" rx="7" fill="#d70018" stroke="none"/>
+  </g>
+
+  <!-- Laptop base -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 88 300 H 552 L 538 330 A 10 10 0 0 1 529 336 H 111 A 10 10 0 0 1 102 330 Z" fill="#dfe4ea"/>
+    <path d="M 278 300 H 362 L 356 312 H 284 Z" fill="#c9d1da"/>
+  </g>
+</svg>

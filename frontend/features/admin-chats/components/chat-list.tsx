@@ -33,7 +33,7 @@ function LinkedLead({ leadId }: { leadId: number | null }) {
   return (
     <Link
       href={`/admin/leads/${leadId}`}
-      className="mt-1 flex min-h-11 w-fit items-center text-xs font-medium whitespace-normal text-primary underline-offset-4 hover:underline md:min-h-0"
+      className="mt-1 flex min-h-11 w-fit items-center text-xs font-medium whitespace-normal text-primary-text underline-offset-4 hover:underline md:min-h-0"
     >
       Đã gửi yêu cầu #{leadId}
     </Link>

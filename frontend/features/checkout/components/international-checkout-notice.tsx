@@ -46,7 +46,7 @@ export function InternationalCheckoutNotice({
       </nav>
 
       <section className="mx-auto max-w-2xl space-y-5 rounded-xl border border-border bg-card p-6 text-center sm:p-8">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary-text">
           <GlobeIcon className="size-6" aria-hidden="true" />
         </div>
 

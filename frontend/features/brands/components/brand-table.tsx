@@ -44,7 +44,7 @@ export function BrandTable({ brands }: { brands: Brand[] }) {
               <TableRow key={brand.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-white p-1">
+                    <div className="stay-light flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-image-well p-1">
                       {brand.logoUrl ? (
                         <Image
                           unoptimized
@@ -55,7 +55,7 @@ export function BrandTable({ brands }: { brands: Brand[] }) {
                           className="max-h-full w-auto object-contain"
                         />
                       ) : (
-                        <span className="text-xs text-neutral-500">
+                        <span className="text-xs text-muted-foreground">
                           Chưa có logo
                         </span>
                       )}

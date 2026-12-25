@@ -49,7 +49,7 @@ export function BestSellerTable({ items }: BestSellerTableProps) {
                   <TableCell className="min-w-48 whitespace-normal">
                     <Link
                       href={`/admin/products/${item.productId}`}
-                      className="inline-flex min-h-11 items-center font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-0"
+                      className="inline-flex min-h-11 items-center font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                     >
                       {item.name}
                     </Link>

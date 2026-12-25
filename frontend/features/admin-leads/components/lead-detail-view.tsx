@@ -64,7 +64,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
             {lead.chatNumber !== null && (
               <Link
                 href={`/admin/chats/${lead.chatNumber}`}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline sm:min-h-0"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-primary-text underline-offset-4 hover:underline sm:min-h-0"
               >
                 Xem cuộc trò chuyện #{lead.chatNumber} với trợ lý AI
               </Link>
@@ -116,7 +116,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                     {links.telHref ? (
                       <a
                         href={links.telHref}
-                        className="inline-flex min-h-10 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-8"
+                        className="inline-flex min-h-10 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
                       >
                         {lead.phone}
                       </a>
@@ -125,7 +125,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                     )}
                     {lead.phone && (
                       <Link
-                        className="ml-2 text-xs text-primary hover:underline"
+                        className="ml-2 text-xs text-primary-text hover:underline"
                         href={
                           "/admin/customers/profile?phone=" +
                           encodeURIComponent(lead.phone)
@@ -143,7 +143,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                     {links.mailtoHref && lead.email ? (
                       <a
                         href={links.mailtoHref}
-                        className="inline-flex min-h-10 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-8"
+                        className="inline-flex min-h-10 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
                       >
                         {lead.email}
                       </a>
@@ -152,7 +152,7 @@ export function LeadDetailView({ lead, assignees }: LeadDetailViewProps) {
                     )}
                     {!lead.phone && lead.email && (
                       <Link
-                        className="ml-2 text-xs text-primary hover:underline"
+                        className="ml-2 text-xs text-primary-text hover:underline"
                         href={
                           "/admin/customers/profile?email=" +
                           encodeURIComponent(lead.email)

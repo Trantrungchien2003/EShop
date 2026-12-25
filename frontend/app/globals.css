@@ -2,9 +2,30 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Light and dark themes: the inline script in each root layout (lib/theme/theme-script.ts) sets data-theme on <html>
+ * before the first paint, from the saved choice or the device's colour scheme. `dark:` reads it.
+ */
+@custom-variant dark (&:is([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
+  --color-image-well: var(--image-well);
+  --color-border-strong: var(--border-strong);
+  --color-primary-text: var(--primary-text);
+  --color-sale-text: var(--sale-text);
+  --color-primary-hover-text: var(--primary-hover-text);
+  /* Opaque tints keep destructive controls legible over gradients and hovered rows. */
+  --color-destructive-soft: color-mix(
+    in srgb,
+    var(--destructive) var(--destructive-tint),
+    var(--card)
+  );
+  --color-destructive-hover: color-mix(
+    in srgb,
+    var(--destructive) var(--destructive-hover-tint),
+    var(--card)
+  );
+  --color-footer: var(--footer);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -48,6 +69,8 @@
 }
 
 :root {
+  --destructive-tint: 10%;
+  --destructive-hover-tint: 13%;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -57,6 +80,12 @@
   --primary: oklch(0.42 0.15 260);
   --primary-hover: oklch(0.36 0.15 260);
   --primary-foreground: oklch(0.985 0 0);
+  --primary-text: oklch(0.42 0.15 260);
+  --sale-text: var(--primary-text);
+  --primary-hover-text: var(--primary-hover);
+  --image-well: #ffffff;
+  --border-strong: oklch(0.85 0 0);
+  --footer: #1f1f1f;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -83,7 +112,14 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --destructive-tint: 20%;
+  --destructive-hover-tint: 22%;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -118,13 +154,63 @@
 }
 
 /*
- * Staff area: dark charcoal panels with the ACHOEN red (#d70018) as the accent (#67). The admin <html> carries
- * `dark admin-theme`, so dialogs and menus rendered in <body> get it too and shadcn's `dark:` variants apply.
- * Contrast on --card (#17171b): foreground 16:1, muted text 7:1, --primary-text 6.5:1. White on --primary is 5.4:1.
- * Red text on dark needs the lighter shade, so `text-primary` reads --primary-text below.
+ * Staff area, light theme: a light sea-blue page that fades to white, white cards and the ACHOEN red (#d70018) as the
+ * accent. The admin <html> carries `admin-theme` and data-theme, so dialogs and menus rendered in <body> follow it.
+ * Contrast on white: foreground 17:1, muted text 6.4:1, --primary-text 6.2:1. White on --primary is 5.4:1.
  */
 .admin-theme {
-  color-scheme: dark;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #d70018;
+  --primary-hover: #b80015;
+  --primary-foreground: #ffffff;
+  --primary-text: #c40016;
+  --sale-text: var(--primary-text);
+  --primary-hover-text: var(--primary-hover);
+  --image-well: #ffffff;
+  --border-strong: #b9c7d4;
+  --secondary: #edf4f9;
+  --secondary-foreground: #18181b;
+  --muted: #f1f6fa;
+  --muted-foreground: #52606d;
+  --accent: #e6f1f9;
+  --accent-foreground: #18181b;
+  --destructive: #c81e1e;
+  --border: #dbe5ee;
+  --input: #758290;
+  --ring: #d70018;
+  --chart-1: #d70018;
+  --chart-2: #64748b;
+  --chart-3: #d97706;
+  --chart-4: #059669;
+  --chart-5: #2563eb;
+  --sidebar: #f7fbfe;
+  --sidebar-foreground: #27272a;
+  --sidebar-primary: #d70018;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(215 0 24 / 0.08);
+  --sidebar-accent-foreground: #b80015;
+  --sidebar-border: #dbe5ee;
+  --sidebar-ring: #d70018;
+  --admin-glow:
+    0 0 0 1px rgb(215 0 24 / 0.16), 0 8px 24px -12px rgb(215 0 24 / 0.45);
+}
+
+.admin-theme body {
+  background:
+    linear-gradient(180deg, #d4ebfa 0, #e8f4fc 18rem, #ffffff 44rem) no-repeat,
+    #ffffff;
+}
+
+/*
+ * Staff area, dark theme: charcoal panels with the ACHOEN red as the accent and warm red and orange glows (#67).
+ * Contrast on --card (#17171b): foreground 16:1, muted text 7:1, --primary-text 6.5:1. White on --primary is 5.4:1.
+ */
+.admin-theme[data-theme="dark"] {
   --background: #0e0e10;
   --foreground: #f4f4f5;
   --card: #17171b;
@@ -135,6 +221,10 @@
   --primary-hover: #b80015;
   --primary-foreground: #ffffff;
   --primary-text: #ff6b77;
+  --sale-text: var(--primary-text);
+  --primary-hover-text: #ff9aa3;
+  --image-well: #ffffff;
+  --border-strong: rgb(255 255 255 / 0.22);
   --secondary: #24242a;
   --secondary-foreground: #f4f4f5;
   --muted: #1f1f24;
@@ -143,7 +233,7 @@
   --accent-foreground: #f4f4f5;
   --destructive: #f87171;
   --border: rgb(255 255 255 / 0.09);
-  --input: rgb(255 255 255 / 0.15);
+  --input: rgb(255 255 255 / 0.36);
   --ring: #ff5c6a;
   --chart-1: #ff5c6a;
   --chart-2: #a1a1aa;
@@ -163,18 +253,45 @@
     0 0 0 1px rgb(255 92 106 / 0.22), 0 8px 28px -10px rgb(215 0 24 / 0.6);
 }
 
-.admin-theme .text-primary,
-.admin-theme .hover\:text-primary:hover {
-  color: var(--primary-text);
+.admin-theme[data-theme="dark"] body {
+  background:
+    radial-gradient(56rem 36rem at 0% 0%, rgb(110 0 16 / 0.24), transparent 70%)
+      no-repeat,
+    radial-gradient(
+        48rem 36rem at 100% 28rem,
+        rgb(122 42 0 / 0.14),
+        transparent 70%
+      )
+      no-repeat,
+    #0e0e10;
 }
 
 .admin-theme
   [data-slot="button"].bg-primary:not(:disabled):is(:hover, :focus-visible) {
-  box-shadow: var(--admin-glow);
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--admin-glow);
 }
 
-/* The admin sign-in page: deep warm dark cosmic backdrop with dark-red and burnt-orange glows. */
+/* The admin sign-in page, light: a light sea-blue sky that fades to white, with a faint red warmth in one corner. */
 .admin-sign-in-backdrop {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(
+      52rem 40rem at 8% 8%,
+      rgb(125 196 240 / 0.45),
+      transparent 68%
+    ),
+    radial-gradient(
+      46rem 36rem at 94% 94%,
+      rgb(215 0 24 / 0.06),
+      transparent 68%
+    ),
+    linear-gradient(180deg, #cfe8f9 0%, #e7f3fc 45%, #ffffff 100%);
+}
+
+/* Dark: deep warm black with dark-red and burnt-orange glows. */
+[data-theme="dark"] .admin-sign-in-backdrop {
   background-color: #0a0606;
   background-image:
     radial-gradient(52rem 40rem at 8% 8%, rgb(59 0 7 / 0.85), transparent 68%),
@@ -189,7 +306,7 @@
  * Floating-label field, adapted from Uiverse.io by alexruix (MIT, see THIRD_PARTY_NOTICES.md): the label sits in the
  * field and moves up when the field has focus or a value. It stays a real <label>, so it is always visible and named.
  * The input needs placeholder=" " for :placeholder-shown.
- * Uses explicit light-surface colors because admin <html> carries `dark admin-theme`.
+ * Uses explicit light-surface colors because it sits on the sign-in page's white card in both themes.
  */
 .admin-float-field {
   position: relative;
@@ -287,9 +404,12 @@
   }
 }
 
-/* Customer pages: Vietnamese tech retail red & white palette. */
+/*
+ * Customer pages, light theme: Vietnamese tech retail red on a light sea-blue page that fades to white, with white
+ * cards. The top of the page (#dff0fc) keeps #d70018 text at 4.6:1 and muted text at 4.6:1; white cards keep 5.4:1.
+ */
 .shop-theme {
-  --background: #f4f4f4;
+  --background: #ffffff;
   --foreground: #1f1f1f;
   --card: #ffffff;
   --card-foreground: #1f1f1f;
@@ -298,24 +418,89 @@
   --primary: #d70018;
   --primary-hover: #b80014;
   --primary-foreground: #ffffff;
-  --secondary: #f2f2f2;
+  --primary-text: #d70018;
+  --sale-text: var(--primary-text);
+  --primary-hover-text: var(--primary-hover);
+  --image-well: #ffffff;
+  --border-strong: #c9d3dc;
+  --footer: #1f1f1f;
+  --secondary: #f1f5f8;
   --secondary-foreground: #1f1f1f;
-  --muted: #f2f2f2;
+  --muted: #f1f5f8;
   --muted-foreground: #6b6b6b;
   --accent: #fff5f5;
   --accent-foreground: #1f1f1f;
   --destructive: #b80014;
-  --border: #e5e5e5;
-  --input: #d9d9d9;
+  --destructive-hover-tint: 20%;
+  --border: #e2e8ee;
+  --input: #808d9a;
   --ring: #d70018;
-  --sky-edge: #e5e5e5;
+  --sky-edge: #e2e8ee;
   --sky-deep: #9e0012;
   --sky-glow: rgb(0 0 0 / 0.08);
   --sale: #d70018;
 
+  background:
+    linear-gradient(180deg, #dff0fc 0, #eef7fd 26rem, #ffffff 56rem) no-repeat,
+    #ffffff;
+
   ::selection {
     background: #ffd6db;
     color: #1f1f1f;
+  }
+}
+
+/*
+ * Customer pages, dark theme: warm black with dark-red and burnt-orange glows, charcoal cards, the same red for
+ * filled buttons (white text 5.4:1) and a lighter red for red text (--primary-text, 6.5:1 on --card). Product photos
+ * keep a white well (bg-image-well), because they are shot on white.
+ */
+[data-theme="dark"] .shop-theme {
+  --background: #0c0809;
+  --foreground: #f3efee;
+  --card: #171213;
+  --card-foreground: #f3efee;
+  --popover: #1d1718;
+  --popover-foreground: #f3efee;
+  --primary: #d70018;
+  --primary-hover: #b80014;
+  --primary-foreground: #ffffff;
+  --primary-text: #ff6b77;
+  --sale-text: var(--primary-text);
+  --primary-hover-text: #ff9aa3;
+  --image-well: #ffffff;
+  --border-strong: rgb(255 255 255 / 0.24);
+  --footer: #070505;
+  --secondary: #241c1d;
+  --secondary-foreground: #f3efee;
+  --muted: #211a1b;
+  --muted-foreground: #b4aaa8;
+  --accent: rgb(215 0 24 / 0.16);
+  --accent-foreground: #ffd9dd;
+  --destructive: #ff6b6b;
+  --destructive-hover-tint: 22%;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.36);
+  --ring: #ff5c6a;
+  --sky-edge: rgb(255 255 255 / 0.1);
+  --sky-deep: #9e0012;
+  --sky-glow: rgb(0 0 0 / 0.4);
+  --sale: #d70018;
+
+  background:
+    radial-gradient(64rem 40rem at 0% 0%, rgb(120 0 18 / 0.3), transparent 70%)
+      no-repeat,
+    radial-gradient(
+        56rem 40rem at 100% 24rem,
+        rgb(140 52 0 / 0.16),
+        transparent 70%
+      )
+      no-repeat,
+    #0c0809;
+
+  ::selection {
+    background: rgb(215 0 24 / 0.5);
+    color: #ffffff;
   }
 }
 
@@ -330,8 +515,9 @@
 @utility press-3d {
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   transition:
-    background-color 150ms ease-out,
-    box-shadow 150ms ease-out;
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 150ms cubic-bezier(0.16, 1, 0.3, 1);
 
   &:active {
     box-shadow: none;
@@ -347,6 +533,487 @@
   letter-spacing: -0.01em;
 }
 
+/* Button hover streak, adapted from Uiverse.io by elijahgummer (MIT, see THIRD_PARTY_NOTICES.md) */
+@utility button-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &:not(:disabled, [aria-disabled="true"], :active, :focus-visible):hover {
+    box-shadow: 0 8px 20px -8px rgb(215 0 24 / 0.55);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:disabled, [aria-disabled="true"], [aria-haspopup]):active {
+      translate: 0 1px;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 -2rem;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent calc(50% - 1.25rem),
+      rgb(255 255 255 / 0.15) calc(50% - 1.25rem),
+      rgb(255 255 255 / 0.15) calc(50% + 1.25rem),
+      transparent calc(50% + 1.25rem)
+    );
+    transform: translateX(-100%) skewX(-13deg);
+  }
+
+  &:is(:hover, :focus-visible)::after {
+    transform: translateX(100%) skewX(-13deg);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:is(:disabled, [aria-disabled="true"])::after {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Theme switch, adapted from Uiverse.io by Galahhad (MIT, see THIRD_PARTY_NOTICES.md) */
+.theme-switch {
+  --container-width: 5.625em;
+  --container-height: 2.5em;
+  --container-radius: 6.25em;
+  --container-light-bg: #3d7eae;
+  --container-night-bg: #1b1416;
+  --circle-container-diameter: 3.375em;
+  --sun-moon-diameter: 2.125em;
+  --sun-bg: #ecca2f;
+  --moon-bg: #c4c9d1;
+  --spot-color: #959db1;
+  --circle-container-offset: calc(
+    (var(--circle-container-diameter) - var(--container-height)) / 2 * -1
+  );
+  --stars-color: #ffffff;
+  --clouds-color: #f3fdff;
+  --back-clouds-color: #aacadf;
+  --transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+  --circle-transition: 0.3s cubic-bezier(0, -0.02, 0.35, 1.17);
+  display: inline-block;
+  line-height: 0;
+  font-size: var(--toggle-size, 10px);
+}
+
+.admin-theme .theme-switch {
+  --track-edge: var(--muted-foreground);
+}
+
+.theme-switch__container {
+  outline: 1px solid var(--track-edge, #ffffff);
+  display: block;
+  width: var(--container-width);
+  height: var(--container-height);
+  background-color: var(--container-light-bg);
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  box-shadow:
+    0em -0.062em 0.062em rgb(0 0 0 / 0.25),
+    0em 0.062em 0.125em rgb(255 255 255 / 0.94);
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__container::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  box-shadow:
+    0em 0.05em 0.187em rgb(0 0 0 / 0.25) inset,
+    0em 0.05em 0.187em rgb(0 0 0 / 0.25) inset;
+  border-radius: var(--container-radius);
+}
+
+.theme-switch__circle-container {
+  width: var(--circle-container-diameter);
+  height: var(--circle-container-diameter);
+  background-color: rgb(255 255 255 / 0.1);
+  position: absolute;
+  left: var(--circle-container-offset);
+  top: var(--circle-container-offset);
+  border-radius: var(--container-radius);
+  box-shadow:
+    inset 0 0 0 3.375em rgb(255 255 255 / 0.1),
+    inset 0 0 0 3.375em rgb(255 255 255 / 0.1),
+    0 0 0 0.625em rgb(255 255 255 / 0.1),
+    0 0 0 1.25em rgb(255 255 255 / 0.1);
+  display: flex;
+  transition: var(--circle-transition);
+  pointer-events: none;
+}
+
+.theme-switch__sun-moon-container {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: var(--sun-moon-diameter);
+  height: var(--sun-moon-diameter);
+  margin: auto;
+  border-radius: var(--container-radius);
+  background-color: var(--sun-bg);
+  box-shadow:
+    0.062em 0.062em 0.062em 0em rgb(254 255 239 / 0.61) inset,
+    0em -0.062em 0.062em 0em #a1872a inset;
+  filter: drop-shadow(0.062em 0.125em 0.125em rgb(0 0 0 / 0.25))
+    drop-shadow(0em 0.062em 0.125em rgb(0 0 0 / 0.25));
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.theme-switch__moon {
+  display: block;
+  transform: translateX(100%);
+  width: 100%;
+  height: 100%;
+  background-color: var(--moon-bg);
+  border-radius: inherit;
+  box-shadow:
+    0.062em 0.062em 0.062em 0em rgb(254 255 239 / 0.61) inset,
+    0em -0.062em 0.062em 0em #969696 inset;
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__spot {
+  display: block;
+  position: absolute;
+  top: 0.75em;
+  left: 0.312em;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: var(--container-radius);
+  background-color: var(--spot-color);
+  box-shadow: 0em 0.0312em 0.062em rgb(0 0 0 / 0.25) inset;
+}
+
+.theme-switch__spot:nth-of-type(2) {
+  width: 0.375em;
+  height: 0.375em;
+  top: 0.937em;
+  left: 1.375em;
+}
+
+.theme-switch__spot:nth-of-type(3) {
+  width: 0.25em;
+  height: 0.25em;
+  top: 0.312em;
+  left: 0.812em;
+}
+
+.theme-switch__clouds {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  background-color: var(--clouds-color);
+  border-radius: var(--container-radius);
+  position: absolute;
+  bottom: -0.625em;
+  left: 0.312em;
+  box-shadow:
+    0.937em 0.312em var(--clouds-color),
+    -0.312em -0.312em var(--back-clouds-color),
+    1.437em 0.375em var(--clouds-color),
+    0.5em -0.125em var(--back-clouds-color),
+    2.187em 0 var(--clouds-color),
+    1.25em -0.062em var(--back-clouds-color),
+    2.937em 0.312em var(--clouds-color),
+    2em -0.312em var(--back-clouds-color),
+    3.625em -0.062em var(--clouds-color),
+    2.625em 0em var(--back-clouds-color),
+    4.5em -0.312em var(--clouds-color),
+    3.375em -0.437em var(--back-clouds-color),
+    4.625em -1.75em 0 0.437em var(--clouds-color),
+    4em -0.625em var(--back-clouds-color),
+    4.125em -2.125em 0 0.437em var(--back-clouds-color);
+  transition: var(--transition);
+}
+
+.theme-switch__stars-container {
+  display: block;
+  position: absolute;
+  color: var(--stars-color);
+  top: -100%;
+  left: 0.312em;
+  width: 2.75em;
+  height: auto;
+  transition: var(--transition);
+}
+
+.theme-switch__stars-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-theme="dark"] .theme-switch__container {
+  background-color: var(--container-night-bg);
+}
+
+[data-theme="dark"] .theme-switch__circle-container {
+  left: calc(
+    100% - var(--circle-container-offset) - var(--circle-container-diameter)
+  );
+}
+
+.theme-switch-button:hover .theme-switch__circle-container {
+  left: calc(var(--circle-container-offset) + 0.187em);
+}
+
+[data-theme="dark"] .theme-switch-button:hover .theme-switch__circle-container {
+  left: calc(
+    100% - var(--circle-container-offset) - var(--circle-container-diameter) -
+      0.187em
+  );
+}
+
+[data-theme="dark"] .theme-switch__moon {
+  transform: translateX(0);
+}
+
+[data-theme="dark"] .theme-switch__clouds {
+  bottom: -4.062em;
+}
+
+[data-theme="dark"] .theme-switch__stars-container {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (forced-colors: active) {
+  .theme-switch__container,
+  [data-theme="dark"] .theme-switch__container {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: none;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .theme-switch__circle-container {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .theme-switch__sun-moon-container {
+    background: CanvasText;
+    box-shadow: none;
+    filter: none;
+  }
+
+  [data-theme="dark"] .theme-switch__sun-moon-container {
+    background: Highlight;
+  }
+
+  .theme-switch__container::before,
+  .theme-switch__clouds,
+  .theme-switch__stars-container,
+  .theme-switch__moon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch,
+  .theme-switch *,
+  .theme-switch *::before,
+  .theme-switch *::after {
+    transition: none;
+  }
+}
+
+/* Checkbox, adapted from Uiverse.io by ke1221 (MIT, see THIRD_PARTY_NOTICES.md) */
+@keyframes ui-checkbox-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ui-checkbox {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 4px;
+  background-color: var(--card);
+  border: 2px solid #7d8b97;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.ui-checkbox::before {
+  content: "";
+  display: block;
+  width: 0.32rem;
+  height: 0.62rem;
+  margin-top: -0.1rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: rotate(0deg);
+  transform-origin: center center;
+  transition:
+    opacity 250ms ease,
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .ui-checkbox {
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+.ui-checkbox:checked,
+[data-theme="dark"] .ui-checkbox:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-checkbox:checked,
+  [data-theme="dark"] .ui-checkbox:checked {
+    animation: ui-checkbox-pop 240ms ease-out;
+  }
+}
+
+.ui-checkbox:checked::before {
+  opacity: 1;
+  transform: rotate(405deg);
+}
+
+.ui-checkbox:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.ui-checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .ui-checkbox {
+    appearance: auto;
+  }
+  .ui-checkbox::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-checkbox,
+  .ui-checkbox::before {
+    transition: none;
+  }
+}
+
+/* On/off switch, adapted from Uiverse.io by namecho (MIT, see THIRD_PARTY_NOTICES.md) */
+.ui-switch {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease-in-out,
+    box-shadow 250ms ease-in-out;
+}
+
+.ui-switch::before {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.28);
+  transition:
+    transform 250ms ease-in-out,
+    width 250ms ease-in-out;
+}
+
+.ui-switch,
+.ui-switch-off {
+  background-color: #808d9a;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .ui-switch,
+[data-theme="dark"] .ui-switch-off {
+  background-color: rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+.ui-switch:checked,
+[data-theme="dark"] .ui-switch:checked {
+  background-color: var(--primary);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.ui-switch:checked::before {
+  transform: translateX(1.25rem);
+}
+
+.ui-switch:active:not(:disabled)::before {
+  width: 1.5rem;
+}
+
+.ui-switch:checked:active:not(:disabled)::before {
+  width: 1.5rem;
+  transform: translateX(0.875rem);
+}
+
+.ui-switch:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.ui-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .ui-switch {
+    appearance: auto;
+  }
+  .ui-switch::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-switch,
+  .ui-switch::before {
+    transition: none;
+  }
+}
+
 /*
  * The header's red bar stays at the top of the screen (two rows below 1024px,
  * one 68px row from 1024px). --shop-sticky-h is its height: anchors and focused
@@ -358,6 +1025,46 @@ html:has(> body.shop-theme) {
 
   @media (min-width: 64rem) {
     --shop-sticky-h: 4.25rem;
+  }
+}
+
+/* Pure CSS scroll-driven shadow under the sticky red header when the page scrolls. */
+@keyframes shop-header-scroll-shadow {
+  from {
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+  }
+  to {
+    box-shadow:
+      0 10px 26px -10px rgb(0 0 0 / 0.34),
+      0 4px 10px -6px rgb(0 0 0 / 0.2);
+  }
+}
+
+@keyframes shop-header-scroll-shadow-dark {
+  from {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  to {
+    box-shadow:
+      0 12px 28px -10px rgb(0 0 0 / 0.65),
+      0 4px 14px -6px rgb(215 0 24 / 0.32);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shop-sticky-header {
+      animation-name: shop-header-scroll-shadow;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 48px;
+    }
+
+    [data-theme="dark"] .shop-sticky-header {
+      animation-name: shop-header-scroll-shadow-dark;
+    }
   }
 }
 
@@ -794,25 +1501,41 @@ html:has(> body.shop-theme) {
   animation: none;
 }
 
-/* Product cards answer the pointer with a subtle border highlight and soft elevation. */
+/* Product cards answer pointer hover and keyboard focus with a soft primary rim, elevation and 2px lift. */
 .tilt-card > .tile-3d {
   transition:
-    border-color 150ms ease-out,
-    box-shadow 180ms ease-out;
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 200ms cubic-bezier(0.16, 1, 0.3, 1);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 }
 
-.tilt-card:hover > .tile-3d {
-  border-color: #d0d0d0;
-  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.14);
+.tilt-card:is(:hover, :focus-within) > .tile-3d {
+  border-color: rgb(215 0 24 / 0.28);
+  box-shadow:
+    0 12px 26px -12px rgb(15 41 66 / 0.16),
+    0 4px 10px -6px rgb(15 41 66 / 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilt-card:is(:hover, :focus-within) > .tile-3d {
+    translate: 0 -2px;
+  }
+}
+
+[data-theme="dark"] .tilt-card:is(:hover, :focus-within) > .tile-3d {
+  border-color: rgb(255 107 119 / 0.3);
+  box-shadow:
+    0 12px 28px -12px rgb(215 0 24 / 0.34),
+    0 0 0 1px rgb(255 92 106 / 0.14);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
@@ -840,6 +1563,27 @@ html:has(> body.shop-theme) {
 @layer components {
   .shop-main > :not([data-full-bleed]) {
     @apply page-width;
+  }
+
+  /*
+   * A box that stays light in both themes: product photo wells and white pills or buttons on red. The text tokens
+   * inside keep their light-theme colours, so red and dark text keep their contrast on white. In this layer, a
+   * text colour utility on the same element still wins.
+   */
+  .stay-light {
+    --foreground: #1f1f1f;
+    --card-foreground: #1f1f1f;
+    --muted: #f1f5f8;
+    --muted-foreground: #6b6b6b;
+    --accent: #fff5f5;
+    --accent-foreground: #1f1f1f;
+    --primary-text: #d70018;
+    --sale-text: var(--primary-text);
+    --primary-hover-text: #b80014;
+    --border: #e2e8ee;
+    --border-strong: #c9d3dc;
+    color-scheme: light;
+    color: var(--foreground);
   }
 }
 

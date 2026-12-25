@@ -145,11 +145,11 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
             aria-expanded={false}
             aria-controls={panelId}
             onClick={() => setMobileExpanded(true)}
-            className="flex min-h-12 w-full max-w-xs cursor-pointer items-center justify-between gap-2 tile-3d px-3.5 py-2 text-left text-sm font-bold text-foreground transition-colors hover:border-[#d0d0d0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            className="flex min-h-12 w-full max-w-xs cursor-pointer items-center justify-between gap-2 tile-3d px-3.5 py-2 text-left text-sm font-bold text-foreground transition-colors hover:border-border-strong hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
           >
             <span className="flex min-w-0 items-center gap-2">
               <ScaleIcon
-                className="size-4 shrink-0 text-primary"
+                className="size-4 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <span className="truncate">{titleText}</span>
@@ -177,7 +177,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
             <div className="flex items-center justify-between gap-2">
               <p className="flex min-w-0 items-center gap-2 text-sm font-bold text-foreground">
                 <ScaleIcon
-                  className="size-4 shrink-0 text-primary"
+                  className="size-4 shrink-0 text-primary-text"
                   aria-hidden="true"
                 />
                 <span className="truncate">{titleText}</span>
@@ -213,7 +213,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
                   className="flex items-center justify-between gap-2 py-2"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                    <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-white">
+                    <div className="stay-light relative size-10 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-image-well">
                       {product?.imageUrl ? (
                         <Image
                           src={product.imageUrl}
@@ -235,7 +235,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
                       <Link
                         href={`/${locale}/products/${product.slug}`}
                         onClick={() => setMobileExpanded(false)}
-                        className="line-clamp-2 min-w-0 text-xs leading-snug font-semibold text-foreground hover:text-primary focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className="line-clamp-2 min-w-0 text-xs leading-snug font-semibold text-foreground hover:text-primary-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {product.name}
                       </Link>
@@ -270,7 +270,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
                 <Link
                   href={compareHref}
                   onClick={() => setMobileExpanded(false)}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="button-sheen inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {labels.compareNow}
                 </Link>
@@ -303,7 +303,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
                 return (
                   <li
                     key={`empty-${slotIndex}`}
-                    className="flex min-h-14 items-center justify-center rounded-xl border border-dashed border-border bg-[#fafafa] px-2 text-center text-xs font-medium text-muted-foreground"
+                    className="flex min-h-14 items-center justify-center rounded-xl border border-dashed border-border bg-muted px-2 text-center text-xs font-medium text-muted-foreground"
                   >
                     <span className="truncate">{labels.emptySlot}</span>
                   </li>
@@ -314,9 +314,9 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
               return (
                 <li
                   key={id}
-                  className="flex min-h-14 min-w-0 items-center gap-2 rounded-xl border border-border bg-[#fafafa] py-1.5 pr-1 pl-2"
+                  className="flex min-h-14 min-w-0 items-center gap-2 rounded-xl border border-border bg-muted py-1.5 pr-1 pl-2"
                 >
-                  <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-white">
+                  <div className="stay-light relative size-10 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-image-well">
                     {product?.imageUrl ? (
                       <Image
                         src={product.imageUrl}
@@ -339,7 +339,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
                     {product ? (
                       <Link
                         href={`/${locale}/products/${product.slug}`}
-                        className="line-clamp-2 text-xs leading-snug font-semibold text-foreground hover:text-primary focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        className="line-clamp-2 text-xs leading-snug font-semibold text-foreground hover:text-primary-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {product.name}
                       </Link>
@@ -377,7 +377,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
             {canCompare ? (
               <Link
                 href={compareHref}
-                className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="button-sheen inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white press-3d hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {labels.compareNow}
               </Link>
@@ -395,7 +395,7 @@ export function CompareTray({ locale, labels }: CompareTrayProps) {
             <button
               type="button"
               onClick={clear}
-              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-border bg-white px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+              className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-border bg-card px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
             >
               {labels.clearAll}
             </button>

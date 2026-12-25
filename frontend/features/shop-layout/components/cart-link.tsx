@@ -84,7 +84,7 @@ export function CartLink({ locale, labels }: CartLinkProps) {
     <Link
       href={`/${locale}/cart`}
       aria-label={ariaLabel}
-      className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5"
+      className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5"
     >
       <span className="relative">
         <ShoppingCartIcon ref={iconRef} className="size-5" aria-hidden="true" />
@@ -92,7 +92,7 @@ export function CartLink({ locale, labels }: CartLinkProps) {
           <span
             ref={badgeRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] leading-none font-extrabold price text-primary shadow-xs"
+            className="stay-light pointer-events-none absolute -top-2 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] leading-none font-extrabold price text-primary-text shadow-xs"
           >
             {badgeText}
           </span>

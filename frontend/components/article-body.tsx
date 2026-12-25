@@ -11,7 +11,7 @@ function inline(text: string) {
     if (bold) return <strong key={i}>{text}</strong>;
     if (!href) return text;
     const className =
-      "text-primary underline underline-offset-4 hover:text-(--primary-hover)";
+      "text-primary-text underline underline-offset-4 hover:text-primary-hover-text";
     return href.startsWith("/") ? (
       <Link key={i} href={href} className={className}>
         {text}

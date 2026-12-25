@@ -138,7 +138,7 @@ export function DeleteAccountForm({ locale, labels }: DeleteAccountFormProps) {
             <div className="pl-6">
               <Link
                 href={getSignInHref(locale, "sign-in", getAccountHref(locale))}
-                className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {labels.signInTab}
               </Link>

@@ -45,7 +45,7 @@ export function CheckoutAccountHint({
       {before}
       <Link
         href={getSignInHref(locale, "sign-in", `/${locale}/checkout`)}
-        className="font-medium text-primary underline underline-offset-4 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="font-medium text-primary-text underline underline-offset-4 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         {labels.checkoutSignInLink}
       </Link>

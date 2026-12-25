@@ -39,7 +39,7 @@ export function MovementSerialsCell({
         ))}
       </div>
       <details className="text-xs">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-primary hover:underline sm:min-h-0">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-primary-text hover:underline sm:min-h-0">
           Xem tất cả {serialNumbers.length} serial
         </summary>
         <div className="mt-1.5 flex max-h-40 flex-wrap gap-1 overflow-y-auto rounded border border-border bg-muted/30 p-2">

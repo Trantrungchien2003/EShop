@@ -27,9 +27,10 @@ export function KpiTile({
     <Link
       href={href}
       className={cn(
-        "group relative flex min-h-28 flex-col justify-between gap-3 overflow-hidden rounded-xl border bg-card p-3 transition-colors hover:border-white/20 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-32 sm:p-4",
-        accent &&
-          "border-primary/40 bg-[radial-gradient(120%_90%_at_0%_0%,rgb(215_0_24/0.22),transparent_60%),var(--card)] shadow-(--admin-glow) hover:border-primary/60",
+        "group relative flex min-h-28 flex-col justify-between gap-3 overflow-hidden rounded-xl border bg-card p-3 transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none sm:min-h-32 sm:p-4",
+        accent
+          ? "border-primary/40 bg-[radial-gradient(120%_90%_at_0%_0%,rgb(215_0_24/0.22),transparent_60%),var(--card)] shadow-(--admin-glow) hover:border-primary/60 dark:hover:border-primary-text/55"
+          : "hover:border-primary/35 hover:shadow-[0_12px_26px_-12px_rgb(15_41_66/0.16),0_4px_10px_-6px_rgb(15_41_66/0.08)] dark:hover:border-primary-text/35 dark:hover:shadow-[0_12px_28px_-12px_rgb(215_0_24/0.28),0_0_0_1px_rgb(255_92_106/0.12)]",
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -39,8 +40,10 @@ export function KpiTile({
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-muted-foreground",
-            accent && "bg-primary/15 text-primary",
+            "flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150 motion-reduce:transition-none",
+            accent
+              ? "bg-primary/15 text-primary-text"
+              : "bg-foreground/5 text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary-text",
           )}
         >
           <Icon className="size-4" />
@@ -59,7 +62,7 @@ export function KpiTile({
           <span className="min-w-0 flex-1">{hint ?? "Xem danh sách"}</span>
           <ArrowUpRightIcon
             aria-hidden="true"
-            className="size-3.5 shrink-0 transition-[translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            className="size-3.5 shrink-0 group-hover:text-primary-text motion-safe:transition-[translate,color] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
           />
         </p>
       </div>

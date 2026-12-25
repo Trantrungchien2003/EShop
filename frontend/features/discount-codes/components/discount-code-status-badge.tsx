@@ -20,7 +20,7 @@ const STATUS_STYLES: Record<DiscountCodeStatus, string> = {
   inactive:
     "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
   usedUp:
-    "border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive/40 dark:bg-destructive/20",
+    "border-destructive/30 bg-destructive-soft text-destructive dark:border-destructive/40",
 };
 
 export function DiscountCodeStatusBadge({

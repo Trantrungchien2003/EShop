@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="164" cy="348" rx="86" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="446" cy="346" rx="134" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Coiled cable from scanner handle to laptop USB port -->
+  <path d="M 142 316 C 142 344 172 346 184 328 C 194 312 184 298 196 298 C 208 298 200 326 214 326 C 228 326 220 298 234 298 C 248 298 240 326 256 326 C 272 326 268 310 288 310 H 302" stroke="#2b2f36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Highlight halo around laptop USB port -->
+  <circle cx="322" cy="310" r="24" fill="#ffd6da"/>
+
+  <!-- Handheld wired barcode scanner -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Red trigger -->
+    <path d="M 164 190 L 182 194 L 178 214 L 160 208 Z" fill="#d70018"/>
+    <!-- Handle -->
+    <path d="M 134 186 L 168 186 L 156 310 A 10 10 0 0 1 146 318 H 134 A 10 10 0 0 1 124 308 Z" fill="#3a3f47"/>
+    <!-- Cable strain relief boot -->
+    <rect x="134" y="314" width="16" height="12" rx="3" fill="#50565f"/>
+    <!-- Scanner head -->
+    <path d="M 110 132 C 110 112 128 104 152 106 L 214 114 C 224 116 230 124 228 136 L 218 182 C 216 192 206 196 196 194 L 128 186 C 116 184 110 174 110 162 Z" fill="#3a3f47"/>
+    <!-- Top highlight cap -->
+    <path d="M 122 114 L 212 124 L 216 142 L 122 134 Z" fill="#50565f" stroke="none"/>
+    <!-- Front scan window -->
+    <polygon points="214,122 226,126 218,184 206,182" fill="#cfe6f7"/>
+    <line x1="218" y1="138" x2="214" y2="170" stroke="#d70018" stroke-width="3"/>
+    <!-- Grip line -->
+    <line x1="146" y1="218" x2="140" y2="288" stroke="#50565f" stroke-width="4"/>
+  </g>
+
+  <!-- Three red beep sound wave arcs -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <path d="M 90 124 A 24 24 0 0 1 108 94"/>
+    <path d="M 74 126 A 40 40 0 0 1 104 78"/>
+    <path d="M 58 128 A 56 56 0 0 1 100 62"/>
+  </g>
+
+  <!-- Laptop -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lid & Screen -->
+    <rect x="336" y="98" width="224" height="196" rx="14" fill="#3a3f47"/>
+    <rect x="350" y="112" width="196" height="168" rx="6" fill="#cfe6f7"/>
+    <polygon points="362,112 404,112 350,180 350,142" fill="#ffffff" opacity="0.55" stroke="none"/>
+    <polygon points="418,112 436,112 350,218 350,198" fill="#ffffff" opacity="0.35" stroke="none"/>
+    <circle cx="448" cy="105" r="3" fill="#50565f" stroke="none"/>
+
+    <!-- Base -->
+    <path d="M 314 294 H 582 L 570 326 A 8 8 0 0 1 562 332 H 334 A 8 8 0 0 1 326 326 Z" fill="#dfe4ea"/>
+    <path d="M 418 294 H 478 L 474 304 H 422 Z" fill="#c9d1da"/>
+
+    <!-- USB plug entering left side of laptop base -->
+    <rect x="294" y="302" width="24" height="16" rx="3" fill="#50565f"/>
+    <rect x="318" y="305" width="12" height="10" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <text x="314" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#d70018">USB</text>
+</svg>

@@ -125,7 +125,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
             role="status"
             className="mx-auto max-w-xl space-y-3 tile-3d p-6 text-center sm:p-8"
           >
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-primary">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-primary-text">
               <ClockIcon className="size-6" aria-hidden="true" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -137,8 +137,8 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
           </section>
         ) : resolvedResult.status === "ok" &&
           resolvedResult.outcome === "paid" ? (
-          <section className="mx-auto max-w-xl space-y-5 tile-3d border-emerald-200 p-6 text-center sm:p-8">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <section className="mx-auto max-w-xl space-y-5 tile-3d border-emerald-200 p-6 text-center sm:p-8 dark:border-emerald-900">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               <CheckCircle2Icon className="size-6" aria-hidden="true" />
             </div>
 
@@ -156,7 +156,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
             </div>
 
             {resolvedResult.orderCode && (
-              <div className="rounded-xl border border-border bg-[#fafafa] px-4 py-3">
+              <div className="rounded-xl border border-border bg-muted px-4 py-3">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   {labels.orderCodeLabel}
                 </p>
@@ -208,7 +208,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
             </div>
 
             {resolvedResult.orderCode && (
-              <div className="rounded-xl border border-border bg-[#fafafa] px-4 py-3">
+              <div className="rounded-xl border border-border bg-muted px-4 py-3">
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                   {labels.orderCodeLabel}
                 </p>
@@ -242,7 +242,7 @@ export function PaymentResultView({ locale, labels }: PaymentResultViewProps) {
         ) : resolvedResult.status === "ok" &&
           resolvedResult.outcome === "pending" ? (
           <section className="mx-auto max-w-xl space-y-5 tile-3d p-6 text-center sm:p-8">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-primary">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-primary-text">
               <ClockIcon className="size-6" aria-hidden="true" />
             </div>
 

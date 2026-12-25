@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { GUIDE_SLUGS } from "@/lib/guides/guide-slugs";
+
 import {
   getSwitchLanguageHref,
   type CategorySlugPair,
@@ -237,10 +239,12 @@ describe("getSwitchLanguageHref", () => {
     ).toBe("/vi");
   });
 
-  it("keeps path for about, contact, and policy pages", () => {
+  it("keeps paths for about, contact, guide and policy pages", () => {
     for (const subPath of [
       "/about",
       "/contact",
+      "/guides",
+      ...GUIDE_SLUGS.map((slug) => `/guides/${slug}`),
       "/policies/warranty",
       "/policies/returns",
       "/policies/shipping-payment",

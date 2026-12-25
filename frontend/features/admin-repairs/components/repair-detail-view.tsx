@@ -55,7 +55,7 @@ export function RepairDetailView({
             {canViewChat && repair.chatNumber !== null && (
               <Link
                 href={`/admin/chats/${repair.chatNumber}`}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline sm:min-h-0"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-primary-text underline-offset-4 hover:underline sm:min-h-0"
               >
                 Xem cuộc trò chuyện #{repair.chatNumber}
               </Link>
@@ -85,7 +85,7 @@ export function RepairDetailView({
                     {telHref ? (
                       <a
                         href={telHref}
-                        className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-0"
+                        className="inline-flex min-h-11 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                       >
                         {repair.phone}
                       </a>
@@ -101,7 +101,7 @@ export function RepairDetailView({
                     {mailtoHref && repair.email ? (
                       <a
                         href={mailtoHref}
-                        className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-0"
+                        className="inline-flex min-h-11 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                       >
                         {repair.email}
                       </a>

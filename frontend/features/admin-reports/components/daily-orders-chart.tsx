@@ -225,7 +225,7 @@ export function DailyOrdersChart({ days }: DailyOrdersChartProps) {
         )}
 
         <details className="border-t border-border pt-2">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-foreground select-none hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-0">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-foreground select-none hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
             Xem dạng bảng
           </summary>
           <div className="mt-3">

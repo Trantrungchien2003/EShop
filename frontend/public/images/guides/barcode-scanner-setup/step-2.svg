@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="164" cy="348" rx="86" ry="13" fill="#000000" opacity="0.08"/>
+  <ellipse cx="458" cy="346" rx="126" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Wireless scanner seated in charging cradle -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Scanner handle -->
+    <path d="M 140 166 L 174 166 L 182 288 H 146 Z" fill="#3a3f47"/>
+    <!-- Trigger -->
+    <path d="M 174 176 L 190 180 L 188 198 L 174 194 Z" fill="#50565f"/>
+    <!-- Scanner head -->
+    <path d="M 114 114 C 114 96 132 88 156 90 L 216 98 C 226 100 232 108 230 120 L 222 164 C 220 174 210 178 200 176 L 134 168 C 122 166 114 156 114 144 Z" fill="#3a3f47"/>
+    <path d="M 126 98 L 214 108 L 218 124 L 126 116 Z" fill="#50565f" stroke="none"/>
+    <polygon points="216,106 228,110 220,166 208,164" fill="#cfe6f7"/>
+
+    <!-- Charging cradle base -->
+    <path d="M 112 282 H 218 L 234 334 A 8 8 0 0 1 226 342 H 104 A 8 8 0 0 1 96 334 Z" fill="#50565f"/>
+    <path d="M 124 270 H 206 L 212 292 H 118 Z" fill="#3a3f47"/>
+    <rect x="116" y="318" width="98" height="24" rx="4" fill="#3a3f47"/>
+  </g>
+
+  <!-- Small red charging LED on cradle -->
+  <circle cx="165" cy="330" r="11" fill="#ffd6da"/>
+  <circle cx="165" cy="330" r="5" fill="#d70018"/>
+
+  <!-- Highlight halo around tiny USB receiver dongle -->
+  <circle cx="318" cy="308" r="24" fill="#ffd6da"/>
+
+  <!-- Wireless signal arcs between scanner and USB dongle -->
+  <g stroke="#d70018" stroke-width="4" stroke-linecap="round">
+    <path d="M 248 204 A 40 40 0 0 1 272 224"/>
+    <path d="M 254 186 A 62 62 0 0 1 292 218"/>
+    <path d="M 260 168 A 84 84 0 0 1 312 212"/>
+  </g>
+  <line x1="286" y1="234" x2="306" y2="274" stroke="#d70018" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+  <!-- Laptop -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="350" y="98" width="218" height="194" rx="14" fill="#3a3f47"/>
+    <rect x="364" y="112" width="190" height="166" rx="6" fill="#cfe6f7"/>
+    <polygon points="376,112 416,112 364,178 364,140" fill="#ffffff" opacity="0.55" stroke="none"/>
+    <circle cx="459" cy="105" r="3" fill="#50565f" stroke="none"/>
+    <!-- Base -->
+    <path d="M 330 292 H 588 L 576 324 A 8 8 0 0 1 568 330 H 350 A 8 8 0 0 1 342 324 Z" fill="#dfe4ea"/>
+    <path d="M 428 292 H 490 L 486 302 H 432 Z" fill="#c9d1da"/>
+
+    <!-- Tiny USB nano receiver plugged into laptop -->
+    <rect x="304" y="301" width="16" height="14" rx="3" fill="#3a3f47"/>
+    <rect x="320" y="303" width="12" height="10" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <text x="310" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#d70018">USB</text>
+</svg>

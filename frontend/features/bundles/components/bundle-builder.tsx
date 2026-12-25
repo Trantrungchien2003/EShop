@@ -349,7 +349,7 @@ export function BundleBuilder({
                 {category.totalCount > category.products.length && (
                   <Link
                     href={`/${locale}/categories/${category.slug}`}
-                    className="inline-flex min-h-10 items-center text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-8"
                   >
                     {formatTemplate(labels.seeAllInCategory, {
                       count: category.totalCount,
@@ -397,7 +397,7 @@ export function BundleBuilder({
                         )}
                       >
                         <div className="flex items-start gap-3">
-                          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-white">
+                          <div className="stay-light relative size-16 shrink-0 overflow-hidden rounded-lg bg-image-well">
                             {product.imageUrl ? (
                               <Image
                                 src={product.imageUrl}
@@ -420,7 +420,7 @@ export function BundleBuilder({
                             <h3 className="line-clamp-2 text-sm leading-snug font-medium text-card-foreground">
                               <Link
                                 href={`/${locale}/products/${product.slug}`}
-                                className="hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="hover:text-primary-text hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                               >
                                 {product.name}
                               </Link>
@@ -428,18 +428,18 @@ export function BundleBuilder({
 
                             <div>
                               {product.isQuoteOnly || originalPrice === null ? (
-                                <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-xs font-semibold text-primary">
+                                <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-xs font-semibold text-primary-text">
                                   {labels.productQuoteOnly}
                                 </p>
                               ) : chosenPrice !== null ? (
-                                <p className="text-sm font-bold price text-(--sale)">
+                                <p className="text-sm font-bold price text-sale-text">
                                   {formatPrice(chosenPrice, summaryCurrency)}
                                 </p>
                               ) : hasSale &&
                                 salePrice !== null &&
                                 product.sale ? (
                                 <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                                  <span className="text-sm font-bold price text-(--sale)">
+                                  <span className="text-sm font-bold price text-sale-text">
                                     {formatPrice(salePrice, currency)}
                                   </span>
                                   <span className="rounded-full bg-(--sale) px-1.5 py-0.5 text-[11px] leading-none font-bold price text-white">
@@ -453,7 +453,7 @@ export function BundleBuilder({
                                   </span>
                                 </div>
                               ) : (
-                                <p className="text-sm font-bold price text-primary">
+                                <p className="text-sm font-bold price text-primary-text">
                                   {formatPrice(originalPrice, currency)}
                                 </p>
                               )}
@@ -645,7 +645,7 @@ export function BundleBuilder({
                         <p className="leading-snug font-medium break-words text-foreground">
                           <Link
                             href={`/${locale}/products/${resolvedProduct.slug}`}
-                            className="hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="hover:text-primary-text hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                           >
                             {resolvedProduct.name}
                           </Link>{" "}
@@ -682,12 +682,12 @@ export function BundleBuilder({
                         )
                       ) : summaryItem.status === "quoteOnly" ? (
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                          <span className="font-medium text-primary">
+                          <span className="font-medium text-primary-text">
                             {labels.quoteOnly}
                           </span>
                           <Link
                             href={`/${locale}/quote-request?product=${item.productId}`}
-                            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                            className="inline-flex min-h-11 items-center font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                           >
                             {labels.requestQuote}
                           </Link>
@@ -712,7 +712,7 @@ export function BundleBuilder({
                             </p>
                           )}
                           {summaryItem.maxQuantity !== null && (
-                            <p className="text-xs font-medium text-amber-800">
+                            <p className="text-xs font-medium text-amber-800 dark:text-amber-300">
                               {formatTemplate(
                                 summaryItem.maxQuantity === 1
                                   ? labels.notEnoughStockSingular
@@ -758,7 +758,7 @@ export function BundleBuilder({
                 </div>
 
                 {summary.savings > 0 && (
-                  <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+                  <div className="flex items-baseline justify-between gap-4 text-sale-text">
                     <dt>{labels.savings}</dt>
                     <dd className="font-medium price">
                       -{formatPrice(summary.savings, summaryCurrency)}
@@ -809,7 +809,7 @@ export function BundleBuilder({
                   <p className="font-medium">{cartFeedback.message}</p>
                   <Link
                     href={`/${locale}/cart`}
-                    className="inline-flex min-h-10 items-center font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                    className="inline-flex min-h-10 items-center font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                   >
                     {labels.viewCart}
                   </Link>

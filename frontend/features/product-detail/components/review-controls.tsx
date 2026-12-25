@@ -54,7 +54,7 @@ export function ReviewForm({
   if (session.status === "guest")
     return (
       <Link
-        className="text-primary underline"
+        className="text-primary-text underline"
         href={getSignInHref(
           locale,
           "sign-in",

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="360" rx="156" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Desktop computer monitor -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stand neck & base -->
+    <polygon points="286,294 354,294 366,338 274,338" fill="#50565f"/>
+    <rect x="228" y="336" width="184" height="18" rx="7" fill="#3a3f47"/>
+
+    <!-- Monitor bezel & screen -->
+    <rect x="118" y="42" width="404" height="254" rx="16" fill="#3a3f47"/>
+    <rect x="134" y="58" width="372" height="216" rx="6" fill="#cfe6f7"/>
+    <polygon points="146,58 198,58 134,142 134,96" fill="#ffffff" opacity="0.45" stroke="none"/>
+    <circle cx="320" cy="285" r="4" fill="#50565f" stroke="none"/>
+  </g>
+
+  <!-- Schematic installer window on desktop screen -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="174" y="74" width="292" height="184" rx="10" fill="#ffffff"/>
+    <!-- Title bar -->
+    <path d="M 184 74 H 456 A 10 10 0 0 1 466 84 V 100 H 174 V 84 A 10 10 0 0 1 184 74 Z" fill="#eef1f4"/>
+    <circle cx="192" cy="87" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="206" cy="87" r="4" fill="#c9d1da" stroke="none"/>
+    <circle cx="220" cy="87" r="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Software package box icon -->
+    <g transform="translate(202, 114)">
+      <!-- Box top -->
+      <polygon points="28,0 56,14 28,28 0,14" fill="#eef1f4"/>
+      <!-- Box left face -->
+      <polygon points="0,14 28,28 28,60 0,46" fill="#dfe4ea"/>
+      <!-- Box right face -->
+      <polygon points="28,28 56,14 56,46 28,60" fill="#c9d1da"/>
+      <!-- Red seal band across top -->
+      <polygon points="18,5 38,15 30,19 10,9" fill="#d70018" stroke="none"/>
+    </g>
+
+    <!-- Schematic installer lines beside box -->
+    <rect x="278" y="124" width="154" height="11" rx="5" fill="#50565f" opacity="0.7" stroke="none"/>
+    <rect x="278" y="144" width="124" height="9" rx="4" fill="#c9d1da" stroke="none"/>
+    <rect x="278" y="160" width="96" height="9" rx="4" fill="#dfe4ea" stroke="none"/>
+
+    <!-- Progress bar (60% filled red) -->
+    <rect x="200" y="190" width="240" height="16" rx="8" fill="#eef1f4"/>
+    <rect x="202" y="192" width="144" height="12" rx="6" fill="#d70018" stroke="none"/>
+  </g>
+
+  <!-- Subtle red halo and circular "Next / Continue" red arrow button -->
+  <circle cx="426" cy="232" r="24" fill="#ffd6da"/>
+  <circle cx="426" cy="232" r="18" fill="#d70018" stroke="#2b2f36" stroke-width="3"/>
+  <line x1="417" y1="232" x2="433" y2="232" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <polyline points="427,225 435,232 427,239" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

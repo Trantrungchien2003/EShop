@@ -83,7 +83,7 @@ export function ChatDetailView({ chat }: ChatDetailViewProps) {
                 <li key={id}>
                   <Link
                     href={`/admin/leads/${id}`}
-                    className="font-medium text-primary underline-offset-4 hover:underline"
+                    className="font-medium text-primary-text underline-offset-4 hover:underline"
                   >
                     Yêu cầu báo giá #{id}
                   </Link>

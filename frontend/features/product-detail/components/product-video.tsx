@@ -67,7 +67,7 @@ export function ProductVideo({
                 alt=""
                 fill
                 sizes={POSTER_IMAGE_SIZES}
-                className="bg-white object-contain p-4"
+                className="bg-image-well object-contain p-4"
               />
             )}
             <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function ProductVideo({
               <button
                 type="button"
                 onClick={() => setPlaying(true)}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none sm:text-base"
+                className="button-sheen inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none sm:text-base"
               >
                 <PlayIcon className="size-4 fill-current" aria-hidden="true" />
                 <span>{labels.playVideo}</span>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="364" rx="108" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Highlight halo around bottom charging port -->
+  <circle cx="320" cy="322" r="28" fill="#ffd6da"/>
+
+  <!-- Charging cable plugged into bottom edge -->
+  <path d="M 320 350 C 320 374 374 374 410 352 C 446 330 484 344 522 344" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Handheld POS standing upright -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Charging plug -->
+    <rect x="308" y="316" width="24" height="32" rx="5" fill="#50565f"/>
+    <rect x="313" y="306" width="14" height="12" rx="2" fill="#eef1f4"/>
+
+    <!-- Main dark chassis -->
+    <rect x="234" y="42" width="172" height="268" rx="22" fill="#3a3f47"/>
+    <!-- Upper printer cap bevel -->
+    <path d="M 256 42 H 384 A 22 22 0 0 1 406 64 V 74 H 234 V 64 A 22 22 0 0 1 256 42 Z" fill="#50565f"/>
+    <line x1="296" y1="58" x2="344" y2="58" stroke="#2b2f36" stroke-width="4"/>
+
+    <!-- Screen -->
+    <rect x="248" y="76" width="144" height="214" rx="10" fill="#cfe6f7"/>
+    <!-- Screen white glare -->
+    <polygon points="260,76 296,76 248,144 248,108" fill="#ffffff" opacity="0.5" stroke="none"/>
+
+    <!-- Large battery icon on screen -->
+    <rect x="304" y="108" width="32" height="12" rx="3" fill="#3a3f47"/>
+    <rect x="280" y="120" width="80" height="132" rx="12" fill="#ffffff"/>
+
+    <!-- Charge bars (3 lower gray/dark bars + top red charging bar) -->
+    <rect x="292" y="218" width="56" height="22" rx="4" fill="#50565f" stroke="none"/>
+    <rect x="292" y="190" width="56" height="22" rx="4" fill="#50565f" stroke="none"/>
+    <rect x="292" y="162" width="56" height="22" rx="4" fill="#50565f" stroke="none"/>
+    <!-- Top charging bar highlighted red -->
+    <rect x="292" y="134" width="56" height="22" rx="4" fill="#d70018" stroke="none"/>
+
+    <!-- Small lightning bolt indicator -->
+    <circle cx="320" cy="272" r="14" fill="#ffd6da" stroke="none"/>
+    <polygon points="323,260 311,274 319,274 316,286 329,270 321,270" fill="#d70018" stroke="#2b2f36" stroke-width="2"/>
+  </g>
+</svg>

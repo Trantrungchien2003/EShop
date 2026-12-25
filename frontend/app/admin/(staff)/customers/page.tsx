@@ -63,7 +63,7 @@ async function Customers({ searchParams }: Props) {
         <Button type="submit">Tìm kiếm</Button>
         {search && (
           <Link
-            className="self-center text-sm whitespace-nowrap text-primary hover:underline"
+            className="self-center text-sm whitespace-nowrap text-primary-text hover:underline"
             href="/admin/customers"
           >
             Xóa lọc
@@ -125,7 +125,7 @@ async function Matches({ search, page }: { search: string; page: number }) {
               <TableRow key={profileHref(item)} className="relative">
                 <TableCell>
                   <Link
-                    className="font-medium text-primary after:absolute after:inset-0 hover:underline"
+                    className="font-medium text-primary-text after:absolute after:inset-0 hover:underline"
                     href={profileHref(item)}
                   >
                     {item.phone ?? item.email}

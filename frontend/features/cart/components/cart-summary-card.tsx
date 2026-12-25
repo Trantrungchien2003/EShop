@@ -47,10 +47,10 @@ export function CartSummaryCard({
       {hasBlockingItems && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+          className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
         >
           <AlertTriangleIcon
-            className="mt-0.5 size-4 shrink-0 text-amber-700"
+            className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-300"
             aria-hidden="true"
           />
           <p>{labels.blockingNotice}</p>
@@ -72,7 +72,7 @@ export function CartSummaryCard({
         </div>
 
         {summary.savings > 0 && (
-          <div className="flex items-baseline justify-between gap-4 text-(--sale)">
+          <div className="flex items-baseline justify-between gap-4 text-sale-text">
             <dt>{labels.savings}</dt>
             <dd className="font-medium price">
               -{formatPrice(summary.savings, currency)}
@@ -82,7 +82,7 @@ export function CartSummaryCard({
 
         <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 text-base font-bold text-foreground">
           <dt>{labels.total}</dt>
-          <dd className="price text-primary">
+          <dd className="price text-primary-text">
             {formatPrice(summary.total, currency)}
           </dd>
         </div>
@@ -116,7 +116,7 @@ export function CartSummaryCard({
 
         <Link
           href={`/${locale}`}
-          className="inline-flex min-h-10 w-full items-center justify-center rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+          className="inline-flex min-h-10 w-full items-center justify-center rounded-lg text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
         >
           {labels.continueShopping}
         </Link>

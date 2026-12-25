@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
 
+import { GUIDE_SLUGS } from "./guides/guide-slugs";
 import { buildSitemapEntries, STATIC_SITEMAP_PATHS } from "./sitemap";
 
 describe("buildSitemapEntries", () => {
+  it("lists the guides hub and each guide with bilingual alternates", () => {
+    const entries = buildSitemapEntries("https://shop.example", null);
+    for (const path of [
+      "/guides",
+      ...GUIDE_SLUGS.map((slug) => `/guides/${slug}`),
+    ]) {
+      const vi = `https://shop.example/vi${path}`;
+      const en = `https://shop.example/en${path}`;
+      const alternates = { languages: { vi, en, "x-default": vi } };
+      expect(entries).toContainEqual({ url: vi, alternates });
+      expect(entries).toContainEqual({ url: en, alternates });
+    }
+  });
+
   it("returns both languages for all static pages when catalog data is unavailable", () => {
     const entries = buildSitemapEntries("https://shop.example/", null);
 

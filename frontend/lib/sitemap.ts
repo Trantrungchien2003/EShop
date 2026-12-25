@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { GUIDE_SLUGS } from "@/lib/guides/guide-slugs";
 import { normalizeSiteUrl } from "@/lib/site-url";
 
 export type SitemapSlugPair = {
@@ -23,6 +24,8 @@ export const STATIC_SITEMAP_PATHS = [
   "/articles",
   "/about",
   "/contact",
+  "/guides",
+  ...GUIDE_SLUGS.map((slug) => `/guides/${slug}`),
   "/policies/warranty",
   "/policies/returns",
   "/policies/shipping-payment",

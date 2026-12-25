@@ -34,7 +34,7 @@ type HeaderCategoryMenuProps = {
 };
 
 const TRIGGER_CLASS =
-  "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-white/25 bg-white/12 px-2.5 text-sm font-bold text-white transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:px-3";
+  "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-white/25 bg-white/12 px-2.5 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:px-3";
 
 /** Placeholder rendered inside Suspense before the menu categories stream in. */
 export function HeaderCategoryMenuFallback({ label }: { label: string }) {
@@ -118,7 +118,7 @@ export function HeaderCategoryMenu({
         aria-expanded={isOpen}
         aria-controls={isOpen ? panelId : undefined}
         onClick={toggle}
-        className={cn(TRIGGER_CLASS, isOpen && "bg-white/25")}
+        className={cn(TRIGGER_CLASS, isOpen && "bg-white/18")}
       >
         <LayoutGridIcon className="size-5 shrink-0" aria-hidden="true" />
         <span className="sr-only sm:not-sr-only">{labels.buttonLabel}</span>
@@ -166,7 +166,7 @@ export function HeaderCategoryMenu({
               onClick={closeAndRestoreFocus}
               className="fixed inset-0 bg-black/50"
             />
-            <div className="relative z-10 flex h-dvh w-full max-w-sm flex-col bg-white text-foreground shadow-2xl">
+            <div className="relative z-10 flex h-dvh w-full max-w-sm flex-col bg-card text-foreground shadow-2xl">
               <div className="flex h-14 shrink-0 items-center justify-between bg-primary px-4 text-white">
                 <span className="flex items-center gap-2 text-base font-bold">
                   <LayoutGridIcon className="size-5" aria-hidden="true" />
@@ -201,10 +201,10 @@ export function HeaderCategoryMenu({
                   <Link
                     href={`/${locale}/order-tracking`}
                     onClick={close}
-                    className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                    className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                   >
                     <PackageSearchIcon
-                      className="size-4 shrink-0 text-primary"
+                      className="size-4 shrink-0 text-primary-text"
                       aria-hidden="true"
                     />
                     <span>{labels.orderTracking}</span>

@@ -327,7 +327,7 @@ export function LeadForm({
   if (submitted) {
     return (
       <div className={cn("space-y-4 tile-3d p-6 sm:p-8", className)}>
-        <div className="inline-flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+        <div className="inline-flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
           <CircleCheckIcon className="size-6" aria-hidden="true" />
         </div>
         <div className="space-y-2">
@@ -564,7 +564,7 @@ export function LeadForm({
             onChange={(event) =>
               updateField("hasConsented", event.target.checked)
             }
-            className="mt-1 size-5 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-4"
+            className="ui-checkbox mt-0.5"
           />
           <span>{labels.consentLabel}</span>
         </label>

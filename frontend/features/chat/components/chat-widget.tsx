@@ -289,7 +289,7 @@ export function ChatWidget({
         tabIndex={isOpen ? -1 : 0}
         onClick={() => setIsOpen(true)}
         className={cn(
-          "pointer-events-auto inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-lg transition-colors hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
+          "button-sheen pointer-events-auto inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-lg transition-colors hover:bg-(--primary-hover) focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none",
           isOpen && "pointer-events-none invisible",
         )}
       >

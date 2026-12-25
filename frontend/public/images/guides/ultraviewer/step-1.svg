@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="358" rx="224" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Schematic browser window -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="92" y="48" width="456" height="296" rx="14" fill="#ffffff"/>
+    <!-- Browser top bar -->
+    <path d="M 106 48 H 534 A 14 14 0 0 1 548 62 V 100 H 92 V 62 A 14 14 0 0 1 106 48 Z" fill="#eef1f4"/>
+    <!-- Window dots -->
+    <circle cx="116" cy="74" r="5" fill="#c9d1da" stroke="none"/>
+    <circle cx="134" cy="74" r="5" fill="#c9d1da" stroke="none"/>
+    <circle cx="152" cy="74" r="5" fill="#c9d1da" stroke="none"/>
+
+    <!-- Gray address bar -->
+    <rect x="176" y="61" width="346" height="26" rx="13" fill="#dfe4ea" stroke="#c9d1da" stroke-width="2"/>
+    <!-- Small green padlock icon inside address bar -->
+    <path d="M 193 72 V 69 A 4 4 0 0 1 201 69 V 72" stroke="#1f9d55" stroke-width="2.5" fill="none"/>
+    <rect x="190" y="72" width="14" height="10" rx="2" fill="#1f9d55" stroke="none"/>
+    <!-- URL placeholder bar -->
+    <rect x="216" y="70" width="176" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+
+    <!-- Schematic page lines above download button -->
+    <rect x="220" y="128" width="200" height="14" rx="7" fill="#dfe4ea" stroke="none"/>
+    <rect x="256" y="152" width="128" height="10" rx="5" fill="#eef1f4" stroke="none"/>
+  </g>
+
+  <!-- Soft attention halo behind red download button -->
+  <rect x="206" y="176" width="228" height="92" rx="22" fill="#ffd6da"/>
+
+  <!-- Large red download button -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="218" y="188" width="204" height="68" rx="16" fill="#d70018"/>
+    <!-- White download arrow icon -->
+    <line x1="320" y1="204" x2="320" y2="230" stroke="#ffffff" stroke-width="5"/>
+    <polyline points="307,220 320,234 333,220" stroke="#ffffff" stroke-width="5"/>
+    <line x1="296" y1="242" x2="344" y2="242" stroke="#ffffff" stroke-width="4.5"/>
+  </g>
+
+  <!-- Secondary schematic page lines below button -->
+  <rect x="242" y="286" width="156" height="10" rx="5" fill="#dfe4ea"/>
+  <rect x="272" y="306" width="96" height="8" rx="4" fill="#eef1f4"/>
+
+  <!-- Click ripple arcs near cursor tip -->
+  <path d="M 382 222 A 16 16 0 0 1 404 222" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Mouse pointer clicking the red download button -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="394,234 394,296 411,280 423,304 435,298 423,274 444,274" fill="#ffffff"/>
+  </g>
+</svg>

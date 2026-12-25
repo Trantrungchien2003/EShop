@@ -127,7 +127,7 @@ export function RevenueChart({ title, currency, points }: RevenueChartProps) {
             onFocus={() => setActive(points.length - 1)}
             onBlur={() => setActive(null)}
             onKeyDown={move}
-            className="relative h-48 touch-pan-y rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="relative h-48 touch-pan-y rounded-md focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             <svg
               aria-hidden="true"
@@ -156,7 +156,8 @@ export function RevenueChart({ title, currency, points }: RevenueChartProps) {
                   x2={WIDTH}
                   y1={HEIGHT - (tick / max) * HEIGHT}
                   y2={HEIGHT - (tick / max) * HEIGHT}
-                  stroke="rgb(255 255 255 / 0.07)"
+                  stroke="currentColor"
+                  className="text-foreground/10"
                   vectorEffect="non-scaling-stroke"
                 />
               ))}
@@ -178,7 +179,7 @@ export function RevenueChart({ title, currency, points }: RevenueChartProps) {
               <>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 w-px bg-white/20"
+                  className="pointer-events-none absolute inset-y-0 w-px bg-foreground/20"
                   style={{ left: `${leftPercent}%` }}
                 />
                 <span
@@ -241,7 +242,7 @@ export function RevenueChart({ title, currency, points }: RevenueChartProps) {
       </div>
 
       <details className="group mt-3 text-sm">
-        <summary className="cursor-pointer rounded-sm text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+        <summary className="cursor-pointer rounded-sm text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
           Xem dạng bảng
         </summary>
         <div className="relative mt-2 max-h-64 overflow-y-auto rounded-lg border">
@@ -262,7 +263,10 @@ export function RevenueChart({ title, currency, points }: RevenueChartProps) {
             </thead>
             <tbody>
               {points.map((point) => (
-                <tr key={point.date} className="border-t">
+                <tr
+                  key={point.date}
+                  className="border-t transition-colors duration-150 hover:bg-accent/80 motion-reduce:transition-none dark:hover:bg-white/[0.055]"
+                >
                   <th scope="row" className="px-3 py-1.5 font-normal">
                     {shortDate(point.date)}
                   </th>

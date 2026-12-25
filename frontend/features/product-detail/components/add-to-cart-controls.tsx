@@ -88,14 +88,14 @@ export function AddToCartControls({
               {feedback.message}
             </p>
           ) : (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-emerald-700">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-emerald-700 dark:text-emerald-300">
               <span className="inline-flex items-center gap-1.5">
                 <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
                 <span>{feedback.message}</span>
               </span>
               <Link
                 href={`/${locale}/cart`}
-                className="inline-flex min-h-10 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                className="inline-flex min-h-10 items-center font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
               >
                 {labels.viewCart}
               </Link>

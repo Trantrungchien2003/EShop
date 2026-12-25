@@ -190,7 +190,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 1: Bundle builder */}
             <Link
               href={`/${locale}/bundle-builder`}
-              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/30 hover:shadow-[0_10px_22px_-12px_rgb(15_41_66/0.15)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:hover:border-primary-text/30 dark:hover:shadow-[0_10px_24px_-12px_rgb(215_0_24/0.3)]"
             >
               <span
                 className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white"
@@ -199,7 +199,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                 <BoxesIcon className="size-5" />
               </span>
               <span className="min-w-0 flex-1 space-y-0.5">
-                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary">
+                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary-text">
                   {home.bundleBanner.title}
                 </span>
                 <span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">
@@ -211,10 +211,10 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 2: Quote request / Kiosk (reuses quoteBanner text & kiosk cut-out) */}
             <Link
               href={`/${locale}/quote-request`}
-              className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[linear-gradient(135deg,#ffffff_0%,#fff5f5_100%)] p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[linear-gradient(135deg,var(--card)_0%,var(--accent)_100%)] p-3.5 transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/30 hover:shadow-[0_10px_22px_-12px_rgb(15_41_66/0.15)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:hover:border-primary-text/30 dark:hover:shadow-[0_10px_24px_-12px_rgb(215_0_24/0.3)]"
             >
               <span className="min-w-0 flex-1 space-y-0.5 pr-12">
-                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary">
+                <span className="block truncate text-sm font-bold text-foreground group-hover:text-primary-text">
                   {home.quoteBanner.title}
                 </span>
                 <span className="line-clamp-2 block text-xs leading-snug text-muted-foreground">
@@ -222,7 +222,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                 </span>
               </span>
               <span
-                className="pointer-events-none absolute right-2 bottom-0 flex h-[86%] w-12 items-end justify-center"
+                className="pointer-events-none absolute right-2 bottom-0 flex h-[86%] w-12 items-end justify-center dark:bottom-1.5 dark:rounded-xl dark:bg-image-well dark:p-1"
                 aria-hidden="true"
               >
                 <Image
@@ -239,16 +239,16 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             {/* Tile 3: Order tracking (reuses trackingBanner text) */}
             <Link
               href={`/${locale}/order-tracking`}
-              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
+              className="group flex min-h-24 items-center gap-3 tile-3d p-3.5 transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/30 hover:shadow-[0_10px_22px_-12px_rgb(15_41_66/0.15)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:hover:border-primary-text/30 dark:hover:shadow-[0_10px_24px_-12px_rgb(215_0_24/0.3)]"
             >
               <span
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#fff0f1] text-primary"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary-text"
                 aria-hidden="true"
               >
                 <PackageSearchIcon className="size-5" />
               </span>
               <span className="min-w-0 flex-1 space-y-0.5">
-                <span className="flex items-center gap-1 text-sm font-bold text-foreground group-hover:text-primary">
+                <span className="flex items-center gap-1 text-sm font-bold text-foreground group-hover:text-primary-text">
                   <span className="truncate">{home.trackingBanner.title}</span>
                   <ArrowRightIcon
                     className="size-3.5 shrink-0 transition-[translate] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
@@ -296,17 +296,17 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon
-                            className="size-4 shrink-0 text-primary"
+                            className="size-4 shrink-0 text-primary-text"
                             aria-hidden="true"
                           />
                           <span className="truncate">{item.label}</span>
                         </span>
                         <ChevronRightIcon
-                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary"
+                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary-text"
                           aria-hidden="true"
                         />
                       </Link>
@@ -327,17 +327,17 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon
-                            className="size-4 shrink-0 text-primary"
+                            className="size-4 shrink-0 text-primary-text"
                             aria-hidden="true"
                           />
                           <span className="truncate">{item.label}</span>
                         </span>
                         <ChevronRightIcon
-                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary"
+                          className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary-text"
                           aria-hidden="true"
                         />
                       </Link>
@@ -359,10 +359,10 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
               <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-3.5 text-xs font-semibold whitespace-nowrap text-foreground shadow-2xs transition-colors hover:border-[#d0d0d0] hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-xs font-semibold whitespace-nowrap text-foreground shadow-2xs transition-[border-color,background-color,color,translate] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/40 hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:border-primary/60 active:bg-primary/15 active:text-primary-hover-text motion-safe:active:translate-y-px motion-reduce:transition-none sm:min-h-10 dark:hover:border-primary-text/45 dark:active:bg-primary/25"
                 >
                   <Icon
-                    className="size-4 shrink-0 text-primary"
+                    className="size-4 shrink-0 text-primary-text"
                     aria-hidden="true"
                   />
                   <span>{item.label}</span>

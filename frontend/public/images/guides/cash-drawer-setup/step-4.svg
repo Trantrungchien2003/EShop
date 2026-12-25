@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="358" rx="224" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Close-up of cash drawer front metal face -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="98" y="48" width="444" height="296" rx="18" fill="#3a3f47"/>
+    <rect x="114" y="64" width="412" height="264" rx="12" fill="#50565f"/>
+  </g>
+
+  <!-- Arc showing the 3 lock positions -->
+  <path d="M 222 192 A 104 104 0 0 1 418 192" stroke="#c9d1da" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+
+  <!-- Position 1 (Left / 10 o'clock): Closed padlock icon -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="192" cy="176" r="30" fill="#ffffff"/>
+    <path d="M 183 172 V 165 A 9 9 0 0 1 201 165 V 172" fill="none"/>
+    <rect x="178" y="172" width="28" height="22" rx="4" fill="#3a3f47"/>
+    <circle cx="192" cy="183" r="3" fill="#ffffff" stroke="none"/>
+  </g>
+
+  <!-- Position 2 (Top / 12 o'clock): Electric lightning icon (active POS mode, red highlight) -->
+  <circle cx="320" cy="108" r="36" fill="#ffd6da"/>
+  <circle cx="320" cy="108" r="28" fill="#ffffff" stroke="#d70018" stroke-width="3"/>
+  <polygon points="324,90 307,111 319,111 315,126 333,105 321,105" fill="#d70018" stroke="#2b2f36" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Position 3 (Right / 2 o'clock): Manual open hand icon -->
+  <g stroke="#2b2f36" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="448" cy="176" r="30" fill="#ffffff" stroke-width="3"/>
+    <path d="M 438 192 V 172 C 438 168 443 168 443 172 V 163 C 443 159 448 159 448 163 V 161 C 448 157 453 157 453 161 V 165 C 453 162 458 162 458 166 V 184 C 458 192 452 196 446 196 H 442 C 439 196 438 194 438 192 Z" fill="#f1c9a5"/>
+    <path d="M 438 182 L 432 178 C 430 176 432 172 435 174 L 438 176" fill="#f1c9a5"/>
+  </g>
+
+  <!-- Circular lock cylinder -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="320" cy="236" r="64" fill="#dfe4ea"/>
+    <circle cx="320" cy="236" r="48" fill="#c9d1da"/>
+    <!-- Keyhole slot -->
+    <rect x="314" y="206" width="12" height="60" rx="4" fill="#2b2f36"/>
+  </g>
+
+  <!-- Red indicator pointer on lock pointing up to electric mode -->
+  <polygon points="320,160 311,175 329,175" fill="#d70018"/>
+
+  <!-- Metal key inserted into keyhole (angled slightly out in 3/4 view) -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Key blade entering slot -->
+    <polygon points="315,232 325,232 332,270 308,270" fill="#eef1f4"/>
+    <!-- Key bow (handle) -->
+    <path d="M 294 270 H 346 C 354 270 360 278 358 288 L 352 314 C 350 322 342 326 334 326 H 306 C 298 326 290 322 288 314 L 282 288 C 280 278 286 270 294 270 Z" fill="#eef1f4"/>
+    <rect x="306" y="284" width="28" height="16" rx="8" fill="#50565f"/>
+  </g>
+</svg>

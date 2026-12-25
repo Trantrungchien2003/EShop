@@ -63,7 +63,7 @@ export function ContactPageView({
           <div className="border-t border-border pt-4">
             <Link
               href={`/${locale}/quote-request`}
-              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
             >
               <span>{content.quoteLinkLabel}</span>
               <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />

@@ -50,7 +50,7 @@ export function HomeConsultation({
       id="consultation"
       aria-labelledby="home-consultation-title"
       data-full-bleed
-      className="mt-12 -mb-6 scroll-mt-6 border-t border-border bg-white py-12 sm:-mb-8 sm:py-14"
+      className="mt-12 -mb-6 scroll-mt-6 border-t border-border bg-card py-12 sm:-mb-8 sm:py-14"
     >
       <div className="page-width">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
@@ -71,7 +71,7 @@ export function HomeConsultation({
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-3">
                   <CheckCircle2Icon
-                    className="mt-0.5 size-5 shrink-0 text-primary"
+                    className="mt-0.5 size-5 shrink-0 text-primary-text"
                     aria-hidden="true"
                   />
                   <span className="text-sm leading-relaxed text-foreground/90 sm:text-base">
@@ -90,10 +90,10 @@ export function HomeConsultation({
                 return (
                   <li
                     key={service.title}
-                    className="flex items-center gap-2.5 bg-[#fafafa] px-3.5 py-3"
+                    className="flex items-center gap-2.5 bg-muted px-3.5 py-3"
                   >
                     <span
-                      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#fff0f1] text-primary"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-primary-text"
                       aria-hidden="true"
                     >
                       <Icon className="size-4" />
@@ -114,7 +114,7 @@ export function HomeConsultation({
             <div>
               <Link
                 href={`/${locale}/quote-request`}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
               >
                 <span>{quoteLinkLabel}</span>
                 <ArrowRightIcon

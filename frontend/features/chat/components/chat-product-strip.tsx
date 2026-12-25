@@ -47,9 +47,9 @@ export function ChatProductStrip({
               <Link
                 href={`/${locale}/products/${product.slug}`}
                 onClick={onSelectProduct}
-                className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white transition-colors hover:border-[#d0d0d0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
+                <div className="stay-light relative aspect-[4/3] w-full overflow-hidden bg-image-well">
                   {product.imageUrl ? (
                     <Image
                       src={product.imageUrl}
@@ -87,12 +87,12 @@ export function ChatProductStrip({
 
                   <div className="mt-auto">
                     {price.kind === "quote" ? (
-                      <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                      <p className="inline-flex rounded-full border border-dashed border-primary/60 px-2 py-0.5 text-[11px] font-semibold text-primary-text">
                         {labels.quoteOnly}
                       </p>
                     ) : price.kind === "sale" ? (
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold price text-(--sale)">
+                        <span className="text-sm font-bold price text-sale-text">
                           {formatPrice(price.price, currency)}
                         </span>
                         <span className="text-[11px] price text-muted-foreground line-through">
@@ -103,7 +103,7 @@ export function ChatProductStrip({
                         </span>
                       </div>
                     ) : (
-                      <p className="text-sm font-bold price text-primary">
+                      <p className="text-sm font-bold price text-primary-text">
                         {formatPrice(price.price, currency)}
                       </p>
                     )}

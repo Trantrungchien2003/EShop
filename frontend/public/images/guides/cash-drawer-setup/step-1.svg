@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="166" cy="352" rx="112" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="456" cy="352" rx="126" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Rear view of thermal receipt printer (right) -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="334" y="88" width="244" height="248" rx="16" fill="#3a3f47"/>
+    <path d="M 350 88 H 562 A 16 16 0 0 1 578 104 V 130 H 334 V 104 A 16 16 0 0 1 350 88 Z" fill="#50565f"/>
+    <!-- Recessed rear port bay -->
+    <rect x="354" y="144" width="204" height="126" rx="10" fill="#eef1f4"/>
+    <!-- Feet -->
+    <rect x="358" y="336" width="26" height="8" rx="3" fill="#2b2f36"/>
+    <rect x="528" y="336" width="26" height="8" rx="3" fill="#2b2f36"/>
+  </g>
+
+  <!-- Light red attention halo around DK port -->
+  <circle cx="408" cy="222" r="34" fill="#ffd6da"/>
+
+  <!-- Port labels -->
+  <text x="408" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="17" fill="#d70018">DK</text>
+  <text x="506" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="17" fill="#2b2f36">LAN</text>
+
+  <!-- DK (RJ11) and LAN (RJ45) ports -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- DK port -->
+    <path d="M 392 204 H 424 V 236 H 415 V 242 H 401 V 236 H 392 Z" fill="#3a3f47"/>
+    <line x1="400" y1="210" x2="400" y2="220" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="408" y1="210" x2="408" y2="220" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="416" y1="210" x2="416" y2="220" stroke="#c9d1da" stroke-width="2"/>
+
+    <!-- LAN port -->
+    <path d="M 484 202 H 528 V 236 H 516 V 242 H 496 V 236 H 484 Z" fill="#3a3f47"/>
+    <line x1="493" y1="208" x2="493" y2="218" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="502" y1="208" x2="502" y2="218" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="511" y1="208" x2="511" y2="218" stroke="#c9d1da" stroke-width="2"/>
+    <line x1="520" y1="208" x2="520" y2="218" stroke="#c9d1da" stroke-width="2"/>
+  </g>
+
+  <!-- Small red X on LAN port (do not plug here) -->
+  <circle cx="526" cy="242" r="14" fill="#ffd6da" stroke="#d70018" stroke-width="2.5"/>
+  <line x1="520" y1="236" x2="532" y2="248" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="532" y1="236" x2="520" y2="248" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Telephone-style DK cable from cash drawer plugging into DK port -->
+  <path d="M 274 294 C 316 294 304 352 362 352 C 396 352 408 334 408 308" stroke="#2b2f36" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="396" y="274" width="24" height="34" rx="5" fill="#50565f"/>
+    <rect x="400" y="258" width="16" height="16" rx="2" fill="#cfe6f7"/>
+    <rect x="405" y="264" width="6" height="10" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <!-- Red directional arrow into DK port -->
+  <line x1="408" y1="254" x2="408" y2="244" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="408,236 399,249 417,249" fill="#d70018"/>
+
+  <!-- Black metal cash drawer (left) -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="62,248 96,222 280,222 246,248" fill="#50565f"/>
+    <rect x="62" y="248" width="184" height="88" rx="6" fill="#3a3f47"/>
+    <polygon points="246,248 280,222 280,310 246,336" fill="#2b2f36"/>
+    <!-- Front drawer panel -->
+    <rect x="74" y="262" width="160" height="60" rx="4" fill="#50565f"/>
+    <!-- Media slot & keyhole -->
+    <rect x="128" y="272" width="52" height="6" rx="3" fill="#2b2f36"/>
+    <circle cx="154" cy="298" r="10" fill="#c9d1da"/>
+    <line x1="154" y1="293" x2="154" y2="303" stroke="#2b2f36" stroke-width="2.5"/>
+    <!-- Feet -->
+    <rect x="78" y="336" width="22" height="7" rx="2" fill="#2b2f36"/>
+    <rect x="208" y="336" width="22" height="7" rx="2" fill="#2b2f36"/>
+  </g>
+</svg>

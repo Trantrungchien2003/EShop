@@ -63,7 +63,7 @@ export function StockList({ stock, filters }: StockListProps) {
             name="lowStock"
             value="true"
             defaultChecked={filters.lowStock}
-            className="size-4 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="ui-checkbox"
           />
           <span>Chỉ hàng sắp hết</span>
         </label>

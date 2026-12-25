@@ -1,3 +1,4 @@
+import { GUIDE_SLUGS } from "@/lib/guides/guide-slugs";
 import type { Locale } from "@/lib/i18n/locales";
 
 export type CategorySlugPair = {
@@ -22,6 +23,8 @@ const SHARED_PATHS = new Set([
   "/articles",
   "/about",
   "/contact",
+  "/guides",
+  ...GUIDE_SLUGS.map((slug) => `/guides/${slug}`),
   "/policies/warranty",
   "/policies/returns",
   "/policies/shipping-payment",

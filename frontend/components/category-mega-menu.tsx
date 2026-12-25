@@ -73,7 +73,7 @@ function FlyoutPanelContent({
     <div className="flex h-full flex-col gap-4">
       <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-primary">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-primary-text">
             <CategoryIcon slug={category.enSlug || category.slug} />
           </span>
           <p className="truncate text-base font-extrabold text-foreground">
@@ -83,7 +83,7 @@ function FlyoutPanelContent({
         <Link
           href={`/${locale}/categories/${category.slug}`}
           onClick={onNavigate}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-primary transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-primary-text transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
         >
           <span>{labels.viewAll}</span>
           <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -103,10 +103,10 @@ function FlyoutPanelContent({
                     <Link
                       href={chip.href}
                       onClick={onNavigate}
-                      className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-muted/55 px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                      className="group inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-muted/55 px-3 text-xs font-semibold text-foreground transition-[border-color,background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/40 hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:bg-primary/15 active:text-primary-hover-text motion-reduce:transition-none dark:hover:border-primary-text/45 dark:active:bg-primary/25"
                     >
                       <span>{chip.value}</span>
-                      <span className="text-[11px] font-medium text-muted-foreground">
+                      <span className="text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-primary-text motion-reduce:transition-none">
                         ({chip.count})
                       </span>
                     </Link>
@@ -127,10 +127,10 @@ function FlyoutPanelContent({
                     <Link
                       href={brand.href}
                       onClick={onNavigate}
-                      className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-white px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                      className="group inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground transition-[border-color,background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/40 hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:bg-primary/15 active:text-primary-hover-text motion-reduce:transition-none dark:hover:border-primary-text/45 dark:active:bg-primary/25"
                     >
                       <span>{brand.name}</span>
-                      <span className="text-[11px] font-medium text-muted-foreground">
+                      <span className="text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-primary-text motion-reduce:transition-none">
                         ({brand.count})
                       </span>
                     </Link>
@@ -155,9 +155,9 @@ function FlyoutPanelContent({
                   <Link
                     href={`/${locale}/products/${product.slug}`}
                     onClick={onNavigate}
-                    className="group flex h-full items-center gap-2.5 rounded-xl border border-transparent bg-[#fafafa] p-2 transition-colors hover:border-border hover:bg-[#f2f2f2] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                    className="group flex h-full items-center gap-2.5 rounded-xl border border-transparent bg-muted/60 p-2 transition-colors hover:border-border hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                   >
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-white">
+                    <div className="stay-light relative size-12 shrink-0 overflow-hidden rounded-lg border border-border/70 bg-image-well">
                       {product.imageUrl ? (
                         <Image
                           src={product.imageUrl}
@@ -176,15 +176,15 @@ function FlyoutPanelContent({
                       )}
                     </div>
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="line-clamp-2 text-xs leading-snug font-medium text-foreground group-hover:text-primary">
+                      <p className="line-clamp-2 text-xs leading-snug font-medium text-foreground group-hover:text-primary-text">
                         {product.name}
                       </p>
                       {price.kind === "quote" ? (
-                        <p className="text-xs font-semibold text-primary">
+                        <p className="text-xs font-semibold text-primary-text">
                           {labels.quoteOnly}
                         </p>
                       ) : price.kind === "sale" ? (
-                        <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs font-bold price text-(--sale)">
+                        <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs font-bold price text-sale-text">
                           <span>{formatPrice(price.price, currency)}</span>
                           <span className="text-[11px] font-normal text-muted-foreground line-through">
                             <span className="sr-only">
@@ -197,7 +197,7 @@ function FlyoutPanelContent({
                           </span>
                         </p>
                       ) : (
-                        <p className="text-xs font-bold price text-primary">
+                        <p className="text-xs font-bold price text-primary-text">
                           {formatPrice(price.price, currency)}
                         </p>
                       )}
@@ -381,28 +381,30 @@ export function CategoryMegaMenu({
                 }
                 onClick={onNavigate}
                 className={cn(
-                  "flex min-h-10 items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none",
+                  "group relative flex min-h-10 items-center justify-between gap-2 rounded-xl py-2 pr-2.5 pl-3 text-[13px] font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none",
                   isActive
-                    ? "bg-muted text-primary"
-                    : "text-foreground hover:bg-muted/70 hover:text-primary",
+                    ? "bg-accent text-primary-text before:opacity-100"
+                    : "text-foreground before:opacity-0 hover:bg-accent/70 hover:text-primary-text hover:before:opacity-100 dark:hover:bg-accent/60",
                 )}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <CategoryIcon
                     slug={category.enSlug || category.slug}
                     className={cn(
-                      "size-4 shrink-0",
-                      isActive ? "text-primary" : "text-primary/85",
+                      "size-4 shrink-0 transition-colors duration-150 motion-reduce:transition-none",
+                      isActive
+                        ? "text-primary-text"
+                        : "text-primary-text/85 group-hover:text-primary-text",
                     )}
                   />
                   <span className="truncate">{category.name}</span>
                 </span>
                 <ChevronRightIcon
                   className={cn(
-                    "size-4 shrink-0 transition-[translate] duration-150 motion-reduce:transition-none",
+                    "size-4 shrink-0 motion-safe:transition-[translate,color] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
                     isActive
-                      ? "translate-x-0.5 text-primary"
-                      : "text-muted-foreground",
+                      ? "text-primary-text motion-safe:translate-x-0.5"
+                      : "text-muted-foreground group-hover:text-primary-text motion-safe:group-hover:translate-x-0.5",
                   )}
                   aria-hidden="true"
                 />
@@ -440,10 +442,10 @@ export function CategoryMegaMenu({
                 onKeyDown={(event) => handleRailKeyDown(event, rowIndex, null)}
                 onClick={onNavigate}
                 className={cn(
-                  "flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none",
+                  "relative flex min-h-10 items-center gap-2.5 rounded-xl py-2 pr-2.5 pl-3 text-[13px] font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:before:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none",
                   item.isSale
-                    ? "text-(--sale) hover:bg-destructive/10"
-                    : "text-primary hover:bg-muted/70",
+                    ? "text-sale-text hover:bg-accent/85"
+                    : "text-primary-text hover:bg-accent/70 dark:hover:bg-accent/60",
                 )}
               >
                 <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -464,12 +466,12 @@ export function CategoryMegaMenu({
           className,
         )}
       >
-        <div className="border-r border-border bg-white">{railList}</div>
+        <div className="border-r border-border bg-card">{railList}</div>
         <div
           id={`${baseId}-flyout`}
           ref={flyoutRef}
           onKeyDown={handleFlyoutKeyDown}
-          className="min-w-0 bg-white p-5"
+          className="min-w-0 bg-card p-5"
         >
           {activeCategory && (
             <FlyoutPanelContent
@@ -567,21 +569,26 @@ export function CategoryRailList({
                 aria-current={isCurrent ? "page" : undefined}
                 onClick={onNavigate}
                 className={cn(
-                  "flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
+                  "group relative flex min-h-11 items-center justify-between gap-2 rounded-xl py-2 pr-3 pl-3.5 text-sm font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none sm:min-h-10",
                   isCurrent
-                    ? "bg-muted text-primary"
-                    : "text-foreground hover:bg-muted/70 hover:text-primary",
+                    ? "bg-accent text-primary-text before:opacity-100"
+                    : "text-foreground before:opacity-0 hover:bg-accent/70 hover:text-primary-text hover:before:opacity-100 dark:hover:bg-accent/60",
                 )}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <CategoryIcon
                     slug={category.enSlug || category.slug}
-                    className="size-4 shrink-0 text-primary"
+                    className="size-4 shrink-0 text-primary-text"
                   />
                   <span className="truncate">{category.name}</span>
                 </span>
                 <ChevronRightIcon
-                  className="size-4 shrink-0 text-muted-foreground"
+                  className={cn(
+                    "size-4 shrink-0 motion-safe:transition-[translate,color] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    isCurrent
+                      ? "text-primary-text motion-safe:translate-x-0.5"
+                      : "text-muted-foreground group-hover:text-primary-text motion-safe:group-hover:translate-x-0.5",
+                  )}
                   aria-hidden="true"
                 />
               </Link>
@@ -598,10 +605,10 @@ export function CategoryRailList({
               aria-current={activePath === onSaleHref ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
-                "flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10",
+                "relative flex min-h-11 items-center gap-2.5 rounded-xl py-2 pr-3 pl-3.5 text-sm font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none sm:min-h-10",
                 activePath === onSaleHref
-                  ? "bg-destructive/10 text-(--sale)"
-                  : "text-(--sale) hover:bg-destructive/10",
+                  ? "bg-accent text-sale-text before:opacity-100"
+                  : "text-sale-text before:opacity-0 hover:bg-accent/85 hover:before:opacity-100",
               )}
             >
               <TagIcon className="size-4 shrink-0" aria-hidden="true" />
@@ -613,7 +620,12 @@ export function CategoryRailList({
               href={bundleHref}
               aria-current={activePath === bundleHref ? "page" : undefined}
               onClick={onNavigate}
-              className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+              className={cn(
+                "relative flex min-h-11 items-center gap-2.5 rounded-xl py-2 pr-3 pl-3.5 text-sm font-semibold text-primary-text transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none sm:min-h-10",
+                activePath === bundleHref
+                  ? "bg-accent before:opacity-100"
+                  : "before:opacity-0 hover:bg-accent/70 hover:before:opacity-100 dark:hover:bg-accent/60",
+              )}
             >
               <BoxesIcon className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{labels.bundleBuilder}</span>
@@ -624,7 +636,12 @@ export function CategoryRailList({
               href={quoteHref}
               aria-current={activePath === quoteHref ? "page" : undefined}
               onClick={onNavigate}
-              className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+              className={cn(
+                "relative flex min-h-11 items-center gap-2.5 rounded-xl py-2 pr-3 pl-3.5 text-sm font-semibold text-primary-text transition-[background-color,color] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary before:transition-opacity before:duration-150 before:ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none sm:min-h-10",
+                activePath === quoteHref
+                  ? "bg-accent before:opacity-100"
+                  : "before:opacity-0 hover:bg-accent/70 hover:before:opacity-100 dark:hover:bg-accent/60",
+              )}
             >
               <FileTextIcon className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{labels.quoteRequest}</span>

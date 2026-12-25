@@ -25,7 +25,7 @@ export function RankedList({ title, action, items, empty }: RankedListProps) {
         <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
         <Link
           href={action.href}
-          className="rounded-sm text-xs font-medium text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="rounded-sm text-xs font-medium text-primary-text hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
           {action.label}
         </Link>
@@ -37,7 +37,10 @@ export function RankedList({ title, action, items, empty }: RankedListProps) {
       ) : (
         <ol className="mt-3 divide-y divide-border">
           {items.map((item, index) => (
-            <li key={item.key} className="py-2.5 first:pt-0 last:pb-0">
+            <li
+              key={item.key}
+              className="-mx-2 px-2 py-2.5 transition-colors duration-150 hover:bg-accent/70 motion-reduce:transition-none dark:hover:bg-white/[0.045]"
+            >
               <div className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
@@ -48,7 +51,7 @@ export function RankedList({ title, action, items, empty }: RankedListProps) {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={item.href}
-                    className="line-clamp-1 rounded-sm text-sm font-medium hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="line-clamp-1 rounded-sm text-sm font-medium hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     {item.name}
                   </Link>
@@ -58,7 +61,7 @@ export function RankedList({ title, action, items, empty }: RankedListProps) {
                   {item.share !== undefined && (
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 block h-1 overflow-hidden rounded-full bg-white/6"
+                      className="mt-1.5 block h-1 overflow-hidden rounded-full bg-foreground/8"
                     >
                       <span
                         className="block h-full rounded-full bg-(--chart-1)/80"

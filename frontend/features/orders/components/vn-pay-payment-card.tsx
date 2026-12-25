@@ -58,7 +58,7 @@ export function VnPayPaymentCard({
         className="flex items-start gap-3 tile-3d p-4 text-sm text-foreground sm:p-5"
       >
         <InfoIcon
-          className="mt-0.5 size-5 shrink-0 text-primary"
+          className="mt-0.5 size-5 shrink-0 text-primary-text"
           aria-hidden="true"
         />
         <div className="min-w-0 space-y-1">
@@ -123,7 +123,7 @@ export function VnPayPaymentCard({
     >
       <div className="flex items-start gap-2.5">
         <CreditCardIcon
-          className="mt-0.5 size-5 shrink-0 text-primary"
+          className="mt-0.5 size-5 shrink-0 text-primary-text"
           aria-hidden="true"
         />
         <div className="min-w-0 space-y-1">

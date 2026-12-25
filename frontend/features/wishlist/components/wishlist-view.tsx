@@ -197,7 +197,7 @@ export function WishlistView({
           href={getAccountHref(locale)}
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "min-h-11 w-full bg-white px-4 sm:min-h-10 sm:w-auto",
+            "min-h-11 w-full bg-card px-4 sm:min-h-10 sm:w-auto",
           )}
         >
           <ArrowLeftIcon className="size-4" aria-hidden="true" />
@@ -245,7 +245,7 @@ export function WishlistView({
             type="button"
             variant="outline"
             onClick={handleRetry}
-            className="min-h-11 w-full cursor-pointer bg-white px-5 sm:min-h-10 sm:w-auto"
+            className="min-h-11 w-full cursor-pointer bg-card px-5 sm:min-h-10 sm:w-auto"
           >
             {labels.retry}
           </Button>
@@ -254,7 +254,7 @@ export function WishlistView({
 
       {state.kind === "ready" && visibleProducts.length === 0 && (
         <section className="space-y-4 tile-3d px-6 py-12 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-primary">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-primary-text">
             <HeartIcon className="size-7" aria-hidden="true" />
           </div>
           <div className="mx-auto max-w-md space-y-1.5">

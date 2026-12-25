@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="296" cy="356" rx="178" ry="14" fill="#000000" opacity="0.08"/>
+
+  <!-- Self-test receipt emerging upward -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 206 206 V 44 L 222 54 L 238 44 L 254 54 L 270 44 L 286 54 L 302 44 L 318 54 L 334 44 L 350 54 L 366 44 L 382 54 L 386 48 V 206 Z" fill="#ffffff"/>
+    <rect x="248" y="66" width="96" height="8" rx="4" fill="#c9d1da" stroke="none"/>
+    <line x1="226" y1="88" x2="366" y2="88" stroke="#dfe4ea" stroke-width="3"/>
+    <line x1="226" y1="104" x2="340" y2="104" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="226" y1="118" x2="354" y2="118" stroke="#c9d1da" stroke-width="4"/>
+    <!-- Highlight band behind IP address -->
+    <rect x="220" y="130" width="152" height="28" rx="6" fill="#ffd6da" stroke="none"/>
+    <line x1="226" y1="172" x2="348" y2="172" stroke="#c9d1da" stroke-width="4"/>
+    <line x1="226" y1="186" x2="322" y2="186" stroke="#c9d1da" stroke-width="4"/>
+  </g>
+  <text x="296" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#2b2f36">192.168.1.100</text>
+
+  <!-- Printer front view -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="196" width="312" height="150" rx="16" fill="#3a3f47"/>
+    <path d="M 156 196 H 436 A 16 16 0 0 1 452 212 V 252 H 140 V 212 A 16 16 0 0 1 156 196 Z" fill="#50565f"/>
+    <!-- Paper exit slot -->
+    <rect x="196" y="202" width="200" height="10" rx="4" fill="#2b2f36"/>
+    <!-- Status LEDs -->
+    <circle cx="176" cy="284" r="6" fill="#dfe4ea" stroke="none"/>
+    <circle cx="200" cy="284" r="6" fill="#c9d1da" stroke="none"/>
+    <!-- Front decorative line -->
+    <line x1="164" y1="316" x2="346" y2="316" stroke="#50565f" stroke-width="4"/>
+    <!-- Feet -->
+    <rect x="166" y="346" width="28" height="8" rx="3" fill="#2b2f36"/>
+    <rect x="398" y="346" width="28" height="8" rx="3" fill="#2b2f36"/>
+  </g>
+
+  <!-- Attention halo and red FEED button -->
+  <circle cx="404" cy="282" r="28" fill="#ffd6da"/>
+  <rect x="386" y="266" width="36" height="32" rx="8" fill="#d70018" stroke="#2b2f36" stroke-width="3"/>
+  <!-- Small up-arrow icon inside FEED button -->
+  <polyline points="397,286 404,278 411,286" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Press emphasis arcs -->
+  <path d="M 374 260 A 38 38 0 0 1 392 246" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 418 246 A 38 38 0 0 1 434 260" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Simple flat hand pressing FEED button -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 556 322 L 502 322 C 478 322 464 310 456 296 L 414 288 C 404 286 402 272 414 270 L 466 270 C 464 256 476 248 488 254 L 510 264 C 522 270 538 272 556 272 Z" fill="#f1c9a5"/>
+    <line x1="472" y1="292" x2="494" y2="292" stroke="#2b2f36" stroke-width="2.5"/>
+    <line x1="478" y1="306" x2="498" y2="306" stroke="#2b2f36" stroke-width="2.5"/>
+    <!-- Cuff -->
+    <rect x="546" y="266" width="44" height="62" rx="6" fill="#dfe4ea"/>
+  </g>
+</svg>

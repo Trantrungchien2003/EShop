@@ -121,7 +121,7 @@ export function RepairList({ repairs, filters }: RepairListProps) {
                       <div className="min-w-0">
                         <Link
                           href={`${REPAIRS_PATH}/${item.id}`}
-                          className="font-mono text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                          className="font-mono text-sm font-semibold text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           {item.code}
                         </Link>
@@ -140,7 +140,7 @@ export function RepairList({ repairs, filters }: RepairListProps) {
                         {telHref ? (
                           <a
                             href={telHref}
-                            className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                            className="inline-flex min-h-11 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                           >
                             {item.phone}
                           </a>
@@ -205,7 +205,7 @@ export function RepairList({ repairs, filters }: RepairListProps) {
                       <TableCell>
                         <Link
                           href={`${REPAIRS_PATH}/${item.id}`}
-                          className="font-mono font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                          className="font-mono font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           {item.code}
                         </Link>
@@ -217,7 +217,7 @@ export function RepairList({ repairs, filters }: RepairListProps) {
                         {telHref ? (
                           <a
                             href={telHref}
-                            className="text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                            className="text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                           >
                             {item.phone}
                           </a>

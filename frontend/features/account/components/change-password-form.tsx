@@ -207,7 +207,7 @@ export function ChangePasswordForm({
           className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3.5 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <CheckCircle2Icon
-            className="mt-0.5 size-4 shrink-0 text-primary"
+            className="mt-0.5 size-4 shrink-0 text-primary-text"
             aria-hidden="true"
           />
           <p>{labels.passwordChanged}</p>
@@ -232,7 +232,7 @@ export function ChangePasswordForm({
             <div className="pl-6">
               <Link
                 href={getSignInHref(locale, "sign-in", getAccountHref(locale))}
-                className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="font-semibold text-primary-text underline underline-offset-4 hover:text-primary-hover-text focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 {labels.signInTab}
               </Link>

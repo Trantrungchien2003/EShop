@@ -53,7 +53,7 @@ function getErrorMessage(
 }
 
 /**
- * Heart toggle for the customer's wishlist. Uses Brand Red (`text-primary`) when
+ * Heart toggle for the customer's wishlist. Uses Brand Red (`text-primary-text`) when
  * saved; links guests to sign in with returnUrl back to the current page.
  */
 export function WishlistButton({
@@ -137,19 +137,22 @@ export function WishlistButton({
     ? cn(
         "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:min-h-10",
         saved
-          ? "border-primary bg-muted text-primary"
-          : "border-border bg-white text-foreground hover:border-[#d0d0d0] hover:text-primary",
+          ? "border-primary bg-muted text-primary-text"
+          : "border-border bg-card text-foreground hover:border-border-strong hover:text-primary-text",
       )
     : cn(
         "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none sm:size-10",
         saved
-          ? "bg-muted text-primary hover:bg-muted/80"
-          : "text-muted-foreground hover:bg-muted/70 hover:text-primary",
+          ? "bg-muted text-primary-text hover:bg-muted/80"
+          : "text-muted-foreground hover:bg-muted/70 hover:text-primary-text",
       );
 
   const heartIcon = (
     <HeartIcon
-      className={cn("size-4 shrink-0", saved && "fill-primary text-primary")}
+      className={cn(
+        "size-4 shrink-0",
+        saved && "fill-current text-primary-text",
+      )}
       aria-hidden="true"
     />
   );
@@ -199,7 +202,7 @@ export function WishlistButton({
         ) : (
           <p
             role="alert"
-            className="pointer-events-none absolute right-0 bottom-[calc(100%+6px)] z-30 w-36 rounded-lg border border-destructive/40 bg-white px-2.5 py-1.5 text-left text-xs leading-snug font-medium text-destructive shadow-md sm:w-44"
+            className="pointer-events-none absolute right-0 bottom-[calc(100%+6px)] z-30 w-36 rounded-lg border border-destructive/40 bg-card px-2.5 py-1.5 text-left text-xs leading-snug font-medium text-destructive shadow-md sm:w-44"
           >
             {errorMessage}
           </p>

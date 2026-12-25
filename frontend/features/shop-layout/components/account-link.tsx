@@ -46,7 +46,7 @@ type AccountLinkProps = {
 };
 
 const LINK_CLASS =
-  "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5";
+  "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:outline-none motion-reduce:transition-none sm:min-h-10 sm:min-w-10 lg:px-2.5";
 
 /**
  * "Sign in / Register" for guests and an account menu (account, wishlist, sign out)
@@ -114,7 +114,7 @@ export function AccountLink({ locale, labels }: AccountLinkProps) {
           aria-controls={isOpen ? menuId : undefined}
           aria-label={labels.account}
           onClick={() => setIsOpen((open) => !open)}
-          className={cn(LINK_CLASS, isOpen && "bg-white/20")}
+          className={cn(LINK_CLASS, isOpen && "bg-white/18")}
         >
           <CircleUserRoundIcon className="size-5 shrink-0" aria-hidden="true" />
           <span className="hidden lg:inline" aria-hidden="true">
@@ -149,10 +149,10 @@ export function AccountLink({ locale, labels }: AccountLinkProps) {
                 <Link
                   href={getAccountHref(locale)}
                   onClick={() => setIsOpen(false)}
-                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+                  className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
                 >
                   <CircleUserRoundIcon
-                    className="size-4 shrink-0 text-primary"
+                    className="size-4 shrink-0 text-primary-text"
                     aria-hidden="true"
                   />
                   <span>{labels.account}</span>
@@ -163,17 +163,17 @@ export function AccountLink({ locale, labels }: AccountLinkProps) {
                 <Link
                   href={getWishlistHref(locale)}
                   onClick={() => setIsOpen(false)}
-                  className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
+                  className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-10"
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
                     <HeartIcon
-                      className="size-4 shrink-0 text-primary"
+                      className="size-4 shrink-0 text-primary-text"
                       aria-hidden="true"
                     />
                     <span className="truncate">{labels.wishlist}</span>
                   </span>
                   {wishlistIds.length > 0 && (
-                    <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 text-xs font-bold price text-primary">
+                    <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 text-xs font-bold price text-primary-text">
                       {wishlistIds.length}
                     </span>
                   )}

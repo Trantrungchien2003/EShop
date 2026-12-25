@@ -237,10 +237,10 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
 
       {state.kind === "ready" && (
         <div className="space-y-6">
-          <section className="space-y-5 rounded-xl border border-emerald-200 bg-card p-6 sm:p-8">
+          <section className="space-y-5 rounded-xl border border-emerald-200 bg-card p-6 sm:p-8 dark:border-emerald-900">
             <div className="flex items-start gap-3">
               <CheckCircle2Icon
-                className="mt-0.5 size-7 shrink-0 text-emerald-600"
+                className="mt-0.5 size-7 shrink-0 text-emerald-600 dark:text-emerald-300"
                 aria-hidden="true"
               />
               <div className="min-w-0 space-y-1">
@@ -280,7 +280,7 @@ export function OrderCompleteView({ locale, labels }: OrderCompleteViewProps) {
 
             <div className="flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm text-foreground">
               <PhoneCallIcon
-                className="mt-0.5 size-5 shrink-0 text-primary"
+                className="mt-0.5 size-5 shrink-0 text-primary-text"
                 aria-hidden="true"
               />
               <p className="font-medium">{labels.callNotice}</p>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="320" cy="360" rx="260" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Subtle rear wall reference on right -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="530" y="64" width="44" height="244" rx="4" fill="#eef1f4"/>
+    <line x1="544" y1="90" x2="560" y2="90" stroke="#c9d1da" stroke-width="3"/>
+    <line x1="544" y1="110" x2="560" y2="110" stroke="#c9d1da" stroke-width="3"/>
+    <line x1="544" y1="130" x2="560" y2="130" stroke="#c9d1da" stroke-width="3"/>
+  </g>
+
+  <!-- Clearance highlight zone behind POS terminal -->
+  <rect x="372" y="128" width="146" height="176" rx="10" fill="#ffd6da" opacity="0.55"/>
+  <line x1="372" y1="128" x2="372" y2="304" stroke="#d70018" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <line x1="518" y1="128" x2="518" y2="304" stroke="#d70018" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+  <!-- Light wood counter surface -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="308" width="512" height="26" rx="6" fill="#e9d8c2"/>
+    <rect x="78" y="334" width="484" height="18" rx="4" fill="#d9c3a3"/>
+    <line x1="106" y1="320" x2="184" y2="320" stroke="#d9c3a3" stroke-width="3"/>
+    <line x1="396" y1="320" x2="488" y2="320" stroke="#d9c3a3" stroke-width="3"/>
+  </g>
+
+  <!-- Desktop POS terminal in gentle 3/4 side view facing left -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base resting on counter -->
+    <rect x="172" y="286" width="184" height="22" rx="8" fill="#3a3f47"/>
+    <!-- Angled stand neck -->
+    <polygon points="236,286 286,286 334,186 288,186" fill="#50565f"/>
+    <polygon points="286,286 306,286 346,192 334,186" fill="#3a3f47"/>
+
+    <!-- Rear housing of screen -->
+    <path d="M 224 108 L 326 118 C 350 122 362 142 356 168 L 344 218 C 338 238 320 246 296 242 L 204 226 Z" fill="#50565f"/>
+    <!-- Rear ventilation slots -->
+    <line x1="322" y1="146" x2="342" y2="150" stroke="#2b2f36" stroke-width="3"/>
+    <line x1="319" y1="158" x2="339" y2="162" stroke="#2b2f36" stroke-width="3"/>
+    <line x1="316" y1="170" x2="336" y2="174" stroke="#2b2f36" stroke-width="3"/>
+
+    <!-- Tilted touchscreen bezel facing left-front -->
+    <polygon points="122,92 240,104 282,250 162,236" fill="#3a3f47"/>
+    <!-- Glass screen face -->
+    <polygon points="136,104 230,114 268,236 172,224" fill="#cfe6f7"/>
+    <!-- Screen glare -->
+    <polygon points="146,106 176,109 194,226 174,224" fill="#ffffff" opacity="0.55" stroke="none"/>
+  </g>
+
+  <!-- Red double-headed arrow indicating clearance space behind POS -->
+  <line x1="388" y1="210" x2="502" y2="210" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="376,210 394,200 394,220" fill="#d70018"/>
+  <polygon points="514,210 496,200 496,220" fill="#d70018"/>
+</svg>

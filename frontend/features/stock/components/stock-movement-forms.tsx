@@ -584,7 +584,7 @@ export function StockMovementForms({
                       type="button"
                       disabled={busy}
                       onClick={clearRemovalSelection}
-                      className="inline-flex min-h-11 items-center text-xs font-medium text-primary hover:underline sm:min-h-0"
+                      className="inline-flex min-h-11 items-center text-xs font-medium text-primary-text hover:underline sm:min-h-0"
                     >
                       Bỏ chọn tất cả
                     </button>
@@ -618,7 +618,7 @@ export function StockMovementForms({
                   aria-describedby={
                     removalSerialError ? removalSerialErrorId : undefined
                   }
-                  className="max-h-60 overflow-y-auto rounded-md border border-border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="max-h-60 overflow-y-auto rounded-md border border-border focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   {inStockSerials.length === 0 ? (
                     <p className="p-4 text-center text-sm text-muted-foreground">
@@ -647,7 +647,7 @@ export function StockMovementForms({
                                   event.target.checked,
                                 )
                               }
-                              className="size-4 shrink-0 rounded border border-input accent-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                              className="ui-checkbox"
                             />
                             <span className="min-w-0 font-mono break-all">
                               {serial}
