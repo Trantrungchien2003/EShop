@@ -173,26 +173,23 @@
   box-shadow: var(--admin-glow);
 }
 
-/* The admin sign-in page: a still red glow at the top of the dark page. */
+/* The admin sign-in page: deep warm dark cosmic backdrop with dark-red and burnt-orange glows. */
 .admin-sign-in-backdrop {
-  background:
+  background-color: #0a0606;
+  background-image:
+    radial-gradient(52rem 40rem at 8% 8%, rgb(59 0 7 / 0.85), transparent 68%),
     radial-gradient(
-      56rem 32rem at 50% -8rem,
-      rgb(215 0 24 / 0.24),
-      transparent 70%
-    ),
-    radial-gradient(
-      28rem 20rem at 100% 100%,
-      rgb(215 0 24 / 0.08),
-      transparent 70%
-    ),
-    var(--background);
+      46rem 36rem at 94% 94%,
+      rgb(122 42 0 / 0.38),
+      transparent 68%
+    );
 }
 
 /*
  * Floating-label field, adapted from Uiverse.io by alexruix (MIT, see THIRD_PARTY_NOTICES.md): the label sits in the
  * field and moves up when the field has focus or a value. It stays a real <label>, so it is always visible and named.
  * The input needs placeholder=" " for :placeholder-shown.
+ * Uses explicit light-surface colors because admin <html> carries `dark admin-theme`.
  */
 .admin-float-field {
   position: relative;
@@ -201,11 +198,14 @@
 .admin-float-field > input {
   width: 100%;
   height: 3.25rem;
-  padding: 1.35rem 0.875rem 0.4rem;
-  border: 1.5px solid var(--input);
-  border-radius: 0.75rem;
-  background: rgb(255 255 255 / 0.03);
-  color: var(--foreground);
+  padding: 1.35rem 0.125rem 0.4rem;
+  border: 0;
+  /* 3.4:1 on white, so the field can be told apart without focus (WCAG 1.4.11). */
+  border-bottom: 1px solid #8a8a8a;
+  border-radius: 0;
+  background: transparent;
+  color: #171717;
+  color-scheme: light;
   font-size: 1rem;
   transition:
     border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -213,33 +213,34 @@
 }
 
 .admin-float-field > input:hover {
-  border-color: rgb(255 255 255 / 0.28);
+  border-bottom-color: #525252;
 }
 
 .admin-float-field > input:focus {
   /* Transparent rather than none, so forced-colors mode still draws it. */
   outline: 2px solid transparent;
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px rgb(255 92 106 / 0.22);
+  border-bottom-color: #d70018;
+  box-shadow: 0 1px 0 0 #d70018;
 }
 
 .admin-float-field > input:autofill {
-  -webkit-text-fill-color: var(--foreground);
-  box-shadow: inset 0 0 0 100px var(--popover);
-  caret-color: var(--foreground);
+  -webkit-text-fill-color: #171717;
+  box-shadow: inset 0 0 0 100px #ffffff;
+  caret-color: #171717;
 }
 
 .admin-float-field > input:autofill:focus {
   box-shadow:
-    inset 0 0 0 100px var(--popover),
-    0 0 0 3px rgb(255 92 106 / 0.22);
+    inset 0 0 0 100px #ffffff,
+    0 1px 0 0 #d70018;
 }
 
 .admin-float-field > label {
   position: absolute;
-  top: 50%;
-  left: 0.875rem;
-  color: var(--muted-foreground);
+  top: 55%;
+  left: 0.125rem;
+  color: #737373;
+  font-size: 1rem;
   pointer-events: none;
   transform-origin: left center;
   translate: 0 -50%;
@@ -252,12 +253,12 @@
 .admin-float-field
   > input:is(:focus, :not(:placeholder-shown), :autofill)
   + label {
-  top: 0.95rem;
-  scale: 0.8;
+  top: 0.55rem;
+  scale: 0.78;
 }
 
 .admin-float-field > input:focus + label {
-  color: var(--primary-text);
+  color: #d70018;
 }
 
 @media (prefers-reduced-motion: reduce) {

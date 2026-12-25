@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { CosmicBackdrop } from "@/features/auth/components/cosmic-backdrop";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getSafeReturnUrl } from "@/lib/auth/sign-in-url";
@@ -12,10 +13,14 @@ type SignInPageProps = PageProps<"/admin/sign-in">;
 
 export default function SignInPage({ searchParams }: SignInPageProps) {
   return (
-    <main className="admin-sign-in-backdrop flex min-h-dvh items-center justify-center p-4">
-      <Suspense>
-        <SignIn searchParams={searchParams} />
-      </Suspense>
+    <main className="admin-sign-in-backdrop relative flex min-h-dvh w-full items-center justify-center overflow-x-clip px-4 pt-6 pb-20 sm:p-6">
+      <div className="relative z-10 flex w-full justify-center">
+        <Suspense>
+          <SignIn searchParams={searchParams} />
+        </Suspense>
+      </div>
+      {/* After the form, so screen readers and the Tab key reach the form before the effects button. */}
+      <CosmicBackdrop />
     </main>
   );
 }
