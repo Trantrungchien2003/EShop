@@ -8,15 +8,18 @@ import {
   CreditCardIcon,
   QrCodeIcon,
   ShoppingBagIcon,
+  UserRoundIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { EmailConfirmationNotice } from "@/components/email-confirmation-notice";
 import { SelectField } from "@/components/select-field";
 import { TextField } from "@/components/text-field";
 import { TextareaField } from "@/components/textarea-field";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
+import { getSignInHref } from "@/lib/account/account-paths";
 import { useCustomerSession } from "@/lib/account/use-customer-session";
 import { isValidVietnamPhone } from "@/lib/contact-validation";
 import {
@@ -82,6 +85,8 @@ type PriceChangeNotice = {
   newTotal: number;
 };
 
+type SubmitAuthError = "signInRequired" | "emailNotConfirmed" | null;
+
 function serializeCartItems(items: readonly CartItem[]): string {
   return items.map((item) => `${item.productId}:${item.quantity}`).join(",");
 }
@@ -138,6 +143,7 @@ export function CheckoutView({
   const [hasPrefilled, setHasPrefilled] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<CheckoutFieldErrors>({});
   const [generalError, setGeneralError] = useState<string | null>(null);
+  const [submitAuthError, setSubmitAuthError] = useState<SubmitAuthError>(null);
   const [priceChange, setPriceChange] = useState<PriceChangeNotice | null>(
     null,
   );
@@ -167,6 +173,7 @@ export function CheckoutView({
   const requestIdStateRef = useRef<RequestIdState | null>(null);
   const priceAlertRef = useRef<HTMLDivElement>(null);
   const discountAlertRef = useRef<HTMLDivElement>(null);
+  const authAlertRef = useRef<HTMLDivElement>(null);
 
   const customerNameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -211,6 +218,7 @@ export function CheckoutView({
         setSubmitDiscountError(null);
         setSubmitting(false);
         setIsRedirecting(false);
+        setSubmitAuthError(null);
         setPriceChange(null);
         setUnavailableAfterSubmit(false);
         setRefreshNonce((nonce) => nonce + 1);
@@ -308,6 +316,12 @@ export function CheckoutView({
       discountAlertRef.current?.focus();
     }
   }, [submitDiscountError]);
+
+  useEffect(() => {
+    if (submitAuthError) {
+      authAlertRef.current?.focus();
+    }
+  }, [submitAuthError]);
 
   function focusField(fieldName: CheckoutFieldName) {
     const map: Record<CheckoutFieldName, HTMLElement | null> = {
@@ -443,6 +457,7 @@ export function CheckoutView({
     setSubmitting(true);
     setFieldErrors({});
     setGeneralError(null);
+    setSubmitAuthError(null);
     setPriceChange(null);
     setSubmitDiscountError(null);
 
@@ -463,6 +478,16 @@ export function CheckoutView({
 
     submittingRef.current = false;
     setSubmitting(false);
+
+    if (result.status === "signInRequired") {
+      setSubmitAuthError("signInRequired");
+      return;
+    }
+
+    if (result.status === "emailNotConfirmed") {
+      setSubmitAuthError("emailNotConfirmed");
+      return;
+    }
 
     if (result.status === "invalid") {
       const mappedCodes = mapServerCheckoutErrors(result.errors);
@@ -533,7 +558,11 @@ export function CheckoutView({
   const hasLoadError = !isEmpty && fetchState.errorKey === requestKey;
   const summary = fetchState.summary;
 
-  if (!isEmpty && summary === null && !hasLoadError) {
+  if (
+    !isEmpty &&
+    !hasLoadError &&
+    (summary === null || (summary.canCheckOut && session.status === "loading"))
+  ) {
     return <CheckoutPageSkeleton />;
   }
 
@@ -678,7 +707,110 @@ export function CheckoutView({
             </Link>
           </div>
         </section>
-      ) : summary !== null ? (
+      ) : summary !== null && session.status === "guest" ? (
+        <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
+          <div className="min-w-0 space-y-4">
+            <section className="space-y-5 rounded-xl border border-border bg-card p-6">
+              <div className="flex items-start gap-3">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text">
+                  <UserRoundIcon className="size-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <h2 className="text-lg font-semibold text-foreground">
+                    {labels.signInRequiredHeading}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {labels.signInRequiredDescription}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href={getSignInHref(locale, "sign-in", `/${locale}/checkout`)}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "min-h-11 w-full px-6 text-base font-semibold sm:w-auto",
+                  )}
+                >
+                  {labels.account.signInTab}
+                </Link>
+                <Link
+                  href={getSignInHref(
+                    locale,
+                    "register",
+                    `/${locale}/checkout`,
+                  )}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "min-h-11 w-full px-6 sm:w-auto",
+                  )}
+                >
+                  {labels.account.createAccount}
+                </Link>
+              </div>
+            </section>
+
+            <div>
+              <Link
+                href={`/${locale}/cart`}
+                className="inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+              >
+                {labels.backToCart}
+              </Link>
+            </div>
+          </div>
+
+          <CheckoutSummary
+            summary={summary}
+            currency={currency}
+            labels={labels}
+            discountCodeInput={discountCodeInput}
+            discountCodeError={summaryDiscountError}
+            isApplyingDiscountCode={isUpdatingSummary}
+            onDiscountCodeInputChange={handleDiscountCodeInputChange}
+            onApplyDiscountCode={handleApplyDiscountCode}
+            onRemoveDiscountCode={handleRemoveDiscountCode}
+            className="min-w-0 lg:sticky lg:top-[calc(var(--shop-sticky-h)+1.5rem)]"
+          />
+        </div>
+      ) : summary !== null &&
+        session.status === "signedIn" &&
+        !session.customer.emailConfirmed ? (
+        <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
+          <div className="min-w-0 space-y-4">
+            <EmailConfirmationNotice
+              locale={locale}
+              email={session.customer.email}
+              returnUrl={`/${locale}/checkout`}
+              labels={labels.account.emailConfirmation}
+              headingAs="h2"
+            />
+
+            <div>
+              <Link
+                href={`/${locale}/cart`}
+                className="inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-9"
+              >
+                {labels.backToCart}
+              </Link>
+            </div>
+          </div>
+
+          <CheckoutSummary
+            summary={summary}
+            currency={currency}
+            labels={labels}
+            discountCodeInput={discountCodeInput}
+            discountCodeError={summaryDiscountError}
+            isApplyingDiscountCode={isUpdatingSummary}
+            onDiscountCodeInputChange={handleDiscountCodeInputChange}
+            onApplyDiscountCode={handleApplyDiscountCode}
+            onRemoveDiscountCode={handleRemoveDiscountCode}
+            className="min-w-0 lg:sticky lg:top-[calc(var(--shop-sticky-h)+1.5rem)]"
+          />
+        </div>
+      ) : summary !== null && session.status === "signedIn" ? (
         <form
           method="post"
           noValidate
@@ -691,11 +823,7 @@ export function CheckoutView({
                 {labels.contactSection}
               </legend>
 
-              <CheckoutAccountHint
-                locale={locale}
-                session={session}
-                labels={labels.account}
-              />
+              <CheckoutAccountHint session={session} labels={labels.account} />
 
               <TextField
                 ref={customerNameRef}
@@ -994,6 +1122,55 @@ export function CheckoutView({
                     newTotal: formatPrice(priceChange.newTotal, currency),
                   })}
                 </p>
+              </div>
+            )}
+
+            {submitAuthError === "signInRequired" && (
+              <div
+                ref={authAlertRef}
+                tabIndex={-1}
+                role="alert"
+                className="space-y-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm font-medium text-destructive focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex items-start gap-3">
+                  <AlertTriangleIcon
+                    className="mt-0.5 size-5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <p className="min-w-0">{labels.signInRequiredSubmitError}</p>
+                </div>
+                <div className="pl-8">
+                  <Link
+                    href={getSignInHref(
+                      locale,
+                      "sign-in",
+                      `/${locale}/checkout`,
+                    )}
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "min-h-11 bg-card text-foreground sm:min-h-9",
+                    )}
+                  >
+                    {labels.account.signInTab}
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {submitAuthError === "emailNotConfirmed" && (
+              <div
+                ref={authAlertRef}
+                tabIndex={-1}
+                role="alert"
+                className="focus:outline-none focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <EmailConfirmationNotice
+                  locale={locale}
+                  email={session.customer.email}
+                  returnUrl={`/${locale}/checkout`}
+                  labels={labels.account.emailConfirmation}
+                  headingAs="p"
+                />
               </div>
             )}
 

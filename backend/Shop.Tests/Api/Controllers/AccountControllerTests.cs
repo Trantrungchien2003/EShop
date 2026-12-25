@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Application.Carts;
@@ -11,6 +13,7 @@ using Shop.Application.Orders;
 using Shop.Application.Users;
 using Shop.Domain.Common;
 using Shop.Domain.Orders;
+using Shop.Infrastructure;
 using Shop.Infrastructure.Notifications;
 using Shop.Infrastructure.Persistence;
 using static Shop.Tests.Api.CustomerApiFixture;
@@ -20,6 +23,10 @@ namespace Shop.Tests.Api.Controllers;
 public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<CustomerApiFixture>
 {
     private const string NewPassword = "a brand new passphrase";
+
+    private static readonly Uri _confirm = new("/api/account/confirm-email", UriKind.Relative);
+
+    private static readonly Uri _resend = new("/api/account/confirm-email/resend", UriKind.Relative);
 
     private static readonly Uri _signIn = new("/api/account/sign-in", UriKind.Relative);
 
@@ -55,6 +62,8 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var customer = await response.Content.ReadFromJsonAsync<CustomerDto>();
         Assert.Equal(new CustomerDto("Nguyễn Văn A", email, "0912345678"), customer);
+        Assert.False(customer!.EmailConfirmed);
+        Assert.Contains((email, Language.Vi), api.Notifications.EmailConfirmations);
         var cookie = Assert.Single(response.Headers.GetValues("Set-Cookie"));
         Assert.StartsWith("EShop.Customer=", cookie, StringComparison.Ordinal);
         Assert.Contains("; secure", cookie, StringComparison.OrdinalIgnoreCase);
@@ -88,10 +97,10 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
 
         using var invalid = await client.PostAsJsonAsync(
             RegisterPath,
-            new RegisterCustomerRequest(" ", "not-an-email", "12", Password, HasConsented: false, RememberMe: false));
+            new RegisterCustomerRequest(" ", "not-an-email", "12", Password, HasConsented: false, RememberMe: false), _jsonOptions);
         using var shortPassword = await client.PostAsJsonAsync(
             RegisterPath,
-            new RegisterCustomerRequest("Trần B", NewEmail(), null, "too short", HasConsented: true, RememberMe: false));
+            new RegisterCustomerRequest("Trần B", NewEmail(), null, "too short", HasConsented: true, RememberMe: false), _jsonOptions);
 
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
         var errors = await ReadErrorsAsync(invalid);
@@ -299,15 +308,94 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
     }
 
     [Fact]
+    public async Task ConfirmationKeepsTheSessionAndStopsResendsAsync()
+    {
+        using var client = api.CreateHttpsClient();
+        var email = "test+" + NewEmail();
+        using var guest = api.CreateHttpsClient();
+        using var unauthorized = await guest.PostAsJsonAsync(_resend, new { language = "vi" });
+        Assert.Equal(HttpStatusCode.Unauthorized, unauthorized.StatusCode);
+
+        using var registration = await client.PostAsJsonAsync(RegisterPath, new
+        {
+            fullName = "Test Customer",
+            email,
+            password = Password,
+            hasConsented = true,
+            language = "en",
+        });
+        Assert.Equal(HttpStatusCode.Created, registration.StatusCode);
+        Assert.False((await registration.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("emailConfirmed").GetBoolean());
+        Assert.Contains((email, Language.En), api.Notifications.EmailConfirmations);
+        using var resend = await client.PostAsJsonAsync(_resend, new { language = "vi" });
+        Assert.Equal(HttpStatusCode.NoContent, resend.StatusCode);
+        Assert.Contains((email, Language.Vi), api.Notifications.EmailConfirmations);
+
+        var link = await SendConfirmationAsync(email);
+        Assert.Equal(email, link.Email);
+        using var confirmed = await client.PostAsJsonAsync(_confirm, link);
+        Assert.Equal(HttpStatusCode.NoContent, confirmed.StatusCode);
+        Assert.True((await client.GetFromJsonAsync<CustomerDto>(_me))!.EmailConfirmed);
+        using var repeat = await guest.PostAsJsonAsync(_confirm, link);
+        Assert.Equal(HttpStatusCode.NoContent, repeat.StatusCode);
+        // A confirmed account still needs a valid token, so a made-up one cannot reveal that the email has an account.
+        using var guessed = await guest.PostAsJsonAsync(_confirm, link with { Token = "bad" });
+        Assert.Equal(["invalidToken"], (await ReadErrorsAsync(guessed))["token"]);
+        using var skipped = await client.PostAsJsonAsync(_resend, new { language = "en" });
+        Assert.Equal(HttpStatusCode.NoContent, skipped.StatusCode);
+        Assert.Equal(2, api.Notifications.EmailConfirmations.Count(item => item.Email == email));
+        await using var scope = api.Services.CreateAsyncScope();
+        var jobs = scope.ServiceProvider.GetRequiredService<NotificationJobs>();
+        await jobs.SendEmailConfirmationAsync(email, Language.En, CancellationToken.None);
+        Assert.Single(api.SentEmails.Messages, item => item.To == email);
+    }
+
+    [Fact]
+    public async Task InvalidUnknownStaffAndExpiredLinksHaveTheSameErrorAsync()
+    {
+        var email = await RegisterNewAsync();
+        var link = await SendConfirmationAsync(email);
+        var staff = ApiFixture.EmailFor(RoleNames.Sales);
+        using var client = api.CreateHttpsClient();
+        foreach (var invalid in new[] { link with { Token = "bad" }, link with { Email = NewEmail() }, link with { Email = staff } })
+        {
+            using var response = await client.PostAsJsonAsync(_confirm, invalid);
+            Assert.Equal(["invalidToken"], (await ReadErrorsAsync(response))["token"]);
+        }
+
+        Assert.False(await api.Services.ConfirmCustomerEmailAsync(staff));
+        Assert.False(await api.Services.ConfirmCustomerEmailAsync(NewEmail()));
+        await using var factory = api.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            services.PostConfigure<DataProtectionTokenProviderOptions>("EmailConfirmationTokenProvider", options =>
+            {
+                Assert.Equal(TimeSpan.FromHours(24), options.TokenLifespan);
+                options.TokenLifespan = TimeSpan.Zero;
+            })));
+        using var expiredClient = factory.CreateClient();
+        using var expired = await expiredClient.PostAsJsonAsync(_confirm, link);
+        Assert.Equal(["invalidToken"], (await ReadErrorsAsync(expired))["token"]);
+        using var valid = await client.PostAsJsonAsync(_confirm, link);
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode);
+    }
+
+    private async Task<ConfirmEmailRequest> SendConfirmationAsync(string email)
+    {
+        await using var scope = api.Services.CreateAsyncScope();
+        var jobs = scope.ServiceProvider.GetRequiredService<NotificationJobs>();
+        await jobs.SendEmailConfirmationAsync(email, Language.En, CancellationToken.None);
+        var message = Assert.Single(api.SentEmails.Messages, item => item.To == email);
+        Assert.Contains("24 hours", message.TextBody, StringComparison.Ordinal);
+        var link = ReadAccountLink(message, "/en/confirm-email");
+        return new(link.Email, link.Token);
+    }
+
+    [Fact]
     public async Task OrdersPlacedWhileSignedInStayInThatAccountOnlyAsync()
     {
         var productId = await api.CreateProductAsync();
-        using var customer = await api.CreateSignedInCustomerAsync();
+        using var customer = await api.CreateConfirmedCustomerAsync();
         using var other = await api.CreateSignedInCustomerAsync();
-        using var guest = api.CreateHttpsClient();
-
         var code = await PlaceOrderAsync(customer, productId);
-        var guestCode = await PlaceOrderAsync(guest, productId);
 
         var orders = await customer.GetFromJsonAsync<CustomerOrderSummaryDto[]>(_orders, _jsonOptions);
         var order = Assert.Single(orders!);
@@ -321,7 +409,6 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         using var detail = await customer.GetAsync(OrderPath(code));
         Assert.Equal(HttpStatusCode.OK, detail.StatusCode);
         Assert.Equal(code, (await detail.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions))!.Code);
-        Assert.Equal(HttpStatusCode.NotFound, (await customer.GetAsync(OrderPath(guestCode))).StatusCode);
         Assert.Empty((await other.GetFromJsonAsync<CustomerOrderSummaryDto[]>(_orders, _jsonOptions))!);
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync(OrderPath(code))).StatusCode);
     }
@@ -333,6 +420,7 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         var email = NewEmail();
         using var client = api.CreateHttpsClient();
         (await RegisterAsync(client, email, phone: "+84 987 222 333")).Dispose();
+        await api.ConfirmCustomerAsync(email);
         var code = await PlaceOrderAsync(client, productId);
         using var sales = await api.CreateSignedInClientAsync(RoleNames.Sales);
         var notes = new Uri("/api/admin/customers/notes", UriKind.Relative);
@@ -432,6 +520,11 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
 
         var message = Assert.Single(api.SentEmails.Messages, item => item.To == email);
         var page = language == Language.En ? "/en/reset-password" : "/vi/reset-password";
+        return (message, ReadAccountLink(message, page));
+    }
+
+    private static (string Email, string Token) ReadAccountLink(EmailMessage message, string page)
+    {
         var line = Assert.Single(
             message.TextBody.Split('\n', StringSplitOptions.TrimEntries),
             item => item.StartsWith($"https://shop.example{page}#", StringComparison.Ordinal));
@@ -439,6 +532,6 @@ public class AccountControllerTests(CustomerApiFixture api) : IClassFixture<Cust
             .Select(pair => pair.Split('=', 2))
             .ToDictionary(pair => pair[0], pair => Uri.UnescapeDataString(pair[1]));
         Assert.Contains($"href=\"{WebUtility.HtmlEncode(line)}\"", message.HtmlBody, StringComparison.Ordinal);
-        return (message, (values["email"], values["token"]));
+        return (values["email"], values["token"]);
     }
 }

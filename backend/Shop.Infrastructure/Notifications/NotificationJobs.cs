@@ -307,13 +307,45 @@ public class NotificationJobs(
             ? "If you did not ask for this, ignore this email: your password stays the same."
             : "Nếu bạn không yêu cầu, hãy bỏ qua email này: mật khẩu của bạn vẫn giữ nguyên.";
 
+        await SendAccountLinkAsync(user.Email, subject, lines, resetUrl, ignore, cancellationToken);
+    }
+
+    public async Task SendEmailConfirmationAsync(string email, Language language, CancellationToken cancellationToken)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        if (user?.Email is null || user.EmailConfirmed || (await userManager.GetRolesAsync(user)).Count > 0)
+        {
+            return;
+        }
+
+        var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
+        var isEnglish = language == Language.En;
+        var url = BuildUrl(string.Concat(
+            isEnglish ? "/en/confirm-email#email=" : "/vi/confirm-email#email=",
+            Uri.EscapeDataString(user.Email),
+            "&token=",
+            Uri.EscapeDataString(token)));
+        var hours = (int)CustomerAccountService.ConfirmationLinkLifetime.TotalHours;
+        var subject = isEnglish ? "Confirm your email" : "Xác nhận email";
+        string[] lines = isEnglish
+            ? ["Hello,", $"To place orders, confirm {user.Email} using this link within {hours} hours:"]
+            : ["Xin chào,", $"Để đặt hàng, hãy xác nhận {user.Email} qua liên kết sau trong vòng {hours} giờ:"];
+        var ignore = isEnglish
+            ? "If you did not create this account, ignore this email."
+            : "Nếu bạn không tạo tài khoản này, hãy bỏ qua email này.";
+        await SendAccountLinkAsync(user.Email, subject, lines, url, ignore, cancellationToken);
+    }
+
+    private async Task SendAccountLinkAsync(
+        string email, string subject, string[] lines, string url, string ignore, CancellationToken cancellationToken)
+    {
         var text = new StringBuilder();
         foreach (var line in lines)
         {
             text.AppendLine(line);
         }
 
-        text.AppendLine(resetUrl);
+        text.AppendLine(url);
         text.AppendLine(ignore);
 
         var html = new StringBuilder();
@@ -323,12 +355,12 @@ public class NotificationJobs(
             html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(line)}</p>");
         }
 
-        html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(resetUrl)}\">{Encode(resetUrl)}</a></p>");
+        html.Append(CultureInfo.InvariantCulture, $"<p><a href=\"{Encode(url)}\">{Encode(url)}</a></p>");
         html.Append(CultureInfo.InvariantCulture, $"<p>{Encode(ignore)}</p>");
         html.Append("</body></html>");
 
         await emailSender.SendAsync(
-            new EmailMessage(user.Email, subject, text.ToString(), html.ToString()),
+            new EmailMessage(email, subject, text.ToString(), html.ToString()),
             cancellationToken);
     }
 

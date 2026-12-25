@@ -122,7 +122,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 
 | Role | Permissions |
 |---|---|
-| Guest | Browse, search, chat with AI, order, request a quote, track an order; look up warranty, submit and track repair requests (phase 3) |
+| Guest | Browse, search, chat with AI, fill the cart, request a quote, track an order; look up warranty, submit and track repair requests (phase 3). Ordering needs an account with a confirmed email (decided 2026-12-25) |
 | Registered customer | Plus saved details, order history and wishlist; later reviews |
 | Sales staff | Handle orders, leads, conversations handed over by AI, view orders awaiting serials and assign serial numbers to orders, serial lookup and repair tickets |
 | Warehouse and technical staff | Stock in and out, low-stock levels, view orders awaiting serials and assign serial numbers (without customer details), serial lookup and repair tickets |
@@ -136,7 +136,7 @@ Enforced by `.editorconfig`, .NET analyzers and architecture tests (backend), ES
 | CU-02 | Category page: filter by price, brand, connectivity, paper width, 1D/2D; sorting and paging | 1 |
 | CU-03 | Search by name, SKU or brand, ignoring accents | 1 |
 | CU-04 | Product page: photos, video, price, specs, compatibility, drivers, accessories | 1 |
-| CU-05 | Cart and guest checkout | 1 |
+| CU-05 | Cart and checkout; placing an order needs a customer account with a confirmed email (decided 2026-12-25) | 1 |
 | CU-06 | Vietnam: cash on delivery and QR bank transfer (confirmed manually) | 1 |
 | CU-07 | Order tracking by order code and phone number | 1 |
 | CU-08 | Quote request form and Zalo chat button | 1 |
@@ -358,7 +358,7 @@ All money columns are `decimal(18,2)` in VND or USD.
 - Repair notifications: a new repair ticket sends an email to staff; a customer who entered an email receives a confirmation email.
 - Compare: up to 4 products at once, kept in the browser and in the page address so a comparison can be shared; it shows whether a product is in stock, never how many.
 - Wishlist: for signed-in customers only, at most 100 products, kept with the account and deleted with it. A hidden product stays saved but is not shown until it is visible again.
-- Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Guests can still order without an account. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
+- Customer accounts: email and a password of at least 12 characters, with consent to the privacy policy. Only an account whose email is confirmed can place an order (decided by the shop on 2026-12-25): registering signs the customer in and emails a confirmation link valid for 24 hours, which they can ask for again; until they confirm, checkout asks them to. Guests still browse, fill the cart, request quotes, download PDF quotes and track an order with its code and phone number. When the shop has no outgoing email yet, an operator confirms an account with the `confirm-customer-email` command. Orders placed while signed in belong to the account, and a customer sees only their own. Staff accounts cannot sign in to the shop, and customer accounts cannot sign in to the admin area.
 - Forgotten password: the reset link is sent by email and works for 60 minutes; setting a new password signs the account out everywhere. The form answers the same whether or not the email has an account.
 - Deleting an account removes the customer's name, email, phone and password. Orders stay for the shop's records and warranty, no longer linked to any account; they still hold the delivery details given when ordering.
 - Bundle builder: the customer picks products by category; the chosen set lives in the page address, so it can be shared. Totals come from the server, as for a cart.
@@ -452,6 +452,7 @@ Order of work (decided by the shop on 2026-12-23): discount codes first.
 - [ ] With the shop's Zalo Official Account, customers who agree get order updates on Zalo (#65).
 - [x] Administrators manage customer accounts, change staff emails and delete staff, categories, brands, products and quote requests that have no history; the rest say why (#68).
 - [x] Customers and staff switch between the light and dark looks, both with WCAG AA contrast and visible focus (decided 2026-12-25).
+- [ ] Only a customer account with a confirmed email places an order; a guest is sent to sign in or register and back to checkout, and the confirmation link can be sent again (decided 2026-12-25).
 - [x] Each kind of device has an installation guide with illustrations, linked from its product pages, plus the UltraViewer guide; a video appears only once the shop approves it (decided 2026-12-25).
 
 Checked again together in a browser and with API tests on 2026-12-24, on the build that holds every phase 4 change (#66). The Zalo criterion waits for the shop's Zalo Official Account (#65).

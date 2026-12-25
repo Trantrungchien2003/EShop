@@ -7,6 +7,7 @@ const SAMPLE_CUSTOMER: Customer = {
   fullName: "Nguyễn Văn A",
   email: "customer@example.com",
   phone: "0912345678",
+  emailConfirmed: true,
 };
 
 afterEach(() => {
@@ -83,5 +84,45 @@ describe("customer-session", () => {
         status: "guest",
       });
     });
+  });
+
+  it("marks the matching signed-in customer as confirmed and refreshes from the API", async () => {
+    const unconfirmed: Customer = {
+      ...SAMPLE_CUSTOMER,
+      emailConfirmed: false,
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(unconfirmed), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(SAMPLE_CUSTOMER), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("fetch", fetchMock);
+
+    const sessionModule = await import("./customer-session");
+
+    await vi.waitFor(() => {
+      expect(sessionModule.getCustomerSessionSnapshot()).toEqual({
+        status: "signedIn",
+        customer: unconfirmed,
+      });
+    });
+
+    sessionModule.markEmailConfirmed("CUSTOMER@example.com");
+
+    expect(sessionModule.getCustomerSessionSnapshot()).toEqual({
+      status: "signedIn",
+      customer: SAMPLE_CUSTOMER,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

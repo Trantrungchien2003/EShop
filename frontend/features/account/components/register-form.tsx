@@ -171,6 +171,7 @@ export function RegisterForm({ locale, labels }: RegisterFormProps) {
       password,
       hasConsented,
       rememberMe,
+      language: locale,
     });
 
     if (result.status === "ok") {

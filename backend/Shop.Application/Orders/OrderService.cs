@@ -38,9 +38,9 @@ public class OrderService(
     /// <summary>More than any customer of this shop places; the history page shows them all on one page.</summary>
     private const int MaxCustomerOrders = 200;
 
-    /// <param name="customerId">The signed-in customer's account, which keeps the order in its history. Null for guests.</param>
+    /// <param name="customerId">The signed-in customer's account, which keeps the order in its history.</param>
     public async Task<PlaceOrderResult> PlaceAsync(
-        PlaceOrderRequest request, int? customerId, CancellationToken cancellationToken)
+        PlaceOrderRequest request, int customerId, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
 
@@ -56,7 +56,7 @@ public class OrderService(
         var normalized = DiscountCode.Normalize(request.DiscountCode);
         for (var attempt = 0; attempt < MaxCodeAttempts; attempt++)
         {
-            var level = customerId is { } id ? await customers.GetResellerLevelAsync(id) : null;
+            var level = await customers.GetResellerLevelAsync(customerId);
             var productsById = await catalog.GetCardsWithStockAsync(productIds, validated.Language, level, cancellationToken);
             var code = normalized.Length == 0 ? null : await codes.FindByCodeAsync(normalized, cancellationToken);
             var now = timeProvider.GetUtcNow();

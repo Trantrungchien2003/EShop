@@ -226,7 +226,8 @@ public class PaymentsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     {
         var request = OrderRequest() with { CountryCode = "US" };
 
-        using var response = await _anonymous.PostAsJsonAsync(new Uri("/api/orders", UriKind.Relative), request, _jsonOptions);
+        using var customer = await api.CreateConfirmedCustomerAsync();
+        using var response = await customer.PostAsJsonAsync(new Uri("/api/orders", UriKind.Relative), request, _jsonOptions);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
@@ -323,7 +324,8 @@ public class PaymentsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     private async Task<(int Id, string Code)> PlaceOrderAsync()
     {
         var request = OrderRequest();
-        using var response = await _anonymous.PostAsJsonAsync(new Uri("/api/orders", UriKind.Relative), request, _jsonOptions);
+        using var customer = await api.CreateConfirmedCustomerAsync();
+        using var response = await customer.PostAsJsonAsync(new Uri("/api/orders", UriKind.Relative), request, _jsonOptions);
         response.EnsureSuccessStatusCode();
         var tracking = (await response.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions))!;
 

@@ -24,6 +24,8 @@ internal sealed class CustomerAccountService(
     /// <summary>How long the link in a password reset email works.</summary>
     public static readonly TimeSpan ResetLinkLifetime = TimeSpan.FromMinutes(60);
 
+    public static readonly TimeSpan ConfirmationLinkLifetime = TimeSpan.FromHours(24);
+
     private readonly UserManager<User> _userManager = signInManager.UserManager;
 
     private HttpContext HttpContext => signInManager.Context;
@@ -78,6 +80,7 @@ internal sealed class CustomerAccountService(
         }
 
         await SignInCustomerAsync(user, request.RememberMe);
+        notifications.EmailConfirmationRequested(user.Email!, request.Language);
         return ToDto(user);
     }
 
@@ -188,6 +191,47 @@ internal sealed class CustomerAccountService(
         return true;
     }
 
+    public async Task ConfirmEmailAsync(ConfirmEmailRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var user = await _userManager.FindByEmailAsync(request.Email.Trim());
+        if (user is null || await IsStaffAsync(user))
+        {
+            throw InvalidLink();
+        }
+
+        // An account confirmed already still needs a valid token, so the answer never tells whether an email has one.
+        var isValid = user.EmailConfirmed
+            ? await _userManager.VerifyUserTokenAsync(
+                user,
+                _userManager.Options.Tokens.EmailConfirmationTokenProvider,
+                UserManager<User>.ConfirmEmailTokenPurpose,
+                request.Token)
+            : (await _userManager.ConfirmEmailAsync(user, request.Token)).Succeeded;
+        if (!isValid)
+        {
+            throw InvalidLink();
+        }
+    }
+
+    public async Task<bool> ResendEmailConfirmationAsync(ResendEmailConfirmationRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        if (await FindSignedInAsync() is not { } signedIn || await IsStaffAsync(signedIn.User))
+        {
+            return false;
+        }
+
+        if (!signedIn.User.EmailConfirmed)
+        {
+            notifications.EmailConfirmationRequested(signedIn.User.Email!, request.Language);
+        }
+
+        return true;
+    }
+
     public Task RequestPasswordResetAsync(ForgotPasswordRequest request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -203,13 +247,13 @@ internal sealed class CustomerAccountService(
         var user = await _userManager.FindByEmailAsync(request.Email.Trim());
         if (user is null || await IsStaffAsync(user))
         {
-            throw InvalidResetLink();
+            throw InvalidLink();
         }
 
         var result = await _userManager.ResetPasswordAsync(user, request.Token, request.NewPassword);
         if (result.Errors.Any(error => error.Code == nameof(IdentityErrorDescriber.InvalidToken)))
         {
-            throw InvalidResetLink();
+            throw InvalidLink();
         }
 
         if (!result.Succeeded)
@@ -265,9 +309,9 @@ internal sealed class CustomerAccountService(
         }
     }
 
-    private static CustomerDto ToDto(User user) => new(user.FullName ?? string.Empty, user.Email!, user.PhoneNumber, user.ResellerLevel);
+    private static CustomerDto ToDto(User user) => new(user.FullName ?? string.Empty, user.Email!, user.PhoneNumber, user.ResellerLevel, user.EmailConfirmed);
 
-    private static InvalidValueException InvalidResetLink() =>
+    private static InvalidValueException InvalidLink() =>
         new(new Dictionary<string, string[]> { ["token"] = ["invalidToken"] });
 
     private static Exception CreateFailure(IdentityResult result)

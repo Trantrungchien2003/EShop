@@ -216,6 +216,7 @@ describe("getSwitchLanguageHref", () => {
       "register",
       "forgot-password",
       "reset-password",
+      "confirm-email",
       "account",
       "account/wishlist",
     ]) {

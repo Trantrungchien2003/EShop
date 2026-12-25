@@ -33,6 +33,7 @@ const SHARED_PATHS = new Set([
   "/register",
   "/forgot-password",
   "/reset-password",
+  "/confirm-email",
   "/account",
   "/account/wishlist",
 ]);

@@ -19,6 +19,23 @@ public class AccountController(ICustomerAccountService customers, OrderService o
 
     public const string PasswordResetRateLimit = "PasswordReset";
 
+    public const string EmailConfirmationRateLimit = "EmailConfirmation";
+
+    [HttpPost("confirm-email")]
+    [AllowAnonymous]
+    [EnableRateLimiting(EmailConfirmationRateLimit)]
+    public async Task<IActionResult> ConfirmEmailAsync(ConfirmEmailRequest request)
+    {
+        await customers.ConfirmEmailAsync(request);
+        return NoContent();
+    }
+
+    [HttpPost("confirm-email/resend")]
+    [CustomerOnly]
+    [EnableRateLimiting(EmailConfirmationRateLimit)]
+    public async Task<IActionResult> ResendEmailConfirmationAsync(ResendEmailConfirmationRequest request) =>
+        await customers.ResendEmailConfirmationAsync(request) ? NoContent() : Unauthorized();
+
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting(RegisterRateLimit)]

@@ -21,6 +21,7 @@ public static class RateLimitingExtensions
         var repairsPerMinute = configuration.GetValue("RateLimits:RepairsPerMinute", 5);
         var registrationsPerMinute = configuration.GetValue("RateLimits:RegistrationsPerMinute", 5);
         var passwordResetsPerMinute = configuration.GetValue("RateLimits:PasswordResetsPerMinute", 5);
+        var emailConfirmationsPerMinute = configuration.GetValue("RateLimits:EmailConfirmationsPerMinute", 5);
         var quotePdfsPerMinute = configuration.GetValue("RateLimits:QuotePdfsPerMinute", 10);
         var chatMessagesPerMinute = configuration.GetValue("RateLimits:ChatMessagesPerMinute", 10);
         var paymentsPerMinute = configuration.GetValue("RateLimits:PaymentsPerMinute", 10);
@@ -41,6 +42,7 @@ public static class RateLimitingExtensions
             AddPerAddressLimit(options, RepairsController.LookupRateLimit, lookupsPerMinute);
             AddPerAddressLimit(options, AccountController.RegisterRateLimit, registrationsPerMinute);
             AddPerAddressLimit(options, AccountController.PasswordResetRateLimit, passwordResetsPerMinute);
+            AddPerAddressLimit(options, AccountController.EmailConfirmationRateLimit, emailConfirmationsPerMinute);
             AddPerAddressLimit(options, QuotesController.QuotePdfRateLimit, quotePdfsPerMinute);
             AddPerAddressLimit(options, Controllers.Admin.ProductsController.DraftRateLimit, configuration.GetValue("RateLimits:DescriptionDraftsPerMinute", 10));
             AddPerAddressLimit(options, ChatController.ChatRateLimit, chatMessagesPerMinute);

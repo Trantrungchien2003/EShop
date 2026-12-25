@@ -25,7 +25,7 @@ builder.Services.AddExceptionHandler<RejectedRequestHandler>();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
-var isCommandLineAction = args is ["seed" or "staff-account" or "chat-check", ..];
+var isCommandLineAction = args is ["seed" or "staff-account" or "confirm-customer-email" or "chat-check", ..];
 ChatCheckDatabase? chatCheck = null;
 if (args is ["chat-check", .. var checkArgs])
 {
@@ -80,6 +80,13 @@ switch (args)
         throw new InvalidOperationException("Sample data is only for the Development environment.");
     case ["seed", ..]:
         Console.WriteLine($"Sample products added: {await app.Services.SeedSampleDataAsync()}");
+        return;
+    case ["confirm-customer-email", var address] when await app.Services.ConfirmCustomerEmailAsync(address):
+        Console.WriteLine("Customer email confirmed.");
+        return;
+    case ["confirm-customer-email", ..]:
+        Console.Error.WriteLine("Could not confirm email. Supply the email of an existing customer account.");
+        Environment.ExitCode = 1;
         return;
     case ["staff-account", var email, var role, ..]:
         Console.WriteLine($"Password for {email}: {await app.Services.SetUpStaffAccountAsync(email, role)}");

@@ -1,6 +1,6 @@
 import type { SiteContentBundle } from "./types";
 
-const LAST_UPDATED_EN = "Last updated: 22/12/2026";
+const LAST_UPDATED_EN = "Last updated: 25/12/2026";
 
 export const CONTENT_EN: SiteContentBundle = {
   contactLabels: {
@@ -104,7 +104,7 @@ export const CONTENT_EN: SiteContentBundle = {
         {
           heading: "Online ordering in Vietnam",
           paragraphs: [
-            "Online checkout on the website is available for fixed-price products delivered within Vietnam.",
+            "Online checkout on the website requires an account with a confirmed email address and is available for fixed-price products delivered within Vietnam.",
             "After you place an order, our store will contact you to confirm the order before dispatch.",
           ],
         },

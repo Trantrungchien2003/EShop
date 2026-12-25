@@ -1,6 +1,6 @@
 import type { SiteContentBundle } from "./types";
 
-const LAST_UPDATED_VI = "Cập nhật lần cuối: 22/12/2026";
+const LAST_UPDATED_VI = "Cập nhật lần cuối: 25/12/2026";
 
 export const CONTENT_VI: SiteContentBundle = {
   contactLabels: {
@@ -104,7 +104,7 @@ export const CONTENT_VI: SiteContentBundle = {
         {
           heading: "Đặt hàng trực tuyến tại Việt Nam",
           paragraphs: [
-            "Đặt hàng trực tuyến trên website áp dụng cho các sản phẩm có giá niêm yết với địa chỉ giao hàng tại Việt Nam.",
+            "Đặt hàng trực tuyến trên website áp dụng cho khách hàng có tài khoản đã xác nhận email, với các sản phẩm có giá niêm yết và địa chỉ giao hàng tại Việt Nam.",
             "Sau khi quý khách đặt hàng, cửa hàng sẽ liên hệ để xác nhận đơn hàng trước khi gửi hàng.",
           ],
         },

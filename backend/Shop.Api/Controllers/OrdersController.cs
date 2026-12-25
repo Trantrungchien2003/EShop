@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Shop.Api.Authorization;
 using Shop.Application.Customers;
 using Shop.Application.Orders;
 
@@ -16,12 +17,12 @@ public class OrdersController(OrderService orders, ICustomerAccountService custo
     public const string LookUpOrderRateLimit = "OrderLookup";
 
     [HttpPost]
+    [TypeFilter<ConfirmedCustomerFilter>]
     [EnableRateLimiting(PlaceOrderRateLimit)]
     public async Task<ActionResult<OrderTrackingDto>> PlaceAsync(
         [FromBody] PlaceOrderRequest request, CancellationToken cancellationToken)
     {
-        // A signed-in customer finds the order in their account; guests track it with its code and phone number.
-        var customerId = await customers.GetCurrentIdAsync();
+        var customerId = await customers.GetCurrentIdAsync() ?? throw new InvalidOperationException("Missing customer session.");
         var result = await orders.PlaceAsync(request, customerId, cancellationToken);
         return result.Created
             ? StatusCode(StatusCodes.Status201Created, result.Order)

@@ -522,7 +522,8 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             HasConsented: true,
             items,
             expectedTotal);
-        using var response = await _anonymous.PostAsJsonAsync(_publicOrdersPath, request, _jsonOptions);
+        using var customer = await api.CreateConfirmedCustomerAsync();
+        using var response = await customer.PostAsJsonAsync(_publicOrdersPath, request, _jsonOptions);
         response.EnsureSuccessStatusCode();
         var tracking = (await response.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions))!;
 

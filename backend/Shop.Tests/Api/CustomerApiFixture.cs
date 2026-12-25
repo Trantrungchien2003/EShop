@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.Extensions.DependencyInjection;
-using Shop.Application.Customers;
 using Shop.Application.Products;
 using Shop.Application.Users;
 using Shop.Domain.Brands;
@@ -27,7 +26,7 @@ public class CustomerApiFixture : ApiFixture
         HttpClient client, string email, string? phone = null, bool rememberMe = false) =>
         client.PostAsJsonAsync(
             RegisterPath,
-            new RegisterCustomerRequest("Nguyễn Văn A", email, phone, Password, HasConsented: true, rememberMe));
+            new { fullName = "Nguyễn Văn A", email, phone, password = Password, hasConsented = true, rememberMe });
 
     public async Task<HttpClient> CreateSignedInCustomerAsync()
     {

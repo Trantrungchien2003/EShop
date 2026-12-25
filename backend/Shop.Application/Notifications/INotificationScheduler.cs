@@ -18,4 +18,7 @@ public interface INotificationScheduler
     /// none, so the request takes as long whether or not the email has an account, and no reset token is stored.
     /// </summary>
     void PasswordResetRequested(string email, Language language);
+
+    /// <summary>Queues a customer confirmation email. Only the sending job creates the token.</summary>
+    void EmailConfirmationRequested(string email, Language language);
 }

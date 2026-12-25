@@ -6,6 +6,7 @@ export type Customer = {
   fullName: string;
   email: string;
   phone: string | null;
+  emailConfirmed: boolean;
 };
 
 /** One order in the customer's history, newest first from GET /api/account/orders. */

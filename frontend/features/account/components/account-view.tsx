@@ -5,6 +5,7 @@ import { ChevronRightIcon, HeartIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { EmailConfirmationNotice } from "@/components/email-confirmation-notice";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/account/account-api";
 import {
@@ -92,6 +93,21 @@ export function AccountView({ locale, labels, orders }: AccountViewProps) {
           {signingOut ? labels.signingOut : labels.signOut}
         </Button>
       </div>
+
+      {!session.customer.emailConfirmed && (
+        <EmailConfirmationNotice
+          locale={locale}
+          email={session.customer.email}
+          returnUrl={getAccountHref(locale)}
+          labels={{
+            ...labels.emailConfirmation,
+            tooManyRequests: labels.tooManyRequests,
+            sessionExpired: labels.sessionExpired,
+            signIn: labels.signInTab,
+            failed: labels.failed,
+          }}
+        />
+      )}
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-6">

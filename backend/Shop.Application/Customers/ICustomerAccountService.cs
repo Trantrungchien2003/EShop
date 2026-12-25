@@ -35,6 +35,14 @@ public interface ICustomerAccountService
     /// <exception cref="InvalidValueException">A field breaks a rule.</exception>
     Task<CustomerDto?> UpdateProfileAsync(UpdateCustomerProfileRequest request);
 
+    /// <summary>Confirms a customer email without changing the current session. Repeated confirmations succeed.</summary>
+    /// <exception cref="InvalidValueException">The link is invalid, expired or for a non-customer (<c>token</c>).</exception>
+    Task ConfirmEmailAsync(ConfirmEmailRequest request);
+
+    /// <summary>Queues another link if the signed-in customer's email is still unconfirmed.</summary>
+    /// <returns>False when no customer is signed in.</returns>
+    Task<bool> ResendEmailConfirmationAsync(ResendEmailConfirmationRequest request);
+
     /// <summary>Changes the password and ends the account's other sessions; this one stays.</summary>
     /// <returns>False when no customer is signed in.</returns>
     /// <exception cref="InvalidValueException">

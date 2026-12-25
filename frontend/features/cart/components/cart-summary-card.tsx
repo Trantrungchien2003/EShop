@@ -6,6 +6,8 @@ import Link from "next/link";
 
 import { QuotePdfDownload } from "@/components/quote-pdf-download";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { getSignInHref } from "@/lib/account/account-paths";
+import { useCustomerSession } from "@/lib/account/use-customer-session";
 import { formatPrice, type Currency } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -30,7 +32,13 @@ export function CartSummaryCard({
   hasError,
   hasBlockingItems,
 }: CartSummaryCardProps) {
+  const session = useCustomerSession();
+  const isGuest = session.status === "guest";
   const canProceedToCheckout = !isLoading && !hasError && summary.canCheckOut;
+  const checkoutHref = isGuest
+    ? getSignInHref(locale, "sign-in", `/${locale}/checkout`)
+    : `/${locale}/checkout`;
+  const checkoutLabel = isGuest ? labels.signInToCheckOut : labels.checkOut;
 
   return (
     <aside
@@ -95,13 +103,13 @@ export function CartSummaryCard({
       <div className="space-y-2 pt-1">
         {canProceedToCheckout ? (
           <Link
-            href={`/${locale}/checkout`}
+            href={checkoutHref}
             className={cn(
               buttonVariants({ size: "lg" }),
               "min-h-11 w-full text-base font-semibold",
             )}
           >
-            {labels.checkOut}
+            {checkoutLabel}
           </Link>
         ) : (
           <Button
@@ -110,7 +118,7 @@ export function CartSummaryCard({
             disabled
             className="min-h-11 w-full text-base font-semibold"
           >
-            {labels.checkOut}
+            {checkoutLabel}
           </Button>
         )}
 

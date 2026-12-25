@@ -123,6 +123,26 @@ public static class DependencyInjection
         return await scope.ServiceProvider.GetRequiredService<StaffAccountManager>().SetUpAsync(email, role);
     }
 
+    /// <summary>Confirms an existing customer's email from the shop command line.</summary>
+    public static async Task<bool> ConfirmCustomerEmailAsync(this IServiceProvider services, string email)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var manager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var user = await manager.FindByEmailAsync(email.Trim());
+        if (user is null || (await manager.GetRolesAsync(user)).Count > 0)
+        {
+            return false;
+        }
+
+        if (user.EmailConfirmed)
+        {
+            return true;
+        }
+
+        user.EmailConfirmed = true;
+        return (await manager.UpdateAsync(user)).Succeeded;
+    }
+
     private static void AddNotifications(
         this IServiceCollection services,
         IConfiguration configuration,
@@ -173,6 +193,7 @@ public static class DependencyInjection
         services.AddIdentityCore<User>(options =>
             {
                 options.User.RequireUniqueEmail = true;
+                options.Tokens.EmailConfirmationTokenProvider = nameof(EmailConfirmationTokenProvider);
 
                 // Length protects better than required symbols, which lead to predictable passwords.
                 options.Password.RequiredLength = 12;
@@ -187,7 +208,14 @@ public static class DependencyInjection
             .AddRoles<IdentityRole<int>>()
             .AddEntityFrameworkStores<ShopDbContext>()
             .AddSignInManager()
-            .AddDefaultTokenProviders();
+            .AddDefaultTokenProviders()
+            .AddTokenProvider<EmailConfirmationTokenProvider>(nameof(EmailConfirmationTokenProvider));
+
+        services.Configure<DataProtectionTokenProviderOptions>(nameof(EmailConfirmationTokenProvider), options =>
+        {
+            options.Name = nameof(EmailConfirmationTokenProvider);
+            options.TokenLifespan = CustomerAccountService.ConfirmationLinkLifetime;
+        });
 
         // How long a changed password or role can keep an old session alive.
         services.Configure<SecurityStampValidatorOptions>(

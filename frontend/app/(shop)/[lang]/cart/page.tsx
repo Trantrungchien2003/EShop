@@ -67,6 +67,7 @@ async function CartPageContent() {
         total: cart.total,
         shippingNote: cart.shippingNote,
         checkOut: cart.checkOut,
+        signInToCheckOut: cart.signInToCheckOut,
         loadError: cart.loadError,
         retry: cart.retry,
         storageError: cart.storageError,

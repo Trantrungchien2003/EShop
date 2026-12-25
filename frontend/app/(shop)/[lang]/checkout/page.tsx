@@ -41,8 +41,15 @@ async function CheckoutPageContent() {
     regionVn: dictionary.site.regionVn,
     account: {
       checkoutSignedIn: dictionary.account.checkoutSignedIn,
-      checkoutGuest: dictionary.account.checkoutGuest,
-      checkoutSignInLink: dictionary.account.checkoutSignInLink,
+      signInTab: dictionary.account.signInTab,
+      createAccount: dictionary.account.createAccount,
+      emailConfirmation: {
+        ...dictionary.account.emailConfirmation,
+        tooManyRequests: dictionary.account.tooManyRequests,
+        sessionExpired: dictionary.account.sessionExpired,
+        signIn: dictionary.account.signInTab,
+        failed: dictionary.account.failed,
+      },
     },
   };
 

@@ -9,6 +9,7 @@ const LOADING: CustomerSession = { status: "loading" };
 
 let session: CustomerSession = LOADING;
 let request: Promise<void> | null = null;
+let loadSeq = 0;
 const listeners = new Set<() => void>();
 
 function setSession(next: CustomerSession): void {
@@ -22,8 +23,11 @@ function setSession(next: CustomerSession): void {
  * page, which asks again.
  */
 function load(): void {
-  request ??= fetch("/api/account/me", { cache: "no-store" })
+  if (request) return;
+  const seq = ++loadSeq;
+  request = fetch("/api/account/me", { cache: "no-store" })
     .then(async (response) => {
+      if (seq !== loadSeq) return;
       setSession(
         response.status === 200
           ? {
@@ -33,7 +37,10 @@ function load(): void {
           : { status: "guest" },
       );
     })
-    .catch(() => setSession({ status: "guest" }));
+    .catch(() => {
+      if (seq !== loadSeq) return;
+      setSession({ status: "guest" });
+    });
 }
 
 // Start asking as soon as this module runs in the browser, without waiting for hydration to subscribe.
@@ -61,4 +68,22 @@ export function getCustomerSessionServerSnapshot(): CustomerSession {
 /** Shows a changed name or phone number everywhere on the page, the header included. */
 export function setSignedInCustomer(customer: Customer): void {
   setSession({ status: "signedIn", customer });
+}
+
+/** Updates the cached session after confirming an email so client navigation sees it immediately. */
+export function markEmailConfirmed(email: string): void {
+  const normalized = email.trim().toLowerCase();
+  if (
+    session.status === "signedIn" &&
+    session.customer.email.trim().toLowerCase() === normalized
+  ) {
+    setSession({
+      status: "signedIn",
+      customer: { ...session.customer, emailConfirmed: true },
+    });
+  }
+  if (session.status !== "guest") {
+    request = null;
+    load();
+  }
 }

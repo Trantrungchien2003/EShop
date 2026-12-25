@@ -79,6 +79,8 @@ export type OrderSubmitPayload = OrderSubmitPayloadWithoutRequestId & {
 
 export type PlaceOrderResult =
   | { status: "created"; order: OrderTracking }
+  | { status: "signInRequired" }
+  | { status: "emailNotConfirmed" }
   | { status: "invalid"; errors: Record<string, string[]> }
   | { status: "priceChanged"; cart: CartSummary }
   | {
@@ -338,6 +340,20 @@ export function parsePlaceOrderResponse(
 ): PlaceOrderResult {
   if ((status === 200 || status === 201) && isOrderTracking(body)) {
     return { status: "created", order: body };
+  }
+
+  if (status === 401) {
+    return { status: "signInRequired" };
+  }
+
+  if (status === 403) {
+    const record =
+      typeof body === "object" && body !== null
+        ? (body as { reason?: unknown })
+        : null;
+    if (record?.reason === "emailNotConfirmed") {
+      return { status: "emailNotConfirmed" };
+    }
   }
 
   if (status === 400) {

@@ -62,6 +62,7 @@ export type RegisterInput = {
   password: string;
   hasConsented: boolean;
   rememberMe: boolean;
+  language: Locale;
 };
 
 export function register(input: RegisterInput) {
@@ -110,6 +111,14 @@ export function resetPassword(input: {
   newPassword: string;
 }) {
   return callAccountApi("POST", "/reset-password", input);
+}
+
+export function confirmEmail(input: { email: string; token: string }) {
+  return callAccountApi("POST", "/confirm-email", input);
+}
+
+export function resendConfirmationEmail(input: { language: Locale }) {
+  return callAccountApi("POST", "/confirm-email/resend", input);
 }
 
 export function deleteAccount(input: { password: string }) {

@@ -15,6 +15,8 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
 
     private readonly ConcurrentQueue<(string Email, Language Language)> _passwordResets = new();
 
+    private readonly ConcurrentQueue<(string Email, Language Language)> _emailConfirmations = new();
+
     public IReadOnlyList<int> OrderPlacedIds => [.. _orderPlacedIds];
 
     public IReadOnlyList<int> LeadReceivedIds => [.. _leadReceivedIds];
@@ -22,6 +24,8 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
     public IReadOnlyList<int> RepairReceivedIds => [.. _repairReceivedIds];
 
     public IReadOnlyList<(string Email, Language Language)> PasswordResets => [.. _passwordResets];
+
+    public IReadOnlyList<(string Email, Language Language)> EmailConfirmations => [.. _emailConfirmations];
 
     public void OrderPlaced(int orderId) => _orderPlacedIds.Enqueue(orderId);
 
@@ -33,6 +37,8 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
 
     public void PasswordResetRequested(string email, Language language) => _passwordResets.Enqueue((email, language));
 
+    public void EmailConfirmationRequested(string email, Language language) => _emailConfirmations.Enqueue((email, language));
+
     public ConcurrentQueue<int> QuestionAnsweredIds { get; } = new();
 
     public void Clear()
@@ -42,5 +48,6 @@ public sealed class FakeNotificationScheduler : INotificationScheduler
         _repairReceivedIds.Clear();
         QuestionAnsweredIds.Clear();
         _passwordResets.Clear();
+        _emailConfirmations.Clear();
     }
 }

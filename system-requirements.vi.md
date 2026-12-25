@@ -122,7 +122,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 
 | Vai trò | Quyền |
 |---|---|
-| Khách vãng lai | Xem, tìm kiếm, chat AI, đặt hàng, gửi yêu cầu báo giá, tra cứu đơn; tra bảo hành, gửi và theo dõi yêu cầu sửa chữa (đợt 3) |
+| Khách vãng lai | Xem, tìm kiếm, chat AI, bỏ hàng vào giỏ, gửi yêu cầu báo giá, tra cứu đơn; tra bảo hành, gửi và theo dõi yêu cầu sửa chữa (đợt 3). Đặt hàng cần tài khoản đã xác nhận email (quyết định ngày 2026-12-25) |
 | Khách có tài khoản | Thêm thông tin đã lưu, lịch sử đơn và yêu thích; sau này có đánh giá |
 | Nhân viên bán hàng | Xử lý đơn, khách tiềm năng, hội thoại chuyển từ AI, xem đơn chờ serial và gán serial cho đơn, tra serial và phiếu sửa chữa |
 | Nhân viên kho, kỹ thuật | Nhập xuất kho, ngưỡng sắp hết hàng, xem đơn chờ serial và gán serial (không thấy thông tin khách), tra serial và phiếu sửa chữa |
@@ -136,7 +136,7 @@ Kiểm tra tự động bằng `.editorconfig`, .NET analyzers và test kiến t
 | KH-02 | Danh mục: lọc theo giá, hãng, cổng kết nối, khổ giấy, loại mã 1D/2D; sắp xếp, phân trang | 1 |
 | KH-03 | Tìm kiếm theo tên, mã, hãng, gõ được không dấu | 1 |
 | KH-04 | Trang sản phẩm: ảnh, video, giá, thông số, tương thích, driver, phụ kiện mua kèm | 1 |
-| KH-05 | Giỏ hàng và đặt hàng không cần tài khoản | 1 |
+| KH-05 | Giỏ hàng và đặt hàng; đặt hàng cần tài khoản khách đã xác nhận email (quyết định ngày 2026-12-25) | 1 |
 | KH-06 | Việt Nam: COD và chuyển khoản QR (xác nhận thủ công) | 1 |
 | KH-07 | Tra cứu đơn bằng mã đơn và số điện thoại | 1 |
 | KH-08 | Form yêu cầu báo giá, nút chat Zalo | 1 |
@@ -358,7 +358,7 @@ Mọi cột tiền đều dùng `decimal(18,2)` theo VND hoặc USD.
 - Thông báo phiếu sửa chữa: phiếu mới gửi email cho nhân viên; khách có nhập email sẽ nhận email xác nhận.
 - So sánh: tối đa 4 sản phẩm một lần, lưu trong trình duyệt và trong địa chỉ trang để gửi cho người khác; chỉ cho biết còn hàng hay không, không bao giờ cho biết số lượng.
 - Yêu thích: chỉ cho khách đã đăng nhập, tối đa 100 sản phẩm, lưu theo tài khoản và bị xoá cùng tài khoản. Sản phẩm bị ẩn vẫn được lưu nhưng không hiện cho đến khi hiện lại.
-- Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Khách vẫn đặt hàng được mà không cần tài khoản. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
+- Tài khoản khách: email và mật khẩu từ 12 ký tự, kèm đồng ý với chính sách bảo mật. Chỉ tài khoản đã xác nhận email mới đặt hàng được (cửa hàng quyết định ngày 2026-12-25): đăng ký xong khách được đăng nhập và nhận email có link xác nhận hiệu lực 24 giờ, có thể xin gửi lại; khi chưa xác nhận, trang thanh toán nhắc khách xác nhận. Khách chưa đăng nhập vẫn xem hàng, bỏ vào giỏ, gửi yêu cầu báo giá, tải báo giá PDF và tra cứu đơn bằng mã đơn và số điện thoại. Khi cửa hàng chưa có email gửi đi, người vận hành xác nhận tài khoản bằng lệnh `confirm-customer-email`. Đơn đặt khi đã đăng nhập thuộc về tài khoản đó, và khách chỉ xem được đơn của mình. Tài khoản nhân viên không đăng nhập được ở trang khách, tài khoản khách không đăng nhập được ở trang quản trị.
 - Quên mật khẩu: link đặt lại được gửi qua email và dùng được trong 60 phút; đặt mật khẩu mới thì tài khoản bị đăng xuất ở mọi nơi. Form trả lời giống nhau dù email có tài khoản hay không.
 - Xóa tài khoản sẽ xóa họ tên, email, số điện thoại và mật khẩu của khách. Đơn hàng vẫn được giữ cho sổ sách và bảo hành của cửa hàng, không còn gắn với tài khoản nào; đơn vẫn chứa thông tin giao hàng khách đã nhập lúc đặt.
 - Ghép combo: khách chọn sản phẩm theo từng danh mục; bộ đã chọn nằm trong địa chỉ trang nên gửi cho người khác được. Tổng tiền do server tính, như giỏ hàng.
@@ -452,6 +452,7 @@ Thứ tự làm (cửa hàng quyết định ngày 23/12/2026): mã giảm giá 
 - [ ] Khi có Zalo Official Account của cửa hàng, khách đồng ý sẽ nhận cập nhật đơn qua Zalo (#65).
 - [x] Quản trị viên quản lý tài khoản khách, đổi email nhân viên và xóa nhân viên, danh mục, thương hiệu, sản phẩm và yêu cầu báo giá chưa có lịch sử; những cái còn lại nói lý do (#68).
 - [x] Khách và nhân viên chuyển giữa giao diện sáng và tối, cả hai đạt độ tương phản WCAG AA và thấy rõ vị trí đang chọn (quyết định ngày 2026-12-25).
+- [ ] Chỉ tài khoản khách đã xác nhận email mới đặt hàng được; khách chưa đăng nhập được đưa đến trang đăng nhập hoặc đăng ký rồi quay lại thanh toán, và link xác nhận có thể gửi lại (quyết định ngày 2026-12-25).
 - [x] Mỗi loại thiết bị có hướng dẫn lắp đặt kèm hình minh họa, có link từ trang sản phẩm, cùng hướng dẫn UltraViewer; video chỉ hiện khi cửa hàng đã duyệt (quyết định ngày 2026-12-25).
 
 Đã kiểm tra lại cùng lúc trên trình duyệt và bằng test API ngày 24/12/2026, trên bản có mọi thay đổi của đợt 4 (#66). Tiêu chí Zalo chờ cửa hàng có Zalo Official Account (#65).

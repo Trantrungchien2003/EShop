@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Shop.Domain.Common;
 
 namespace Shop.Application.Customers;
 
@@ -10,4 +11,5 @@ public sealed record RegisterCustomerRequest(
     [MaxLength(CustomerFields.MaxPhoneInputLength)] string? Phone,
     [MaxLength(CustomerFields.MaxPasswordLength)] string? Password,
     bool HasConsented,
-    bool RememberMe);
+    bool RememberMe,
+    Language Language = Language.Vi);

@@ -40,6 +40,7 @@ describe("getSafeReturnUrl", () => {
     ["/vi/sign-in"],
     ["/en/register?returnUrl=/en/cart"],
     ["/vi/reset-password/"],
+    ["/vi/confirm-email"],
   ])("sends %s to the account instead", (value) => {
     expect(getSafeReturnUrl(value, "en")).toBe("/en/account");
   });

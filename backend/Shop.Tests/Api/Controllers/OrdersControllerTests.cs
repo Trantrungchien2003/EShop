@@ -46,7 +46,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
 
     public async Task InitializeAsync()
     {
-        _customer = api.CreateHttpsClient();
+        _customer = await api.CreateConfirmedCustomerAsync();
         _administrator = await api.CreateSignedInClientAsync(RoleNames.Administrator);
     }
 
@@ -68,6 +68,23 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
     }
 
     [Fact]
+    public async Task CheckoutChecksCustomerBeforeValidatingTheBodyAsync()
+    {
+        using var guest = api.CreateHttpsClient();
+        using var customer = api.CreateHttpsClient();
+        using var registered = await CustomerApiFixture.RegisterAsync(customer, CustomerApiFixture.NewEmail());
+        registered.EnsureSuccessStatusCode();
+
+        foreach (var client in new[] { guest, _administrator, customer })
+        {
+            using var response = await client.PostAsJsonAsync(_ordersPath, new { });
+            Assert.Equal(client == customer ? HttpStatusCode.Forbidden : HttpStatusCode.Unauthorized, response.StatusCode);
+            var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
+            Assert.Equal(client == customer ? "emailNotConfirmed" : "signInRequired", problem.GetProperty("reason").GetString());
+        }
+    }
+
+    [Fact]
     public async Task ResellerPricingIsPrivateAndRecheckedForEachRequestAsync()
     {
         var key = $"dealer{NextNumber()}";
@@ -76,7 +93,8 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         var saved = await _administrator.GetFromJsonAsync<ProductDto>(new Uri($"/api/admin/products/{product.Id}", UriKind.Relative), _jsonOptions);
         Assert.Equal(prices, saved!.ResellerPrices);
         var pricePath = new Uri($"/api/account/reseller-prices?ids={product.Id}&currency=vnd", UriKind.Relative);
-        using var anonymous = await _customer.GetAsync(pricePath);
+        using var guest = api.CreateHttpsClient();
+        using var anonymous = await guest.GetAsync(pricePath);
         Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
 
         var request = CreateValidRequest(Guid.NewGuid(), [new(product.Id, 1)], 678921);
@@ -90,6 +108,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
         var email = CustomerApiFixture.NewEmail();
         using var registration = await CustomerApiFixture.RegisterAsync(_customer, email);
         registration.EnsureSuccessStatusCode();
+        await api.ConfirmCustomerAsync(email);
         var page = await _administrator.GetFromJsonAsync<ResellerPage>(new Uri($"/api/admin/resellers?search={email}", UriKind.Relative));
         var userId = Assert.Single(page!.Items).UserId;
         var listPath = new Uri("/api/admin/resellers", UriKind.Relative);
@@ -289,6 +308,7 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             .Include(order => order.Logs)
             .AsSplitQuery()
             .SingleAsync(order => order.RequestId == requestId);
+        Assert.NotNull(savedOrder.UserId);
         Assert.Equal(expectedTotal, savedOrder.Total);
         Assert.All(savedOrder.Items, item => Assert.Equal(12, item.WarrantyMonths));
         Assert.Equal("0912345678", savedOrder.Phone);
@@ -567,11 +587,12 @@ public class OrdersControllerTests(ApiFixture api) : IClassFixture<ApiFixture>, 
             placed = (await create.Content.ReadFromJsonAsync<OrderTrackingDto>(_jsonOptions))!;
         }
 
-        using var wrongPhone = await _customer.PostAsJsonAsync(
+        using var guest = api.CreateHttpsClient();
+        using var wrongPhone = await guest.PostAsJsonAsync(
             _lookupPath, new LookUpOrderRequest(placed.Code, "0988888888"), _jsonOptions);
-        using var wrongCode = await _customer.PostAsJsonAsync(
+        using var wrongCode = await guest.PostAsJsonAsync(
             _lookupPath, new LookUpOrderRequest("ES260101ZZZZZ", "0912345678"), _jsonOptions);
-        using var badPhone = await _customer.PostAsJsonAsync(
+        using var badPhone = await guest.PostAsJsonAsync(
             _lookupPath, new LookUpOrderRequest(placed.Code, "123"), _jsonOptions);
 
         Assert.Equal(HttpStatusCode.NotFound, wrongPhone.StatusCode);

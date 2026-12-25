@@ -1,3 +1,4 @@
+import type { EmailConfirmationNoticeLabels } from "@/components/email-confirmation-notice";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
 export type CheckoutLabels = Dictionary["checkout"] & {
@@ -9,8 +10,10 @@ export type CheckoutLabels = Dictionary["checkout"] & {
   resellerNote: string;
   deliverTo: string;
   regionVn: string;
-  account: Pick<
-    Dictionary["account"],
-    "checkoutSignedIn" | "checkoutGuest" | "checkoutSignInLink"
-  >;
+  account: {
+    checkoutSignedIn: string;
+    signInTab: string;
+    createAccount: string;
+    emailConfirmation: EmailConfirmationNoticeLabels;
+  };
 };

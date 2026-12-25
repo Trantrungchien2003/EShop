@@ -266,6 +266,23 @@ describe("parsePlaceOrderResponse", () => {
     });
   });
 
+  it("handles 401 signInRequired and 403 emailNotConfirmed responses", () => {
+    expect(parsePlaceOrderResponse(401, { reason: "signInRequired" })).toEqual({
+      status: "signInRequired",
+    });
+    expect(parsePlaceOrderResponse(401, null)).toEqual({
+      status: "signInRequired",
+    });
+    expect(
+      parsePlaceOrderResponse(403, { reason: "emailNotConfirmed" }),
+    ).toEqual({
+      status: "emailNotConfirmed",
+    });
+    expect(parsePlaceOrderResponse(403, { reason: "other" })).toEqual({
+      status: "failed",
+    });
+  });
+
   it("handles 400 validation errors, 429 rate limit, and 5xx failures", () => {
     expect(
       parsePlaceOrderResponse(400, {

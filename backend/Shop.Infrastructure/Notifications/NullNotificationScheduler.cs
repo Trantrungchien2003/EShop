@@ -23,4 +23,8 @@ public sealed class NullNotificationScheduler : INotificationScheduler
     public void PasswordResetRequested(string email, Language language)
     {
     }
+
+    public void EmailConfirmationRequested(string email, Language language)
+    {
+    }
 }

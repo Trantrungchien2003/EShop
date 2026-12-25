@@ -40,6 +40,7 @@ export type CartLabels = {
   total: string;
   shippingNote: string;
   checkOut: string;
+  signInToCheckOut: string;
   loadError: string;
   retry: string;
   storageError: string;

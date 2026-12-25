@@ -74,6 +74,7 @@ public class ReviewsControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         using var buyer = api.CreateHttpsClient();
         using var registration = await RegisterAsync(buyer, email);
         registration.EnsureSuccessStatusCode();
+        await api.ConfirmCustomerAsync(email);
         var code = await PlaceOrderAsync(buyer, productId);
         await CompleteAsync(code);
         using var review = await PostAsync(buyer, productId);
@@ -103,8 +104,8 @@ public class ReviewsControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         var productId = await api.CreateProductAsync();
         using var guest = api.CreateHttpsClient();
         using var staff = await api.CreateSignedInClientAsync(RoleNames.Sales);
-        using var buyer = await api.CreateSignedInCustomerAsync();
-        using var other = await api.CreateSignedInCustomerAsync();
+        using var buyer = await api.CreateConfirmedCustomerAsync();
+        using var other = await api.CreateConfirmedCustomerAsync();
         Assert.Equal(HttpStatusCode.Unauthorized, (await PostAsync(guest, productId)).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await PostAsync(staff, productId)).StatusCode);
         await AssertConflictAsync(await PostAsync(buyer, productId), "notPurchased");
@@ -138,7 +139,7 @@ public class ReviewsControllerTests(CustomerApiFixture api) : IClassFixture<Cust
     public async Task ModerationChangesOnlyVisibleReviewsAndSummaryAsync()
     {
         var productId = await api.CreateProductAsync();
-        using var buyer = await api.CreateSignedInCustomerAsync();
+        using var buyer = await api.CreateConfirmedCustomerAsync();
         await CompleteAsync(await PlaceOrderAsync(buyer, productId));
         using var created = await PostAsync(buyer, productId);
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
@@ -180,7 +181,7 @@ public class ReviewsControllerTests(CustomerApiFixture api) : IClassFixture<Cust
         Assert.Equal(HttpStatusCode.OK, (await sales.PutAsJsonAsync(change, hide with { isHidden = false, Version = updated!.Version })).StatusCode);
         Assert.Single((await guest.GetFromJsonAsync<PagedResult<ReviewDto>>(list))!.Items);
 
-        using var second = await api.CreateSignedInCustomerAsync();
+        using var second = await api.CreateConfirmedCustomerAsync();
         await CompleteAsync(await PlaceOrderAsync(second, productId));
         using var another = await PostAsync(second, productId, 2);
         Assert.Equal(HttpStatusCode.Created, another.StatusCode);

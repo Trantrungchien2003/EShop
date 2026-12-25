@@ -42,6 +42,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     protected virtual int RegistrationsPerMinute => 10_000;
 
     protected virtual int PasswordResetsPerMinute => 10_000;
+    protected virtual int EmailConfirmationsPerMinute => 10_000;
 
     protected virtual int QuotePdfsPerMinute => 10_000;
 
@@ -73,6 +74,24 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     public string PasswordFor(string role) => _passwords[role];
 
     /// <summary>A client that uses HTTPS, because the session cookie requires it.</summary>
+    public async Task<HttpClient> CreateConfirmedCustomerAsync()
+    {
+        var client = CreateHttpsClient();
+        await RegisterConfirmedCustomerAsync(client);
+        return client;
+    }
+
+    public async Task RegisterConfirmedCustomerAsync(HttpClient client)
+    {
+        var email = CustomerApiFixture.NewEmail();
+        using var response = await CustomerApiFixture.RegisterAsync(client, email);
+        response.EnsureSuccessStatusCode();
+        await ConfirmCustomerAsync(email);
+    }
+
+    public async Task ConfirmCustomerAsync(string email) =>
+        Assert.True(await Services.ConfirmCustomerEmailAsync(email));
+
     public HttpClient CreateHttpsClient() => CreateClient(new WebApplicationFactoryClientOptions
     {
         BaseAddress = new Uri("https://localhost"),
@@ -120,6 +139,7 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("RateLimits:RepairsPerMinute", $"{RepairsPerMinute}");
         builder.UseSetting("RateLimits:RegistrationsPerMinute", $"{RegistrationsPerMinute}");
         builder.UseSetting("RateLimits:PasswordResetsPerMinute", $"{PasswordResetsPerMinute}");
+        builder.UseSetting("RateLimits:EmailConfirmationsPerMinute", $"{EmailConfirmationsPerMinute}");
         builder.UseSetting("RateLimits:QuotePdfsPerMinute", $"{QuotePdfsPerMinute}");
         builder.UseSetting("RateLimits:DescriptionDraftsPerMinute", "10000");
         builder.UseSetting("Ai:Enabled", "true");

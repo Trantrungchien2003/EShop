@@ -27,4 +27,7 @@ public class HangfireNotificationScheduler(IBackgroundJobClient jobs) : INotific
 
     public void PasswordResetRequested(string email, Language language) =>
         jobs.Enqueue<NotificationJobs>(job => job.SendPasswordResetAsync(email, language, CancellationToken.None));
+
+    public void EmailConfirmationRequested(string email, Language language) =>
+        jobs.Enqueue<NotificationJobs>(job => job.SendEmailConfirmationAsync(email, language, CancellationToken.None));
 }

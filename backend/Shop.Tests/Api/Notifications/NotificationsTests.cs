@@ -50,7 +50,7 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
 
     public async Task InitializeAsync()
     {
-        _customer = api.CreateHttpsClient();
+        _customer = await api.CreateConfirmedCustomerAsync();
         _administrator = await api.CreateSignedInClientAsync(RoleNames.Administrator);
         (_categoryId, _brandId) = await AddCategoryAndBrandAsync();
     }
@@ -141,6 +141,7 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
         }));
         using var client = failingApi.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
+        await api.RegisterConfirmedCustomerAsync(client);
         using var orderResponse = await client.PostAsJsonAsync(
             _ordersPath,
             new PlaceOrderRequest(
@@ -548,6 +549,10 @@ public class NotificationsTests(ApiFixture api) : IClassFixture<ApiFixture>, IAs
 
         public void PasswordResetRequested(string email, Language language) =>
             throw new InvalidOperationException("Queue unavailable.");
+
+        public void EmailConfirmationRequested(string email, Language language)
+        {
+        }
     }
 
     private sealed class CapturingLogger<T> : ILogger<T>
