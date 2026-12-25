@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { RoleGate } from "@/features/admin-layout/components/role-gate";
 import { BrandForm } from "@/features/brands/components/brand-form";
+import { BrandLogo } from "@/features/brands/components/brand-logo";
 import type { Brand } from "@/features/brands/types";
 import { getFromApi } from "@/lib/api/server-api";
 
@@ -28,6 +29,7 @@ async function EditBrand({ params }: Pick<EditBrandPageProps, "params">) {
   return (
     <div className="space-y-6">
       <BrandForm brand={brand} />
+      <BrandLogo key={brand.logoUrl ?? "none"} brand={brand} />
       <AdminDeleteButton
         resource="brands"
         id={brand.id}

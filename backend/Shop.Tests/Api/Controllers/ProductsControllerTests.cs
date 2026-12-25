@@ -795,6 +795,38 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         (await _customer.GetFromJsonAsync<PagedResult<ProductCardDto>>(
             new Uri($"/api/products?{query}", UriKind.Relative)))!;
 
+    [Fact]
+    public async Task FiltersAndDetailShowOnlyActiveBrandLogosAsync()
+    {
+        var categoryId = await AddCategoryAsync("Logo", "Logo");
+        var brandId = await AddBrandAsync("Logo");
+        var product = await CreateProductAsync(categoryId, brandId);
+        var brandPath = new Uri($"/api/admin/brands/{brandId}", UriKind.Relative);
+        using var form = new MultipartFormDataContent();
+        form.Add(new ByteArrayContent([0xff, 0xd8, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0]), "file", "logo.jpg");
+        using var uploaded = await _administrator.PutAsync(new Uri($"{brandPath}/logo", UriKind.Relative), form);
+        uploaded.EnsureSuccessStatusCode();
+        var url = (await uploaded.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("logoUrl").GetString();
+        Assert.NotNull(url);
+
+        using var blocked = await _administrator.DeleteAsync(brandPath);
+        Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);
+        using var logo = await _customer.GetAsync(new Uri(url, UriKind.Relative));
+        Assert.Equal(HttpStatusCode.OK, logo.StatusCode);
+
+        var filtersPath = new Uri("/api/products/filters", UriKind.Relative);
+        var detailPath = new Uri($"/api/products/{product.Vi.Slug}", UriKind.Relative);
+        var filters = (await _customer.GetFromJsonAsync<CatalogFiltersDto>(filtersPath))!;
+        Assert.Equal(url, Assert.Single(filters.Brands, b => b.Id == brandId).LogoUrl);
+        Assert.Equal(url, (await _customer.GetFromJsonAsync<ProductDetailDto>(detailPath))!.BrandLogoUrl);
+
+        using var hidden = await _administrator.PutAsJsonAsync(brandPath, new { name = "Logo", slug = "hidden-logo", isActive = false });
+        hidden.EnsureSuccessStatusCode();
+        filters = (await _customer.GetFromJsonAsync<CatalogFiltersDto>(filtersPath))!;
+        Assert.DoesNotContain(filters.Brands, b => b.Id == brandId);
+        Assert.Null((await _customer.GetFromJsonAsync<ProductDetailDto>(detailPath))!.BrandLogoUrl);
+    }
+
     private async Task<ProductDto> ReadSampleAsync()
     {
         var id = (await ListAsync("vi")).Items[0].Id;

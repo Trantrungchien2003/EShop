@@ -11,8 +11,16 @@ internal sealed class AdminDeletionService(ShopDbContext context, IFileStorage s
     public Task<bool> DeleteCategoryAsync(int id, CancellationToken ct) =>
         DeleteAsync(context.Categories.Where(c => c.Id == id), "hasProducts", ct);
 
-    public Task<bool> DeleteBrandAsync(int id, CancellationToken ct) =>
-        DeleteAsync(context.Brands.Where(b => b.Id == id), "hasProducts", ct);
+    public async Task<bool> DeleteBrandAsync(int id, CancellationToken ct)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        var brand = context.Brands.Where(b => b.Id == id);
+        var logo = await brand.Select(b => b.LogoPath).SingleOrDefaultAsync(ct);
+        if (!await DeleteAsync(brand, "hasProducts", ct)) return false;
+        await transaction.CommitAsync(ct);
+        if (logo is not null) storage.Delete(logo);
+        return true;
+    }
 
     public Task<bool> DeleteLeadAsync(int id, CancellationToken ct) =>
         DeleteAsync(context.Leads.Where(l => l.Id == id), "hasOrder", ct);

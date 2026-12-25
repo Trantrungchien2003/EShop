@@ -5,6 +5,7 @@ import {
   DownloadIcon,
   ShieldCheckIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { CompareButton } from "@/components/compare-button";
@@ -142,8 +143,19 @@ export function ProductDetailView({
               {text.name}
             </h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <span>
+              <span className="inline-flex items-center gap-2">
                 {detail.brand}:{" "}
+                {product.brandLogoUrl && (
+                  <span className="relative inline-block h-6 w-16">
+                    <Image
+                      src={product.brandLogoUrl}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="object-contain object-left"
+                    />
+                  </span>
+                )}
                 <span className="font-medium text-foreground">
                   {product.brand}
                 </span>

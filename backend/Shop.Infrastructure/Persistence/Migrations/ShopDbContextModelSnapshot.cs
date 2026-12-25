@@ -390,6 +390,11 @@ namespace Shop.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("LogoPath")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)")
+                        .UseCollation("Latin1_General_100_CI_AS");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)

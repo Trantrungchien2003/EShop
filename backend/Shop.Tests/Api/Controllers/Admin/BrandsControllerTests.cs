@@ -21,7 +21,7 @@ public class BrandsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         var created = await response.Content.ReadFromJsonAsync<BrandDto>();
         Assert.NotNull(created);
         Assert.Equal($"/api/admin/brands/{created.Id}", response.Headers.Location?.ToString());
-        Assert.Equal(new BrandDto(created.Id, "Xprinter", "xprinter", true), created);
+        Assert.Equal(new BrandDto(created.Id, "Xprinter", "xprinter", true, null), created);
         Assert.Equal(created, await client.GetFromJsonAsync<BrandDto>(response.Headers.Location));
         Assert.Contains(created, await client.GetFromJsonAsync<List<BrandDto>>(_path) ?? []);
     }
@@ -36,7 +36,7 @@ public class BrandsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
         using var response = await client.PutAsJsonAsync(PathOf(created.Id), change);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var expected = new BrandDto(created.Id, "Mới", "moi", false);
+        var expected = new BrandDto(created.Id, "Mới", "moi", false, null);
         Assert.Equal(expected, await client.GetFromJsonAsync<BrandDto>(PathOf(created.Id)));
     }
 
@@ -131,6 +131,73 @@ public class BrandsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
 
         Assert.Equal(HttpStatusCode.Forbidden, read.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, created.StatusCode);
+    }
+
+    private static readonly byte[] _png = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=");
+
+    private static Uri LogoPathOf(int id) => new($"{PathOf(id)}/logo", UriKind.Relative);
+
+    private static async Task<JsonElement> UploadAsync(HttpClient client, int id, byte[] bytes, HttpStatusCode expected = HttpStatusCode.OK)
+    {
+        using var form = new MultipartFormDataContent();
+        form.Add(new ByteArrayContent(bytes), "file", "logo.png");
+        using var response = await client.PutAsync(LogoPathOf(id), form);
+        Assert.Equal(expected, response.StatusCode);
+        return await response.Content.ReadFromJsonAsync<JsonElement>();
+    }
+
+    [Fact]
+    public async Task LogoSurvivesFormEditsAndIsRemovedOnReplacementOrDeletionAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        using var customer = api.CreateHttpsClient();
+        var brand = await CreateAsync(client, Request("Logo", "logo"));
+        var first = await UploadAsync(client, brand.Id, _png);
+        var url = first.GetProperty("logoUrl").GetString()!;
+        Assert.EndsWith(".png", url);
+        var path = new Uri(url, UriKind.Relative);
+        Assert.Equal(_png, await customer.GetByteArrayAsync(path));
+
+        using var edited = await client.PutAsJsonAsync(PathOf(brand.Id), Request("Edited", "logo"));
+        Assert.Equal(url, (await edited.Content.ReadFromJsonAsync<BrandDto>())!.LogoUrl);
+        var error = await UploadAsync(client, brand.Id, "bad"u8.ToArray(), HttpStatusCode.BadRequest);
+        Assert.True(error.GetProperty("errors").TryGetProperty("file", out _));
+        Assert.Equal(_png, await customer.GetByteArrayAsync(path));
+
+        var second = await UploadAsync(client, brand.Id, _png);
+        using var old = await customer.GetAsync(path);
+        Assert.Equal(HttpStatusCode.NotFound, old.StatusCode);
+        var replacement = new Uri(second.GetProperty("logoUrl").GetString()!, UriKind.Relative);
+        Assert.Equal(_png, await customer.GetByteArrayAsync(replacement));
+
+        using var removed = await client.DeleteAsync(LogoPathOf(brand.Id));
+        Assert.Equal(HttpStatusCode.OK, removed.StatusCode);
+        Assert.Null((await removed.Content.ReadFromJsonAsync<BrandDto>())!.LogoUrl);
+        Assert.Null((await client.GetFromJsonAsync<BrandDto>(PathOf(brand.Id)))!.LogoUrl);
+        using var gone = await customer.GetAsync(replacement);
+        Assert.Equal(HttpStatusCode.NotFound, gone.StatusCode);
+    }
+
+    [Fact]
+    public async Task UnknownBrandLogoReturnsNotFoundAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        await UploadAsync(client, 999_999, _png, HttpStatusCode.NotFound);
+        using var removed = await client.DeleteAsync(LogoPathOf(999_999));
+        Assert.Equal(HttpStatusCode.NotFound, removed.StatusCode);
+    }
+
+    [Fact]
+    public async Task DeletingBrandRemovesLogoAsync()
+    {
+        using var client = await api.CreateSignedInClientAsync(RoleNames.Administrator);
+        var brand = await CreateAsync(client, Request("Delete", "delete-logo"));
+        var uploaded = await UploadAsync(client, brand.Id, _png);
+        using var removed = await client.DeleteAsync(PathOf(brand.Id));
+        Assert.Equal(HttpStatusCode.NoContent, removed.StatusCode);
+        using var gone = await client.GetAsync(new Uri(uploaded.GetProperty("logoUrl").GetString()!, UriKind.Relative));
+        Assert.Equal(HttpStatusCode.NotFound, gone.StatusCode);
     }
 
     private static Uri PathOf(int id) => new($"/api/admin/brands/{id}", UriKind.Relative);

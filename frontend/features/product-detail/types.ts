@@ -38,6 +38,7 @@ export type ProductDetail = {
   vi: ProductText;
   en: ProductText;
   brand: string;
+  brandLogoUrl: string | null;
   category: CatalogCategory | null;
   imageUrls: string[];
   specs: Record<string, string[]>;

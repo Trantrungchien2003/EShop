@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shop.Api.Authorization;
 using Shop.Application.Brands;
 using Shop.Application.Common;
+using Shop.Application.Files;
 using Shop.Application.Users;
 
 namespace Shop.Api.Controllers.Admin;
@@ -11,6 +12,21 @@ namespace Shop.Api.Controllers.Admin;
 [StaffOnly(RoleNames.Administrator)]
 public class BrandsController(BrandService brands, IAdminDeletionService deletion) : ControllerBase
 {
+    private const long MaxRequestBytes = FileRules.MaxImageBytes + (1024 * 1024);
+
+    [HttpPut("{id:int}/logo")]
+    [RequestSizeLimit(MaxRequestBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = MaxRequestBytes)]
+    public async Task<ActionResult<BrandDto>> UploadLogoAsync(int id, IFormFile file, CancellationToken cancellationToken)
+    {
+        await using var stream = file.OpenReadStream();
+        return await brands.ChangeLogoAsync(id, new(file.FileName, file.Length, stream), cancellationToken) is { } brand ? brand : NotFound();
+    }
+
+    [HttpDelete("{id:int}/logo")]
+    public async Task<ActionResult<BrandDto>> RemoveLogoAsync(int id, CancellationToken cancellationToken) =>
+        await brands.ChangeLogoAsync(id, null, cancellationToken) is { } brand ? brand : NotFound();
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteAsync(int id, CancellationToken ct) =>
         await deletion.DeleteBrandAsync(id, ct) ? NoContent() : NotFound();

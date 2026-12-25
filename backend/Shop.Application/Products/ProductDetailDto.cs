@@ -14,6 +14,7 @@ public sealed record ProductDetailDto(
     ProductText Vi,
     ProductText En,
     string Brand,
+    string? BrandLogoUrl,
     CatalogCategoryDto? Category,
     IReadOnlyList<string> ImageUrls,
     IReadOnlyDictionary<string, string[]> Specs,

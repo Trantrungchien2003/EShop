@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -42,9 +43,29 @@ export function BrandTable({ brands }: { brands: Brand[] }) {
             {brands.map((brand) => (
               <TableRow key={brand.id}>
                 <TableCell>
-                  <div className="font-medium">{brand.name}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {brand.slug}
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-white p-1">
+                      {brand.logoUrl ? (
+                        <Image
+                          unoptimized
+                          src={brand.logoUrl}
+                          width={80}
+                          height={40}
+                          alt=""
+                          className="max-h-full w-auto object-contain"
+                        />
+                      ) : (
+                        <span className="text-xs text-neutral-500">
+                          Chưa có logo
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <div className="font-medium">{brand.name}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {brand.slug}
+                      </div>
+                    </div>
                   </div>
                 </TableCell>
                 <TableCell>

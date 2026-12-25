@@ -40,6 +40,8 @@ export type BrandFacet = {
   id: number;
   name: string;
   count: number;
+  /** Served from /api/files; null when the brand has no logo. */
+  logoUrl: string | null;
 };
 
 export type SpecFacet = {

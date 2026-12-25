@@ -182,6 +182,7 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
             ProductTextIn(product, Language.Vi),
             ProductTextIn(product, Language.En),
             product.Brand!.Name,
+            product.Brand.IsActive ? product.Brand.LogoPath : null,
             category,
             [
                 .. product.Images
@@ -252,15 +253,16 @@ public class CatalogRepository(ShopDbContext context, TimeProvider timeProvider)
         var products = await FilterBaseAsync(query.CategoryId, query.Search, query.OnSale, now, cancellationToken);
 
         var brandRows = await products
-            .GroupBy(product => new { product.BrandId, product.Brand!.Name })
-            .Select(group => new { group.Key.BrandId, group.Key.Name, Count = group.Count() })
+            .Where(product => product.Brand!.IsActive)
+            .GroupBy(product => new { product.BrandId, product.Brand!.Name, product.Brand.LogoPath })
+            .Select(group => new { group.Key.BrandId, group.Key.Name, group.Key.LogoPath, Count = group.Count() })
             .OrderBy(row => row.Name)
             .ThenBy(row => row.BrandId)
             .ToListAsync(cancellationToken);
 
         List<BrandFilterOptionDto> brands =
         [
-            .. brandRows.Select(row => new BrandFilterOptionDto(row.BrandId, row.Name, row.Count)),
+            .. brandRows.Select(row => new BrandFilterOptionDto(row.BrandId, row.Name, row.Count, row.LogoPath)),
         ];
         var connectivity = await CountSpecValuesAsync(products, ConnectivityPath, cancellationToken);
         var paperWidth = await CountSpecValuesAsync(products, PaperWidthPath, cancellationToken);

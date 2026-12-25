@@ -10,6 +10,7 @@ public class BrandConfiguration : IEntityTypeConfiguration<Brand>
     {
         builder.Property(brand => brand.Name).HasMaxLength(100);
         builder.Property(brand => brand.Slug).HasMaxLength(120);
+        builder.Property(brand => brand.LogoPath).HasMaxLength(300);
         builder.HasIndex(brand => brand.Slug).IsUnique();
     }
 }

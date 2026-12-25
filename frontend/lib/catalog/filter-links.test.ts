@@ -40,7 +40,7 @@ describe("buildQuickFilterChips", () => {
   it("combines spec facets, omits zero counts, sorts by count desc and caps the list", () => {
     const chips = buildQuickFilterChips(
       {
-        brands: [{ id: 1, name: "OCOM", count: 7 }],
+        brands: [{ id: 1, name: "OCOM", count: 7, logoUrl: null }],
         connectivity: [
           { value: "USB", count: 7 },
           { value: "LAN", count: 2 },
@@ -91,8 +91,8 @@ describe("buildCategoryBrandChips", () => {
       buildCategoryBrandChips(
         {
           brands: [
-            { id: 1, name: "OCOM", count: 9 },
-            { id: 2, name: "Unused", count: 0 },
+            { id: 1, name: "OCOM", count: 9, logoUrl: null },
+            { id: 2, name: "Unused", count: 0, logoUrl: null },
           ],
           connectivity: [],
           paperWidth: [],

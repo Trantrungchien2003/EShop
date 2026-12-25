@@ -65,6 +65,12 @@ export function BrandForm({ brand }: { brand?: Brand }) {
           hint="Khi ẩn, thương hiệu không còn trong bộ lọc. Sản phẩm của thương hiệu vẫn được bán."
         />
 
+        {!brand && (
+          <p className="text-sm text-muted-foreground">
+            Lưu xong, bấm Sửa ở thương hiệu vừa thêm để tải logo lên.
+          </p>
+        )}
+
         <SaveBar saving={saving} error={error} cancelHref="/admin/brands" />
       </form>
     </div>

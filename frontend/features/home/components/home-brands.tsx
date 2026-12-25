@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { buildBrandSearchHref } from "@/lib/catalog/filter-links";
@@ -38,12 +39,24 @@ export async function HomeBrands({
               className="group inline-flex min-h-14 min-w-[200px] items-center justify-between gap-4 tile-3d px-4 py-3 transition-[border-color,box-shadow] hover:border-[#d0d0d0] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none"
             >
               <span className="flex min-w-0 items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-sm font-extrabold tracking-tight text-primary"
-                >
-                  {brand.name.slice(0, 2).toUpperCase()}
-                </span>
+                {brand.logoUrl ? (
+                  <span className="relative h-10 w-24 shrink-0">
+                    <Image
+                      src={brand.logoUrl}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      className="object-contain object-left"
+                    />
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-sm font-extrabold tracking-tight text-primary"
+                  >
+                    {brand.name.slice(0, 2).toUpperCase()}
+                  </span>
+                )}
                 <span className="min-w-0">
                   <span className="block truncate text-base font-extrabold tracking-tight text-foreground group-hover:text-primary">
                     {brand.name}

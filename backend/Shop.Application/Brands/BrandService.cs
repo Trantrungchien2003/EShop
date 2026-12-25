@@ -1,10 +1,11 @@
 using Shop.Application.Common;
+using Shop.Application.Files;
 using Shop.Domain.Brands;
 
 namespace Shop.Application.Brands;
 
 /// <summary>Lets administrators manage brands, hidden ones included.</summary>
-public class BrandService(IBrandRepository brands)
+public class BrandService(IBrandRepository brands, IFileStorage files)
 {
     public async Task<IReadOnlyList<BrandDto>> GetAllAsync(CancellationToken cancellationToken) =>
         [.. (await brands.GetAllAsync(cancellationToken)).Select(ToDto)];
@@ -46,6 +47,32 @@ public class BrandService(IBrandRepository brands)
         return ToDto(brand);
     }
 
+    public async Task<BrandDto?> ChangeLogoAsync(int id, UploadedFile? file, CancellationToken cancellationToken)
+    {
+        var brand = await brands.FindAsync(id, cancellationToken);
+        if (brand is null) return null;
+
+        var previous = brand.LogoPath;
+        string? url = null;
+        if (file is not null)
+        {
+            var extension = await FileRules.ValidateImageAsync(file, cancellationToken);
+            url = await files.SaveAsync(FileFolder.Images, extension, file.Content, cancellationToken);
+        }
+        brand.LogoPath = url;
+        try
+        {
+            await brands.SaveChangesAsync(cancellationToken);
+        }
+        catch
+        {
+            if (url is not null) files.Delete(url);
+            throw;
+        }
+        if (previous is not null) files.Delete(previous);
+        return ToDto(brand);
+    }
+
     private async Task EnsureSlugIsFreeAsync(string slug, int? exceptId, CancellationToken cancellationToken)
     {
         if (await brands.IsSlugTakenAsync(slug, exceptId, cancellationToken))
@@ -54,5 +81,5 @@ public class BrandService(IBrandRepository brands)
         }
     }
 
-    private static BrandDto ToDto(Brand brand) => new(brand.Id, brand.Name, brand.Slug, brand.IsActive);
+    private static BrandDto ToDto(Brand brand) => new(brand.Id, brand.Name, brand.Slug, brand.IsActive, brand.LogoPath);
 }

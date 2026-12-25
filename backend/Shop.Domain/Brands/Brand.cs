@@ -8,5 +8,7 @@ public class Brand
 
     public required string Slug { get; set; }
 
+    public string? LogoPath { get; set; }
+
     public bool IsActive { get; set; } = true;
 }
