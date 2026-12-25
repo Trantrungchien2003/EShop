@@ -457,7 +457,7 @@ Thứ tự làm (cửa hàng quyết định ngày 23/12/2026): mã giảm giá 
 - Đơn quốc tế giao tới những nước nào?
 - Số lượng sản phẩm lúc ra mắt, đã có ảnh và thông số chưa?
 - Trợ lý AI giữ gói miễn phí của Gemini khi có khách thật (cửa hàng quyết định ngày 23/12/2026); chính sách bảo mật và lời nhắc trong khung chat đã nói Google có thể đọc các cuộc trò chuyện. Chuyển sang gói trả phí hoặc Claude thì phải sửa cả hai (xem mục 9).
-- Có cần đồng bộ kho với phần mềm đang dùng không? Giả định tạm dùng cho tới khi cửa hàng xác nhận: EShop là nơi duy nhất ghi tồn kho; nếu sau này cần đồng bộ với phần mềm đang dùng, sẽ làm bằng cách nhập các lần nhập xuất.
+- Kho không đồng bộ với phần mềm khác (cửa hàng quyết định ngày 25/12/2026): EShop là nơi duy nhất ghi tồn kho. Nếu sau này cần đồng bộ, sẽ làm bằng cách nhập các lần nhập xuất.
 - Những sản phẩm nào có số serial? Giả định tạm dùng cho tới khi cửa hàng xác nhận: mỗi sản phẩm có cài đặt "theo dõi số serial" riêng, và cửa hàng sẽ cho biết sản phẩm nào cần.
 - Cửa hàng chọn nhà cung cấp hóa đơn điện tử nào? Giả định tạm dùng cho tới khi cửa hàng xác nhận: hóa đơn điện tử (phần còn lại của QT-08) chờ cửa hàng chọn nhà cung cấp và không nằm trong thiết kế đợt 3 này.
 - Giữ bản sao lưu bao nhiêu ngày, và bản để ngoài máy chủ đặt ở đâu?

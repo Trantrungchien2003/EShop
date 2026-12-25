@@ -457,7 +457,7 @@ Checked again together in a browser and with API tests on 2026-12-24, on the bui
 - Which countries will international orders ship to?
 - How many products at launch, and are photos and specs ready?
 - The AI assistant stays on Gemini's free tier when real customers arrive (decided by the shop on 2026-12-23); the privacy policy and the chat notice already say Google may read the chats. Moving to the paid tier or Claude means changing both (see section 9).
-- Must inventory sync with software already in use? Working assumption until the shop confirms: EShop is the single source of stock; if sync with existing software is needed later, it will be done by importing stock movements.
+- Stock does not sync with other software (decided by the shop on 2026-12-25): EShop is the single source of stock. If a sync is needed later, it will be done by importing stock movements.
 - Which products need serial numbers? Working assumption until the shop confirms: each product has its own "track serial numbers" setting, and the shop will specify which products need it.
 - Which e-invoice provider will the shop use? Working assumption until the shop confirms: e-invoices (the rest of AD-08) wait on that choice and are not part of this phase 3 design.
 - How many days are backups kept, and where does the copy off the server go?
