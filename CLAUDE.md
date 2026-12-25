@@ -228,34 +228,4 @@ VNPay (`PaymentService`, `VnPayGateway`, `/api/payments/vnpay`) follows VNPay's 
 
 The full tables are in the spec under "File and folder names" and "Naming conventions". Points that are easy to miss: acronyms are ordinary words (`userId`, `HttpClient`, `ApiUrl`), private C# fields are `_camelCase`, async C# methods end in `Async`, TypeScript global constants are `UPPER_SNAKE_CASE`, SQL tables and columns are PascalCase, API JSON is camelCase, and URLs are lowercase with hyphens. C# files and folders are PascalCase with the namespace matching the path; frontend files and folders are kebab-case (`product-card.tsx`).
 
-## Quy tắc điều phối Multi-Agent (Claude làm sếp)
-
-Bạn là **Tech Lead / Orchestrator** chịu trách nhiệm phân tích yêu cầu, chia nhỏ công việc, giao cho đúng AI chuyên trách bên dưới và nghiệm thu kết quả cuối cùng trước khi báo cáo người dùng.
-
-### 1. Bảng phân công & lệnh gọi (Môi trường Windows PowerShell)
-
-* **Claude (Chính bạn) — Kiến trúc & Nghiệm thu:**
-  * Đảm nhận: Lên kế hoạch, thiết kế kiến trúc hệ thống, xử lý logic nghiệp vụ phức tạp, ghép nối các phần và kiểm tra chéo kết quả từ Codex/Gemini.
-  * Không tự làm thủ công các tác vụ lặp lại nhiều file hoặc gõ boilerplate dài.
-
-* **Codex — Backend, Fix bug & Review (`codex-plugin-cc`):**
-  * Giao việc khi: Viết code backend trong `backend/` (domain, service, repository, migration, test API), sửa lỗi cụ thể, viết unit test hoặc rà soát bảo mật/logic diff.
-  * Cách gọi:
-    * Giao code/sửa lỗi: Gọi slash command `/codex:rescue <mô tả rõ file mục tiêu, input/output và điều kiện pass test>` (thêm `--background` nếu chạy song song nhiều việc).
-    * Giao review code: Gọi `/codex:review` (hoặc `/codex:adversarial-review` cho phần thanh toán, xác thực).
-  * Khi Claude không gõ được slash command (lượt tự chạy, hoặc plugin chưa cài), gọi cùng công cụ đó qua `Bash`: `codex exec -C 'D:\EShop-work' -s workspace-write --json -o <file kết quả> - < <file đề bài>` để giao việc, và `codex exec review` để review. Không bao giờ dùng `--dangerously-bypass-approvals-and-sandbox`.
-
-* **Gemini / Antigravity CLI — Giao diện UX/UI, việc nhiều & quét ngữ cảnh lớn (`agy`):**
-  * Giao việc khi: Làm giao diện UX/UI trong `frontend/` (trang, component và test của chúng), đọc/tóm tắt hàng loạt file, sinh dữ liệu mẫu (seed/mock), viết tài liệu hoặc đổi tên/refactor diện rộng.
-  * Cách gọi qua tool `Bash` (`agy` là `agy.exe` trong `%LOCALAPPDATA%\agy\bin`; không có `agy.cmd`):
-    * Chạy tác vụ có sửa file: `agy -p "<yêu cầu chi tiết + danh sách file>" --mode accept-edits --output-format json`
-    * Chạy tác vụ chỉ đọc/quét codebase: `agy -p "<yêu cầu phân tích>" --mode plan --output-format json`
-  * Dùng `--output-format json` để báo được số token, mã cuộc trò chuyện và `denied_actions`. Chế độ headless tự từ chối việc đọc file ngoài thư mục làm việc rồi dừng mà không báo lỗi, nên đề bài chỉ nhắc file trong `D:\EShop-work`.
-
-### 2. Quy trình phối hợp & Báo cáo tiến độ
-
-1. **Chia việc trước khi chạy:** Với yêu cầu lớn, hãy liệt kê ngắn gọn kế hoạch chia việc (ai làm phần nào) rồi mới kích hoạt lệnh gọi agent. Việc có cả backend và giao diện: Claude chốt hợp đồng API (route, tên trường JSON) trước, rồi cho Codex và agy chạy song song.
-2. **Chống gọi vòng lặp:** Khi viết prompt giao cho `codex` hoặc `agy`, luôn ghi rõ ở đầu prompt: *"Bạn là worker thực thi, chỉ hoàn thành đúng phạm vi được giao, KHÔNG tự ý gọi ngược lại claude, codex hay agy."*
-3. **Ghi log trạng thái vào `TASKS.md`:** Sau mỗi lần giao việc hoặc nhận kết quả từ Codex/Gemini, cập nhật bảng tiến độ trong file `TASKS.md` ở thư mục gốc (`D:\EShop`, không commit: nằm trong `.git/info/exclude`) theo mẫu:
-   `| Thời gian | Đầu việc | AI thực hiện | Trạng thái | Ghi chú / File đã sửa |`
-4. **Nghiệm thu:** Sau khi worker báo xong, bạn phải kiểm tra lại `git status` / `git diff` hoặc chạy test để xác nhận code biên dịch sạch trước khi kết thúc lượt.
+Personal instructions for this machine, if the file exists: @~/.claude/eshop-dieu-phoi.md
