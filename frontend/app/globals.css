@@ -1327,15 +1327,16 @@ html:has(> body.shop-theme) {
   }
 }
 
+/* Values roll upwards: the new one rises from below as the old one leaves above. */
 @keyframes digit-in {
   from {
-    transform: translateY(-100%);
+    transform: translateY(100%);
   }
 }
 
 @keyframes digit-out {
   to {
-    transform: translateY(100%);
+    transform: translateY(-100%);
   }
 }
 

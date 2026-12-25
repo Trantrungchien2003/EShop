@@ -24,7 +24,7 @@ function pad(value: number): string {
 }
 
 /**
- * A value that rolls to its new number, the old one leaving below. It rolls only
+ * A value that rolls up to its new number, the old one leaving above. It rolls only
  * when the number changes, so showing the page again does not replay it.
  */
 function RollingValue({ value }: { value: number }) {

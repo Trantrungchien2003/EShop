@@ -9,7 +9,7 @@ export {
 
 export const HOME_CATEGORY_PAGE_SIZE = 5;
 
-export const HOME_ON_SALE_PAGE_SIZE = 4;
+export const HOME_ON_SALE_PAGE_SIZE = 8;
 
 export const HOME_ON_SALE_FETCH_SIZE = 20;
 

@@ -34,7 +34,7 @@ describe("buildHomeProductsQuery", () => {
         currency: "USD",
         pageSize: HOME_ON_SALE_PAGE_SIZE,
       }),
-    ).toBe("?language=en&onSale=true&currency=usd&page=1&pageSize=4");
+    ).toBe("?language=en&onSale=true&currency=usd&page=1&pageSize=8");
   });
 });
 
