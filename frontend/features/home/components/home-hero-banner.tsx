@@ -173,7 +173,7 @@ function SlideBody({
   }
   if (slide.kind === "sale") {
     return (
-      <div className="relative grid h-full min-h-[250px] grid-cols-1 items-center gap-4 overflow-hidden bg-[linear-gradient(135deg,#d70018_0%,#b80014_58%,#8f0010_100%)] px-5 py-6 text-white sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
+      <div className="relative grid h-full min-h-[250px] grid-cols-1 items-center gap-4 overflow-hidden bg-sale-gradient px-5 py-6 text-white sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:px-8 sm:py-7 md:px-16 lg:min-h-[276px]">
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
@@ -184,7 +184,7 @@ function SlideBody({
 
         <div className="relative z-10 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="stay-light inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-xs font-extrabold price text-primary-text">
+            <span className="inline-flex items-center rounded-full bg-[#ffd43b] px-2.5 py-0.5 text-xs font-extrabold price text-[#5a1800]">
               -{slide.percent}%
             </span>
             <span className="text-xs font-semibold text-white/95">

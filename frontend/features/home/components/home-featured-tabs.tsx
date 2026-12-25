@@ -188,6 +188,7 @@ export function HomeFeaturedTabs({
   );
 
   const TabIcon = TAB_ICONS[activeTab.key];
+  const isOnSale = activeTab.key === "onSale";
   const visibleCountLabel = formatProductCount(
     products.length,
     labels.countSingular,
@@ -333,7 +334,15 @@ export function HomeFeaturedTabs({
           className="featured-tab-panel grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-stretch xl:grid-cols-[260px_minmax(0,1fr)]"
         >
           {/* Left promo panel on desktop (>= 1024px), matching the product row height */}
-          <div className="relative hidden flex-col justify-between overflow-hidden rounded-xl bg-[linear-gradient(155deg,#d70018_0%,#b80014_58%,#9e0012_100%)] p-5 text-white shadow-xs lg:mt-1 lg:mb-2.5 lg:flex">
+          {/* The on-sale tab takes the promotion colours; the others stay Brand Red. */}
+          <div
+            className={cn(
+              "relative hidden flex-col justify-between overflow-hidden rounded-xl p-5 text-white shadow-xs lg:mt-1 lg:mb-2.5 lg:flex",
+              isOnSale
+                ? "bg-sale-gradient"
+                : "bg-[linear-gradient(155deg,#d70018_0%,#b80014_58%,#9e0012_100%)]",
+            )}
+          >
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden"
               aria-hidden="true"
@@ -341,14 +350,20 @@ export function HomeFeaturedTabs({
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_12%,rgb(255_255_255/0.16),transparent_52%)]" />
               <svg
                 viewBox="0 0 24 24"
-                className="absolute -right-5 -bottom-4 size-32 -rotate-12 text-white/[0.09]"
+                className={cn(
+                  "absolute -right-5 -bottom-4 size-32 -rotate-12",
+                  isOnSale ? "text-[#ffd43b]/[0.16]" : "text-white/[0.09]",
+                )}
                 fill="currentColor"
               >
                 <path d={MAPLE_LEAF_PATH} />
               </svg>
               <svg
                 viewBox="0 0 24 24"
-                className="absolute top-20 -right-2 size-16 rotate-24 text-white/[0.07]"
+                className={cn(
+                  "absolute top-20 -right-2 size-16 rotate-24",
+                  isOnSale ? "text-[#ffd43b]/[0.14]" : "text-white/[0.07]",
+                )}
                 fill="currentColor"
               >
                 <path d={MAPLE_LEAF_PATH} />

@@ -1546,6 +1546,17 @@ html:has(> body.shop-theme) {
   }
 }
 
+/* Promotions only: red into orange, like the logo's autumn leaves. */
+@utility bg-sale-gradient {
+  background-image: linear-gradient(
+    120deg,
+    #c4001a 0%,
+    #d70018 30%,
+    #e8401c 68%,
+    #ff7a1f 100%
+  );
+}
+
 @utility page-width {
   margin-inline: auto;
   width: 100%;

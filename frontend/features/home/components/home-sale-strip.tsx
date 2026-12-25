@@ -182,7 +182,7 @@ export async function HomeSaleStrip({
 
   return (
     <section aria-labelledby="home-sale-strip-title" className="pt-6">
-      <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(120deg,#c4001a_0%,#d70018_30%,#e8401c_68%,#ff7a1f_100%)] px-4 py-4 text-white shadow-sm sm:px-6 sm:py-5 lg:min-h-[176px]">
+      <div className="relative overflow-hidden rounded-xl bg-sale-gradient px-4 py-4 text-white shadow-sm sm:px-6 sm:py-5 lg:min-h-[176px]">
         <SaleBannerBackdrop />
 
         <SaleStripCarousel

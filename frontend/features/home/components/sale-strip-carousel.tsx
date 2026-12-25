@@ -271,8 +271,8 @@ export function SaleStripCarousel({
           onTouchStart={markInteraction}
           className={cn(
             "relative flex snap-x snap-mandatory [scrollbar-width:none] items-stretch gap-2.5 overflow-x-auto py-0.5",
-            loops &&
-              "[mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)]",
+            // A moving row runs to the banner edge, which cuts the last card cleanly.
+            loops && "-me-4 sm:-me-6",
           )}
         >
           {cards.map((card, index) => (
