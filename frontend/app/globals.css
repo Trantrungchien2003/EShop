@@ -1546,6 +1546,21 @@ html:has(> body.shop-theme) {
   }
 }
 
+/*
+ * The customer header warms from Brand Red into rust orange. Its white labels
+ * sit on every part of it, so the orange stops at #cc3a0e (5.0:1 with white);
+ * the brighter orange and gold belong to promotions.
+ */
+@utility bg-header-autumn {
+  background-image: linear-gradient(
+    100deg,
+    #b80016 0%,
+    #d70018 34%,
+    #d92a14 64%,
+    #cc3a0e 100%
+  );
+}
+
 /* Promotions only: red into orange, like the logo's autumn leaves. */
 @utility bg-sale-gradient {
   background-image: linear-gradient(

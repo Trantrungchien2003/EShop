@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { AchoenLogo } from "@/components/achoen-logo";
 import { LogoLink } from "@/components/logo-link";
+import { MapleLeaf } from "@/components/maple-leaf";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { buttonVariants } from "@/components/ui/button";
 import { getMenuCategories } from "@/lib/catalog/get-categories";
@@ -24,6 +25,28 @@ import { LanguageSwitcher } from "./language-switcher";
 import { RegionSelect, type RegionSelectLabels } from "./region-select";
 import { SearchBox, SearchBoxForm, type SearchBoxLabels } from "./search-box";
 import { UtilityStrip } from "./utility-strip";
+
+/** The header logo plays its leaves and cat again this often. */
+const LOGO_REPLAY_MS = 15_000;
+
+/** Maple leaves peeking in along the header edges, clear of its labels. */
+const HEADER_LEAVES = [
+  "absolute -bottom-3 left-[2%] size-7 rotate-[34deg] text-[#ffb020]/45",
+  "absolute -top-2 left-[9%] size-5 -rotate-[22deg] text-[#ffd43b]/40",
+  "absolute -bottom-3 left-[16%] size-9 rotate-[24deg] text-[#ffd43b]/40",
+  "absolute -top-2.5 left-[23%] size-6 -rotate-[18deg] text-[#ffb020]/50",
+  "absolute -bottom-2 left-[31%] size-5 rotate-[52deg] text-[#ffd43b]/35",
+  "absolute -top-3 left-[38%] size-8 rotate-[8deg] text-[#ffd43b]/35",
+  "absolute -bottom-2 left-[46%] size-5 rotate-[40deg] text-[#ffb020]/40",
+  "absolute -top-2 left-[53%] size-6 -rotate-[36deg] text-[#ffd43b]/40",
+  "absolute -bottom-3 left-[60%] size-7 rotate-[16deg] text-[#ffd43b]/40",
+  "absolute -top-3.5 left-[67%] size-10 rotate-[12deg] text-[#ffb020]/40",
+  "absolute -bottom-2.5 left-[74%] size-6 -rotate-[44deg] text-[#ffb020]/45",
+  "absolute -bottom-3 left-[82%] size-8 -rotate-[30deg] text-[#ffd43b]/45",
+  "absolute -top-2 left-[89%] size-6 rotate-[28deg] text-[#ffd43b]/45",
+  "absolute -top-1.5 right-[1%] size-7 rotate-[58deg] text-[#ffd43b]/50",
+  "absolute -bottom-2 right-[4%] size-5 -rotate-[12deg] text-[#ffb020]/50",
+];
 
 async function RegionSelectServer({ labels }: { labels: RegionSelectLabels }) {
   const region = await getRegion();
@@ -116,11 +139,20 @@ export async function ShopHeader() {
         }}
       />
 
-      {/* Sticky Brand Red header: logo, Categories mega menu, Deliver to, search, cart, account, theme, language. */}
-      <header className="shop-sticky-header sticky top-0 z-40 bg-primary text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
-        <div className="page-width flex flex-wrap items-center justify-between gap-x-1 gap-y-2 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
+      {/* Sticky autumn header: Brand Red warming to rust orange under a few falling maple leaves; logo, Categories mega menu, Deliver to, search, cart, account, theme, language. */}
+      <header className="shop-sticky-header sticky top-0 z-40 bg-primary bg-header-autumn text-white shadow-[0_4px_12px_-6px_rgb(0_0_0/0.28)]">
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          {HEADER_LEAVES.map((className) => (
+            <MapleLeaf key={className} className={className} />
+          ))}
+        </div>
+        <div className="relative page-width flex flex-wrap items-center justify-between gap-x-1 gap-y-2 py-2.5 sm:gap-x-2 lg:h-[68px] lg:flex-nowrap lg:gap-3 lg:py-0 xl:gap-4">
           <LogoLink
             href={`/${locale}`}
+            replayEveryMs={LOGO_REPLAY_MS}
             className="achoen-logo-trigger order-1 inline-flex min-h-11 shrink-0 items-center rounded-xl focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none sm:min-h-10"
           >
             <AchoenLogo className="h-[30px] w-auto min-[400px]:h-10 sm:h-11 lg:h-[52px]" />

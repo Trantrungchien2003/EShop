@@ -13,6 +13,7 @@ import Link from "next/link";
 
 import { CategoryIcon } from "@/components/category-icon";
 import type { ProductCardLabels } from "@/components/product-card";
+import { MAPLE_LEAF_PATH } from "@/components/maple-leaf";
 import {
   ProductCarousel,
   type ProductCarouselTrailingItem,
@@ -55,9 +56,6 @@ type HomeFeaturedTabsProps = {
     carouselNext: string;
   };
 };
-
-const MAPLE_LEAF_PATH =
-  "M12 2l2.1 2.7 3.5-1.5-1.1 3.3 2.8 1.5-3.4 1.1.3 2.4-2.9-1.6-1.3 2-1.3-2-2.9 1.6.3-2.4-3.4-1.1 2.8-1.5-1.1-3.3 3.5 1.5z";
 
 const TAB_ICONS: Record<FeaturedTabKey, typeof TagIcon> = {
   onSale: TagIcon,

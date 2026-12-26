@@ -3,6 +3,7 @@ import { PackageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { MAPLE_LEAF_PATH } from "@/components/maple-leaf";
 import { getDisplayPrice } from "@/lib/catalog/display-price";
 import { formatPrice } from "@/lib/format-price";
 import type { Locale } from "@/lib/i18n/locales";
@@ -28,9 +29,6 @@ type HomeSaleStripProps = {
   originalPriceLabel: string;
   countdownLabels: SaleCountdownLabels;
 };
-
-const MAPLE_LEAF_PATH =
-  "M12 2l2.1 2.7 3.5-1.5-1.1 3.3 2.8 1.5-3.4 1.1.3 2.4-2.9-1.6-1.3 2-1.3-2-2.9 1.6.3-2.4-3.4-1.1 2.8-1.5-1.1-3.3 3.5 1.5z";
 
 /** Static diagonal texture, radial product glow and gold autumn maple leaves, without looping motion. */
 function SaleBannerBackdrop() {
