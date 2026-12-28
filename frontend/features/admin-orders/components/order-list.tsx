@@ -325,7 +325,7 @@ export function OrderList({ orders, counts, filters }: OrderListProps) {
                     <TableCell className="text-right">
                       <Link
                         href={`${ORDERS_PATH}/${order.id}`}
-                        aria-label={`Xem đơn hàng ${order.code}`}
+                        aria-label={`Chi tiết đơn hàng ${order.code}`}
                         className={cn(
                           buttonVariants({ variant: "outline", size: "sm" }),
                         )}

@@ -280,7 +280,7 @@ export function LeadList({ leads, counts, assignees, filters }: LeadListProps) {
                       <TableCell className="min-w-48 whitespace-normal">
                         <Link
                           href={`${LEADS_PATH}/${lead.id}`}
-                          className="font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                          className="inline-flex min-h-6 items-center font-medium text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           {lead.name}
                         </Link>
@@ -288,7 +288,7 @@ export function LeadList({ leads, counts, assignees, filters }: LeadListProps) {
                           {links.telHref ? (
                             <a
                               href={links.telHref}
-                              className="text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                              className="inline-flex min-h-6 items-center text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                             >
                               {lead.phone}
                             </a>
@@ -323,7 +323,7 @@ export function LeadList({ leads, counts, assignees, filters }: LeadListProps) {
                           {lead.orderId !== null && (
                             <Link
                               href={`/admin/orders/${lead.orderId}`}
-                              className="text-xs text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                              className="inline-flex min-h-6 items-center text-xs text-primary-text underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                             >
                               Xem đơn hàng
                             </Link>
@@ -347,7 +347,7 @@ export function LeadList({ leads, counts, assignees, filters }: LeadListProps) {
                       <TableCell className="text-right">
                         <Link
                           href={`${LEADS_PATH}/${lead.id}`}
-                          aria-label={`Xem yêu cầu của ${lead.name}`}
+                          aria-label={`Chi tiết yêu cầu của ${lead.name}`}
                           className={cn(
                             buttonVariants({ variant: "outline", size: "sm" }),
                           )}

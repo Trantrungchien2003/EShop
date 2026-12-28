@@ -41,7 +41,7 @@ export function ImportRows({ rows }: ImportRowsProps) {
 
   return (
     <div className="space-y-3">
-      <Table>
+      <Table scrollLabel="Bảng kết quả từng dòng">
         <TableHeader>
           <TableRow>
             <TableHead>Dòng</TableHead>

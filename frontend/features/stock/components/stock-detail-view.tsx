@@ -110,7 +110,7 @@ export function StockDetailView({ data }: StockDetailViewProps) {
             mẫu Nhập kho hoặc Xuất kho ở trên để ghi nhận thay đổi.
           </div>
         ) : (
-          <Table>
+          <Table scrollLabel="Bảng lịch sử tồn kho">
             <TableHeader>
               <TableRow>
                 <TableHead>Thời gian</TableHead>

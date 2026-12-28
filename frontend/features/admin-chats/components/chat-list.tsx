@@ -209,7 +209,7 @@ export function ChatList({ chats, filters }: ChatListProps) {
                       <TableCell className="text-right">
                         <Link
                           href={detailHref}
-                          aria-label={`Xem cuộc trò chuyện #${chat.number}`}
+                          aria-label={`Chi tiết cuộc trò chuyện #${chat.number}`}
                           className={cn(
                             buttonVariants({ variant: "outline", size: "sm" }),
                           )}

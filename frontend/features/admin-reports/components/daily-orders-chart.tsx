@@ -229,7 +229,7 @@ export function DailyOrdersChart({ days }: DailyOrdersChartProps) {
             Xem dạng bảng
           </summary>
           <div className="mt-3">
-            <Table>
+            <Table scrollLabel="Bảng đơn hàng theo thời gian">
               <TableHeader>
                 <TableRow>
                   <TableHead>{isMonthly ? "Tháng" : "Ngày"}</TableHead>

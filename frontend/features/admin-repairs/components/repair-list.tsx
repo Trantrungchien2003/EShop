@@ -265,7 +265,7 @@ export function RepairList({ repairs, filters }: RepairListProps) {
                       <TableCell className="text-right">
                         <Link
                           href={`${REPAIRS_PATH}/${item.id}`}
-                          aria-label={`Xem phiếu sửa chữa ${item.code}`}
+                          aria-label={`Chi tiết phiếu sửa chữa ${item.code}`}
                           className={cn(
                             buttonVariants({ variant: "outline", size: "sm" }),
                           )}
