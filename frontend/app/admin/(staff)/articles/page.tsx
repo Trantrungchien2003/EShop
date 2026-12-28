@@ -23,9 +23,10 @@ async function Articles({
   searchParams,
 }: Pick<ArticlesPageProps, "searchParams">) {
   const filters = readArticleFilters(await searchParams);
-  const data = await getFromApi<ArticlePage>(
-    `/api/admin/articles${toQueryString(filters)}`,
-  );
+  const [data, hidden] = await Promise.all([
+    getFromApi<ArticlePage>(`/api/admin/articles${toQueryString(filters)}`),
+    getFromApi<ArticlePage>("/api/admin/articles?status=hidden&pageSize=1"),
+  ]);
   if (!data) {
     throw new Error("The article list is missing in the API.");
   }
@@ -35,5 +36,11 @@ async function Articles({
     redirect("/admin/articles" + toQueryString({ ...filters, page: lastPage }));
   }
 
-  return <ArticleList data={data} filters={filters} />;
+  return (
+    <ArticleList
+      data={data}
+      filters={filters}
+      hiddenCount={hidden?.totalCount ?? 0}
+    />
+  );
 }

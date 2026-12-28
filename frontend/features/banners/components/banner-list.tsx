@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { VisibilitySwitch } from "@/components/visibility-switch";
 import { cn } from "@/lib/utils";
 import { formatVietnamTime } from "@/lib/vietnam-time";
 
@@ -135,7 +136,15 @@ export function BannerList({ data, filters }: BannerListProps) {
                 </TableCell>
                 <TableCell className="tabular-nums">{item.sortOrder}</TableCell>
                 <TableCell>
-                  <BannerStatusBadge status={item.status} />
+                  <div className="flex items-center gap-2.5">
+                    <VisibilitySwitch
+                      path={`/api/admin/banners/${item.id}`}
+                      label={`Bật banner ${item.viTitle}`}
+                      isActive={item.isActive}
+                      showText={false}
+                    />
+                    <BannerStatusBadge status={item.status} />
+                  </div>
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-2">

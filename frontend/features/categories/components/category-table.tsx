@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 
 import type { Category } from "../types";
+import { CategoryVisibilityButton } from "./category-visibility-button";
 
 export function CategoryTable({ categories }: { categories: Category[] }) {
   return (
@@ -72,19 +73,27 @@ export function CategoryTable({ categories }: { categories: Category[] }) {
                   )}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    nativeButton={false}
-                    render={
-                      <Link
-                        href={`/admin/categories/${category.id}`}
-                        aria-label={`Sửa ${category.vi.name}`}
-                      />
-                    }
-                  >
-                    Sửa
-                  </Button>
+                  <div className="flex items-center justify-end gap-2">
+                    <CategoryVisibilityButton
+                      id={category.id}
+                      name={category.vi.name}
+                      isActive={category.isActive}
+                    />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="min-h-11 sm:min-h-8"
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href={`/admin/categories/${category.id}`}
+                          aria-label={`Sửa ${category.vi.name}`}
+                        />
+                      }
+                    >
+                      Sửa
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}

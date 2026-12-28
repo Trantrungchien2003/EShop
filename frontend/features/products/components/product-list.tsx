@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Pagination } from "@/components/pagination";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -12,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { VisibilitySwitch } from "@/components/visibility-switch";
 import { formatPrice } from "@/lib/format-price";
 
 import {
@@ -144,16 +144,11 @@ export function ProductList({
                   )}
                 </TableCell>
                 <TableCell>
-                  {product.isActive ? (
-                    <Badge
-                      variant="outline"
-                      className="border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
-                    >
-                      Hiển thị
-                    </Badge>
-                  ) : (
-                    <Badge variant="secondary">Đã ẩn</Badge>
-                  )}
+                  <VisibilitySwitch
+                    path={`/api/admin/products/${product.id}`}
+                    label={`Hiển thị sản phẩm ${product.name}`}
+                    isActive={product.isActive}
+                  />
                 </TableCell>
                 <TableCell className="text-right">
                   <Button

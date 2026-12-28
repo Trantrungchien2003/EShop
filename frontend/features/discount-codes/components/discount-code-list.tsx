@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { VisibilitySwitch } from "@/components/visibility-switch";
 import { formatPrice } from "@/lib/format-price";
 import { cn } from "@/lib/utils";
 import { formatVietnamTime } from "@/lib/vietnam-time";
@@ -228,7 +229,15 @@ export function DiscountCodeList({ data, filters }: DiscountCodeListProps) {
                   {item.maxUses !== null ? item.maxUses : "Không giới hạn"}
                 </TableCell>
                 <TableCell>
-                  <DiscountCodeStatusBadge status={item.status} />
+                  <div className="flex items-center gap-2.5">
+                    <VisibilitySwitch
+                      path={`/api/admin/discount-codes/${item.id}`}
+                      label={`Bật mã giảm giá ${item.code}`}
+                      isActive={item.isActive}
+                      showText={false}
+                    />
+                    <DiscountCodeStatusBadge status={item.status} />
+                  </div>
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-2">

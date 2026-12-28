@@ -17,14 +17,21 @@ import { formatVietnamTime } from "@/lib/vietnam-time";
 import { toQueryString, type ArticleFilters } from "@/lib/articles/filters";
 import type { ArticlePage } from "../types";
 import { ArticleDeleteButton } from "./article-delete-button";
+import { ArticlePublishAllButton } from "./article-publish-all-button";
+import { ArticlePublishButton } from "./article-publish-button";
 
-type ArticleListProps = { data: ArticlePage; filters: ArticleFilters };
+type ArticleListProps = {
+  data: ArticlePage;
+  filters: ArticleFilters;
+  /** Hidden articles in all, not only those the filters show. */
+  hiddenCount: number;
+};
 const ARTICLES_PATH = "/admin/articles";
 const TABS = {
   kind: { "": "Tất cả loại", news: "Tin tức", guide: "Hướng dẫn mua hàng" },
   status: { "": "Tất cả trạng thái", published: "Đã đăng", hidden: "Đang ẩn" },
 } as const;
-export function ArticleList({ data, filters }: ArticleListProps) {
+export function ArticleList({ data, filters, hiddenCount }: ArticleListProps) {
   const pageCount =
     data.pageSize > 0 ? Math.ceil(data.totalCount / data.pageSize) : 0;
   const hasFilters = Boolean(filters.status || filters.kind);
@@ -33,12 +40,15 @@ export function ArticleList({ data, filters }: ArticleListProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-heading text-2xl font-semibold">Bài viết</h1>
-        <Link
-          href={`${ARTICLES_PATH}/new`}
-          className={cn(buttonVariants(), "min-h-11 sm:min-h-9")}
-        >
-          Tạo bài viết
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <ArticlePublishAllButton hiddenCount={hiddenCount} />
+          <Link
+            href={`${ARTICLES_PATH}/new`}
+            className={cn(buttonVariants(), "min-h-11 sm:min-h-9")}
+          >
+            Tạo bài viết
+          </Link>
+        </div>
       </div>
 
       {(["kind", "status"] as const).map((key) => (
@@ -135,6 +145,11 @@ export function ArticleList({ data, filters }: ArticleListProps) {
                 <TableCell>{formatVietnamTime(item.updatedAt)}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-2">
+                    <ArticlePublishButton
+                      id={item.id}
+                      title={item.viTitle}
+                      isPublished={item.isPublished}
+                    />
                     <Link
                       href={`${ARTICLES_PATH}/${item.id}`}
                       aria-label={`Sửa bài viết ${item.viTitle}`}
