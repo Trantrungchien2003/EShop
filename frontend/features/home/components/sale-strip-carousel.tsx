@@ -111,20 +111,23 @@ export function SaleStripCarousel({
   const lead = moves ? (leads[leadIndex] ?? summary) : summary;
   const loops = moves && overflows;
 
-  // The row moves only when its products are wider than the banner.
+  // The row moves only when its products are wider than the banner. Measure the box
+  // around the row, not the row: a moving row is wider (it runs to the banner edge),
+  // so its own width would switch the loop on and off without end at some sizes.
   useEffect(() => {
     const list = listRef.current;
-    if (!moves || !list) return;
+    const frame = list?.parentElement;
+    if (!moves || !list || !frame) return;
 
     const measure = () => {
       const last = list.children[count - 1] as HTMLElement | undefined;
       if (!last) return;
       const width = getCardOffset(list, count - 1) + last.offsetWidth;
-      setOverflows(width > list.clientWidth + 1);
+      setOverflows(width > frame.clientWidth + 1);
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(list);
+    observer.observe(frame);
     return () => observer.disconnect();
   }, [moves, count]);
 
