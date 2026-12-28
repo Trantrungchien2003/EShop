@@ -102,7 +102,7 @@ async function HeaderCategoryMenuServer({
 
 export async function ShopHeader() {
   const locale = await getLocale();
-  const { account, site, footer, product } = await getDictionary();
+  const { account, articles, site, footer, product } = await getDictionary();
   const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const searchLabels: SearchBoxLabels = {
     label: site.searchLabel,
@@ -123,6 +123,7 @@ export async function ShopHeader() {
     quoteOnly: product.quoteOnly,
     originalPrice: product.originalPrice,
     orderTracking: footer.orderTracking,
+    articles: articles.title,
   };
 
   return (

@@ -3,6 +3,7 @@ import {
   BookOpenIcon,
   BoxesIcon,
   FileTextIcon,
+  NewspaperIcon,
   PackageSearchIcon,
   PhoneIcon,
   ShieldCheckIcon,
@@ -54,7 +55,7 @@ async function UtilityStripPhone({
 
 /** Static top utility bar above the sticky red header; hidden below 768px. */
 export async function UtilityStrip({ locale, labels }: UtilityStripProps) {
-  const { guides } = await getDictionary();
+  const { articles, guides } = await getDictionary();
   return (
     <div className="hidden border-b border-border bg-card text-foreground/80 md:block">
       <div className="page-width flex h-9 items-center justify-between gap-2 whitespace-nowrap">
@@ -106,6 +107,18 @@ export async function UtilityStrip({ locale, labels }: UtilityStripProps) {
                   aria-hidden="true"
                 />
                 <span>{labels.bundleBuilder}</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`/${locale}/articles`}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+              >
+                <NewspaperIcon
+                  className="size-3.5 shrink-0 text-primary-text"
+                  aria-hidden="true"
+                />
+                <span>{articles.title}</span>
               </Link>
             </li>
             <li>

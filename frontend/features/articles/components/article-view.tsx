@@ -1,26 +1,11 @@
 import Image from "next/image";
 import { ArticleBody } from "@/components/article-body";
+import { ArticleDate } from "@/components/article-date";
 import type { Article } from "@/lib/articles/types";
 import type { Currency } from "@/lib/format-price";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
-export function ArticleDate({
-  value,
-  locale,
-}: {
-  value: string;
-  locale: Locale;
-}) {
-  return (
-    <time dateTime={value}>
-      {new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
-        dateStyle: "long",
-        timeZone: "Asia/Ho_Chi_Minh",
-      }).format(new Date(value))}
-    </time>
-  );
-}
 export function ArticleView({
   article,
   locale,

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { FreshContent } from "@/components/fresh-content";
+import { HomeArticles } from "@/features/home/components/home-articles";
 import { HomeBrands } from "@/features/home/components/home-brands";
 import { HomeCategorySections } from "@/features/home/components/home-category-sections";
 import { HomeConsultation } from "@/features/home/components/home-consultation";
@@ -86,7 +87,7 @@ export default async function HomePage() {
     getLocale(),
     getDictionary(),
   ]);
-  const { catalog, home, leads, product, site } = dictionary;
+  const { articles, catalog, home, leads, product, site } = dictionary;
 
   return (
     <>
@@ -164,6 +165,15 @@ export default async function HomePage() {
           heading={home.brandsHeading}
           countSingular={catalog.productCountSingular}
           countPlural={catalog.productCountPlural}
+        />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <HomeArticles
+          locale={locale}
+          heading={home.articlesHeading}
+          seeAllLabel={home.seeAll}
+          labels={articles}
         />
       </Suspense>
 

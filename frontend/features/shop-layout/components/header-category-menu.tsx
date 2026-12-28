@@ -5,6 +5,7 @@ import { cn } from "cn";
 import {
   ChevronDownIcon,
   LayoutGridIcon,
+  NewspaperIcon,
   PackageSearchIcon,
   XIcon,
 } from "lucide-react";
@@ -24,6 +25,7 @@ export type HeaderCategoryMenuLabels = CategoryMegaMenuLabels & {
   buttonLabel: string;
   closeLabel: string;
   orderTracking: string;
+  articles: string;
 };
 
 type HeaderCategoryMenuProps = {
@@ -208,6 +210,17 @@ export function HeaderCategoryMenu({
                       aria-hidden="true"
                     />
                     <span>{labels.orderTracking}</span>
+                  </Link>
+                  <Link
+                    href={`/${locale}/articles`}
+                    onClick={close}
+                    className="flex min-h-11 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                  >
+                    <NewspaperIcon
+                      className="size-4 shrink-0 text-primary-text"
+                      aria-hidden="true"
+                    />
+                    <span>{labels.articles}</span>
                   </Link>
                 </div>
               </div>

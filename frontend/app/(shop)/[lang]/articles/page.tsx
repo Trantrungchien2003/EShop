@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
-import { ArticleDate } from "@/features/articles/components/article-view";
+import { ArticleDate } from "@/components/article-date";
 import { getFromPublicApi } from "@/lib/api/public-api";
 import { readArticleFilters, toQueryString } from "@/lib/articles/filters";
 import type { ArticlePage, ArticleSummary } from "@/lib/articles/types";
