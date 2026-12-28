@@ -452,7 +452,7 @@ Thứ tự làm (cửa hàng quyết định ngày 23/12/2026): mã giảm giá 
 - [ ] Khi có Zalo Official Account của cửa hàng, khách đồng ý sẽ nhận cập nhật đơn qua Zalo (#65).
 - [x] Quản trị viên quản lý tài khoản khách, đổi email nhân viên và xóa nhân viên, danh mục, thương hiệu, sản phẩm và yêu cầu báo giá chưa có lịch sử; những cái còn lại nói lý do (#68).
 - [x] Khách và nhân viên chuyển giữa giao diện sáng và tối, cả hai đạt độ tương phản WCAG AA và thấy rõ vị trí đang chọn (quyết định ngày 2026-12-25).
-- [ ] Chỉ tài khoản khách đã xác nhận email mới đặt hàng được; khách chưa đăng nhập được đưa đến trang đăng nhập hoặc đăng ký rồi quay lại thanh toán, và link xác nhận có thể gửi lại (quyết định ngày 2026-12-25).
+- [x] Chỉ tài khoản khách đã xác nhận email mới đặt hàng được; khách chưa đăng nhập được đưa đến trang đăng nhập hoặc đăng ký rồi quay lại thanh toán, và link xác nhận có thể gửi lại (quyết định ngày 2026-12-25).
 - [x] Mỗi loại thiết bị có hướng dẫn lắp đặt kèm hình minh họa, có link từ trang sản phẩm, cùng hướng dẫn UltraViewer; video chỉ hiện khi cửa hàng đã duyệt (quyết định ngày 2026-12-25).
 
 Đã kiểm tra lại cùng lúc trên trình duyệt và bằng test API ngày 24/12/2026, trên bản có mọi thay đổi của đợt 4 (#66). Tiêu chí Zalo chờ cửa hàng có Zalo Official Account (#65).

@@ -452,7 +452,7 @@ Order of work (decided by the shop on 2026-12-23): discount codes first.
 - [ ] With the shop's Zalo Official Account, customers who agree get order updates on Zalo (#65).
 - [x] Administrators manage customer accounts, change staff emails and delete staff, categories, brands, products and quote requests that have no history; the rest say why (#68).
 - [x] Customers and staff switch between the light and dark looks, both with WCAG AA contrast and visible focus (decided 2026-12-25).
-- [ ] Only a customer account with a confirmed email places an order; a guest is sent to sign in or register and back to checkout, and the confirmation link can be sent again (decided 2026-12-25).
+- [x] Only a customer account with a confirmed email places an order; a guest is sent to sign in or register and back to checkout, and the confirmation link can be sent again (decided 2026-12-25).
 - [x] Each kind of device has an installation guide with illustrations, linked from its product pages, plus the UltraViewer guide; a video appears only once the shop approves it (decided 2026-12-25).
 
 Checked again together in a browser and with API tests on 2026-12-24, on the build that holds every phase 4 change (#66). The Zalo criterion waits for the shop's Zalo Official Account (#65).

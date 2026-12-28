@@ -76,7 +76,7 @@ On Slow 4G, the cart and checkout pages miss 2.5 s. The cart is kept in the brow
 
 ## Browsers
 
-Checked on: 2026-12-23, with the changes of #35 on top of `e89f611`.
+Checked on: 2026-12-28, on top of `7bd457e`. The flow answers the session requests itself as a customer with a confirmed email, because guests cannot order; it never sends the order.
 
 | Browser | Device | Pages (6) | Add-to-cart → checkout flow | Notes |
 | --- | --- | --- | --- | --- |

@@ -338,6 +338,32 @@ async function seedCartOnContext(context, cartItems) {
   );
 }
 
+/**
+ * Only a customer account with a confirmed email may order, so the flow answers the session
+ * requests itself. No account is needed, and the order is never sent.
+ */
+async function mockConfirmedCustomer(context) {
+  await context.route("**/api/account/me", (route) =>
+    route.fulfill({
+      json: {
+        resellerLevel: null,
+        fullName: "Khách Kiểm Thử",
+        email: "khach@example.com",
+        phone: null,
+        emailConfirmed: true,
+      },
+    }),
+  );
+  await context.route("**/api/account/wishlist**", (route) =>
+    route.fulfill({ json: [] }),
+  );
+  await context.route("**/api/account/reviews/eligibility**", (route) =>
+    route.fulfill({
+      json: { canReview: false, reason: "notPurchased", displayName: "" },
+    }),
+  );
+}
+
 async function checkHorizontalOverflow(page) {
   const dims = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -425,7 +451,7 @@ function parseCartCount(ariaLabel) {
 
 /**
  * Interactive smoke flow: product -> add to cart -> verify badge count rises ->
- * open cart -> proceed to checkout -> fill required fields (never submit).
+ * open cart -> proceed to checkout as a confirmed customer -> fill required fields (never submit).
  */
 async function runCheckoutFlow({
   browser,
@@ -438,6 +464,7 @@ async function runCheckoutFlow({
   const context = await browser.newContext(deviceConfig.contextOptions);
 
   try {
+    await mockConfirmedCustomer(context);
     const page = await context.newPage();
     // Client-side navigation unmounts effects that call AbortController.abort().
     const stopMonitoring = attachPageMonitors(page, errors, {
