@@ -4,6 +4,8 @@
 
 Cửa hàng trực tuyến bán thiết bị bán hàng (POS) và phụ kiện công nghệ, có tiếng Việt và tiếng Anh, kèm khu quản trị để vận hành: đơn hàng, kho, số serial, bảo hành, sửa chữa và báo cáo.
 
+**Xem web chạy thật: [achoen-shop.vercel.app](https://achoen-shop.vercel.app/vi)**. Web nằm trên máy chủ miễn phí nên lần mở đầu có thể mất vài giây.
+
 Đây là dự án cá nhân. Cửa hàng không bán thật: giá, tồn kho và khách hàng đều là dữ liệu mẫu.
 
 ![Trang chủ](docs/images/home.jpg)

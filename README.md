@@ -4,6 +4,8 @@
 
 An online store for point-of-sale equipment and tech accessories, in Vietnamese and English, with the staff area that runs it: orders, stock, serial numbers, warranties, repairs and reports.
 
+**Live demo: [achoen-shop.vercel.app](https://achoen-shop.vercel.app/en)**. It runs on free hosting, so the first page may take a few seconds.
+
 It is a personal project. The shop does not trade: prices, stock and customers are sample data.
 
 ![Home page](docs/images/home.jpg)
