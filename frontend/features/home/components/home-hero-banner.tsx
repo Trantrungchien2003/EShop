@@ -288,6 +288,7 @@ export function HomeHeroBanner({
   const [hasFocus, setHasFocus] = useState(false);
   const [isPageHidden, setIsPageHidden] = useState(false);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const tabListRef = useRef<HTMLDivElement>(null);
 
   const safeIndex = Math.min(activeIndex, Math.max(slides.length - 1, 0));
 
@@ -329,6 +330,20 @@ export function HomeHeroBanner({
     const timer = window.setTimeout(advance, HERO_AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
   }, [isPlaying, activeIndex]);
+
+  // With many categories the tabs do not all fit, so the row follows the selected one.
+  useEffect(() => {
+    const list = tabListRef.current;
+    const tab = list?.children[safeIndex];
+    if (!list || !(tab instanceof HTMLElement)) return;
+    const reducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    list.scrollTo?.({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }, [safeIndex]);
 
   useEffect(() => {
     const update = () => setIsPageHidden(document.hidden);
@@ -427,9 +442,10 @@ export function HomeHeroBanner({
     >
       {/* Labelled tabs above the slide area. */}
       <div
+        ref={tabListRef}
         role="tablist"
         aria-label={labels.tabsLabel}
-        className="flex [scrollbar-width:none] divide-x divide-border overflow-x-auto border-b border-border bg-card"
+        className="relative flex [scrollbar-width:none] divide-x divide-border overflow-x-auto border-b border-border bg-card"
       >
         {slides.map((slide, index) => {
           const isSelected = index === safeIndex;
@@ -445,7 +461,7 @@ export function HomeHeroBanner({
               onClick={() => goToSlide(index)}
               onKeyDown={handleTabKeyDown}
               className={cn(
-                "relative flex min-h-12 min-w-[132px] flex-1 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 px-2.5 py-2 text-center transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none sm:min-w-0",
+                "relative flex min-h-12 min-w-[132px] shrink-0 grow cursor-pointer flex-col items-center justify-center gap-0.5 px-2.5 py-2 text-center transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none",
                 isSelected
                   ? "bg-accent text-primary-text"
                   : "bg-card text-foreground hover:bg-muted",

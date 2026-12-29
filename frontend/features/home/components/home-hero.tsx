@@ -208,7 +208,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
               </span>
             </Link>
 
-            {/* Tile 2: Quote request / Kiosk (reuses quoteBanner text & kiosk cut-out) */}
+            {/* Tile 2: Quote request for larger orders */}
             <Link
               href={`/${locale}/quote-request`}
               className="group relative flex min-h-24 items-center gap-2 overflow-hidden tile-3d bg-[linear-gradient(135deg,var(--card)_0%,var(--accent)_100%)] p-3.5 transition-[border-color,box-shadow,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-primary/30 hover:shadow-[0_10px_22px_-12px_rgb(15_41_66/0.15)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:hover:border-primary-text/30 dark:hover:shadow-[0_10px_24px_-12px_rgb(215_0_24/0.3)]"
@@ -284,8 +284,8 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
             />
           </Suspense>
 
-          <div className="flex flex-1 flex-col justify-between divide-y divide-border overflow-hidden tile-3d">
-            <div className="p-3.5">
+          <div className="flex flex-1 flex-col divide-y divide-border overflow-hidden tile-3d">
+            <div className="flex-1 p-3.5">
               <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
                 {home.businessLinksHeading}
               </p>
@@ -296,7 +296,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                        className="group flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon
@@ -316,7 +316,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
               </ul>
             </div>
 
-            <div className="p-3.5">
+            <div className="flex-1 p-3.5">
               <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
                 {home.supportLinksHeading}
               </p>
@@ -327,7 +327,7 @@ export async function HomeHero({ locale, dictionary }: HomeHeroProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group flex min-h-9 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+                        className="group flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon
