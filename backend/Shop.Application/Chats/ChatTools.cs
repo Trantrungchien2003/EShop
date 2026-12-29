@@ -39,9 +39,11 @@ public sealed class ChatTools(
     public IList<AITool> Functions =>
     [
         AIFunctionFactory.Create(SearchProductsAsync, "search_products",
-            "Searches the shop's visible products by words, category, price, connection, paper width or barcode " +
-            "type. Returns at most 8, each with its slug, current price in the conversation's currency, sale, " +
-            "whether it is in stock or quote-only, specs and page path."),
+            "Searches the shop's visible products by words, category, price or connection (printers and scanners " +
+            "also by paper width or barcode type). Returns at most 8, each with its slug, current price in the " +
+            "conversation's currency, sale, whether it is in stock or quote-only, specs and page path. When nothing " +
+            "matches, search once more with only the kind of product as the keyword, such as \"tai nghe\", and read " +
+            "the specs before saying the shop does not have it."),
         AIFunctionFactory.Create(GetProductAsync, "get_product",
             "Gets one product by its slug or model code (SKU): description, specs, compatibility, warranty, price, " +
             "sale, quantity price tiers, stock and the titles of its drivers and documents."),
@@ -58,16 +60,17 @@ public sealed class ChatTools(
     ];
 
     public async Task<IReadOnlyList<ChatProductResult>> SearchProductsAsync(
-        [Description("A few words that appear in product names, such as \"máy quét\", \"không dây\" or " +
-            "\"scanner\"; every word must match. Put a connection, paper width or barcode type (such as 2D) in " +
-            "its own parameter, never here.")]
+        [Description("A few words that appear in product names, such as \"máy quét\", \"tai nghe\", " +
+            "\"không dây\" or \"scanner\"; every word must match. Put a connection, paper width or barcode type " +
+            "(such as 2D) in its own parameter, never here. Leave out other needs, such as battery size, water " +
+            "resistance or power: read them in the specs of the results.")]
         string? keyword,
         [Description("Optional category slug from list_categories.")] string? categorySlug,
         [Description("Optional highest price in the conversation's currency.")] decimal? maxPrice,
         [Description("True to list only products on sale now.")] bool onSaleOnly,
         [Description("Optional connection the product must have: \"USB\", \"LAN\", \"RS232\", \"WiFi\", " +
-            "\"Bluetooth\", \"2.4G\" (wireless with a USB receiver), \"4G\" or \"NFC\". To find any wireless " +
-            "product, put \"không dây\" or \"wireless\" in keyword instead.")]
+            "\"Bluetooth\", \"2.4G\" (wireless with a USB receiver), \"4G\", \"NFC\" or \"3.5mm\" (audio jack). " +
+            "To find any wireless product, put \"không dây\" or \"wireless\" in keyword instead.")]
         string? connectivity = null,
         [Description("Optional paper width of a printer: \"58mm\", \"80mm\" or \"110mm\".")] string? paperWidth = null,
         [Description("Optional barcode type a scanner must read: \"1D\" or \"2D\".")] string? barcodeType = null,

@@ -284,6 +284,261 @@ export const GUIDES_EN: Guides = {
       "Too many coins can jam the tray.",
     ],
   },
+  "headphones-setup": {
+    slug: "headphones-setup",
+    title: "Set up wired and wireless headphones",
+    description:
+      "Charge your headphones, pair over Bluetooth, get a comfortable fit or plug in a 3.5 mm jack, adjust the mic and volume, and store them safely.",
+    intro:
+      "This guide covers over-ear headphones, wireless earbuds and wired models. Follow the steps in order. Button layouts vary by model, so check the manual that came with it when needed.",
+    kicker: "Headphones",
+    needs: [
+      "Headphones and charging case, if wireless",
+      "Supplied charging cable or a compatible USB-C cable",
+      "Included ear tips in different sizes for in-ear models",
+      "Phone or computer with Bluetooth or a 3.5 mm audio jack",
+    ],
+    steps: [
+      {
+        heading: "Charge fully before first use",
+        text: "For wireless models, charge both the headphones and the charging case fully with the supplied cable before you use them.\nThe indicator light usually changes colour or turns off when charging finishes. Check the manual that came with it to see what each light means.",
+        image: "/images/guides/headphones-setup/step-1.svg",
+        imageAlt:
+          "Over-ear headphones plugged into a USB-C charging cable beside an earbuds case and a charging battery icon",
+      },
+      {
+        heading: "Pair over Bluetooth",
+        text: "Turn on the headphones and put them in pairing mode, usually by holding the power button or opening the charging case. Check the manual that came with it if your model differs.\nTurn on Bluetooth on your Android phone, iPhone, Windows PC or macOS computer, then choose your headphones from the list.",
+        image: "/images/guides/headphones-setup/step-2.svg",
+        imageAlt:
+          "Over-ear headphones pairing over Bluetooth with a laptop and a smartphone",
+      },
+      {
+        heading: "Get the right fit or plug in",
+        text: "Match the left (L) and right (R) sides. For over-ear headphones, adjust the headband so the earcups sit evenly around your ears without pinching.\nFor earbuds, try the included ear tips until you get a snug, comfortable seal. For wired headphones, push the 3.5 mm plug all the way into the audio port.",
+        image: "/images/guides/headphones-setup/step-3.svg",
+        imageAlt:
+          "Diagram showing how to wear over-ear headphones, choose an earbud tip size and plug in a 3.5 mm jack",
+      },
+      {
+        heading: "Adjust the mic, volume and storage",
+        text: "Play audio or make a test call to set a comfortable volume. If your headset has a boom mic, position it toward your mouth without touching your lips.\nWhen you finish, turn the headphones off or return earbuds to their case, and store them in a dry protective pouch or case.",
+        image: "/images/guides/headphones-setup/step-4.svg",
+        imageAlt:
+          "Headset with an adjustable boom mic and volume buttons beside a protective zip carrying case",
+      },
+    ],
+    tips: [
+      "If the headphones do not appear in your Bluetooth list, restart pairing mode or disconnect them from a previously paired device.",
+      "If the sound is quiet or uneven, make sure the 3.5 mm plug is pushed in firmly, clean the mesh gently and try a better-fitting ear tip.",
+      "Avoid listening at high volume for long stretches to protect your hearing.",
+      "Always pull by the plug rather than yanking the cable.",
+    ],
+  },
+  "speaker-setup": {
+    slug: "speaker-setup",
+    title: "Set up and connect a speaker",
+    description:
+      "Place your speaker properly, power or charge it, connect via Bluetooth, USB or 3.5 mm, test the sound and care for water-resistant models.",
+    intro:
+      "This guide covers portable Bluetooth speakers and desktop speakers. Port layouts and buttons vary, so check the manual that came with it if your model differs.",
+    kicker: "Speakers",
+    needs: [
+      "Speaker and the supplied power cord or charging cable",
+      "A compatible charger for battery-powered models",
+      "USB or 3.5 mm audio cable if you prefer a wired connection",
+      "Phone or computer to play audio",
+    ],
+    steps: [
+      {
+        heading: "Place the speaker properly",
+        text: "Set the speaker on a flat, sturdy table or shelf so it does not vibrate or slide while playing.\nLeave open space behind and around the speaker for balanced sound, and keep it away from heat sources and direct sunlight.",
+        image: "/images/guides/speaker-setup/step-1.svg",
+        imageAlt:
+          "Speaker resting on a flat desk with clearance from the wall and a no-direct-sunlight symbol",
+      },
+      {
+        heading: "Power or charge the speaker",
+        text: "Plug a desktop speaker securely into a wall outlet. For a portable speaker, charge the battery fully with the supplied cable before first use.\nInsert the charging plug straight into the port and avoid pulling the cord tight.",
+        image: "/images/guides/speaker-setup/step-2.svg",
+        imageAlt:
+          "Speaker plugged into a wall charger via USB-C with a charging battery icon above",
+      },
+      {
+        heading: "Connect over Bluetooth or cable",
+        text: "For Bluetooth, turn on the speaker and enter pairing mode (check the manual that came with it), then select the speaker on your Android phone, iPhone, Windows PC or macOS computer.\nFor a wired setup, plug in a USB or 3.5 mm cable and switch the speaker to that input if it has a mode button.",
+        image: "/images/guides/speaker-setup/step-3.svg",
+        imageAlt:
+          "Speaker pairing over Bluetooth with a smartphone alongside USB and 3.5 mm cable plugs",
+      },
+      {
+        heading: "Test playback and water-resistant care",
+        text: "Play a track and raise the volume gradually on both the speaker and your device so the sound stays clear without distortion.\nIf your speaker is water-resistant, seal the rubber port flap tightly near water and dry the speaker completely before charging it again.",
+        image: "/images/guides/speaker-setup/step-4.svg",
+        imageAlt:
+          "Speaker playing sound with volume buttons highlighted, plus water droplets and a rubber USB-C port flap closing",
+      },
+    ],
+    tips: [
+      "If Bluetooth audio cuts out, move your phone closer and clear thick obstacles between them.",
+      "If a wired speaker is silent, verify the selected input on the speaker and choose the right audio output on your computer.",
+      "Avoid running the speaker at maximum volume continuously to prevent distortion and wear.",
+      "Even on water-resistant models, avoid saltwater or soapy water. Rinse gently with clean water if needed and dry it according to the manual that came with it.",
+    ],
+  },
+  "keyboard-setup": {
+    slug: "keyboard-setup",
+    title: "Set up and clean a keyboard",
+    description:
+      "Connect your keyboard via USB-C, a 2.4G receiver or Bluetooth, switch between Windows and macOS modes, test the keys and clean it safely.",
+    intro:
+      "This guide covers wired, 2.4G wireless and Bluetooth keyboards. Key combinations for switching modes vary by model, so check the manual that came with it when needed.",
+    kicker: "Keyboards",
+    needs: [
+      "Keyboard and the supplied USB-C cable or 2.4G USB receiver",
+      "Batteries or charging cable for wireless models",
+      "Windows or macOS computer, phone or tablet",
+      "Soft brush and dry microfiber cloth for routine cleaning",
+    ],
+    steps: [
+      {
+        heading: "Connect via USB-C or 2.4G receiver",
+        text: "For a wired connection, plug the USB-C cable into the keyboard and your computer, and switch the keyboard to wired mode if it has a mode switch.\nFor 2.4G wireless, switch the keyboard to 2.4G mode and plug the supplied USB receiver into your computer. It usually works within seconds.",
+        image: "/images/guides/keyboard-setup/step-1.svg",
+        imageAlt:
+          "Keyboard connected to a laptop with a USB-C cable or a 2.4G USB receiver",
+      },
+      {
+        heading: "Pair over Bluetooth",
+        text: "Switch the keyboard to Bluetooth mode and start pairing according to the manual that came with it. Many keyboards can store multiple device channels.\nOpen Bluetooth settings on your Windows PC, macOS computer, Android phone or iPhone and pick the keyboard from the list.",
+        image: "/images/guides/keyboard-setup/step-2.svg",
+        imageAlt:
+          "Wireless keyboard pairing over Bluetooth with a laptop and a smartphone",
+      },
+      {
+        heading: "Choose Windows/macOS mode and test keys",
+        text: "If your keyboard has a Windows and macOS switch or shortcut, select the operating system you use so modifier keys match (check the manual that came with it).\nOpen a text editor and type across the letters, numbers, spacebar and arrow keys to make sure every key responds cleanly.",
+        image: "/images/guides/keyboard-setup/step-3.svg",
+        imageAlt:
+          "Close-up of a keyboard mode switch beside a monitor testing key presses",
+      },
+      {
+        heading: "Clean the keyboard",
+        text: "Turn off or unplug the keyboard before cleaning. Tilt it gently to shake out loose crumbs, then sweep between the keys with a soft brush.\nWipe the keycaps with a dry or barely damp soft cloth. Never spray liquid directly onto the keyboard.",
+        image: "/images/guides/keyboard-setup/step-4.svg",
+        imageAlt:
+          "Soft brush sweeping dust off a keyboard beside a folded cloth and a no-spray symbol",
+      },
+    ],
+    tips: [
+      "If the keyboard does not type, check the power switch, battery level and whether the active mode matches wired, 2.4G or Bluetooth.",
+      "If modifier or function keys behave unexpectedly, check the Windows/macOS switch on the keyboard.",
+      "Out of the box, the 2.4G USB receiver is often tucked inside a slot on the underside of the keyboard.",
+      "Only remove keycaps for deep cleaning if your model supports it, and follow the manual that came with it.",
+    ],
+  },
+  "mouse-setup": {
+    slug: "mouse-setup",
+    title: "Set up and use a mouse",
+    description:
+      "Connect your mouse via a 2.4G receiver, cable or Bluetooth, rest your hand properly, adjust DPI and pointer speed, clean the sensor and manage power.",
+    intro:
+      "This guide covers wired, 2.4G wireless and Bluetooth mice. Switch locations and DPI buttons vary by model, so check the manual that came with it when needed.",
+    kicker: "Mice",
+    needs: [
+      "Mouse and the supplied 2.4G USB receiver or cable",
+      "AA/AAA battery or charging cable for wireless models",
+      "Flat, non-reflective mouse pad",
+      "Dry cotton swab to clean the optical sensor",
+    ],
+    steps: [
+      {
+        heading: "Connect via 2.4G, cable or Bluetooth",
+        text: "Insert the battery or charge the mouse, then turn on the power switch underneath. For a wired mouse, simply plug the USB cable into your computer.\nFor 2.4G, plug in the USB receiver. For Bluetooth, enter pairing mode following the manual that came with it, then select the mouse on Windows, macOS, Android or iPhone.",
+        image: "/images/guides/mouse-setup/step-1.svg",
+        imageAlt:
+          "Mouse connecting to a laptop via Bluetooth, a 2.4G USB receiver or a USB-C cable",
+      },
+      {
+        heading: "Position your hand and surface",
+        text: "Rest your palm lightly on the mouse and keep your wrist straight and relaxed instead of bending it upward or pressing it against the desk edge.\nUse a mouse pad or a flat matte surface. Avoid clear glass and glossy, reflective desks.",
+        image: "/images/guides/mouse-setup/step-2.svg",
+        imageAlt:
+          "Hand resting on a mouse on a mouse pad with a straight wrist guide beside a no-glass-surface symbol",
+      },
+      {
+        heading: "Adjust DPI and pointer speed",
+        text: "If your mouse has a DPI button, usually behind the scroll wheel or underneath, press it to cycle through sensitivity levels until movement feels comfortable. Check the manual that came with it for the preset levels.\nYou can fine-tune pointer speed further in Windows or macOS mouse settings.",
+        image: "/images/guides/mouse-setup/step-3.svg",
+        imageAlt:
+          "Top view of a mouse highlighting the DPI button and sensitivity levels beside a monitor with a pointer speed slider",
+      },
+      {
+        heading: "Clean the sensor and replace or charge power",
+        text: "If the cursor stutters or skips, turn the mouse off and gently wipe dust from the optical sensor opening and glide feet with a dry cotton swab.\nWhen the low-battery light appears, replace disposable batteries matching the (+) and (-) marks or plug in the charging cable for rechargeable models.",
+        image: "/images/guides/mouse-setup/step-4.svg",
+        imageAlt:
+          "Cotton swab cleaning a mouse optical sensor with a battery sliding in, beside a rechargeable mouse plugged into USB-C",
+      },
+    ],
+    tips: [
+      "If tracking lags or drops, move the 2.4G receiver to a closer USB port and check the battery.",
+      "Avoid looking directly into the optical sensor while the mouse is powered on.",
+      "Switch the mouse off before packing it in a bag to save battery and prevent accidental clicks.",
+      "If your mouse supports custom buttons or DPI software, check Drivers and documents on the product page or the manual that came with it.",
+    ],
+  },
+  "safe-charging": {
+    slug: "safe-charging",
+    title: "Charge devices and use power banks safely",
+    description:
+      "Pick the right charger and cable, charge phones and laptops safely, use a power bank properly and follow heat, moisture, battery and flight rules.",
+    intro:
+      "This guide covers wall chargers, cables and power banks for phones, laptops and accessories. Always match the power ratings printed on your device or in the manual that came with it.",
+    kicker: "Chargers & power banks",
+    needs: [
+      "Intact, certified wall charger with clearly printed output ratings",
+      "Compatible charging cable with no fraying or cracks",
+      "Power bank for charging on the go, if used",
+      "Dry, sturdy wall outlet in a well-ventilated spot",
+    ],
+    steps: [
+      {
+        heading: "Choose the right charger and cable",
+        text: "Check the charging wattage and standard your phone or laptop supports in the manual that came with it, then match it with a suitable charger.\nUse an intact cable rated for that power output with snug connectors. Stop using any cable that is frayed, kinked or loose.",
+        image: "/images/guides/safe-charging/step-1.svg",
+        imageAlt:
+          "USB-C wall charger beside an intact coiled cable with a check mark and a frayed cable crossed out",
+      },
+      {
+        heading: "Charge your phone and laptop",
+        text: "Plug the charger firmly into the wall outlet first, then insert the cable straight into your Android phone, iPhone or laptop.\nOn multi-port chargers, check each port’s output label and plug your laptop into the higher-wattage port. Always pull by the plug body when disconnecting.",
+        image: "/images/guides/safe-charging/step-2.svg",
+        imageAlt:
+          "Dual-port USB-C wall charger plugged into an outlet, charging a smartphone and a laptop at the same time",
+      },
+      {
+        heading: "Recharge and use a power bank",
+        text: "Recharge the power bank through its input port, usually USB-C, with a compatible charger and watch the LEDs or display to see when it is full.\nUse the matching output port to charge your phone or accessories. Avoid charging and discharging the power bank at the same time unless the manual that came with it says it supports pass-through charging.",
+        image: "/images/guides/safe-charging/step-3.svg",
+        imageAlt:
+          "Wall charger recharging a power bank while the power bank charges a smartphone via USB-C",
+      },
+      {
+        heading: "Follow safety and flight rules",
+        text: "Charge in a cool, ventilated spot away from direct sun, heat sources, moisture and pillows or blankets.\nStop using any battery or power bank immediately if it swells, warps, leaks or overheats. When flying, always pack power banks in carry-on luggage, never in checked bags, and follow your airline’s capacity limits.",
+        image: "/images/guides/safe-charging/step-4.svg",
+        imageAlt:
+          "Four safety panels: avoid heat, avoid moisture, do not use a swollen battery and pack power banks in carry-on luggage on flights",
+      },
+    ],
+    tips: [
+      "If charging feels unusually slow, check the charger’s wattage, test another cable and clear lint gently from the charging port.",
+      "Mild warmth during fast charging is normal, but unplug immediately if the charger feels too hot to hold or smells burnt.",
+      "Do not use a charger or power bank with a cracked shell after a hard drop.",
+      "If you store a power bank for months, leave it around half charged and top it up every few months.",
+    ],
+  },
   ultraviewer: {
     slug: "ultraviewer",
     video: {
@@ -296,7 +551,7 @@ export const GUIDES_EN: Guides = {
     description:
       "Download and install UltraViewer from the official website and share your ID and password with ACHOEN staff for remote setup help.",
     intro:
-      "ACHOEN staff can help you install drivers or set up a printer remotely using UltraViewer. This remote control software runs on Windows and has a free version.",
+      "ACHOEN staff can help you install printer and scanner drivers or set up headphones, a keyboard or a mouse on your computer remotely using UltraViewer. This remote control software runs on Windows and has a free version.",
     kicker: "Remote support",
     needs: [
       "Windows computer with an internet connection",

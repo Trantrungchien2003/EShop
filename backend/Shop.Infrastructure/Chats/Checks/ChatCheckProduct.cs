@@ -8,7 +8,7 @@ namespace Shop.Infrastructure.Chats.Checks;
 public sealed record ChatCheckProduct(
     string Sku, string NameVi, string NameEn, bool IsQuoteOnly, ChatCheckProduct.Price? Vnd, ChatCheckProduct.Price? Usd,
     IReadOnlyDictionary<string, string[]> Specs, int WarrantyMonths, int Stock, int? DiscountPercent = null,
-    string[]? CategorySlugs = null)
+    string[]? CategorySlugs = null, string? Description = null)
 {
     public sealed record Price(decimal Original, decimal Current);
 
@@ -48,6 +48,7 @@ public sealed record ChatCheckProduct(
 
         return new(product.Sku, Name(Language.Vi), Name(Language.En), product.IsQuoteOnly,
             GetPrice(CurrencyCode.Vnd), GetPrice(CurrencyCode.Usd), product.Specs, product.WarrantyMonths, product.Stock,
-            sale?.Percent, [.. product.Category!.Translations.Select(text => text.Slug)]);
+            sale?.Percent, [.. product.Category!.Translations.Select(text => text.Slug)],
+            string.Join(" ", product.Translations.Select(text => text.Description)));
     }
 }

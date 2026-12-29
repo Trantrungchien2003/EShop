@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="144" cy="310" rx="82" ry="11" fill="#000000" opacity="0.08"/>
+  <ellipse cx="486" cy="310" rx="108" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Highlight halos for USB-C plug and USB dongle -->
+  <circle cx="222" cy="246" r="20" fill="#ffd6da"/>
+  <circle cx="378" cy="264" r="22" fill="#ffd6da"/>
+
+  <!-- Optional USB-C wired cable along bottom -->
+  <path d="M 244 246 C 276 246 276 328 332 328 H 374 C 398 328 404 300 404 286" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wireless mouse (top view facing right) -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main body -->
+    <rect x="68" y="198" width="144" height="96" rx="48" fill="#3a3f47"/>
+    <!-- Subtle top highlight -->
+    <path d="M 156 198 V 294" stroke="#2b2f36" stroke-width="3"/>
+    <line x1="156" y1="246" x2="212" y2="246" stroke="#2b2f36" stroke-width="3"/>
+    <!-- Scroll wheel -->
+    <rect x="166" y="239" width="26" height="14" rx="7" fill="#50565f"/>
+    <line x1="174" y1="246" x2="184" y2="246" stroke="#d70018" stroke-width="3"/>
+
+    <!-- USB-C cable plug at mouse front -->
+    <rect x="220" y="237" width="24" height="18" rx="4" fill="#50565f"/>
+    <rect x="210" y="241" width="10" height="10" rx="2" fill="#eef1f4"/>
+  </g>
+
+  <!-- Top lane: Bluetooth pairing -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <path d="M 148 164 A 28 28 0 0 1 174 176"/>
+    <path d="M 156 150 A 44 44 0 0 1 190 170"/>
+  </g>
+  <circle cx="288" cy="112" r="30" fill="#ffd6da"/>
+  <circle cx="288" cy="112" r="22" fill="#ffffff" stroke="#d70018" stroke-width="3"/>
+  <path d="M 281 103 L 295 119 L 288 127 V 97 L 295 105 L 281 121" stroke="#d70018" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="204" y1="148" x2="256" y2="124" stroke="#d70018" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <line x1="322" y1="112" x2="394" y2="132" stroke="#d70018" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+  <!-- Middle lane: 2.4G wireless arcs to USB receiver -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <path d="M 274 202 A 24 24 0 0 1 274 232"/>
+    <path d="M 286 192 A 38 38 0 0 1 286 242"/>
+  </g>
+  <line x1="306" y1="226" x2="352" y2="254" stroke="#d70018" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+  <!-- Laptop -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="406" y="106" width="166" height="148" rx="12" fill="#3a3f47"/>
+    <rect x="418" y="118" width="142" height="124" rx="5" fill="#cfe6f7"/>
+    <polygon points="426,118 460,118 418,174 418,142" fill="#ffffff" opacity="0.5" stroke="none"/>
+    <!-- Base -->
+    <path d="M 388 254 H 590 L 578 282 A 6 6 0 0 1 572 286 H 406 A 6 6 0 0 1 400 282 Z" fill="#dfe4ea"/>
+    <path d="M 464 254 H 514 L 510 262 H 468 Z" fill="#c9d1da"/>
+
+    <!-- Tiny 2.4G USB receiver plugged into laptop -->
+    <rect x="366" y="257" width="16" height="14" rx="3" fill="#3a3f47"/>
+    <rect x="382" y="259" width="12" height="10" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <!-- Port / frequency labels -->
+  <text x="276" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#2b2f36">2.4</text>
+  <text x="372" y="298" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#d70018">USB</text>
+  <text x="234" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#2b2f36">USB-C</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="220" cy="346" rx="164" ry="13" fill="#000000" opacity="0.08"/>
+  <ellipse cx="500" cy="252" rx="104" ry="11" fill="#000000" opacity="0.08"/>
+
+  <!-- Highlight halos for USB-C port and USB dongle -->
+  <circle cx="186" cy="212" r="22" fill="#ffd6da"/>
+  <circle cx="386" cy="232" r="22" fill="#ffd6da"/>
+
+  <!-- USB-C cable from keyboard top to laptop upper-left side -->
+  <path d="M 186 184 C 186 122 318 118 352 172 C 364 192 384 202 410 202" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wireless 2.4G signal arcs from dongle to keyboard -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <path d="M 338 250 A 28 28 0 0 0 362 270"/>
+    <path d="M 324 256 A 44 44 0 0 0 362 284"/>
+  </g>
+
+  <!-- Compact keyboard -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- USB-C plug at top of keyboard -->
+    <rect x="176" y="184" width="20" height="24" rx="4" fill="#50565f"/>
+    <rect x="181" y="206" width="10" height="10" rx="2" fill="#eef1f4"/>
+
+    <!-- Chassis -->
+    <rect x="64" y="214" width="310" height="122" rx="14" fill="#3a3f47"/>
+    <!-- Row 1 -->
+    <rect x="80" y="228" width="22" height="18" rx="4" fill="#d70018"/>
+    <rect x="108" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="136" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="164" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="192" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="220" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="248" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="276" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="304" y="228" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="332" y="228" width="26" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Row 2 -->
+    <rect x="80" y="252" width="32" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="118" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="146" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="174" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="202" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="230" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="258" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="286" y="252" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="314" y="252" width="44" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Row 3 -->
+    <rect x="80" y="276" width="40" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="126" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="154" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="182" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="210" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="238" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="266" y="276" width="22" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="294" y="276" width="64" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Row 4 (Spacebar) -->
+    <rect x="80" y="300" width="32" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="118" y="300" width="28" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="152" y="300" width="128" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="286" y="300" width="30" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="322" y="300" width="36" height="18" rx="4" fill="#dfe4ea"/>
+  </g>
+
+  <!-- Laptop on top-right -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="424" y="64" width="154" height="132" rx="12" fill="#3a3f47"/>
+    <rect x="436" y="76" width="130" height="108" rx="5" fill="#cfe6f7"/>
+    <polygon points="444,76 474,76 436,126 436,96" fill="#ffffff" opacity="0.5" stroke="none"/>
+    <!-- Base -->
+    <path d="M 406 196 H 596 L 584 240 A 6 6 0 0 1 578 244 H 424 A 6 6 0 0 1 418 240 Z" fill="#dfe4ea"/>
+    <path d="M 476 196 H 526 L 522 204 H 480 Z" fill="#c9d1da"/>
+
+    <!-- USB-C cable plug entering upper side of laptop base -->
+    <rect x="386" y="194" width="20" height="16" rx="4" fill="#50565f"/>
+
+    <!-- Tiny 2.4G USB receiver plugged into lower side of laptop base -->
+    <rect x="378" y="225" width="16" height="14" rx="3" fill="#3a3f47"/>
+    <rect x="394" y="227" width="16" height="10" rx="1" fill="#eef1f4"/>
+  </g>
+
+  <!-- Port labels -->
+  <text x="140" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#d70018">USB-C</text>
+  <text x="410" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#d70018">USB</text>
+  <text x="410" y="282" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#2b2f36">2.4</text>
+</svg>

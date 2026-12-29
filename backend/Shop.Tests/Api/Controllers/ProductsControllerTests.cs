@@ -76,9 +76,9 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
     [Fact]
     public async Task SearchMatchesAccentsCaseWordStartSkuBrandCategoryWildcardsAndAnyOrderAsync()
     {
-        var ascii = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("may in"));
-        var accented = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("máy in"));
-        var upper = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("MÁY IN"));
+        var ascii = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("ban phim"));
+        var accented = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("bàn phím"));
+        var upper = await QueryAsync("language=vi&pageSize=100&search=" + Uri.EscapeDataString("BÀN PHÍM"));
 
         Assert.NotEmpty(ascii.Items);
         Assert.Equal(ascii.Items.Select(item => item.Id), accented.Items.Select(item => item.Id));
@@ -86,13 +86,13 @@ public class ProductsControllerTests(ApiFixture api) : IClassFixture<ApiFixture>
 
         var categories = (await _customer.GetFromJsonAsync<List<CatalogCategoryDto>>(
             new Uri("/api/categories", UriKind.Relative)))!;
-        var printerCategory = Assert.Single(categories, item => item.Vi.Slug == "may-in-nhiet");
-        var printerCategoryIds = (await QueryAsync($"language=vi&pageSize=100&categoryId={printerCategory.Id}"))
+        var keyboardCategory = Assert.Single(categories, item => item.Vi.Slug == "ban-phim");
+        var keyboardCategoryIds = (await QueryAsync($"language=vi&pageSize=100&categoryId={keyboardCategory.Id}"))
             .Items.Select(item => item.Id).ToHashSet();
         Assert.All(
             ascii.Items,
             item => Assert.True(
-                item.Name.Contains("máy in", StringComparison.OrdinalIgnoreCase) || printerCategoryIds.Contains(item.Id)));
+                item.Name.Contains("bàn phím", StringComparison.OrdinalIgnoreCase) || keyboardCategoryIds.Contains(item.Id)));
 
         var number = NextNumber();
         var brandKey = $"bk{number}";

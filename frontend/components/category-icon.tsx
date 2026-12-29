@@ -1,9 +1,14 @@
 import {
   ArchiveIcon,
+  BatteryChargingIcon,
+  HeadphonesIcon,
+  KeyboardIcon,
   MonitorSmartphoneIcon,
+  MouseIcon,
   PackageIcon,
   PrinterIcon,
   ScanBarcodeIcon,
+  SpeakerIcon,
   TabletSmartphoneIcon,
 } from "lucide-react";
 
@@ -18,6 +23,11 @@ const ICON_COMPONENTS: Record<CategoryIconName, typeof PackageIcon> = {
   "monitor-smartphone": MonitorSmartphoneIcon,
   "tablet-smartphone": TabletSmartphoneIcon,
   archive: ArchiveIcon,
+  headphones: HeadphonesIcon,
+  speaker: SpeakerIcon,
+  keyboard: KeyboardIcon,
+  mouse: MouseIcon,
+  "battery-charging": BatteryChargingIcon,
   package: PackageIcon,
 };
 

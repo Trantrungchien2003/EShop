@@ -8,7 +8,7 @@ import { chromium } from "playwright-core";
 const CART_STORAGE_KEY = "eshop-cart";
 const LCP_TARGET_MS = 2500;
 const NETWORK_IDLE_SETTLE_MS = 2000;
-const SEARCH_QUERY = "máy in";
+const SEARCH_QUERY = "tai nghe";
 
 // CDP network throttling profiles (throughput in bytes/sec).
 const NETWORK_PROFILES = {

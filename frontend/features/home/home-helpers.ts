@@ -73,7 +73,7 @@ export function formatProductCount(
   return template.replace("{count}", String(count));
 }
 
-export function buildIndustrySearchHref(locale: Locale, query: string): string {
+export function buildNeedSearchHref(locale: Locale, query: string): string {
   const params = new URLSearchParams({ q: query });
   return `/${locale}/search?${params}`;
 }

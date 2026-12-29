@@ -4,6 +4,11 @@ export type CategoryIconName =
   | "monitor-smartphone"
   | "tablet-smartphone"
   | "archive"
+  | "headphones"
+  | "speaker"
+  | "keyboard"
+  | "mouse"
+  | "battery-charging"
   | "package";
 
 export type CategoryCutout = {
@@ -12,15 +17,8 @@ export type CategoryCutout = {
   height: number;
 };
 
-const CUTOUTS: Record<
-  Exclude<CategoryIconName, "tablet-smartphone" | "package">,
-  CategoryCutout
-> = {
-  printer: {
-    src: "/images/home/ocpp-80a.webp",
-    width: 626,
-    height: 652,
-  },
+const CUTOUTS: Partial<Record<CategoryIconName, CategoryCutout>> = {
+  printer: { src: "/images/home/ocpp-80a.webp", width: 626, height: 652 },
   "scan-barcode": {
     src: "/images/home/ocbs-w289.webp",
     width: 333,
@@ -31,65 +29,47 @@ const CUTOUTS: Record<
     width: 653,
     height: 677,
   },
-  archive: {
-    src: "/images/home/ecd-410g.webp",
+  archive: { src: "/images/home/ecd-410g.webp", width: 720, height: 691 },
+  headphones: { src: "/images/home/ach-h70.webp", width: 565, height: 720 },
+  speaker: { src: "/images/home/ach-p60.webp", width: 720, height: 335 },
+  keyboard: { src: "/images/home/ach-k87.webp", width: 720, height: 369 },
+  mouse: { src: "/images/home/ach-m90.webp", width: 446, height: 720 },
+  "battery-charging": {
+    src: "/images/home/ach-b10.webp",
     width: 720,
-    height: 691,
+    height: 616,
   },
 };
 
+/**
+ * Whole words of a slug, so "loa" matches "loa-di-dong" but not "phan-loai". Handheld POS comes before POS,
+ * because "may-pos-cam-tay-va-pda" has both.
+ */
+const SLUG_WORDS: ReadonlyArray<
+  readonly [Exclude<CategoryIconName, "package">, readonly string[]]
+> = [
+  ["printer", ["may-in", "printer", "printers"]],
+  ["scan-barcode", ["may-quet", "barcode", "scanner", "scanners"]],
+  ["tablet-smartphone", ["cam-tay", "handheld", "pda"]],
+  ["monitor-smartphone", ["pos"]],
+  ["archive", ["ngan-keo", "drawer", "drawers"]],
+  [
+    "headphones",
+    ["tai-nghe", "headphones", "earphones", "earbuds", "headsets"],
+  ],
+  ["speaker", ["loa", "speakers"]],
+  ["keyboard", ["ban-phim", "keyboards"]],
+  ["mouse", ["chuot", "mice", "mouse"]],
+  ["battery-charging", ["sac", "pin", "chargers", "power-banks"]],
+];
+
 /** Maps a category slug (Vietnamese or English) to its lucide icon key. */
 export function getCategoryIconName(slug: string): CategoryIconName {
-  const normalized = slug.trim().toLowerCase();
-
-  if (
-    normalized === "thermal-printers" ||
-    normalized === "may-in-nhiet" ||
-    normalized.includes("printer") ||
-    normalized.includes("may-in")
-  ) {
-    return "printer";
-  }
-
-  if (
-    normalized === "barcode-scanners" ||
-    normalized === "may-quet-ma-vach" ||
-    normalized.includes("barcode") ||
-    normalized.includes("scanner") ||
-    normalized.includes("quet")
-  ) {
-    return "scan-barcode";
-  }
-
-  // Check handheld / PDA before desktop POS so "may-pos-cam-tay-va-pda" matches handheld.
-  if (
-    normalized === "handheld-pos-and-pda" ||
-    normalized === "may-pos-cam-tay-va-pda" ||
-    normalized.includes("handheld") ||
-    normalized.includes("cam-tay") ||
-    normalized.includes("pda")
-  ) {
-    return "tablet-smartphone";
-  }
-
-  if (
-    normalized === "pos-machines" ||
-    normalized === "may-pos-ban-hang" ||
-    normalized.includes("pos")
-  ) {
-    return "monitor-smartphone";
-  }
-
-  if (
-    normalized === "cash-drawers" ||
-    normalized === "ngan-keo-dung-tien" ||
-    normalized.includes("drawer") ||
-    normalized.includes("ngan-keo")
-  ) {
-    return "archive";
-  }
-
-  return "package";
+  const words = `-${slug.trim().toLowerCase()}-`;
+  const match = SLUG_WORDS.find(([, candidates]) =>
+    candidates.some((candidate) => words.includes(`-${candidate}-`)),
+  );
+  return match?.[0] ?? "package";
 }
 
 /** Returns the fixed cut-out art in public/images/home/ when one matches the category. */
@@ -97,9 +77,9 @@ export function getCategoryCutout(
   slugs: readonly string[],
 ): CategoryCutout | null {
   for (const slug of slugs) {
-    const icon = getCategoryIconName(slug);
-    if (icon !== "tablet-smartphone" && icon !== "package") {
-      return CUTOUTS[icon];
+    const cutout = CUTOUTS[getCategoryIconName(slug)];
+    if (cutout) {
+      return cutout;
     }
   }
   return null;

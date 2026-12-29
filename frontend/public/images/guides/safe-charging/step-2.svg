@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="132" cy="336" rx="64" ry="10" fill="#000000" opacity="0.08"/>
+  <ellipse cx="316" cy="242" rx="56" ry="9" fill="#000000" opacity="0.06"/>
+  <ellipse cx="496" cy="336" rx="96" ry="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Cable 1: Charger to Smartphone -->
+  <path d="M 192 204 C 228 204 226 156 260 156" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cable 2: Charger to Laptop -->
+  <path d="M 192 256 C 234 256 248 296 306 296 H 386" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wall outlet and dual-port charger -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="56" y="164" width="44" height="132" rx="8" fill="#eef1f4"/>
+    <circle cx="78" cy="230" r="14" fill="#dfe4ea"/>
+    <!-- Prongs -->
+    <rect x="96" y="218" width="16" height="6" rx="2" fill="#c9d1da"/>
+    <rect x="96" y="236" width="16" height="6" rx="2" fill="#c9d1da"/>
+    <!-- Charger brick -->
+    <rect x="112" y="178" width="76" height="104" rx="14" fill="#ffffff"/>
+    <rect x="180" y="196" width="12" height="16" rx="4" fill="#2b2f36"/>
+    <rect x="180" y="248" width="12" height="16" rx="4" fill="#2b2f36"/>
+    <circle cx="146" cy="230" r="5" fill="#d70018" stroke="none"/>
+  </g>
+
+  <!-- Smartphone charging (top-center) -->
+  <circle cx="268" cy="156" r="18" fill="#ffd6da"/>
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="252" y="148" width="18" height="16" rx="4" fill="#50565f"/>
+    <rect x="270" y="64" width="96" height="164" rx="16" fill="#3a3f47"/>
+    <rect x="279" y="78" width="78" height="132" rx="8" fill="#cfe6f7"/>
+    <!-- Battery icon on phone screen -->
+    <rect x="308" y="96" width="20" height="8" rx="2" fill="#3a3f47"/>
+    <rect x="294" y="104" width="48" height="72" rx="8" fill="#ffffff"/>
+    <rect x="302" y="150" width="32" height="18" rx="3" fill="#50565f" stroke="none"/>
+    <rect x="302" y="128" width="32" height="18" rx="3" fill="#d70018" stroke="none"/>
+    <polygon points="320,180 311,192 317,192 315,202 325,189 319,189" fill="#d70018" stroke="#2b2f36" stroke-width="1.5"/>
+    <rect x="306" y="216" width="24" height="4" rx="2" fill="#50565f" stroke="none"/>
+  </g>
+
+  <!-- Laptop charging (bottom-right) -->
+  <circle cx="404" cy="296" r="20" fill="#ffd6da"/>
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="380" y="288" width="22" height="16" rx="4" fill="#50565f"/>
+    <rect x="424" y="148" width="150" height="136" rx="12" fill="#3a3f47"/>
+    <rect x="435" y="159" width="128" height="114" rx="5" fill="#cfe6f7"/>
+    <!-- Battery icon on laptop screen -->
+    <rect x="462" y="196" width="70" height="38" rx="8" fill="#ffffff"/>
+    <rect x="532" y="206" width="8" height="18" rx="3" fill="#3a3f47"/>
+    <rect x="470" y="204" width="18" height="22" rx="3" fill="#50565f" stroke="none"/>
+    <rect x="492" y="204" width="18" height="22" rx="3" fill="#d70018" stroke="none"/>
+    <polygon points="502,172 492,186 499,186 496,196 508,182 501,182" fill="#d70018" stroke="#2b2f36" stroke-width="1.5"/>
+    <!-- Base -->
+    <path d="M 406 284 H 592 L 582 310 A 6 6 0 0 1 576 314 H 422 A 6 6 0 0 1 416 310 Z" fill="#dfe4ea"/>
+    <path d="M 476 284 H 522 L 519 292 H 479 Z" fill="#c9d1da"/>
+  </g>
+
+  <text x="150" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#d70018">USB-C</text>
+</svg>

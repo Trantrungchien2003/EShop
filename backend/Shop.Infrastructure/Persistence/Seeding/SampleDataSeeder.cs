@@ -31,12 +31,13 @@ public class SampleDataSeeder(ShopDbContext context, TimeProvider timeProvider)
         }
 
         var catalog = await ReadCatalogAsync(cancellationToken);
-        var brand = new Brand { Name = catalog.Brand.Name, Slug = catalog.Brand.Slug };
+        var brands = catalog.Brands.ToDictionary(
+            data => data.Key, data => new Brand { Name = data.Name, Slug = data.Slug, LogoPath = data.LogoPath });
         var categories = catalog.Categories
             .Select((data, index) => (data.Key, Category: CreateCategory(data, index + 1)))
             .ToDictionary(item => item.Key, item => item.Category);
         var products = catalog.Products
-            .Select(data => CreateProduct(data, brand, categories[data.Category]))
+            .Select(data => CreateProduct(data, brands[data.Brand], categories[data.Category]))
             .ToList();
         AddDiscounts(products);
 
@@ -110,13 +111,21 @@ public class SampleDataSeeder(ShopDbContext context, TimeProvider timeProvider)
         Description = text.Description,
     };
 
-    // One running, one upcoming and one ended sale, so every case can be seen during development.
+    // Several running sales, some upcoming and some ended, so every case can be seen during development.
     private void AddDiscounts(List<Product> products)
     {
         var now = timeProvider.GetUtcNow();
         AddDiscount("OCPP-80A", 15, now.AddDays(-1), now.AddDays(90));
+        AddDiscount("ACH-H70", 15, now.AddDays(-1), now.AddDays(90));
+        AddDiscount("ACH-P60", 20, now.AddDays(-1), now.AddDays(60));
+        AddDiscount("ACH-E20", 10, now.AddDays(-1), now.AddDays(45));
+        AddDiscount("ACH-K75", 10, now.AddDays(-1), now.AddDays(75));
+        AddDiscount("ACH-M90", 12, now.AddDays(-1), now.AddDays(60));
+        AddDiscount("ACH-B10", 25, now.AddDays(-1), now.AddDays(45));
         AddDiscount("OCBS-2087", 10, now.AddDays(30), now.AddDays(60));
+        AddDiscount("ACH-K87", 10, now.AddDays(30), now.AddDays(60));
         AddDiscount("ECD-410G", 20, now.AddDays(-30), now.AddDays(-1));
+        AddDiscount("ACH-C65", 20, now.AddDays(-30), now.AddDays(-1));
 
         void AddDiscount(string sku, int percent, DateTimeOffset startAt, DateTimeOffset endAt) =>
             products.Single(product => product.Sku == sku).Discounts

@@ -13,8 +13,8 @@ public class ChatCheckQuestionTests
     public void EmbeddedQuestionsMatchTheSampleCatalogAndHandoffReasonsAsync()
     {
         var questions = ChatCheckQuestion.Load();
-        Assert.Equal(30, questions.Count);
-        Assert.Equal(30, questions.Select(question => question.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.Equal(42, questions.Count);
+        Assert.Equal(42, questions.Select(question => question.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
 
         using var stream = typeof(SampleDataSeeder).Assembly.GetManifestResourceStream(
             typeof(SampleDataSeeder), "SampleCatalog.json");
@@ -57,6 +57,7 @@ public class ChatCheckQuestionTests
     [InlineData("""{"handoff":[]}""")]
     [InlineData("""{"handoff":["bogus"]}""")]
     [InlineData("""{"handoff":"quote"}""")]
+    [InlineData("""{"quotesPriceOf":["ACH-R40"]}""")]
     [InlineData("""{"quotesPriceOf":["POS-K2102"]}""")]
     [InlineData("""{"cardCategory":"unknown"}""")]
     public void RejectsInvalidQuestions(string expect) =>

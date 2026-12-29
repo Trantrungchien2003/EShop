@@ -1,5 +1,9 @@
 import {
   ArrowRightIcon,
+  BriefcaseIcon,
+  DumbbellIcon,
+  Gamepad2Icon,
+  LuggageIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
   UtensilsCrossedIcon,
@@ -10,47 +14,51 @@ import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
-import { buildIndustrySearchHref } from "../home-helpers";
+import { buildNeedSearchHref } from "../home-helpers";
 import { HomeSectionHeading } from "./home-section-heading";
 
-type IndustriesDictionary = Dictionary["home"]["industries"];
-type IndustryKey = keyof IndustriesDictionary;
+type NeedsDictionary = Dictionary["home"]["needs"];
+type NeedKey = keyof NeedsDictionary;
 
-const INDUSTRY_ORDER: ReadonlyArray<{
-  key: IndustryKey;
-  icon: typeof UtensilsCrossedIcon;
+const NEED_ORDER: ReadonlyArray<{
+  key: NeedKey;
+  icon: typeof BriefcaseIcon;
 }> = [
   { key: "restaurant", icon: UtensilsCrossedIcon },
   { key: "supermarket", icon: ShoppingCartIcon },
   { key: "fashion", icon: ShoppingBagIcon },
   { key: "warehouse", icon: WarehouseIcon },
+  { key: "work", icon: BriefcaseIcon },
+  { key: "gaming", icon: Gamepad2Icon },
+  { key: "travel", icon: LuggageIcon },
+  { key: "sport", icon: DumbbellIcon },
 ];
 
-type HomeIndustriesProps = {
+type HomeNeedsProps = {
   locale: Locale;
   heading: string;
   description: string;
-  industries: IndustriesDictionary;
+  needs: NeedsDictionary;
 };
 
-/** Image-less industry solution tiles with icons and curated search chips. */
-export function HomeIndustries({
+/** Image-less tiles for kinds of store and common needs with icons and curated search chips. */
+export function HomeNeeds({
   locale,
   heading,
   description,
-  industries,
-}: HomeIndustriesProps) {
+  needs,
+}: HomeNeedsProps) {
   return (
-    <section aria-labelledby="home-industries-title" className="pt-10">
+    <section aria-labelledby="home-needs-title" className="pt-10">
       <HomeSectionHeading
-        id="home-industries-title"
+        id="home-needs-title"
         title={heading}
         description={description}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {INDUSTRY_ORDER.map(({ key, icon: Icon }) => {
-          const industry = industries[key];
+        {NEED_ORDER.map(({ key, icon: Icon }) => {
+          const need = needs[key];
 
           return (
             <article key={key} className="flex flex-col tile-3d p-5">
@@ -62,19 +70,19 @@ export function HomeIndustries({
                   <Icon className="size-5" />
                 </span>
                 <h3 className="text-base leading-snug font-bold text-card-foreground">
-                  {industry.title}
+                  {need.title}
                 </h3>
               </div>
 
               <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-                {industry.description}
+                {need.description}
               </p>
 
               <ul className="mt-auto flex flex-wrap gap-2">
-                {industry.links.map((link) => (
+                {need.links.map((link) => (
                   <li key={link.query}>
                     <Link
-                      href={buildIndustrySearchHref(locale, link.query)}
+                      href={buildNeedSearchHref(locale, link.query)}
                       className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-muted px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary-text focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:min-h-9"
                     >
                       <span>{link.label}</span>

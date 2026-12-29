@@ -232,6 +232,56 @@ public class ChatAnswerCheckerTests
         Assert.NotEmpty(Check("Shop có bán mặt hàng này.", expect, language: Language.Vi));
     }
 
+    [Fact]
+    public void KeepsLegacyCatalogClaims()
+    {
+        var checker = new ChatAnswerChecker(
+        [
+            new("POS-T6", "", "", false, null, null, new Dictionary<string, string[]>
+            {
+                ["operatingSystem"] = ["Android 11"],
+                ["screenSize"] = ["4"],
+                ["barcodeTypes"] = ["2D"],
+            }, 12, 1),
+            new("ECD-410G", "", "", false, null, null, new Dictionary<string, string[]>
+            {
+                ["billSlots"] = ["5"],
+                ["coinSlots"] = ["8"],
+            }, 12, 1),
+        ]);
+
+        var question = new ChatCheckQuestion("test", "", Language.Vi, CurrencyCode.Vnd, "", new());
+        const string Text = "POS-T6 chạy \"Android 11\", có màn hình 4.0 inch và đọc mã 2D. " +
+            "Ngăn kéo ECD-410G có 5 ngăn tiền giấy, 8 ngăn tiền xu, kích thước 410 x 415 x 110 mm.";
+        Assert.Empty(checker.Check(question, new ChatReplyDto(Guid.Empty, Text, [], null, 29)));
+    }
+
+    [Fact]
+    public void AllowsOnlyDocumentedPortPowerAndChecksPrinterDpi()
+    {
+        var checker = new ChatAnswerChecker(
+        [
+            new("ACH-C65", "", "", false, null, null, new Dictionary<string, string[]>
+            {
+                ["ports"] = ["2 x USB-C"],
+                ["maxPowerWatts"] = ["65"],
+            }, 12, 1, Description: "65W total, USB-C ports deliver 45 W and 20W."),
+            new(Printer, "", "", false, null, null, new Dictionary<string, string[]>
+            {
+                ["printResolution"] = ["203 DPI"],
+            }, 12, 1),
+        ]);
+        var question = new ChatCheckQuestion("test", "", Language.En, CurrencyCode.Vnd, "", new());
+        IReadOnlyList<string> Errors(string text) =>
+            checker.Check(question, new ChatReplyDto(Guid.Empty, "This is the answer. " + text, [], null, 29));
+
+        Assert.Empty(Errors("ACH-C65 has 65W total, USB-C ports deliver 45W and 20 W."));
+        Assert.Contains("ACH-C65 has no maxPowerWatts value 50", Errors("ACH-C65 has a 50 W port."));
+        Assert.Contains("ACH-C65 has no maxPowerWatts value 45", Errors("ACH-C65 has 45W total."));
+        Assert.Empty(Errors("OCPP-80A prints at 203 dpi."));
+        Assert.Contains("OCPP-80A has no printResolution value 300 DPI", Errors("OCPP-80A prints at 300 dpi."));
+    }
+
     private static IReadOnlyList<string> Check(
         string text, ChatCheckExpectations? expect = null, Language language = Language.En,
         CurrencyCode currency = CurrencyCode.Vnd, string question = "Hello", string[]? cards = null,

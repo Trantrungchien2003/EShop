@@ -1,6 +1,6 @@
 import type { SiteContentBundle } from "./types";
 
-const LAST_UPDATED_VI = "Cập nhật lần cuối: 25/12/2026";
+const LAST_UPDATED_VI = "Cập nhật lần cuối: 29/12/2026";
 
 export const CONTENT_VI: SiteContentBundle = {
   contactLabels: {
@@ -18,10 +18,10 @@ export const CONTENT_VI: SiteContentBundle = {
       slug: "warranty",
       title: "Chính sách bảo hành",
       description:
-        "Thông tin về thời hạn bảo hành theo từng sản phẩm thiết bị POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại ACHOEN.",
+        "Thông tin về thời hạn bảo hành theo từng sản phẩm tại ACHOEN: thiết bị bán hàng và phụ kiện công nghệ.",
       breadcrumb: "Chính sách bảo hành",
       intro:
-        "Các sản phẩm máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền tại cửa hàng đều có thông tin bảo hành riêng theo từng mẫu máy.",
+        "Máy POS, máy in, máy quét mã vạch, ngăn kéo đựng tiền, tai nghe, loa, bàn phím, chuột và phụ kiện sạc tại cửa hàng đều có thông tin bảo hành riêng theo từng sản phẩm.",
       sections: [
         {
           heading: "Thời hạn bảo hành",
@@ -33,7 +33,7 @@ export const CONTENT_VI: SiteContentBundle = {
         {
           heading: "Tiếp nhận yêu cầu bảo hành",
           paragraphs: [
-            "Khi thiết bị phát sinh sự cố trong thời hạn bảo hành, quý khách vui lòng liên hệ với cửa hàng và cung cấp mã đơn hàng, số điện thoại đặt hàng cùng mô tả tình trạng thiết bị.",
+            "Khi sản phẩm phát sinh sự cố trong thời hạn bảo hành, quý khách vui lòng liên hệ với cửa hàng và cung cấp mã đơn hàng, số điện thoại đặt hàng cùng mô tả tình trạng sản phẩm.",
             "Nhân viên cửa hàng sẽ kiểm tra thông tin đơn hàng và hướng dẫn cụ thể các bước gửi kiểm tra, bảo hành.",
           ],
         },
@@ -177,7 +177,7 @@ export const CONTENT_VI: SiteContentBundle = {
           ],
           items: [
             "Xử lý, xác nhận và giao đơn hàng.",
-            "Lập báo giá, tư vấn lựa chọn thiết bị và liên hệ phản hồi yêu cầu của quý khách.",
+            "Lập báo giá, tư vấn lựa chọn sản phẩm và liên hệ phản hồi yêu cầu của quý khách.",
             "Hỗ trợ bảo hành, giải quyết thắc mắc sau bán hàng và thực hiện nghĩa vụ kế toán theo quy định.",
             "Quản lý tài khoản: cho quý khách xem lại các đơn đã đặt khi đăng nhập và điền sẵn thông tin khi đặt hàng.",
           ],
@@ -245,54 +245,57 @@ export const CONTENT_VI: SiteContentBundle = {
   about: {
     title: "Giới thiệu",
     description:
-      "Tìm hiểu về ACHOEN — cửa hàng cung cấp máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền.",
+      "Tìm hiểu về ACHOEN — cửa hàng bán máy POS, máy in nhiệt, máy quét mã vạch, ngăn kéo đựng tiền và phụ kiện công nghệ.",
     breadcrumb: "Giới thiệu",
     intro:
-      "ACHOEN cung cấp thiết bị bán hàng cho quầy thu ngân, cửa hàng bán lẻ, nhà hàng và kho hàng.",
+      "ACHOEN bán thiết bị cho quầy thu ngân, nhà hàng, kho hàng và phụ kiện công nghệ cho góc làm việc, giờ giải trí.",
     sections: [
       {
         heading: "Sản phẩm cửa hàng cung cấp",
         paragraphs: [
-          "Cửa hàng tập trung vào các nhóm thiết bị phần cứng phục vụ vận hành bán hàng và quản lý kho:",
+          "Cửa hàng có hai nhóm hàng: thiết bị phục vụ bán hàng, quản lý kho và phụ kiện dùng hằng ngày với máy tính, điện thoại:",
         ],
         items: [
-          "Máy POS cảm ứng, máy POS để bàn và thiết bị bán hàng.",
+          "Máy POS cảm ứng, máy POS để bàn và máy POS cầm tay.",
           "Máy quét mã vạch có dây, không dây và để bàn.",
-          "Máy in nhiệt in hóa đơn và máy in tem nhãn.",
-          "Ngăn kéo đựng tiền và phụ kiện đi kèm.",
+          "Máy in nhiệt in hóa đơn, máy in tem nhãn và ngăn kéo đựng tiền.",
+          "Tai nghe chụp tai, tai nghe không dây, tai nghe chơi game và thể thao.",
+          "Loa di động, loa để bàn và loa thanh cho máy tính.",
+          "Bàn phím cơ, bàn phím không dây và chuột máy tính.",
+          "Củ sạc nhanh, pin dự phòng và cáp sạc.",
         ],
       },
       {
         heading: "Cách đặt mua và nhận tư vấn",
         paragraphs: [
           "Với các sản phẩm có giá niêm yết giao tại Việt Nam, quý khách có thể thêm vào giỏ hàng và đặt mua trực tiếp trên website, chọn thanh toán khi nhận hàng hoặc chuyển khoản qua mã QR. Phí vận chuyển sẽ được nhân viên thông báo khi xác nhận đơn hàng.",
-          "Với sản phẩm báo giá theo ngày hoặc đơn hàng giao ngoài Việt Nam, quý khách có thể gửi yêu cầu báo giá hoặc liên hệ trực tiếp để nhân viên kiểm tra cấu hình và báo giá phù hợp.",
+          "Với sản phẩm báo giá theo ngày hoặc đơn hàng giao ngoài Việt Nam, quý khách có thể gửi yêu cầu báo giá hoặc liên hệ trực tiếp để nhân viên kiểm tra hàng và báo giá phù hợp.",
         ],
       },
     ],
     categoriesHeading: "Danh mục sản phẩm",
     categoriesDescription:
-      "Xem các dòng thiết bị đang có trên cửa hàng theo từng danh mục.",
+      "Xem các sản phẩm đang có trên cửa hàng theo từng danh mục.",
     categoriesNavLabel: "Xem theo danh mục",
-    contactHeading: "Cần tư vấn thiết bị cho cửa hàng của bạn?",
+    contactHeading: "Cần tư vấn chọn sản phẩm?",
     contactDescription:
-      "Cho chúng tôi biết mô hình kinh doanh hoặc danh sách thiết bị cần tìm để nhân viên hỗ trợ tư vấn.",
+      "Cho chúng tôi biết mô hình cửa hàng hoặc thiết bị bạn đang dùng và sản phẩm cần tìm để nhân viên hỗ trợ tư vấn.",
     contactLinkLabel: "Liên hệ tư vấn",
     quoteLinkLabel: "Yêu cầu báo giá",
   },
   contact: {
     title: "Liên hệ",
     description:
-      "Thông tin liên hệ cửa hàng ACHOEN và biểu mẫu gửi yêu cầu tư vấn thiết bị bán hàng.",
+      "Thông tin liên hệ cửa hàng ACHOEN và biểu mẫu gửi yêu cầu tư vấn chọn sản phẩm.",
     breadcrumb: "Liên hệ",
     intro:
-      "Liên hệ trực tiếp với cửa hàng qua các kênh bên dưới hoặc để lại thông tin để nhân viên tư vấn thiết bị phù hợp cho nhu cầu của bạn.",
+      "Liên hệ trực tiếp với cửa hàng qua các kênh bên dưới hoặc để lại thông tin để nhân viên tư vấn sản phẩm phù hợp với nhu cầu của bạn.",
     detailsHeading: "Thông tin cửa hàng",
     emptyStoreNotice:
       "Quý khách có thể gửi yêu cầu qua biểu mẫu bên cạnh để nhân viên cửa hàng liên hệ lại.",
     formHeading: "Gửi yêu cầu tư vấn",
     formDescription:
-      "Để lại thông tin liên hệ và nhu cầu thiết bị, nhân viên cửa hàng sẽ xem và phản hồi lại cho bạn.",
+      "Để lại thông tin liên hệ và sản phẩm bạn cần, nhân viên cửa hàng sẽ xem và phản hồi lại cho bạn.",
     quoteLinkLabel: "Cần báo giá cụ thể? Mở trang yêu cầu báo giá",
   },
 };

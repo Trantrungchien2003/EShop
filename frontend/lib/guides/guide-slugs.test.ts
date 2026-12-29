@@ -9,6 +9,11 @@ describe("getGuideSlugForCategory", () => {
     ["may-pos-ban-hang", "pos-machines", "pos-terminal-setup"],
     ["may-pos-cam-tay-va-pda", "handheld-pos-and-pda", "handheld-pos-setup"],
     ["ngan-keo-dung-tien", "cash-drawers", "cash-drawer-setup"],
+    ["tai-nghe", "headphones", "headphones-setup"],
+    ["loa", "speakers", "speaker-setup"],
+    ["ban-phim", "keyboards", "keyboard-setup"],
+    ["chuot-may-tinh", "computer-mice", "mouse-setup"],
+    ["sac-pin-va-cap", "chargers-power-banks-and-cables", "safe-charging"],
   ])("matches %s or %s to %s", (vi, en, expected) => {
     expect(getGuideSlugForCategory([vi])).toBe(expected);
     expect(getGuideSlugForCategory([en])).toBe(expected);
@@ -16,6 +21,6 @@ describe("getGuideSlugForCategory", () => {
   });
   it("omits guides for missing and unsupported categories", () => {
     expect(getGuideSlugForCategory([])).toBeNull();
-    expect(getGuideSlugForCategory(["den-va-cam-bien-iot"])).toBeNull();
+    expect(getGuideSlugForCategory(["phu-kien-khac"])).toBeNull();
   });
 });

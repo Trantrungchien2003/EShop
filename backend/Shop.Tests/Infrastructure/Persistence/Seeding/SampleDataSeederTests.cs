@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Shop.Domain.Common;
+using Shop.Domain.Products;
 using Shop.Domain.Stock;
 using Shop.Infrastructure.Persistence.Seeding;
 
@@ -24,7 +25,7 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
         await using var context = database.CreateContext();
 
         Assert.Equal(0, await new SampleDataSeeder(context, TimeProvider.System).SeedAsync());
-        Assert.Equal(33, await context.Products.CountAsync());
+        Assert.Equal(55, await context.Products.CountAsync());
     }
 
     [Fact]
@@ -62,8 +63,11 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
         var categories = await context.Categories.AsNoTracking()
             .Include(category => category.Translations).ToListAsync();
 
-        Assert.Equal(33, products.Count);
-        Assert.Equal(5, categories.Count);
+        Assert.Equal(55, products.Count);
+        Assert.Equal(10, categories.Count);
+        var brands = await context.Brands.OrderBy(brand => brand.Name).ToListAsync();
+        Assert.Equal(
+            [("ACHOEN", "/images/brands/achoen.webp"), ("OCOM", null)], brands.Select(brand => (brand.Name, brand.LogoPath)));
         Assert.Contains(products, product => product.IsQuoteOnly);
         Assert.Contains(products, product => !product.IsQuoteOnly);
         Assert.All(categories, category => Assert.Equal(2, category.Translations.Count));
@@ -75,6 +79,7 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
         {
             Assert.Equal(2, product.Translations.Count);
             Assert.NotEmpty(product.Specs);
+            Assert.NotEmpty(product.Images);
             if (product.IsQuoteOnly)
             {
                 Assert.Empty(product.Prices);
@@ -86,7 +91,12 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
                 Assert.True(product.Prices.Single(price => price.CurrencyCode == CurrencyCode.Usd).Price > 0);
             }
         });
-        Assert.Equal(3, products.Sum(product => product.Discounts.Count));
+        var now = DateTimeOffset.UtcNow;
+        var statuses = products.SelectMany(product => product.Discounts).Select(sale => sale.StatusAt(now)).ToList();
+        Assert.Equal(11, statuses.Count);
+        Assert.Equal(7, statuses.Count(status => status == DiscountStatus.Running));
+        Assert.Equal(2, statuses.Count(status => status == DiscountStatus.Upcoming));
+        Assert.Equal(2, statuses.Count(status => status == DiscountStatus.Ended));
     }
 
     [Fact]
@@ -97,7 +107,7 @@ public partial class SampleDataSeederTests(DatabaseFixture database)
 
         var urls = await context.ProductImages.Select(image => image.Url).ToListAsync();
 
-        Assert.Equal(136, urls.Count);
+        Assert.Equal(158, urls.Count);
         Assert.All(urls, url => Assert.True(File.Exists(Path.Combine(publicFolder, url.TrimStart('/'))), url));
     }
 

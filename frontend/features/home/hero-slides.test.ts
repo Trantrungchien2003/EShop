@@ -25,10 +25,10 @@ const LABELS: HeroSlideLabels = {
 function makeProduct(overrides: Partial<CatalogProduct> = {}): CatalogProduct {
   return {
     id: 1,
-    sku: "OCPP-80A",
-    name: "OCOM OCPP-80A receipt printer",
-    slug: "ocom-ocpp-80a",
-    imageUrl: "/images/products/ocpp-80a/1.webp",
+    sku: "ACH-H70",
+    name: "ACHOEN ACH-H70 headphones",
+    slug: "achoen-ach-h70",
+    imageUrl: "/images/products/ach-h70/1.webp",
     priceVnd: 1_590_000,
     priceUsd: 64,
     isQuoteOnly: false,
@@ -169,28 +169,28 @@ describe("buildHeroSlides", () => {
         {
           category: {
             id: 1,
-            name: "Thermal printers",
-            slug: "thermal-printers",
-            viSlug: "may-in-nhiet",
-            enSlug: "thermal-printers",
+            name: "Headphones",
+            slug: "headphones",
+            viSlug: "tai-nghe",
+            enSlug: "headphones",
             totalCount: 7,
           },
-          newestProduct: makeProduct({ name: "Printer X" }),
+          newestProduct: makeProduct({ name: "Headphones X" }),
           lowestPriceProduct: makeProduct({ priceUsd: 36 }),
         },
         {
           category: {
             id: 2,
-            name: "Handheld POS and PDA",
-            slug: "handheld-pos-and-pda",
-            viSlug: "may-pos-cam-tay-va-pda",
-            enSlug: "handheld-pos-and-pda",
+            name: "Smart watches",
+            slug: "smart-watches",
+            viSlug: "dong-ho-thong-minh",
+            enSlug: "smart-watches",
             totalCount: 4,
           },
           newestProduct: makeProduct({
             id: 22,
-            name: "PDA M63S",
-            imageUrl: "/images/products/ocbs-m63s/1.webp",
+            name: "Watch W1",
+            imageUrl: "/images/products/watch-w1/1.webp",
           }),
           lowestPriceProduct: makeProduct({
             id: 23,
@@ -230,20 +230,20 @@ describe("buildHeroSlides", () => {
 
     expect(slides[1]).toMatchObject({
       kind: "category",
-      tabTitle: "Thermal printers",
+      tabTitle: "Headphones",
       tabSubtitle: "From $36.00",
       countLabel: "7 products",
-      ctaHref: "/en/categories/thermal-printers",
-      image: { kind: "cutout", src: "/images/home/ocpp-80a.webp" },
+      ctaHref: "/en/categories/headphones",
+      image: { kind: "cutout", src: "/images/home/ach-h70.webp" },
     });
 
     expect(slides[2]).toMatchObject({
       kind: "category",
-      tabTitle: "Handheld POS and PDA",
+      tabTitle: "Smart watches",
       tabSubtitle: "From $220.00",
       countLabel: "4 products",
-      ctaHref: "/en/categories/handheld-pos-and-pda",
-      image: { kind: "product", src: "/images/products/ocbs-m63s/1.webp" },
+      ctaHref: "/en/categories/smart-watches",
+      image: { kind: "product", src: "/images/products/watch-w1/1.webp" },
     });
   });
 
@@ -258,10 +258,10 @@ describe("buildHeroSlides", () => {
         {
           category: {
             id: 5,
-            name: "Ngăn kéo đựng tiền",
-            slug: "ngan-keo-dung-tien",
-            viSlug: "ngan-keo-dung-tien",
-            enSlug: "cash-drawers",
+            name: "Loa",
+            slug: "loa",
+            viSlug: "loa",
+            enSlug: "speakers",
             totalCount: 1,
           },
           newestProduct: makeProduct(),
@@ -282,10 +282,10 @@ describe("buildHeroSlides", () => {
     expect(slides).toHaveLength(1);
     expect(slides[0]).toMatchObject({
       kind: "category",
-      tabTitle: "Ngăn kéo đựng tiền",
+      tabTitle: "Loa",
       tabSubtitle: "Liên hệ báo giá",
       countLabel: "1 sản phẩm",
-      ctaHref: "/vi/categories/ngan-keo-dung-tien",
+      ctaHref: "/vi/categories/loa",
     });
   });
 });

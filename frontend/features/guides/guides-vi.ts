@@ -282,6 +282,261 @@ export const GUIDES_VI: Guides = {
       "Không chất quá nhiều tiền xu làm kẹt khay.",
     ],
   },
+  "headphones-setup": {
+    slug: "headphones-setup",
+    title: "Hướng dẫn dùng tai nghe có dây và không dây",
+    description:
+      "Cách sạc lần đầu, ghép đôi Bluetooth, đeo tai nghe và chọn cỡ đệm tai, cắm giắc 3.5 mm, chỉnh micro, âm lượng và bảo quản tai nghe.",
+    intro:
+      "Hướng dẫn chung cho tai nghe chụp tai, tai nghe nhét tai không dây và tai nghe có dây. Làm lần lượt từng bước; nếu nút bấm trên tai nghe của bạn khác, xem sách hướng dẫn đi kèm.",
+    kicker: "Tai nghe",
+    needs: [
+      "Tai nghe và hộp sạc (nếu là tai nghe không dây)",
+      "Cáp sạc đi kèm hoặc cáp USB-C phù hợp",
+      "Bộ đệm tai nhiều cỡ đi kèm (với tai nghe nhét tai)",
+      "Điện thoại hoặc máy tính có Bluetooth hoặc cổng 3.5 mm",
+    ],
+    steps: [
+      {
+        heading: "Sạc đầy pin lần đầu",
+        text: "Với tai nghe không dây, bạn nên sạc đầy pin cho tai nghe và hộp sạc trước lần dùng đầu tiên bằng cáp đi kèm.\nĐèn báo trên tai nghe hoặc hộp sạc thường đổi màu hoặc tắt khi pin đầy; xem sách hướng dẫn đi kèm để biết ý nghĩa màu đèn.",
+        image: "/images/guides/headphones-setup/step-1.svg",
+        imageAlt:
+          "Tai nghe chụp tai cắm cáp sạc USB-C bên cạnh hộp sạc tai nghe nhét tai và biểu tượng pin đang sạc",
+      },
+      {
+        heading: "Ghép đôi Bluetooth",
+        text: "Bật tai nghe và đưa về chế độ ghép đôi (thường bằng cách giữ nút nguồn hoặc mở nắp hộp sạc; xem sách hướng dẫn đi kèm).\nTrên điện thoại Android, iPhone hoặc máy tính Windows, macOS, bật Bluetooth rồi chọn tên tai nghe trong danh sách để kết nối.",
+        image: "/images/guides/headphones-setup/step-2.svg",
+        imageAlt:
+          "Tai nghe chụp tai đang kết nối Bluetooth với laptop và điện thoại",
+      },
+      {
+        heading: "Đeo đúng và chọn cỡ đệm tai",
+        text: "Đeo đúng bên trái (L) và phải (R). Với tai nghe chụp tai, chỉnh khung choàng đầu vừa vặn để chụp ôm đều tai mà không ép chặt.\nVới tai nghe nhét tai, thử các cỡ đệm đi kèm để chọn cỡ kín tai và êm nhất. Với tai nghe có dây, cắm thẳng giắc 3.5 mm hết cỡ vào cổng âm thanh.",
+        image: "/images/guides/headphones-setup/step-3.svg",
+        imageAlt:
+          "Minh họa đeo tai nghe chụp tai, chọn cỡ đệm tai cho tai nghe nhét tai và cắm giắc 3.5 mm",
+      },
+      {
+        heading: "Chỉnh micro, âm lượng và cất giữ",
+        text: "Mở nhạc hoặc gọi thử để chỉnh âm lượng ở mức vừa tai. Nếu tai nghe có cần micro, gạt cần micro về phía miệng nhưng không chạm sát môi.\nKhi dùng xong, tắt nguồn (hoặc cho tai nghe nhét tai vào hộp sạc) và cất vào túi hoặc hộp bảo vệ nơi khô ráo.",
+        image: "/images/guides/headphones-setup/step-4.svg",
+        imageAlt:
+          "Tai nghe có cần micro với nút tăng giảm âm lượng và hộp đựng bảo vệ có khóa kéo",
+      },
+    ],
+    tips: [
+      "Không thấy tai nghe trong danh sách Bluetooth: tắt rồi bật lại chế độ ghép đôi, hoặc ngắt kết nối khỏi thiết bị đã ghép trước đó.",
+      "Nghe nhỏ hoặc lệch một bên: kiểm tra giắc 3.5 mm đã cắm hết cỡ, vệ sinh nhẹ màng loa và thử cỡ đệm tai khít hơn.",
+      "Tránh nghe âm lượng quá lớn trong thời gian dài để bảo vệ thính giác.",
+      "Không kéo mạnh dây cáp khi rút; cầm vào phần đầu giắc cắm.",
+    ],
+  },
+  "speaker-setup": {
+    slug: "speaker-setup",
+    title: "Hướng dẫn đặt và kết nối loa",
+    description:
+      "Cách đặt loa đúng vị trí, cấp nguồn hoặc sạc pin, kết nối Bluetooth hay cáp USB/3.5 mm, phát thử và giữ bền loa kháng nước.",
+    intro:
+      "Hướng dẫn chung cho loa Bluetooth di động và loa để bàn. Nếu vị trí nút hoặc cổng trên loa của bạn khác, xem sách hướng dẫn đi kèm.",
+    kicker: "Loa",
+    needs: [
+      "Loa và dây nguồn hoặc cáp sạc đi kèm",
+      "Củ sạc phù hợp (với loa dùng pin sạc)",
+      "Cáp USB hoặc cáp âm thanh 3.5 mm (nếu dùng kết nối có dây)",
+      "Điện thoại hoặc máy tính để phát nhạc",
+    ],
+    steps: [
+      {
+        heading: "Đặt loa đúng chỗ",
+        text: "Đặt loa trên mặt bàn hoặc kệ phẳng, chắc chắn để tránh rung trượt khi phát nhạc.\nChừa khoảng thoáng phía sau và quanh loa để âm thanh thoát đều; tránh đặt sát nguồn nhiệt hoặc dưới nắng trực tiếp.",
+        image: "/images/guides/speaker-setup/step-1.svg",
+        imageAlt:
+          "Loa đặt trên mặt bàn phẳng, cách tường một khoảng thoáng và tránh nguồn nhiệt trực tiếp",
+      },
+      {
+        heading: "Cấp nguồn hoặc sạc pin",
+        text: "Với loa để bàn, cắm dây nguồn chắc chắn vào ổ điện. Với loa di động, sạc đầy pin bằng cáp đi kèm trước lần dùng đầu.\nCắm đầu cáp thẳng vào cổng sạc; không kéo căng dây nguồn khi đặt loa.",
+        image: "/images/guides/speaker-setup/step-2.svg",
+        imageAlt:
+          "Loa đang cắm cáp sạc USB-C từ củ sạc trên ổ điện, phía trên là biểu tượng pin đang sạc",
+      },
+      {
+        heading: "Kết nối Bluetooth hoặc cáp",
+        text: "Để dùng Bluetooth, bật loa và kích hoạt chế độ ghép đôi (xem sách hướng dẫn đi kèm), rồi chọn tên loa trên điện thoại Android, iPhone hoặc máy tính Windows, macOS.\nNếu dùng dây, cắm cáp USB hoặc cáp 3.5 mm vào đúng cổng trên loa và chọn nguồn phát tương ứng nếu loa có nút chuyển chế độ.",
+        image: "/images/guides/speaker-setup/step-3.svg",
+        imageAlt:
+          "Loa kết nối Bluetooth với điện thoại và minh họa cắm cáp vào cổng USB và 3.5 mm",
+      },
+      {
+        heading: "Phát thử và lưu ý loa kháng nước",
+        text: "Phát thử một bản nhạc, chỉnh âm lượng từ nhỏ lên vừa nghe trên cả loa và thiết bị phát để tránh tiếng bị rè.\nVới loa có chuẩn kháng nước, luôn đóng kín nắp cao su che cổng sạc trước khi dùng gần nước, và lau khô hoàn toàn trước khi cắm sạc lại.",
+        image: "/images/guides/speaker-setup/step-4.svg",
+        imageAlt:
+          "Loa đang phát âm thanh với nút tăng giảm âm lượng, bên cạnh là minh họa giọt nước và đóng kín nắp che cổng USB-C",
+      },
+    ],
+    tips: [
+      "Âm thanh bị ngắt quãng qua Bluetooth: đặt điện thoại gần loa hơn và tránh vật cản dày ở giữa.",
+      "Loa có dây không ra tiếng: kiểm tra đã chọn đúng ngõ vào trên loa và chọn đúng thiết bị âm thanh trên máy tính.",
+      "Không mở hết cỡ âm lượng liên tục để loa bền và giữ âm thanh rõ.",
+      "Ngay cả với loa kháng nước, tránh ngâm nước mặn hoặc nước xà phòng; nếu dính bẩn hãy xả nhẹ nước sạch rồi lau khô theo sách hướng dẫn đi kèm.",
+    ],
+  },
+  "keyboard-setup": {
+    slug: "keyboard-setup",
+    title: "Hướng dẫn kết nối và vệ sinh bàn phím",
+    description:
+      "Cách nối bàn phím qua cáp USB-C, đầu thu 2.4G hoặc Bluetooth, chọn chế độ Windows/macOS, kiểm tra phím và vệ sinh đúng cách.",
+    intro:
+      "Hướng dẫn chung cho bàn phím có dây, bàn phím không dây 2.4G và Bluetooth. Tổ hợp phím chuyển chế độ khác nhau tùy mẫu, hãy xem sách hướng dẫn đi kèm khi cần.",
+    kicker: "Bàn phím",
+    needs: [
+      "Bàn phím và cáp USB-C hoặc đầu thu USB 2.4G đi kèm",
+      "Pin rời hoặc cáp sạc (với bàn phím không dây)",
+      "Máy tính Windows, macOS hoặc điện thoại, máy tính bảng",
+      "Cọ mềm và khăn khô mềm để vệ sinh định kỳ",
+    ],
+    steps: [
+      {
+        heading: "Nối cáp USB-C hoặc cắm đầu thu 2.4G",
+        text: "Để dùng có dây, cắm cáp USB-C vào bàn phím và đầu còn lại vào cổng USB của máy tính; chuyển công tắc bàn phím sang chế độ có dây nếu có.\nĐể dùng không dây 2.4G, bật công tắc sang chế độ 2.4G rồi cắm đầu thu USB đi kèm vào máy tính. Máy thường tự nhận ngay sau vài giây.",
+        image: "/images/guides/keyboard-setup/step-1.svg",
+        imageAlt:
+          "Bàn phím kết nối với laptop bằng cáp USB-C hoặc đầu thu USB 2.4G",
+      },
+      {
+        heading: "Ghép đôi Bluetooth",
+        text: "Bật công tắc bàn phím sang chế độ Bluetooth và kích hoạt ghép đôi theo sách hướng dẫn đi kèm (nhiều mẫu hỗ trợ lưu nhiều kênh thiết bị).\nTrên máy tính Windows, macOS hoặc điện thoại Android, iPhone, mở cài đặt Bluetooth rồi chọn tên bàn phím để hoàn tất.",
+        image: "/images/guides/keyboard-setup/step-2.svg",
+        imageAlt:
+          "Bàn phím không dây ghép đôi Bluetooth với laptop và điện thoại",
+      },
+      {
+        heading: "Chọn chế độ Windows/macOS và kiểm tra phím",
+        text: "Nếu bàn phím có công tắc hoặc phím chuyển giữa Windows và macOS, gạt đúng hệ điều hành bạn đang dùng để các phím chức năng hoạt động khớp (xem sách hướng dẫn đi kèm).\nMở trình soạn thảo văn bản và gõ thử các hàng phím chữ, số, phím cách và phím mũi tên để chắc chắn mọi phím phản hồi đều.",
+        image: "/images/guides/keyboard-setup/step-3.svg",
+        imageAlt:
+          "Công tắc chuyển chế độ trên bàn phím cùng màn hình máy tính đang kiểm tra các phím",
+      },
+      {
+        heading: "Vệ sinh bàn phím",
+        text: "Trước khi vệ sinh, tắt nguồn hoặc rút cáp bàn phím. Lật nhẹ hoặc nghiêng bàn phím để bụi vụn rơi ra, rồi dùng cọ mềm quét sạch khe phím.\nLau bề mặt phím bằng khăn mềm khô hoặc hơi ẩm vắt kỹ; tuyệt đối không xịt dung dịch trực tiếp lên bàn phím.",
+        image: "/images/guides/keyboard-setup/step-4.svg",
+        imageAlt:
+          "Cọ mềm quét bụi trên bàn phím cùng khăn mềm và biểu tượng không xịt nước trực tiếp",
+      },
+    ],
+    tips: [
+      "Gõ không ra chữ: kiểm tra công tắc nguồn, mức pin và bàn phím đang ở đúng chế độ có dây, 2.4G hay Bluetooth.",
+      "Phím chức năng hoặc phím lệnh bị đảo: kiểm tra lại chế độ Windows/macOS trên bàn phím.",
+      "Đầu thu USB 2.4G thường cất trong khe nhỏ dưới đáy bàn phím khi mới mở hộp.",
+      "Chỉ tháo nắp phím để vệ sinh sâu khi bàn phím hỗ trợ tháo nắp và làm theo sách hướng dẫn đi kèm.",
+    ],
+  },
+  "mouse-setup": {
+    slug: "mouse-setup",
+    title: "Hướng dẫn kết nối và sử dụng chuột",
+    description:
+      "Cách kết nối chuột qua đầu thu 2.4G, cáp hoặc Bluetooth, đặt tay và lót chuột đúng, chỉnh DPI và vệ sinh cảm biến, thay hoặc sạc pin.",
+    intro:
+      "Hướng dẫn chung cho chuột có dây, chuột không dây 2.4G và Bluetooth. Vị trí nút chuyển chế độ hoặc nút DPI khác nhau theo từng mẫu, hãy xem sách hướng dẫn đi kèm khi cần.",
+    kicker: "Chuột máy tính",
+    needs: [
+      "Chuột và đầu thu USB 2.4G hoặc cáp đi kèm",
+      "Pin AA/AAA hoặc cáp sạc (với chuột không dây)",
+      "Tấm lót chuột mặt phẳng, không bóng",
+      "Tăm bông khô mềm để vệ sinh mắt cảm biến",
+    ],
+    steps: [
+      {
+        heading: "Kết nối đầu thu 2.4G, cáp hoặc Bluetooth",
+        text: "Lắp pin hoặc sạc chuột, rồi bật công tắc nguồn ở mặt dưới. Với chuột có dây, chỉ cần cắm cáp USB vào máy tính.\nVới 2.4G, cắm đầu thu USB vào máy. Với Bluetooth, đưa chuột vào chế độ ghép đôi theo sách hướng dẫn đi kèm rồi chọn tên chuột trên Windows, macOS, Android hoặc iPhone.",
+        image: "/images/guides/mouse-setup/step-1.svg",
+        imageAlt:
+          "Chuột kết nối với laptop qua Bluetooth, đầu thu USB 2.4G hoặc cáp USB-C",
+      },
+      {
+        heading: "Đặt tay và bề mặt di chuột đúng",
+        text: "Đặt lòng bàn tay ôm nhẹ thân chuột, giữ cổ tay thẳng và thả lỏng thay vì gập cao hoặc tì mạnh cạnh bàn.\nDùng chuột trên tấm lót chuột hoặc mặt bàn phẳng, mịn và mờ. Tránh di trực tiếp trên mặt kính trong suốt hoặc bề mặt phản chiếu mạnh.",
+        image: "/images/guides/mouse-setup/step-2.svg",
+        imageAlt:
+          "Bàn tay đặt thẳng cổ tay lên chuột trên tấm lót chuột, bên cạnh là biểu tượng tránh dùng trên mặt kính bóng",
+      },
+      {
+        heading: "Chỉnh DPI và tốc độ con trỏ",
+        text: "Nếu chuột có nút chỉnh DPI (thường nằm sau con lăn hoặc dưới đáy), bấm để chuyển từng mức độ nhạy cho đến khi con trỏ di chuyển vừa tay; xem sách hướng dẫn đi kèm để biết các mức của chuột.\nBạn cũng có thể tinh chỉnh thêm tốc độ con trỏ trong phần cài đặt chuột của Windows hoặc macOS.",
+        image: "/images/guides/mouse-setup/step-3.svg",
+        imageAlt:
+          "Chuột đánh dấu nút DPI với các mức độ nhạy và màn hình có thanh chỉnh tốc độ con trỏ",
+      },
+      {
+        heading: "Vệ sinh cảm biến và thay hoặc sạc pin",
+        text: "Khi con trỏ bị khựng hoặc nhảy bất thường, tắt chuột rồi dùng tăm bông khô lau nhẹ bụi quanh mắt cảm biến và chân đế trượt ở mặt dưới.\nThay pin mới đúng chiều cực (+) (-) với chuột dùng pin rời, hoặc cắm cáp sạc với chuột pin sạc khi đèn báo pin yếu.",
+        image: "/images/guides/mouse-setup/step-4.svg",
+        imageAlt:
+          "Tăm bông lau mắt cảm biến và lắp pin ở mặt dưới chuột, bên cạnh là chuột sạc pin bằng cáp USB-C",
+      },
+    ],
+    tips: [
+      "Con trỏ giật hoặc chậm phản hồi: cắm đầu thu 2.4G vào cổng USB gần chuột hơn và kiểm tra pin.",
+      "Không nhìn trực tiếp vào mắt cảm biến quang học khi chuột đang bật.",
+      "Tắt công tắc nguồn dưới đáy chuột khi bỏ vào balo để tiết kiệm pin và tránh bấm nhầm.",
+      "Nếu chuột có phần mềm tùy chỉnh nút hoặc DPI, kiểm tra mục Driver và tài liệu trên trang sản phẩm hoặc sách hướng dẫn đi kèm.",
+    ],
+  },
+  "safe-charging": {
+    slug: "safe-charging",
+    title: "Hướng dẫn sạc và dùng pin dự phòng an toàn",
+    description:
+      "Cách chọn củ sạc và cáp đúng công suất, sạc điện thoại và laptop, dùng pin dự phòng đúng cách và các nguyên tắc an toàn, đi máy bay.",
+    intro:
+      "Hướng dẫn sử dụng củ sạc, cáp sạc và pin dự phòng an toàn cho điện thoại, laptop và phụ kiện. Luôn đối chiếu thông số nguồn ghi trên thiết bị hoặc sách hướng dẫn đi kèm.",
+    kicker: "Sạc và pin dự phòng",
+    needs: [
+      "Củ sạc đạt chuẩn, nguyên vẹn, có thông số công suất rõ ràng",
+      "Cáp sạc tương thích và còn lành lặn, không nứt vỏ",
+      "Pin dự phòng (nếu cần sạc di động)",
+      "Ổ cắm điện chắc chắn, khô ráo và thoáng mát",
+    ],
+    steps: [
+      {
+        heading: "Chọn củ sạc và cáp đúng công suất",
+        text: "Kiểm tra mức công suất và chuẩn sạc mà điện thoại hoặc laptop hỗ trợ (xem sách hướng dẫn đi kèm thiết bị) để chọn củ sạc tương ứng.\nDùng cáp có mức chịu tải phù hợp với củ sạc, đầu cắm chắc chắn và vỏ dây nguyên vẹn. Ngừng dùng ngay cáp bị sờn, gãy cổ hoặc lỏng đầu cắm.",
+        image: "/images/guides/safe-charging/step-1.svg",
+        imageAlt:
+          "Củ sạc USB-C, cuộn cáp sạc nguyên vẹn được đánh dấu đạt chuẩn và dây cáp bị đứt sờn bị gạch chéo",
+      },
+      {
+        heading: "Cắm sạc điện thoại và laptop",
+        text: "Cắm củ sạc chắc chắn vào ổ điện trước, rồi cắm thẳng đầu cáp vào cổng sạc của điện thoại Android, iPhone hoặc laptop.\nNếu củ sạc có nhiều cổng, kiểm tra nhãn công suất của từng cổng để cắm laptop vào cổng công suất cao hơn. Khi rút sạc, cầm vào phần thân đầu cắm.",
+        image: "/images/guides/safe-charging/step-2.svg",
+        imageAlt:
+          "Củ sạc hai cổng USB-C cắm trên ổ điện đang sạc đồng thời cho điện thoại và laptop",
+      },
+      {
+        heading: "Sạc và dùng pin dự phòng",
+        text: "Sạc pin dự phòng qua cổng vào (thường là USB-C) bằng củ sạc phù hợp; theo dõi đèn hoặc màn hình báo mức pin để biết khi đầy.\nKhi sạc cho điện thoại hoặc phụ kiện, chọn đúng cổng ra phù hợp và hạn chế vừa sạc vào vừa xả ra liên tục nếu pin không ghi rõ hỗ trợ tính năng này trong sách hướng dẫn đi kèm.",
+        image: "/images/guides/safe-charging/step-3.svg",
+        imageAlt:
+          "Củ sạc nạp điện vào pin dự phòng và pin dự phòng đang sạc điện cho điện thoại qua cáp USB-C",
+      },
+      {
+        heading: "Nguyên tắc an toàn và mang đi máy bay",
+        text: "Đặt thiết bị và củ sạc nơi thoáng mát, tránh nắng gắt, nguồn nhiệt, nước ẩm hoặc che phủ bằng chăn gối khi đang sạc.\nNgừng dùng ngay nếu pin bị phồng, biến dạng, rò rỉ hoặc nóng bất thường. Khi đi máy bay, luôn mang pin dự phòng trong hành lý xách tay, không ký gửi, và tuân theo quy định dung lượng của hãng hàng không.",
+        image: "/images/guides/safe-charging/step-4.svg",
+        imageAlt:
+          "Bốn biểu tượng an toàn: tránh nhiệt độ cao, tránh nước ẩm, không dùng pin phồng và mang pin dự phòng theo hành lý xách tay khi đi máy bay",
+      },
+    ],
+    tips: [
+      "Máy sạc chậm hơn bình thường: kiểm tra lại công suất củ sạc, thử cáp khác và vệ sinh bụi nhẹ trong cổng sạc.",
+      "Củ sạc ấm nhẹ khi sạc nhanh là bình thường, nhưng nếu nóng rát tay hoặc có mùi khét hãy rút điện ngay.",
+      "Không dùng pin dự phòng hoặc củ sạc vừa bị rơi mạnh, nứt vỏ.",
+      "Nếu ít dùng pin dự phòng trong thời gian dài, giữ mức pin khoảng một nửa và sạc bổ sung định kỳ vài tháng một lần.",
+    ],
+  },
   ultraviewer: {
     slug: "ultraviewer",
     video: {
@@ -293,7 +548,7 @@ export const GUIDES_VI: Guides = {
     description:
       "Tải và cài UltraViewer từ trang chính thức, gửi ID và mật khẩu cho nhân viên ACHOEN để được hỗ trợ cài đặt từ xa.",
     intro:
-      "Khi cần cài driver hoặc thiết lập máy in, nhân viên ACHOEN có thể hỗ trợ bạn từ xa qua UltraViewer, phần mềm điều khiển máy tính từ xa có bản miễn phí. UltraViewer chạy trên Windows.",
+      "Khi cần cài driver máy in, máy quét hoặc thiết lập tai nghe, bàn phím, chuột trên máy tính, nhân viên ACHOEN có thể hỗ trợ bạn từ xa qua UltraViewer, phần mềm điều khiển máy tính từ xa có bản miễn phí. UltraViewer chạy trên Windows.",
     kicker: "Hỗ trợ từ xa",
     needs: [
       "Máy tính Windows có kết nối Internet",

@@ -34,23 +34,23 @@ public static class ProductImportColumns
 
     public static IReadOnlyList<ProductImportColumn> All { get; } =
     [
-        Text(SkuField, "SKU", "Mã sản phẩm, không trùng nhau. SKU đã có thì sản phẩm được cập nhật.", "OCPP-80A",
+        Text(SkuField, "SKU", "Mã sản phẩm, không trùng nhau. SKU đã có thì sản phẩm được cập nhật.", "ACH-H70",
             (request, text) => request with { Sku = text }, request => request.Sku, isRequired: true),
-        Text("vi.name", "Tên tiếng Việt", "Tối đa 200 ký tự.", "Máy in hóa đơn OCOM OCPP-80A",
+        Text("vi.name", "Tên tiếng Việt", "Tối đa 200 ký tự.", "Tai nghe chụp tai chống ồn ACHOEN ACH-H70",
             (request, text) => request with { Vi = request.Vi with { Name = text } },
             request => request.Vi.Name,
             isRequired: true),
-        Text("en.name", "Tên tiếng Anh", "Tối đa 200 ký tự.", "OCOM OCPP-80A Receipt Printer",
+        Text("en.name", "Tên tiếng Anh", "Tối đa 200 ký tự.", "ACHOEN ACH-H70 noise-cancelling over-ear headphones",
             (request, text) => request with { En = request.En with { Name = text } },
             request => request.En.Name,
             isRequired: true),
-        new(CategoryField, "Danh mục", "Chọn trong danh sách. Danh mục phải có sẵn trên website.", "Máy in nhiệt",
+        new(CategoryField, "Danh mục", "Chọn trong danh sách. Danh mục phải có sẵn trên website.", "Tai nghe",
             (request, cell, options) =>
                 options.Categories.Find(cell.Text) is { } id ? request with { CategoryId = id } : null,
             ProductImportErrorCode.UnknownCategory,
             (request, options) => options.Categories.LabelOf(request.CategoryId),
             IsRequired: true),
-        new(BrandField, "Thương hiệu", "Chọn trong danh sách. Thương hiệu phải có sẵn trên website.", "OCOM",
+        new(BrandField, "Thương hiệu", "Chọn trong danh sách. Thương hiệu phải có sẵn trên website.", "ACHOEN",
             (request, cell, options) => options.Brands.Find(cell.Text) is { } id ? request with { BrandId = id } : null,
             ProductImportErrorCode.UnknownBrand,
             (request, options) => options.Brands.LabelOf(request.BrandId),

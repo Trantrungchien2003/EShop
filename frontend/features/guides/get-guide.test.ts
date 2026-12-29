@@ -10,7 +10,7 @@ import { GUIDES_VI } from "./guides-vi";
 
 describe("installation guides", () => {
   it("keeps both languages in the same order with remote support last", () => {
-    expect(GUIDE_SLUGS).toHaveLength(6);
+    expect(GUIDE_SLUGS).toHaveLength(11);
     expect(GUIDE_SLUGS.at(-1)).toBe("ultraviewer");
     for (const guides of [GUIDES_VI, GUIDES_EN]) {
       expect(Object.values(guides).map((guide) => guide.slug)).toEqual(

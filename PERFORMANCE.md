@@ -47,6 +47,7 @@ Target: the home, category, search, product, cart, and checkout pages show main 
 ### 4G (target)
 
 Measured on: 2026-12-23, with the changes of #35 on top of `e89f611`. Median of 3 runs.
+The shop sold only point-of-sale equipment then; the scripts now search for headphones, one of the goods added on 2026-12-29.
 
 | Page | TTFB (s) | FCP (s) | LCP (s) | CLS | Requests | KB | LCP element | ≤ 2.5 s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="308" cy="348" rx="196" ry="13" fill="#000000" opacity="0.08"/>
+
+  <!-- Top-left: Do not spray liquid directly badge -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="122" cy="112" r="46" fill="#ffffff"/>
+    <!-- Spray bottle silhouette -->
+    <rect x="114" y="88" width="18" height="10" rx="2" fill="#50565f"/>
+    <line x1="132" y1="92" x2="142" y2="92"/>
+    <path d="M 108 104 H 136 L 140 140 A 4 4 0 0 1 136 144 H 108 A 4 4 0 0 1 104 140 Z" fill="#cfe6f7"/>
+    <line x1="146" y1="88" x2="152" y2="85" stroke="#50565f" stroke-width="2.5"/>
+    <line x1="146" y1="94" x2="154" y2="94" stroke="#50565f" stroke-width="2.5"/>
+    <line x1="146" y1="100" x2="152" y2="103" stroke="#50565f" stroke-width="2.5"/>
+  </g>
+  <circle cx="122" cy="112" r="46" stroke="#d70018" stroke-width="4.5"/>
+  <line x1="89" y1="79" x2="155" y2="145" stroke="#d70018" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Keyboard -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="116" y="216" width="380" height="122" rx="16" fill="#3a3f47"/>
+    <!-- Row 1 -->
+    <rect x="134" y="230" width="24" height="18" rx="4" fill="#d70018"/>
+    <rect x="164" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="194" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="224" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="254" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="284" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="314" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="344" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="374" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="404" y="230" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="434" y="230" width="44" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Row 2 -->
+    <rect x="134" y="254" width="38" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="178" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="208" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="238" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="268" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="298" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="328" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="358" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="388" y="254" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="418" y="254" width="60" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Row 3 -->
+    <rect x="134" y="278" width="48" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="188" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="218" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="248" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="278" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="308" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="338" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="368" y="278" width="24" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="398" y="278" width="80" height="18" rx="4" fill="#dfe4ea"/>
+    <!-- Spacebar row -->
+    <rect x="134" y="302" width="44" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="184" y="302" width="168" height="18" rx="4" fill="#eef1f4"/>
+    <rect x="358" y="302" width="44" height="18" rx="4" fill="#dfe4ea"/>
+    <rect x="408" y="302" width="70" height="18" rx="4" fill="#dfe4ea"/>
+  </g>
+
+  <!-- Soft cleaning brush sweeping keycaps -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-24 316 146)">
+    <!-- Handle -->
+    <rect x="304" y="54" width="24" height="68" rx="10" fill="#3a3f47"/>
+    <!-- Ferrule -->
+    <rect x="292" y="122" width="48" height="18" rx="4" fill="#c9d1da"/>
+    <!-- Soft bristles -->
+    <path d="M 288 140 H 344 L 350 186 H 282 Z" fill="#eef1f4"/>
+    <line x1="298" y1="146" x2="296" y2="186" stroke="#c9d1da" stroke-width="2.5"/>
+    <line x1="310" y1="146" x2="310" y2="186" stroke="#c9d1da" stroke-width="2.5"/>
+    <line x1="322" y1="146" x2="322" y2="186" stroke="#c9d1da" stroke-width="2.5"/>
+    <line x1="334" y1="146" x2="336" y2="186" stroke="#c9d1da" stroke-width="2.5"/>
+  </g>
+
+  <!-- Red sweeping motion lines -->
+  <path d="M 244 196 Q 272 184 300 198" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="236,199 246,189 250,202" fill="#d70018"/>
+  <path d="M 358 192 Q 382 182 404 194" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="412,198 400,199 405,187" fill="#d70018"/>
+
+  <!-- Top-right: Folded soft microfiber cloth -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 464 100 L 552 86 L 574 148 L 486 162 Z" fill="#dfe4ea"/>
+    <path d="M 454 114 L 542 100 L 564 162 L 476 176 Z" fill="#eef1f4"/>
+    <path d="M 468 124 L 534 114" stroke="#c9d1da" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M 480 156 L 546 146" stroke="#c9d1da" stroke-width="3" stroke-dasharray="6 5"/>
+  </g>
+</svg>

@@ -9,6 +9,11 @@ export const GUIDE_SLUGS = [
   "pos-terminal-setup",
   "handheld-pos-setup",
   "cash-drawer-setup",
+  "headphones-setup",
+  "speaker-setup",
+  "keyboard-setup",
+  "mouse-setup",
+  "safe-charging",
   "ultraviewer",
 ] as const;
 
@@ -20,6 +25,11 @@ const CATEGORY_GUIDES: Record<CategoryIconName, GuideSlug | null> = {
   "monitor-smartphone": "pos-terminal-setup",
   "tablet-smartphone": "handheld-pos-setup",
   archive: "cash-drawer-setup",
+  headphones: "headphones-setup",
+  speaker: "speaker-setup",
+  keyboard: "keyboard-setup",
+  mouse: "mouse-setup",
+  "battery-charging": "safe-charging",
   package: null,
 };
 

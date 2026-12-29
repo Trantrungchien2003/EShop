@@ -15,13 +15,19 @@ Four customer groups matter equally (confirmed by the owner):
 - **Warehouses and businesses** buying larger quantities (handheld PDAs, label printers), who expect a quote and a VAT invoice.
 - **Resellers and installers** buying for their own customers, who care about price and stock.
 
+The shop added tech accessories on 2026-12-29. These groups follow from the new goods and are not yet confirmed by the owner:
+
+- **People working or studying at a computer** choosing a keyboard, mouse, headphones or speakers for their desk, often without technical knowledge.
+- **Gamers, travellers and people who exercise** who look for one feature: a microphone, noise cancelling, water resistance or battery life.
+- **Offices and businesses** buying larger quantities, who expect a quote and a VAT invoice.
+
 Customers in Vietnam use the site in Vietnamese and pay in VND; customers abroad use English, see USD and request a quote. The spec makes the customer site mobile first.
 
 Shop staff use the admin area: administrators (catalog, prices, sales, staff accounts, store settings), sales staff (orders, quote requests) and warehouse staff.
 
 ## Product Purpose
 
-An online store for POS machines, handheld POS and PDAs, barcode scanners, thermal printers and cash drawers. Visitors browse, filter, compare, order fixed-price products directly or request a quote, and track their order with its code and phone number. Staff confirm orders with the shipping fee, record payments, and turn quote requests into orders at the agreed price.
+An online store for POS machines, handheld POS and PDAs, barcode scanners, thermal printers and cash drawers, and for tech accessories: headphones, speakers, keyboards, computer mice and charging. Visitors browse, filter, compare, order fixed-price products directly or request a quote, and track their order with its code and phone number. Staff confirm orders with the shipping fee, record payments, and turn quote requests into orders at the agreed price.
 
 Success means more orders and qualified quote requests, less repetitive consulting time for staff, and support for customers after the sale (drivers, warranty).
 
@@ -56,7 +62,7 @@ What the owner says sets the shop apart:
 
 ## Evidence on Hand
 
-- Sample catalog: 33 real products with photos in `frontend/public/images/products/<sku>/`; their prices, stock and warranty are invented for development.
+- Sample catalog, with photos in `frontend/public/images/products/<sku>/`: 33 real OCOM products whose prices, stock and warranty are invented, and 22 invented products under the shop's own brand ACHOEN with AI-made photos.
 - Policy, about and contact texts in `frontend/features/content/`, stating only decided facts.
 - No testimonials, reviews, customer logos, sales figures, address or hotline yet. Do not invent any of them.
 

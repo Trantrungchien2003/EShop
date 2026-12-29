@@ -55,6 +55,24 @@ internal static partial class ChatSpecClaims
     [GeneratedRegex(@"^\s*(?:payments?|thanh toán)\b", Options)]
     private static partial Regex Payment();
 
+    [GeneratedRegex(@"\b(?:sau|giao|vận chuyển|mở cửa|đóng cửa|giờ làm việc|làm việc từ|giờ hoạt động|delivery|deliver\w*|shipping|business hours|store hours|open\w*|after|within)\b", Options)]
+    private static partial Regex OtherTime();
+
+    [GeneratedRegex(@"\b(?:giảm(?: giá)?|discount(?:ed)?|sale)\s*$", Options)]
+    private static partial Regex DiscountLabel();
+
+    [GeneratedRegex(@"^%\s*(?:off|discount)\b", Options)]
+    private static partial Regex DiscountSuffix();
+
+    [GeneratedRegex(@"\b(?:cổng|ports?|USB-[AC])\b", Options)]
+    private static partial Regex Port();
+
+    [GeneratedRegex(@"\b(\d+)\s*W\b", Options)]
+    private static partial Regex Watts();
+
+    private static string Digits(string value) =>
+        value.Replace(",", "", StringComparison.Ordinal).Replace(".", "", StringComparison.Ordinal);
+
     private const string Duration = @"(?<duration>\d+)[\s-]*(?<unit>tháng|months?|năm|years?)";
     private const string Capacity = @"(?<capacity>\d+)\s*GB";
     private const string Memory = @"(?<memory>RAM|ROM|bộ nhớ(?: trong)?|storage)";
@@ -67,13 +85,14 @@ internal static partial class ChatSpecClaims
         + @"|(?<speed>\d+)\s*mm\s*/\s*(?:s|giây)"
         + @"|(?:khổ(?: giấy)?|giấy|paper(?: width)?)" + Gap + Width + @"|" + Width + @"\s*(?:paper|giấy)"
         + @"|(?<![x×]\s*)(?<width>58|80|110)\s*mm(?!\s*/)"
-        + @"|(?<connection>USB|LAN|RS-?232|Bluetooth|Wi-?Fi|2[.,]4\s*G(?:Hz)?|(?<!2[.,])4G|NFC)"
+        + @"|(?<jack>3[.,]5\s*mm)|(?<connection>USB|LAN|RS-?232|Bluetooth|Wi-?Fi|2[.,]4\s*G(?:Hz)?|(?<!2[.,])4G|NFC)"
         + @"|(?<barcode>1D|2D|QR)"
         + @"|(?<battery>\d+(?:[.,]\d{3})*)\s*mAh"
         + @"|(?<screen>\d+(?:[.,]\d+)?)[\s-]*(?<inch>inch(?:es)?|in|[""″])"
         + @"|" + Memory + Gap + Capacity + @"|" + Capacity + @"\s*" + Memory
         + @"|(?<os>Android|Windows)(?:\s+(?<version>\d+(?:\.\d+)?))?"
-        + @"|(?<resolution>\d+)\s*dpi"
+        + @"|(?<resolution>\d+(?:[.,]\d{3})*)\s*dpi"
+        + @"|(?<hours>\d+)[\s-]*(?:giờ|hours?|h)|(?<power>\d+)\s*W|(?<rating>IPX\d)"
         + @"|(?<direct>direct thermal|nhiệt trực tiếp)|(?<transfer>thermal transfer|truyền nhiệt|in chuyển nhiệt)"
         + @"|(?<slots>\d+)\s*(?:ngăn|ô)\s+(?:đựng\s+)?tiền\s+(?<kind>giấy|xu)"
         + @"|(?<processor>RK\d{4}|MTK\d+\w*|Qualcomm SM\d+|Intel Core i\d(?: Gen \d+)?|Octa-core)"
@@ -117,6 +136,13 @@ internal static partial class ChatSpecClaims
 
             if (groups["discount"].Success)
             {
+                if (product.HasSpec("keyboardLayout", groups["discount"].Value + "%")
+                    && !DiscountLabel().IsMatch(segment.AsSpan(0, claim.Index))
+                    && !DiscountSuffix().IsMatch(segment.AsSpan(claim.Index + claim.Length - 1)))
+                {
+                    continue;
+                }
+
                 if (!Number(groups["discount"].Value, out var percent) || percent != (product.DiscountPercent ?? 0))
                 {
                     problems.Add($"{product.Sku} incorrect discount: {claim.Value}");
@@ -156,7 +182,26 @@ internal static partial class ChatSpecClaims
                 continue;
             }
 
-            var (key, value) = Normalize(groups);
+            if (groups["hours"].Success && OtherTime().IsMatch(ClauseBreak().Split(segment[..claim.Index])[^1]))
+            {
+                continue;
+            }
+
+            var (key, value) = Normalize(groups, product);
+
+            if (key == "maxPowerWatts" && product.Specs.ContainsKey("ports") && Port().IsMatch(segment)
+                && Watts().Matches(product.Description ?? "").Any(match => match.Groups[1].Value == value))
+            {
+                continue;
+            }
+
+            if (key == "connectivity" && value == "USB"
+                && (product.Specs.TryGetValue("ports", out var ports) && ports.Any(port => port.Contains("USB", StringComparison.Ordinal))
+                    || product.NameEn.Contains("USB", StringComparison.Ordinal)))
+            {
+                continue;
+            }
+
             if (!product.HasSpec(key, value)
                 && !(key is "operatingSystem" or "processor" && product.Specs.TryGetValue(key, out var specs)
                     && specs.Any(spec => spec.StartsWith(value + " ", StringComparison.OrdinalIgnoreCase))))
@@ -169,8 +214,28 @@ internal static partial class ChatSpecClaims
     private static bool Number(string value, out decimal number) =>
         decimal.TryParse(value.Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out number);
 
-    private static (string Key, string Value) Normalize(GroupCollection groups)
+    private static (string Key, string Value) Normalize(GroupCollection groups, ChatCheckProduct product)
     {
+        if (groups["jack"].Success)
+        {
+            return ("connectivity", "3.5mm");
+        }
+
+        if (groups["hours"].Success)
+        {
+            return ("batteryLifeHours", groups["hours"].Value);
+        }
+
+        if (groups["power"].Success)
+        {
+            return ("maxPowerWatts", groups["power"].Value);
+        }
+
+        if (groups["rating"].Success)
+        {
+            return ("waterResistance", groups["rating"].Value);
+        }
+
         if (groups["connection"].Success)
         {
             var connection = groups["connection"].Value.ToUpperInvariant().Replace("-", "", StringComparison.Ordinal);
@@ -184,8 +249,7 @@ internal static partial class ChatSpecClaims
 
         if (groups["battery"].Success)
         {
-            return ("batteryMah", groups["battery"].Value.Replace(",", "", StringComparison.Ordinal)
-                .Replace(".", "", StringComparison.Ordinal));
+            return ("batteryMah", Digits(groups["battery"].Value));
         }
 
         if (groups["memory"].Success)
@@ -213,7 +277,8 @@ internal static partial class ChatSpecClaims
 
         if (groups["resolution"].Success)
         {
-            return ("printResolution", groups["resolution"].Value + " DPI");
+            var dpi = Digits(groups["resolution"].Value);
+            return product.Specs.ContainsKey("maxDpi") ? ("maxDpi", dpi) : ("printResolution", dpi + " DPI");
         }
 
         if (groups["direct"].Success || groups["transfer"].Success)

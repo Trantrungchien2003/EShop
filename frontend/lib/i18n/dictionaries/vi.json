@@ -35,12 +35,12 @@
   },
   "site": {
     "name": "ACHOEN",
-    "description": "Máy POS, máy quét mã vạch, máy in nhiệt và ngăn kéo đựng tiền cho cửa hàng của bạn.",
+    "description": "Máy POS, máy in nhiệt, máy quét mã vạch cho cửa hàng; tai nghe, loa, bàn phím, chuột và phụ kiện sạc.",
     "switchLanguage": "Chuyển sang tiếng Anh",
     "themeSwitch": "Giao diện tối",
     "categoriesNav": "Danh mục sản phẩm",
     "onSale": "Đang giảm giá",
-    "bundleBuilder": "Tự chọn bộ thiết bị",
+    "bundleBuilder": "Tự chọn bộ sản phẩm",
     "searchLabel": "Tìm kiếm sản phẩm",
     "searchPlaceholder": "Tìm kiếm sản phẩm…",
     "searchSubmit": "Tìm kiếm",
@@ -64,36 +64,36 @@
     "brands": "Thương hiệu",
     "featured": "Nổi bật",
     "viewAllCategory": "Xem tất cả",
-    "bundleShort": "Ghép combo",
+    "bundleShort": "Ghép bộ",
     "quoteShort": "Yêu cầu báo giá"
   },
   "home": {
-    "title": "Thiết bị bán\u00a0hàng cho cửa\u00a0hàng của bạn",
-    "heroDescription": "Máy POS, máy in nhiệt, máy quét mã vạch và ngăn kéo đựng tiền cho quầy thu ngân và kho hàng.",
+    "title": "Thiết bị bán\u00a0hàng và phụ\u00a0kiện công\u00a0nghệ",
+    "heroDescription": "Máy POS, máy in, máy quét cho cửa hàng; tai nghe, loa, bàn phím, chuột và đồ sạc cho góc làm việc.",
     "shopProducts": "Xem sản phẩm",
     "categoriesHeading": "Danh mục sản phẩm",
     "onSaleDescription": "Các sản phẩm hiện đang giảm giá tại cửa hàng.",
     "bestSellersHeading": "Bán chạy",
-    "bestSellersDescription": "Những thiết bị được nhiều cửa hàng đặt mua trong thời gian gần đây.",
+    "bestSellersDescription": "Những sản phẩm được đặt mua nhiều trong thời gian gần đây.",
     "seeAll": "Xem tất cả",
     "seeAllCategory": "Xem tất cả {name}",
-    "industriesHeading": "Giải pháp theo ngành",
-    "industriesDescription": "Tìm nhanh các dòng máy phù hợp với quy trình bán hàng tại quầy và kho của bạn.",
-    "consultationHeading": "Cần tư vấn chọn thiết bị?",
-    "consultationDescription": "Cho chúng tôi biết mô hình cửa hàng và nhu cầu sử dụng. Nhân viên cửa hàng sẽ xem yêu cầu và liên hệ tư vấn bộ thiết bị phù hợp.",
+    "needsHeading": "Chọn theo nhu cầu",
+    "needsDescription": "Tìm nhanh sản phẩm hợp với cửa hàng hoặc việc bạn hay làm nhất.",
+    "consultationHeading": "Cần tư vấn chọn sản phẩm?",
+    "consultationDescription": "Cho chúng tôi biết mô hình cửa hàng hoặc thiết bị bạn đang dùng, và bạn cần làm gì. Nhân viên cửa hàng sẽ xem yêu cầu và liên hệ tư vấn sản phẩm phù hợp.",
     "consultationBenefits": [
-      "Gợi ý cấu hình thiết bị theo mô hình kinh doanh như nhà hàng, siêu thị, bán lẻ hoặc kho vận.",
-      "Tư vấn cổng kết nối và khả năng tương thích giữa máy POS, máy in hóa đơn, máy quét và ngăn kéo đựng tiền.",
+      "Gợi ý thiết bị theo mô hình cửa hàng, hoặc phụ kiện theo cách bạn dùng: làm việc, chơi game, đi lại.",
+      "Tư vấn cổng kết nối và khả năng tương thích giữa các thiết bị, máy tính và điện thoại của bạn.",
       "Hỗ trợ báo giá riêng cho sản phẩm báo giá theo ngày, đơn hàng số lượng hoặc giao hàng quốc tế."
     ],
     "consultationQuoteLink": "Cần báo giá chi tiết? Mở trang yêu cầu báo giá",
     "services": [
       {
-        "title": "Hàng chính hãng",
-        "text": "Giá rõ trên từng máy"
+        "title": "Giá niêm yết rõ ràng",
+        "text": "Xem giá ngay trên từng sản phẩm"
       },
       {
-        "title": "Bảo hành theo từng máy",
+        "title": "Bảo hành theo từng sản phẩm",
         "text": "Thời hạn ghi trên trang sản phẩm"
       },
       {
@@ -101,7 +101,7 @@
         "text": "Hoặc chuyển khoản bằng mã QR"
       },
       {
-        "title": "Tư vấn chọn máy",
+        "title": "Tư vấn chọn sản phẩm",
         "text": "Qua Zalo, điện thoại hoặc biểu mẫu"
       }
     ],
@@ -110,8 +110,8 @@
       "label": "Bán chạy nhất"
     },
     "quoteBanner": {
-      "title": "Kiosk tự đặt món",
-      "text": "Giá thay đổi theo ngày. Gửi yêu cầu, nhân viên sẽ báo giá cho bạn.",
+      "title": "Mua số lượng lớn",
+      "text": "Mua cho chuỗi cửa hàng, văn phòng hay quán net? Gửi yêu cầu, nhân viên sẽ báo giá.",
       "action": "Yêu cầu báo giá"
     },
     "trackingBanner": {
@@ -127,7 +127,7 @@
       "seconds": "giây"
     },
     "categoryTabsHeading": "Sản phẩm theo danh mục",
-    "viewProduct": "Xem máy",
+    "viewProduct": "Xem sản phẩm",
     "heroRegionLabel": "Khám phá danh mục và ưu đãi",
     "heroTabsLabel": "Chọn nội dung nổi bật",
     "heroPreviousSlide": "Slide trước",
@@ -138,8 +138,8 @@
     "heroSaleHeadline": "Giảm đến {percent}%",
     "heroCategoryCta": "Xem sản phẩm",
     "bundleBanner": {
-      "title": "Ghép bộ thiết bị",
-      "text": "Chọn máy POS, máy in, máy quét theo quầy và tải báo giá PDF.",
+      "title": "Ghép bộ sản phẩm",
+      "text": "Chọn máy POS, máy in, máy quét hay bàn phím, chuột, tai nghe rồi tải báo giá PDF.",
       "action": "Ghép ngay"
     },
     "welcomeGuest": "Chào mừng bạn đến {store}",
@@ -148,7 +148,7 @@
     "businessLinksHeading": "Doanh nghiệp",
     "businessLinks": {
       "bulkQuote": "Báo giá số lượng lớn",
-      "bundleBuilder": "Ghép bộ thiết bị",
+      "bundleBuilder": "Ghép bộ sản phẩm",
       "pdfQuote": "Tải báo giá PDF"
     },
     "supportLinksHeading": "Hỗ trợ",
@@ -163,9 +163,9 @@
     "featuredOnSaleTab": "Đang giảm giá",
     "featuredBestSellersTab": "Bán chạy",
     "featuredNewArrivalsTab": "Hàng mới về",
-    "featuredOnSalePromo": "Các thiết bị đang áp dụng giá giảm trực tiếp tại cửa hàng.",
+    "featuredOnSalePromo": "Các sản phẩm đang giảm giá trực tiếp tại cửa hàng.",
     "featuredBestSellersPromo": "Những sản phẩm được đặt mua nhiều nhất tại cửa hàng.",
-    "featuredNewArrivalsPromo": "Các mẫu thiết bị mới cập nhật trong danh mục cửa hàng.",
+    "featuredNewArrivalsPromo": "Các sản phẩm mới có trong danh mục cửa hàng.",
     "featuredExploreCategoryBadge": "Khám phá danh mục",
     "featuredExploreCategoryAction": "Xem",
     "allCategoriesChip": "Tất cả",
@@ -176,7 +176,7 @@
     "articlesHeading": "Bài viết mới",
     "saleStripCount": "{count} sản phẩm đang giảm",
     "saleStripCountSingular": "{count} sản phẩm đang giảm",
-    "industries": {
+    "needs": {
       "restaurant": {
         "title": "Nhà hàng & quán cà phê",
         "description": "Thiết bị cho quầy thu ngân, phục vụ tại bàn và khu tự đặt món.",
@@ -212,6 +212,78 @@
           { "label": "Máy quét không dây", "query": "quét không dây" },
           { "label": "Máy in hóa đơn di động", "query": "in di động" }
         ]
+      },
+      "work": {
+        "title": "Làm việc & học tập",
+        "description": "Bàn phím, chuột và loa gọn gàng cho bàn làm việc.",
+        "links": [
+          {
+            "label": "Bàn phím không dây",
+            "query": "bàn phím không dây"
+          },
+          {
+            "label": "Chuột không dây",
+            "query": "chuột không dây"
+          },
+          {
+            "label": "Loa máy tính",
+            "query": "loa máy tính"
+          }
+        ]
+      },
+      "gaming": {
+        "title": "Chơi game",
+        "description": "Tai nghe có micro, chuột nhẹ và bàn phím cơ cho những trận đấu dài.",
+        "links": [
+          {
+            "label": "Tai nghe chơi game",
+            "query": "tai nghe chơi game"
+          },
+          {
+            "label": "Chuột chơi game",
+            "query": "chuột chơi game"
+          },
+          {
+            "label": "Bàn phím cơ",
+            "query": "bàn phím cơ"
+          }
+        ]
+      },
+      "travel": {
+        "title": "Đi lại & du lịch",
+        "description": "Đồ nhỏ gọn để nghe nhạc yên tĩnh và luôn đủ pin trên đường.",
+        "links": [
+          {
+            "label": "Tai nghe chống ồn",
+            "query": "tai nghe chống ồn"
+          },
+          {
+            "label": "Pin dự phòng",
+            "query": "pin dự phòng"
+          },
+          {
+            "label": "Củ sạc nhanh",
+            "query": "sạc nhanh"
+          }
+        ]
+      },
+      "sport": {
+        "title": "Thể thao & ngoài trời",
+        "description": "Tai nghe bám tai và loa kháng nước cho buổi tập, buổi dã ngoại.",
+        "links": [
+          {
+            "label": "Tai nghe thể thao",
+            "query": "tai nghe thể thao"
+          },
+          {
+            "label": "Loa di động",
+            "query": "loa di động"
+          },
+          {
+            "label": "Loa mini",
+            "query": "loa mini"
+          }
+        ]
       }
     }
   },
@@ -239,7 +311,7 @@
     "contact": "Liên hệ",
     "search": "Tìm kiếm",
     "quoteRequest": "Yêu cầu báo giá",
-    "bundleBuilder": "Tự chọn bộ thiết bị",
+    "bundleBuilder": "Tự chọn bộ sản phẩm",
     "orderTracking": "Tra cứu đơn hàng",
     "warrantyCheck": "Tra cứu bảo hành",
     "repairRequest": "Yêu cầu sửa chữa",
@@ -287,8 +359,8 @@
   },
   "guides": {
     "breadcrumb": "Hướng dẫn",
-    "title": "Hướng dẫn lắp đặt",
-    "intro": "Các bước lắp đặt thiết bị theo từng loại, có hình minh họa, và cách nhận hỗ trợ từ xa.",
+    "title": "Hướng dẫn sử dụng",
+    "intro": "Các bước lắp đặt, kết nối và sử dụng từng loại sản phẩm, có hình minh họa, và cách nhận hỗ trợ từ xa.",
     "remoteSupport": "Hỗ trợ từ xa",
     "stepCount": "{n} bước",
     "needs": "Bạn cần chuẩn bị",
@@ -304,8 +376,8 @@
     "videoBy": "Video của {channel}"
   },
   "productDetail": {
-    "guideHeading": "Hướng dẫn lắp đặt",
-    "guideDescription": "Các bước lắp đặt và cài đặt, có hình minh họa.",
+    "guideHeading": "Hướng dẫn sử dụng",
+    "guideDescription": "Các bước lắp đặt, kết nối và sử dụng, có hình minh họa.",
     "viewGuide": "Xem hướng dẫn",
     "remoteGuide": "Cài UltraViewer để được hỗ trợ từ xa",
     "brand": "Thương hiệu",
@@ -369,8 +441,8 @@
     "quantity": "Số lượng dự kiến",
     "messageQuote": "Nội dung yêu cầu",
     "messageQuotePlaceholder": "Ghi chú thêm về cấu hình, thời gian cần hàng hoặc yêu cầu giao hàng",
-    "messageConsultation": "Ngành kinh doanh & nhu cầu",
-    "messageConsultationPlaceholder": "Ví dụ: Quán cà phê 2 quầy thu ngân, cần máy POS cảm ứng và máy in hóa đơn LAN",
+    "messageConsultation": "Nhu cầu của bạn",
+    "messageConsultationPlaceholder": "Ví dụ: Quán cà phê 2 quầy cần máy POS và máy in hóa đơn LAN, hoặc 10 bộ bàn phím chuột cho văn phòng",
     "consentLabel": "Tôi đồng ý để cửa hàng lưu thông tin trên nhằm liên hệ và tư vấn cho tôi.",
     "submitQuote": "Gửi yêu cầu báo giá",
     "submitConsultation": "Gửi yêu cầu tư vấn",
@@ -378,7 +450,7 @@
     "thanksHeadingQuote": "Đã nhận yêu cầu báo giá",
     "thanksBodyQuote": "Cảm ơn bạn đã liên hệ. Nhân viên cửa hàng sẽ xem yêu cầu và phản hồi theo thông tin bạn đã cung cấp.",
     "thanksHeadingConsultation": "Đã nhận yêu cầu tư vấn",
-    "thanksBodyConsultation": "Cảm ơn bạn đã để lại thông tin. Nhân viên cửa hàng sẽ liên hệ để tư vấn thiết bị phù hợp với nhu cầu của bạn.",
+    "thanksBodyConsultation": "Cảm ơn bạn đã để lại thông tin. Nhân viên cửa hàng sẽ liên hệ để tư vấn sản phẩm phù hợp với nhu cầu của bạn.",
     "sendAnother": "Gửi yêu cầu khác",
     "validationSummary": "Vui lòng kiểm tra lại các thông tin được đánh dấu bên trên.",
     "tooManyRequests": "Bạn đã gửi nhiều lần, vui lòng thử lại sau ít phút.",
@@ -419,6 +491,14 @@
     "batteryMah": "Dung lượng pin (mAh)",
     "billSlots": "Số ngăn tiền giấy",
     "coinSlots": "Số ngăn tiền xu",
+    "batteryLifeHours": "Thời gian dùng pin (giờ)",
+    "cableLengthM": "Chiều dài dây (m)",
+    "driverSizeMm": "Kích thước củ loa (mm)",
+    "keyboardLayout": "Kiểu bố trí phím",
+    "maxDpi": "Độ nhạy tối đa (DPI)",
+    "maxPowerWatts": "Công suất tối đa (W)",
+    "ports": "Cổng sạc",
+    "waterResistance": "Chống nước",
     "dimensions": "Kích thước",
     "weight": "Trọng lượng"
   },
@@ -470,10 +550,10 @@
     "emptyFilteredDescription": "Thử bỏ bớt bộ lọc để xem thêm sản phẩm đang giảm giá."
   },
   "bundles": {
-    "title": "Tự chọn bộ thiết bị bán hàng",
-    "breadcrumb": "Tự chọn bộ thiết bị",
-    "description": "Chọn máy POS, máy in, máy quét mã vạch và ngăn kéo đựng tiền cho cửa hàng, xem tổng giá ngay và tải báo giá PDF.",
-    "intro": "Chọn thiết bị trong từng danh mục, tổng giá cập nhật ngay. Bạn có thể thêm cả bộ vào giỏ hàng hoặc tải báo giá PDF để lưu và trình duyệt.",
+    "title": "Tự chọn bộ sản phẩm",
+    "breadcrumb": "Tự chọn bộ sản phẩm",
+    "description": "Chọn thiết bị cho quầy bán hàng hoặc phụ kiện cho góc làm việc, xem tổng giá ngay và tải báo giá PDF.",
+    "intro": "Chọn sản phẩm trong từng danh mục, tổng giá cập nhật ngay. Bạn có thể thêm cả bộ vào giỏ hàng hoặc tải báo giá PDF để lưu và trình duyệt.",
     "shareHint": "Đường dẫn của trang này giữ bộ bạn đã chọn, có thể gửi cho người khác.",
     "choose": "Chọn",
     "chosen": "Đã chọn",
@@ -485,9 +565,9 @@
     "increaseQuantity": "Tăng số lượng {name}",
     "noProducts": "Danh mục này chưa có sản phẩm.",
     "seeAllInCategory": "Xem tất cả {count} sản phẩm",
-    "summaryHeading": "Bộ thiết bị của bạn",
+    "summaryHeading": "Bộ sản phẩm của bạn",
     "viewSet": "Xem bộ",
-    "emptySummary": "Chưa có thiết bị nào. Chọn sản phẩm trong từng danh mục để bắt đầu.",
+    "emptySummary": "Chưa có sản phẩm nào. Chọn sản phẩm trong từng danh mục để bắt đầu.",
     "itemCountSingular": "{count} sản phẩm",
     "itemCountPlural": "{count} sản phẩm",
     "subtotal": "Tạm tính",
@@ -509,7 +589,7 @@
     "cartFullError": "Giỏ hàng đã đủ 50 sản phẩm. Hãy bớt sản phẩm trong giỏ rồi thử lại.",
     "cartStorageError": "Không thể cập nhật giỏ hàng trên trình duyệt này. Vui lòng thử lại.",
     "startOver": "Chọn lại từ đầu",
-    "loadError": "Không thể tải giá của bộ thiết bị. Lựa chọn của bạn vẫn được giữ.",
+    "loadError": "Không thể tải giá của bộ sản phẩm. Lựa chọn của bạn vẫn được giữ.",
     "retry": "Thử lại",
     "totalsAnnouncement": "Tổng cộng {total}"
   },
@@ -530,7 +610,7 @@
     "itemCountSingular": "{count} sản phẩm",
     "itemCountPlural": "{count} sản phẩm",
     "emptyHeading": "Giỏ hàng của bạn đang trống",
-    "emptyDescription": "Hãy chọn thiết bị phù hợp với cửa hàng của bạn từ các danh mục bên dưới.",
+    "emptyDescription": "Hãy chọn sản phẩm bạn cần từ các danh mục bên dưới.",
     "browseCategories": "Xem theo danh mục",
     "continueShopping": "Tiếp tục mua sắm",
     "sku": "Mã sản phẩm",
@@ -745,12 +825,12 @@
   },
   "warrantyCheck": {
     "title": "Tra cứu bảo hành",
-    "description": "Kiểm tra thời hạn và trạng thái bảo hành sản phẩm bằng số serial in trên tem máy.",
+    "description": "Kiểm tra thời hạn và trạng thái bảo hành sản phẩm bằng số serial in trên tem sản phẩm.",
     "breadcrumb": "Tra cứu bảo hành",
-    "intro": "Nhập số serial in trên tem máy để kiểm tra thời hạn bảo hành sản phẩm.",
+    "intro": "Nhập số serial in trên tem sản phẩm để kiểm tra thời hạn bảo hành.",
     "serialLabel": "Số serial",
     "serialPlaceholder": "Ví dụ: SN20260001",
-    "serialHint": "Số serial (S/N) được in trên tem dán ở mặt dưới hoặc mặt sau thân máy.",
+    "serialHint": "Số serial (S/N) được in trên tem dán trên sản phẩm hoặc trên hộp.",
     "submit": "Tra cứu bảo hành",
     "submitting": "Đang tra cứu…",
     "serialRequired": "Vui lòng nhập số serial.",
@@ -765,7 +845,7 @@
     "endDateLabel": "Ngày hết hạn",
     "statusCovered": "Còn bảo hành",
     "statusExpired": "Đã hết bảo hành",
-    "troublePrompt": "Máy gặp sự cố?",
+    "troublePrompt": "Sản phẩm gặp sự cố?",
     "repairRequestLink": "Gửi yêu cầu sửa chữa"
   },
   "paymentResult": {
@@ -796,10 +876,10 @@
     "disclosure": "Bạn đang trò chuyện với trợ lý AI. Báo giá, chiết khấu và đơn số lượng lớn do nhân viên xử lý.",
     "talkToStaff": "Gặp nhân viên",
     "newConversation": "Cuộc trò chuyện mới",
-    "greeting": "Xin chào! Tôi có thể giúp bạn tìm thiết bị POS, xem giá hiện tại hoặc giải đáp chính sách cửa hàng.",
+    "greeting": "Xin chào! Tôi có thể giúp bạn chọn thiết bị bán hàng và phụ kiện công nghệ, xem giá hiện tại hoặc giải đáp chính sách cửa hàng.",
     "startersLabel": "Câu hỏi gợi ý",
     "starters": [
-      "Máy in nhiệt nào in được tem nhãn?",
+      "Tai nghe nào chống ồn?",
       "Chính sách bảo hành như thế nào?",
       "Phí giao hàng được tính ra sao?",
       "Tôi cần báo giá 20 máy POS"
@@ -815,7 +895,7 @@
     "remainingPlural": "Còn {count} tin nhắn trong cuộc trò chuyện này.",
     "handoffHeading": "Câu hỏi này cần nhân viên tư vấn",
     "handoffAction": "Gửi yêu cầu cho nhân viên",
-    "handoffRepairHeading": "Thiết bị cần kiểm tra hoặc sửa chữa",
+    "handoffRepairHeading": "Sản phẩm cần kiểm tra hoặc sửa chữa",
     "handoffRepairAction": "Gửi yêu cầu sửa chữa",
     "conversationRestarted": "Cuộc trò chuyện trước đã hết hạn, trợ lý bắt đầu cuộc trò chuyện mới.",
     "limitReached": "Cuộc trò chuyện này đã đạt giới hạn tin nhắn. Bạn có thể gửi yêu cầu cho nhân viên hoặc bắt đầu cuộc trò chuyện mới.",
@@ -1000,17 +1080,17 @@
   },
   "repairRequest": {
     "title": "Yêu cầu sửa chữa",
-    "description": "Gửi yêu cầu kiểm tra, bảo hành hoặc sửa chữa thiết bị POS cùng số serial và mô tả lỗi để kỹ thuật viên tiếp nhận.",
+    "description": "Gửi yêu cầu kiểm tra, bảo hành hoặc sửa chữa sản phẩm cùng số serial và mô tả lỗi để kỹ thuật viên tiếp nhận.",
     "breadcrumb": "Yêu cầu sửa chữa",
-    "intro": "Nhập số serial in trên tem máy (hoặc mô tả sản phẩm nếu không có serial) và tình trạng lỗi. Nhân viên kỹ thuật sẽ tiếp nhận và liên hệ với bạn.",
-    "deviceSection": "Thông tin thiết bị",
+    "intro": "Nhập số serial in trên tem sản phẩm (hoặc mô tả sản phẩm nếu không có serial) và tình trạng lỗi. Nhân viên kỹ thuật sẽ tiếp nhận và liên hệ với bạn.",
+    "deviceSection": "Thông tin sản phẩm",
     "serialLabel": "Số serial (không bắt buộc nếu có mô tả sản phẩm)",
     "serialPlaceholder": "Ví dụ: SN20260001",
-    "serialHint": "Số serial (S/N) được in trên tem dán ở mặt dưới hoặc mặt sau thân máy. Nhập số serial giúp cửa hàng kiểm tra bảo hành nhanh hơn.",
+    "serialHint": "Số serial (S/N) được in trên tem dán trên sản phẩm hoặc trên hộp. Nhập số serial giúp cửa hàng kiểm tra bảo hành nhanh hơn.",
     "productTextLabel": "Tên hoặc mô tả sản phẩm (khi không có số serial)",
-    "productTextPlaceholder": "Ví dụ: Máy in hóa đơn nhiệt 80mm Xprinter Q200",
+    "productTextPlaceholder": "Ví dụ: Tai nghe chụp tai ACHOEN ACH-H70",
     "problemLabel": "Mô tả lỗi",
-    "problemPlaceholder": "Mô tả tình trạng máy gặp phải, đèn báo lỗi, thời điểm xảy ra…",
+    "problemPlaceholder": "Mô tả tình trạng sản phẩm gặp phải, đèn báo, thời điểm xảy ra…",
     "contactSection": "Thông tin liên hệ",
     "customerNameLabel": "Họ tên",
     "customerNamePlaceholder": "Nguyễn Văn A",
@@ -1042,7 +1122,7 @@
       "serialOrProductRequired": "Vui lòng nhập số serial hoặc mô tả sản phẩm.",
       "serialInvalid": "Số serial chưa đúng định dạng. Chỉ gồm chữ cái không dấu, số và các ký tự . _ / -.",
       "productTextTooLong": "Mô tả sản phẩm không được vượt quá 200 ký tự.",
-      "problemRequired": "Vui lòng mô tả lỗi thiết bị đang gặp phải.",
+      "problemRequired": "Vui lòng mô tả lỗi sản phẩm đang gặp phải.",
       "problemTooLong": "Mô tả lỗi không được vượt quá 2.000 ký tự.",
       "customerNameRequired": "Vui lòng nhập họ tên.",
       "customerNameTooLong": "Họ tên không được vượt quá 100 ký tự.",
@@ -1085,8 +1165,8 @@
       "received": "Đã tiếp nhận",
       "checking": "Đang kiểm tra",
       "repairing": "Đang sửa chữa",
-      "ready": "Sẵn sàng trả máy",
-      "returned": "Đã trả máy",
+      "ready": "Sẵn sàng trả hàng",
+      "returned": "Đã trả hàng",
       "rejected": "Từ chối tiếp nhận",
       "cancelled": "Đã hủy"
     },

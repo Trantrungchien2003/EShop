@@ -8,7 +8,7 @@ import { HomeCategorySections } from "@/features/home/components/home-category-s
 import { HomeConsultation } from "@/features/home/components/home-consultation";
 import { HomeFeatured } from "@/features/home/components/home-featured";
 import { HomeHero } from "@/features/home/components/home-hero";
-import { HomeIndustries } from "@/features/home/components/home-industries";
+import { HomeNeeds } from "@/features/home/components/home-needs";
 import { HomeSaleStrip } from "@/features/home/components/home-sale-strip";
 import {
   HomeCategorySectionsSkeleton,
@@ -152,11 +152,11 @@ export default async function HomePage() {
         />
       </Suspense>
 
-      <HomeIndustries
+      <HomeNeeds
         locale={locale}
-        heading={home.industriesHeading}
-        description={home.industriesDescription}
-        industries={home.industries}
+        heading={home.needsHeading}
+        description={home.needsDescription}
+        needs={home.needs}
       />
 
       <Suspense fallback={null}>

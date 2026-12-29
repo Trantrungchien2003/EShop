@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="164" cy="350" rx="84" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="496" cy="350" rx="74" ry="11" fill="#000000" opacity="0.08"/>
+
+  <!-- Left: Mouse underside showing optical sensor and open battery compartment -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="92" y="74" width="144" height="256" rx="68" fill="#3a3f47"/>
+    <!-- Top and bottom PTFE glide skates -->
+    <path d="M 122 96 C 142 84 186 84 206 96 C 206 106 186 108 164 108 C 142 108 122 106 122 96 Z" fill="#50565f"/>
+    <path d="M 124 306 C 144 318 184 318 204 306 C 204 296 184 294 164 294 C 144 294 124 296 124 306 Z" fill="#50565f"/>
+
+    <!-- Power switch -->
+    <rect x="130" y="120" width="24" height="12" rx="6" fill="#eef1f4"/>
+    <circle cx="136" cy="126" r="4" fill="#2b2f36" stroke="none"/>
+
+    <!-- Center optical sensor highlight halo -->
+    <circle cx="164" cy="176" r="28" fill="#ffd6da" stroke="none"/>
+    <!-- Optical sensor recess -->
+    <rect x="148" y="158" width="32" height="36" rx="8" fill="#eef1f4"/>
+    <circle cx="164" cy="176" r="9" fill="#2b2f36"/>
+    <circle cx="164" cy="176" r="3" fill="#d70018" stroke="none"/>
+
+    <!-- Open battery bay -->
+    <rect x="136" y="216" width="56" height="68" rx="8" fill="#2b2f36"/>
+    <!-- Cylindrical AA battery sliding in -->
+    <rect x="148" y="232" width="32" height="64" rx="6" fill="#eef1f4"/>
+    <rect x="157" y="226" width="14" height="7" rx="2" fill="#c9d1da"/>
+    <rect x="148" y="232" width="32" height="18" rx="4" fill="#d70018"/>
+    <line x1="164" y1="237" x2="164" y2="245" stroke="#ffffff" stroke-width="2.5"/>
+    <line x1="160" y1="241" x2="168" y2="241" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Red arrow showing battery insertion -->
+  <line x1="164" y1="322" x2="164" y2="304" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="164,296 157,307 171,307" fill="#d70018"/>
+
+  <!-- Cotton swab cleaning optical sensor -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="210" y1="168" x2="326" y2="128" stroke="#c9d1da" stroke-width="6"/>
+    <line x1="210" y1="168" x2="326" y2="128" stroke="#2b2f36" stroke-width="2.5"/>
+    <ellipse cx="204" cy="170" rx="14" ry="8" fill="#ffffff" transform="rotate(-19 204 170)"/>
+    <ellipse cx="332" cy="126" rx="14" ry="8" fill="#ffffff" transform="rotate(-19 332 126)"/>
+  </g>
+  <path d="M 198 144 Q 214 134 226 146" stroke="#d70018" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right: Rechargeable mouse plugged into USB-C cable -->
+  <circle cx="496" cy="182" r="22" fill="#ffd6da"/>
+  <path d="M 496 154 C 496 120 554 114 584 128" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- USB-C plug -->
+    <rect x="486" y="152" width="20" height="24" rx="4" fill="#50565f"/>
+    <rect x="491" y="174" width="10" height="10" rx="2" fill="#eef1f4"/>
+
+    <!-- Mouse top view -->
+    <rect x="444" y="182" width="104" height="154" rx="50" fill="#3a3f47"/>
+    <path d="M 444 246 H 548" stroke="#2b2f36" stroke-width="3"/>
+    <line x1="496" y1="182" x2="496" y2="246" stroke="#2b2f36" stroke-width="3"/>
+    <rect x="489" y="206" width="14" height="26" rx="7" fill="#50565f"/>
+
+    <!-- Charging battery icon on right -->
+    <rect x="424" y="64" width="76" height="40" rx="8" fill="#ffffff"/>
+    <rect x="500" y="75" width="8" height="18" rx="3" fill="#3a3f47"/>
+    <rect x="432" y="72" width="18" height="24" rx="3" fill="#50565f" stroke="none"/>
+    <rect x="454" y="72" width="18" height="24" rx="3" fill="#50565f" stroke="none"/>
+    <rect x="476" y="72" width="18" height="24" rx="3" fill="#d70018" stroke="none"/>
+  </g>
+
+  <text x="442" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#d70018">USB-C</text>
+</svg>

@@ -35,7 +35,7 @@
   },
   "site": {
     "name": "ACHOEN",
-    "description": "POS machines, barcode scanners, thermal printers and cash drawers for your store.",
+    "description": "POS machines, thermal printers and barcode scanners for your store; headphones, speakers, keyboards, mice and charging accessories.",
     "switchLanguage": "Switch to Vietnamese",
     "themeSwitch": "Dark theme",
     "categoriesNav": "Product categories",
@@ -68,29 +68,29 @@
     "quoteShort": "Request a quote"
   },
   "home": {
-    "title": "Point-of-sale equipment for your store",
-    "heroDescription": "POS machines, thermal printers, barcode scanners, and cash drawers for checkout counters and warehouses.",
+    "title": "Point-of-sale equipment and tech accessories",
+    "heroDescription": "POS machines, printers and scanners for your store; headphones, speakers, keyboards, mice and charging gear for your desk.",
     "shopProducts": "Shop products",
     "categoriesHeading": "Shop by category",
-    "onSaleDescription": "Equipment currently on sale in the store.",
+    "onSaleDescription": "Products currently on sale in the store.",
     "bestSellersHeading": "Best sellers",
-    "bestSellersDescription": "Popular POS hardware ordered by stores recently.",
+    "bestSellersDescription": "Products ordered most often recently.",
     "seeAll": "See all",
     "seeAllCategory": "See all {name}",
-    "industriesHeading": "Solutions by industry",
-    "industriesDescription": "Find hardware suited to your counter, floor, and warehouse workflows.",
-    "consultationHeading": "Need help choosing equipment?",
-    "consultationDescription": "Tell us about your store setup and what you need. Our staff will review your request and get in touch with suitable equipment options.",
+    "needsHeading": "Shop by need",
+    "needsDescription": "Find products that suit your store or what you do most.",
+    "consultationHeading": "Need help choosing?",
+    "consultationDescription": "Tell us about your store or the devices you use, and what you need. Our staff will review your request and get in touch with suitable products.",
     "consultationBenefits": [
-      "Hardware recommendations matched to your business type, including restaurants, supermarkets, retail, and warehouses.",
-      "Guidance on ports and compatibility across POS terminals, receipt printers, barcode scanners, and cash drawers.",
+      "Equipment matched to your type of store, or accessories matched to how you use them: work, gaming or travel.",
+      "Guidance on ports and compatibility between your equipment, computer and phone.",
       "Dedicated quotes for quote-only products, bulk orders, and international deliveries."
     ],
     "consultationQuoteLink": "Need a detailed quote? Open the quote request page",
     "services": [
       {
-        "title": "Genuine products",
-        "text": "A clear price on every machine"
+        "title": "Clear prices",
+        "text": "Shown on every product"
       },
       {
         "title": "Warranty per product",
@@ -110,8 +110,8 @@
       "label": "Best seller"
     },
     "quoteBanner": {
-      "title": "Self-order kiosks",
-      "text": "Prices change daily. Send a request and our staff will quote you.",
+      "title": "Bulk orders",
+      "text": "Buying for several stores, an office or a gaming cafe? Send a request and our staff will quote you.",
       "action": "Request a quote"
     },
     "trackingBanner": {
@@ -138,8 +138,8 @@
     "heroSaleHeadline": "Up to {percent}% off",
     "heroCategoryCta": "Shop category",
     "bundleBanner": {
-      "title": "Build a POS set",
-      "text": "Pick a POS terminal, printer and scanner for your counter and get a PDF quote.",
+      "title": "Build a set",
+      "text": "Pick a POS terminal, printer and scanner, or a keyboard, mouse and headphones, and get a PDF quote.",
       "action": "Build now"
     },
     "welcomeGuest": "Welcome to {store}",
@@ -148,7 +148,7 @@
     "businessLinksHeading": "For business",
     "businessLinks": {
       "bulkQuote": "Bulk order quote",
-      "bundleBuilder": "Build a POS set",
+      "bundleBuilder": "Build a set",
       "pdfQuote": "Download PDF quote"
     },
     "supportLinksHeading": "Support",
@@ -163,9 +163,9 @@
     "featuredOnSaleTab": "On sale",
     "featuredBestSellersTab": "Best sellers",
     "featuredNewArrivalsTab": "New arrivals",
-    "featuredOnSalePromo": "POS equipment currently offered at reduced prices in the store.",
+    "featuredOnSalePromo": "Products currently offered at reduced prices in the store.",
     "featuredBestSellersPromo": "The products ordered most often from the shop.",
-    "featuredNewArrivalsPromo": "Recently added equipment models in the store catalog.",
+    "featuredNewArrivalsPromo": "Products recently added to the store.",
     "featuredExploreCategoryBadge": "Explore category",
     "featuredExploreCategoryAction": "View",
     "allCategoriesChip": "All",
@@ -176,7 +176,7 @@
     "articlesHeading": "Latest articles",
     "saleStripCount": "{count} items on sale",
     "saleStripCountSingular": "{count} item on sale",
-    "industries": {
+    "needs": {
       "restaurant": {
         "title": "Restaurants & cafes",
         "description": "Hardware for checkout counters, tableside service, and self-service stations.",
@@ -211,6 +211,78 @@
           { "label": "Rugged PDAs", "query": "PDA" },
           { "label": "Wireless barcode scanners", "query": "wireless barcode" },
           { "label": "Portable receipt printers", "query": "portable receipt" }
+        ]
+      },
+      "work": {
+        "title": "Work & study",
+        "description": "Tidy keyboards, mice and speakers for your desk.",
+        "links": [
+          {
+            "label": "Wireless keyboards",
+            "query": "wireless keyboard"
+          },
+          {
+            "label": "Wireless mice",
+            "query": "wireless mouse"
+          },
+          {
+            "label": "Computer speakers",
+            "query": "desktop soundbar"
+          }
+        ]
+      },
+      "gaming": {
+        "title": "Gaming",
+        "description": "Headsets with a microphone, light mice and mechanical keyboards for long sessions.",
+        "links": [
+          {
+            "label": "Gaming headsets",
+            "query": "gaming headset"
+          },
+          {
+            "label": "Gaming mice",
+            "query": "gaming mouse"
+          },
+          {
+            "label": "Mechanical keyboards",
+            "query": "mechanical keyboard"
+          }
+        ]
+      },
+      "travel": {
+        "title": "Travel",
+        "description": "Compact gear for quiet listening and a full battery on the road.",
+        "links": [
+          {
+            "label": "Noise-cancelling headphones",
+            "query": "noise-cancelling"
+          },
+          {
+            "label": "Power banks",
+            "query": "power bank"
+          },
+          {
+            "label": "Fast chargers",
+            "query": "fast charger"
+          }
+        ]
+      },
+      "sport": {
+        "title": "Sport & outdoors",
+        "description": "Earbuds that stay in place and water-resistant speakers for workouts and picnics.",
+        "links": [
+          {
+            "label": "Sport earbuds",
+            "query": "sport earbuds"
+          },
+          {
+            "label": "Portable speakers",
+            "query": "portable speaker"
+          },
+          {
+            "label": "Mini speakers",
+            "query": "mini speaker"
+          }
         ]
       }
     }
@@ -287,8 +359,8 @@
   },
   "guides": {
     "breadcrumb": "Guides",
-    "title": "Installation guides",
-    "intro": "Follow illustrated steps to set up each type of equipment and find out how to get remote support.",
+    "title": "Setup guides",
+    "intro": "Follow illustrated steps to install, connect and use each type of product, and find out how to get remote support.",
     "remoteSupport": "Remote support",
     "stepCount": "{n} steps",
     "needs": "What you’ll need",
@@ -304,8 +376,8 @@
     "videoBy": "Video by {channel}"
   },
   "productDetail": {
-    "guideHeading": "Installation guide",
-    "guideDescription": "Illustrated instructions for installation and setup.",
+    "guideHeading": "Setup guide",
+    "guideDescription": "Illustrated instructions for installing, connecting and using it.",
     "viewGuide": "View guide",
     "remoteGuide": "Install UltraViewer for remote support",
     "brand": "Brand",
@@ -369,8 +441,8 @@
     "quantity": "Estimated quantity",
     "messageQuote": "Request details",
     "messageQuotePlaceholder": "Share your preferred configuration, timeline, or delivery notes",
-    "messageConsultation": "Industry & requirements",
-    "messageConsultationPlaceholder": "e.g. Cafe with 2 counters, looking for a touch POS terminal and LAN receipt printer",
+    "messageConsultation": "What you need",
+    "messageConsultationPlaceholder": "e.g. Cafe with 2 counters needing a touch POS and a LAN receipt printer, or 10 keyboard and mouse sets for an office",
     "consentLabel": "I agree to let the store save the information above to contact and advise me.",
     "submitQuote": "Send quote request",
     "submitConsultation": "Send consultation request",
@@ -378,7 +450,7 @@
     "thanksHeadingQuote": "Quote request received",
     "thanksBodyQuote": "Thank you for reaching out. Our staff will review your request and follow up using the contact details you provided.",
     "thanksHeadingConsultation": "Consultation request received",
-    "thanksBodyConsultation": "Thank you for leaving your details. Our staff will contact you to recommend equipment that fits your needs.",
+    "thanksBodyConsultation": "Thank you for leaving your details. Our staff will contact you to recommend products that fit your needs.",
     "sendAnother": "Send another request",
     "validationSummary": "Please check the highlighted fields above.",
     "tooManyRequests": "You have made too many attempts. Please try again in a few minutes.",
@@ -419,6 +491,14 @@
     "batteryMah": "Battery capacity (mAh)",
     "billSlots": "Bill slots",
     "coinSlots": "Coin slots",
+    "batteryLifeHours": "Battery life (hours)",
+    "cableLengthM": "Cable length (m)",
+    "driverSizeMm": "Driver size (mm)",
+    "keyboardLayout": "Keyboard layout",
+    "maxDpi": "Maximum sensitivity (DPI)",
+    "maxPowerWatts": "Maximum power (W)",
+    "ports": "Charging ports",
+    "waterResistance": "Water resistance",
     "dimensions": "Dimensions",
     "weight": "Weight"
   },
@@ -470,10 +550,10 @@
     "emptyFilteredDescription": "Try removing some filters to see more products on sale."
   },
   "bundles": {
-    "title": "Build your POS set",
+    "title": "Build your set",
     "breadcrumb": "Build a set",
-    "description": "Choose a POS terminal, printer, barcode scanner and cash drawer for your shop, see the total at once and download a PDF quote.",
-    "intro": "Pick equipment from each category and the total updates at once. Add the whole set to your cart, or download a PDF quote to keep or get approved.",
+    "description": "Choose equipment for your checkout counter or accessories for your desk, see the total at once and download a PDF quote.",
+    "intro": "Pick products from each category and the total updates at once. Add the whole set to your cart, or download a PDF quote to keep or get approved.",
     "shareHint": "The address of this page keeps the set you chose, so you can send it to someone.",
     "choose": "Add",
     "chosen": "Added",
@@ -530,7 +610,7 @@
     "itemCountSingular": "{count} item",
     "itemCountPlural": "{count} items",
     "emptyHeading": "Your cart is empty",
-    "emptyDescription": "Browse equipment for your store from the categories below.",
+    "emptyDescription": "Browse products from the categories below.",
     "browseCategories": "Browse categories",
     "continueShopping": "Continue shopping",
     "sku": "SKU",
@@ -745,12 +825,12 @@
   },
   "warrantyCheck": {
     "title": "Warranty check",
-    "description": "Check your product warranty dates and status using the serial number printed on the device label.",
+    "description": "Check your product warranty dates and status using the serial number printed on the product label.",
     "breadcrumb": "Warranty check",
-    "intro": "Enter the serial number printed on the device label to check your warranty coverage.",
+    "intro": "Enter the serial number printed on the product label to check your warranty coverage.",
     "serialLabel": "Serial number",
     "serialPlaceholder": "e.g. SN20260001",
-    "serialHint": "The serial number (S/N) is printed on the label on the bottom or back of the device.",
+    "serialHint": "The serial number (S/N) is printed on the label on the product or its box.",
     "submit": "Check warranty",
     "submitting": "Checking…",
     "serialRequired": "Please enter a serial number.",
@@ -765,7 +845,7 @@
     "endDateLabel": "Expiration date",
     "statusCovered": "Under warranty",
     "statusExpired": "Warranty expired",
-    "troublePrompt": "Having trouble with your device?",
+    "troublePrompt": "Having trouble with your product?",
     "repairRequestLink": "Send a repair request"
   },
   "paymentResult": {
@@ -796,10 +876,10 @@
     "disclosure": "You are chatting with an AI assistant. Quotes, discounts, and bulk orders are handled by our staff.",
     "talkToStaff": "Talk to staff",
     "newConversation": "New conversation",
-    "greeting": "Hello! I can help you find POS equipment, check current prices, or answer questions about store policies.",
+    "greeting": "Hello! I can help you choose POS equipment and tech accessories, check current prices, or answer questions about store policies.",
     "startersLabel": "Suggested questions",
     "starters": [
-      "Which thermal printer can print labels?",
+      "Which headphones cancel noise?",
       "What is your warranty policy?",
       "How is shipping charged?",
       "I need a quote for 20 POS machines"
@@ -815,7 +895,7 @@
     "remainingPlural": "{count} messages left in this conversation.",
     "handoffHeading": "This question needs our staff",
     "handoffAction": "Send request to staff",
-    "handoffRepairHeading": "Your device needs inspection or repair",
+    "handoffRepairHeading": "Your product needs inspection or repair",
     "handoffRepairAction": "Send a repair request",
     "conversationRestarted": "Your earlier conversation had expired, so the assistant started a new one.",
     "limitReached": "This conversation has reached its message limit. You can send a request to our staff or start a new conversation.",
@@ -1000,17 +1080,17 @@
   },
   "repairRequest": {
     "title": "Repair request",
-    "description": "Submit a repair, inspection, or warranty service request with your device serial number and issue description.",
+    "description": "Submit a repair, inspection, or warranty service request with your product serial number and issue description.",
     "breadcrumb": "Repair request",
-    "intro": "Enter the serial number from the device label (or describe the product if you do not have one) and the issue. Our technicians will review it and get in touch.",
-    "deviceSection": "Device details",
+    "intro": "Enter the serial number from the product label (or describe the product if you do not have one) and the issue. Our technicians will review it and get in touch.",
+    "deviceSection": "Product details",
     "serialLabel": "Serial number (optional if you describe the product)",
     "serialPlaceholder": "e.g. SN20260001",
-    "serialHint": "The serial number (S/N) is printed on the label on the bottom or back of the device. Providing it helps us check warranty status faster.",
+    "serialHint": "The serial number (S/N) is printed on the label on the product or its box. Providing it helps us check warranty status faster.",
     "productTextLabel": "Product name or description (when no serial number)",
-    "productTextPlaceholder": "e.g. Xprinter Q200 80mm thermal receipt printer",
+    "productTextPlaceholder": "e.g. ACHOEN ACH-H70 over-ear headphones",
     "problemLabel": "Problem description",
-    "problemPlaceholder": "Describe what is wrong with the device, indicator lights, or when the issue started…",
+    "problemPlaceholder": "Describe what is wrong with the product, indicator lights, or when the issue started…",
     "contactSection": "Contact details",
     "customerNameLabel": "Full name",
     "customerNamePlaceholder": "Nguyen Van A",
@@ -1042,7 +1122,7 @@
       "serialOrProductRequired": "Please enter a serial number or describe the product.",
       "serialInvalid": "Invalid serial number format. Use letters, digits, and . _ / - only.",
       "productTextTooLong": "Product description must be 200 characters or fewer.",
-      "problemRequired": "Please describe the problem with your device.",
+      "problemRequired": "Please describe the problem with your product.",
       "problemTooLong": "Problem description must be 2,000 characters or fewer.",
       "customerNameRequired": "Please enter your full name.",
       "customerNameTooLong": "Full name must be 100 characters or fewer.",

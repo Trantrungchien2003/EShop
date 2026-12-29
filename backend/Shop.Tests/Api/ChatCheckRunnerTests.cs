@@ -27,9 +27,9 @@ public class ChatCheckRunnerTests(ApiFixture api) : IClassFixture<ApiFixture>
         var before = await context.ChatSessions.Select(session => session.Id).ToListAsync();
 
         api.Chat.Reset();
-        api.Chat.ThenCall("get_product", new() { ["slug"] = "may-in-hoa-don-ocom-ocpp-80a" });
-        api.Chat.ThenAnswer("Giá bán hiện tại của OCPP-80A là 1.352.000 ₫.");
-        var second = allPass ? "The shop does not sell this printer." : "The shop sells this printer.";
+        api.Chat.ThenCall("get_product", new() { ["slug"] = "tai-nghe-chup-tai-chong-on-achoen-ach-h70" });
+        api.Chat.ThenAnswer("Giá bán hiện tại của ACH-H70 là 1.607.000 ₫.");
+        var second = allPass ? "The shop does not sell this speaker." : "The shop sells this speaker.";
         api.Chat.ThenAnswer(second);
         using var output = new StringWriter(CultureInfo.InvariantCulture);
         var path = Path.Combine(Path.GetTempPath(), $"chat-check-{Guid.NewGuid():N}.md");
@@ -52,11 +52,11 @@ public class ChatCheckRunnerTests(ApiFixture api) : IClassFixture<ApiFixture>
             Assert.Equal(path, lines[3]);
             var markdown = await File.ReadAllTextAsync(path);
             Assert.Contains("vi-09 — price (vi, VND)", markdown, StringComparison.Ordinal);
-            Assert.Contains("OCPP-80A (1352000 VND)", markdown, StringComparison.Ordinal);
+            Assert.Contains("ACH-H70 (1607000 VND)", markdown, StringComparison.Ordinal);
             Assert.Contains("Expected handoff: none", markdown, StringComparison.Ordinal);
             Assert.Contains("Actual handoff: none", markdown, StringComparison.Ordinal);
             Assert.Contains("en-09 — notSold (en, USD)", markdown, StringComparison.Ordinal);
-            Assert.Contains("Do you have the Zebra ZD421 label printer?", markdown, StringComparison.Ordinal);
+            Assert.Contains("Do you have the JBL Flip 6 speaker?", markdown, StringComparison.Ordinal);
             Assert.Contains(second, markdown, StringComparison.Ordinal);
             Assert.Equal(3, api.Chat.Calls.Count);
             Assert.Equal(3, api.Chat.Calls[^1].Count);

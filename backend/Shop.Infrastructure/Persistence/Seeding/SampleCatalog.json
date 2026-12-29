@@ -1,8 +1,18 @@
 {
-  "brand": {
-    "name": "OCOM",
-    "slug": "ocom"
-  },
+  "brands": [
+    {
+      "key": "ocom",
+      "name": "OCOM",
+      "slug": "ocom",
+      "logoPath": null
+    },
+    {
+      "key": "achoen",
+      "name": "ACHOEN",
+      "slug": "achoen",
+      "logoPath": "/images/brands/achoen.webp"
+    }
+  ],
   "categories": [
     {
       "key": "thermal-printers",
@@ -58,11 +68,67 @@
         "name": "Cash drawers",
         "slug": "cash-drawers"
       }
+    },
+    {
+      "key": "headphones",
+      "vi": {
+        "name": "Tai nghe",
+        "slug": "tai-nghe"
+      },
+      "en": {
+        "name": "Headphones",
+        "slug": "headphones"
+      }
+    },
+    {
+      "key": "speakers",
+      "vi": {
+        "name": "Loa",
+        "slug": "loa"
+      },
+      "en": {
+        "name": "Speakers",
+        "slug": "speakers"
+      }
+    },
+    {
+      "key": "keyboards",
+      "vi": {
+        "name": "Bàn phím",
+        "slug": "ban-phim"
+      },
+      "en": {
+        "name": "Keyboards",
+        "slug": "keyboards"
+      }
+    },
+    {
+      "key": "mice",
+      "vi": {
+        "name": "Chuột máy tính",
+        "slug": "chuot-may-tinh"
+      },
+      "en": {
+        "name": "Computer mice",
+        "slug": "computer-mice"
+      }
+    },
+    {
+      "key": "charging",
+      "vi": {
+        "name": "Sạc, pin và cáp",
+        "slug": "sac-pin-va-cap"
+      },
+      "en": {
+        "name": "Chargers, power banks and cables",
+        "slug": "chargers-power-banks-and-cables"
+      }
     }
   ],
   "products": [
     {
       "sku": "OCBS-2087",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1290000,
@@ -92,6 +158,7 @@
     },
     {
       "sku": "OCBS-2088",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1390000,
@@ -121,6 +188,7 @@
     },
     {
       "sku": "OCBS-2089",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1490000,
@@ -150,6 +218,7 @@
     },
     {
       "sku": "OCBS-T214",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1990000,
@@ -179,6 +248,7 @@
     },
     {
       "sku": "OCBS-T288",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 2190000,
@@ -208,6 +278,7 @@
     },
     {
       "sku": "OCBS-W287",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1690000,
@@ -241,6 +312,7 @@
     },
     {
       "sku": "OCBS-W288",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1790000,
@@ -274,6 +346,7 @@
     },
     {
       "sku": "OCBS-W289",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 1890000,
@@ -307,6 +380,7 @@
     },
     {
       "sku": "OCBS-W289C",
+      "brand": "ocom",
       "category": "barcode-scanners",
       "isQuoteOnly": false,
       "priceVnd": 2390000,
@@ -340,6 +414,7 @@
     },
     {
       "sku": "ECD-330H",
+      "brand": "ocom",
       "category": "cash-drawers",
       "isQuoteOnly": false,
       "priceVnd": 990000,
@@ -374,6 +449,7 @@
     },
     {
       "sku": "ECD-335-X",
+      "brand": "ocom",
       "category": "cash-drawers",
       "isQuoteOnly": false,
       "priceVnd": 1050000,
@@ -408,6 +484,7 @@
     },
     {
       "sku": "ECD-410G",
+      "brand": "ocom",
       "category": "cash-drawers",
       "isQuoteOnly": false,
       "priceVnd": 1250000,
@@ -442,6 +519,7 @@
     },
     {
       "sku": "ECD-410H",
+      "brand": "ocom",
       "category": "cash-drawers",
       "isQuoteOnly": false,
       "priceVnd": 1390000,
@@ -476,6 +554,7 @@
     },
     {
       "sku": "ECD-420X",
+      "brand": "ocom",
       "category": "cash-drawers",
       "isQuoteOnly": false,
       "priceVnd": 1490000,
@@ -510,6 +589,7 @@
     },
     {
       "sku": "OCBS-M63S",
+      "brand": "ocom",
       "category": "handheld-pos-and-pda",
       "isQuoteOnly": false,
       "priceVnd": 6900000,
@@ -559,6 +639,7 @@
     },
     {
       "sku": "OCBS-M93",
+      "brand": "ocom",
       "category": "handheld-pos-and-pda",
       "isQuoteOnly": false,
       "priceVnd": 7900000,
@@ -608,6 +689,7 @@
     },
     {
       "sku": "POS-T2Pro",
+      "brand": "ocom",
       "category": "handheld-pos-and-pda",
       "isQuoteOnly": false,
       "priceVnd": 5490000,
@@ -656,6 +738,7 @@
     },
     {
       "sku": "POS-T6",
+      "brand": "ocom",
       "category": "handheld-pos-and-pda",
       "isQuoteOnly": false,
       "priceVnd": 6990000,
@@ -703,6 +786,7 @@
     },
     {
       "sku": "OCPC-002A",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": false,
       "priceVnd": 5990000,
@@ -746,6 +830,7 @@
     },
     {
       "sku": "POS-K2101-K2701-K3201",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": true,
       "stock": 0,
@@ -794,6 +879,7 @@
     },
     {
       "sku": "POS-K2104-K2704-K3204",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": true,
       "stock": 0,
@@ -842,6 +928,7 @@
     },
     {
       "sku": "POS-1528",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": false,
       "priceVnd": 8900000,
@@ -880,6 +967,7 @@
     },
     {
       "sku": "POS-1566-WA",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": false,
       "priceVnd": 9900000,
@@ -921,6 +1009,7 @@
     },
     {
       "sku": "POS-1802-1803-W",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": true,
       "stock": 0,
@@ -958,6 +1047,7 @@
     },
     {
       "sku": "POS-K2102",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": true,
       "stock": 0,
@@ -1006,6 +1096,7 @@
     },
     {
       "sku": "POS-T1101",
+      "brand": "ocom",
       "category": "pos-machines",
       "isQuoteOnly": false,
       "priceVnd": 7900000,
@@ -1057,6 +1148,7 @@
     },
     {
       "sku": "OCBP-401DT",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 2490000,
@@ -1094,6 +1186,7 @@
     },
     {
       "sku": "OCBP-402DT",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 2290000,
@@ -1128,6 +1221,7 @@
     },
     {
       "sku": "OCBP-T4202-T4302",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": true,
       "stock": 0,
@@ -1165,6 +1259,7 @@
     },
     {
       "sku": "OCPP-80A",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 1590000,
@@ -1200,6 +1295,7 @@
     },
     {
       "sku": "OCPP-80DL",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 1790000,
@@ -1236,6 +1332,7 @@
     },
     {
       "sku": "OCPP-M086",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 1490000,
@@ -1274,6 +1371,7 @@
     },
     {
       "sku": "OCPP-M15",
+      "brand": "ocom",
       "category": "thermal-printers",
       "isQuoteOnly": false,
       "priceVnd": 890000,
@@ -1308,6 +1406,703 @@
         "name": "OCOM OCPP-M15 portable receipt printer",
         "slug": "ocom-ocpp-m15-portable-receipt-printer",
         "description": "The OCOM OCPP-M15 is a small portable 58mm direct thermal receipt printer equipped with a 2000 mAh battery. It supports both USB and Bluetooth connections. It suits cafes, mobile stalls, and small retail shops."
+      }
+    },
+    {
+      "sku": "ACH-H70",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 1890000,
+      "priceUsd": 75,
+      "stock": 25,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "3.5mm"
+        ],
+        "batteryLifeHours": [
+          "40"
+        ],
+        "driverSizeMm": [
+          "40"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe chụp tai chống ồn ACHOEN ACH-H70",
+        "slug": "tai-nghe-chup-tai-chong-on-achoen-ach-h70",
+        "description": "Tai nghe chụp tai không dây màu đen nhám, đệm tai dày ôm trọn vành tai và có chống ồn chủ động. Pin dùng khoảng 40 giờ cho mỗi lần sạc. Khi hết pin vẫn nghe được bằng dây 3.5mm. Hợp để làm việc trong văn phòng ồn, học bài hoặc đi máy bay."
+      },
+      "en": {
+        "name": "ACHOEN ACH-H70 noise-cancelling over-ear headphones",
+        "slug": "achoen-ach-h70-noise-cancelling-over-ear-headphones",
+        "description": "Matte black wireless over-ear headphones with thick cushions that surround the ear and active noise cancelling. The battery lasts about 40 hours per charge, and a 3.5mm cable keeps the music going when it runs out. A good fit for noisy offices, studying and flights."
+      }
+    },
+    {
+      "sku": "ACH-G50",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 1290000,
+      "priceUsd": 51,
+      "stock": 30,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "2.4G",
+          "USB",
+          "3.5mm"
+        ],
+        "batteryLifeHours": [
+          "25"
+        ],
+        "driverSizeMm": [
+          "50"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe chơi game có micro ACHOEN ACH-G50",
+        "slug": "tai-nghe-choi-game-co-micro-achoen-ach-g50",
+        "description": "Tai nghe chơi game màu xám than với micro cần xoay được để nói chuyện rõ với đồng đội. Đầu thu 2.4G cho độ trễ thấp, có thể cắm USB hoặc dây 3.5mm khi cần. Củ loa 50mm, pin dùng khoảng 25 giờ."
+      },
+      "en": {
+        "name": "ACHOEN ACH-G50 gaming headset with microphone",
+        "slug": "achoen-ach-g50-gaming-headset-with-microphone",
+        "description": "A graphite grey gaming headset with a swivelling boom microphone for clear team chat. The 2.4G receiver keeps delay low, and USB or a 3.5mm cable also works. It has 50mm drivers and lasts about 25 hours per charge."
+      }
+    },
+    {
+      "sku": "ACH-H30",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 690000,
+      "priceUsd": 27,
+      "stock": 45,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth"
+        ],
+        "batteryLifeHours": [
+          "30"
+        ],
+        "driverSizeMm": [
+          "32"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe áp tai gấp gọn ACHOEN ACH-H30",
+        "slug": "tai-nghe-ap-tai-gap-gon-achoen-ach-h30",
+        "description": "Tai nghe áp tai Bluetooth màu xanh navy, nhẹ và gấp gọn được để bỏ túi xách. Pin dùng khoảng 30 giờ, đủ cho cả tuần đi học hoặc đi làm. Phím bấm ngay trên củ tai để chỉnh âm lượng và nhận cuộc gọi."
+      },
+      "en": {
+        "name": "ACHOEN ACH-H30 foldable on-ear headphones",
+        "slug": "achoen-ach-h30-foldable-on-ear-headphones",
+        "description": "Light navy blue Bluetooth on-ear headphones that fold up to fit in a bag. The battery lasts about 30 hours, enough for a week of commuting. Buttons on the ear cup adjust the volume and answer calls."
+      }
+    },
+    {
+      "sku": "ACH-E20",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 890000,
+      "priceUsd": 35,
+      "stock": 60,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth"
+        ],
+        "batteryLifeHours": [
+          "28"
+        ],
+        "waterResistance": [
+          "IPX4"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe không dây có hộp sạc ACHOEN ACH-E20",
+        "slug": "tai-nghe-khong-day-co-hop-sac-achoen-ach-e20",
+        "description": "Tai nghe nhét tai không dây màu xanh lá xám, thân tròn nhỏ không có cuống nên nằm gọn trong tai. Tính cả hộp sạc, pin dùng khoảng 28 giờ. Chống nước IPX4, chịu được mồ hôi và mưa nhỏ."
+      },
+      "en": {
+        "name": "ACHOEN ACH-E20 true wireless earbuds",
+        "slug": "achoen-ach-e20-true-wireless-earbuds",
+        "description": "Sage green true wireless earbuds with a small rounded body and no stem, so they sit flat in the ear. With the charging case they last about 28 hours. IPX4 protection handles sweat and light rain."
+      }
+    },
+    {
+      "sku": "ACH-S10",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 790000,
+      "priceUsd": 31,
+      "stock": 35,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth"
+        ],
+        "batteryLifeHours": [
+          "10"
+        ],
+        "waterResistance": [
+          "IPX7"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe thể thao móc tai ACHOEN ACH-S10",
+        "slug": "tai-nghe-the-thao-moc-tai-achoen-ach-s10",
+        "description": "Tai nghe không dây có móc vòng qua vành tai, giữ chắc khi chạy bộ, tập gym hay đạp xe. Chống nước IPX7 nên rửa nhanh dưới vòi nước được sau khi tập. Pin dùng khoảng 10 giờ liên tục."
+      },
+      "en": {
+        "name": "ACHOEN ACH-S10 sport earbuds with ear hooks",
+        "slug": "achoen-ach-s10-sport-earbuds-with-ear-hooks",
+        "description": "Wireless earbuds with hooks that loop over the ear and stay put while running, training or cycling. IPX7 protection means they can be rinsed after a workout. The battery lasts about 10 hours of continuous use."
+      }
+    },
+    {
+      "sku": "ACH-N15",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 450000,
+      "priceUsd": 18,
+      "stock": 50,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth"
+        ],
+        "batteryLifeHours": [
+          "20"
+        ],
+        "waterResistance": [
+          "IPX5"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe vòng cổ không dây ACHOEN ACH-N15",
+        "slug": "tai-nghe-vong-co-khong-day-achoen-ach-n15",
+        "description": "Tai nghe Bluetooth dạng vòng cổ mềm màu xám đậm, không nghe thì thả xuống cổ, không lo rơi mất từng bên. Phím điều khiển nằm trên thân vòng. Pin dùng khoảng 20 giờ, chống nước IPX5."
+      },
+      "en": {
+        "name": "ACHOEN ACH-N15 wireless neckband earphones",
+        "slug": "achoen-ach-n15-wireless-neckband-earphones",
+        "description": "Dark grey Bluetooth earphones on a soft neckband: let them hang around your neck when you are not listening, with no loose earbud to lose. The controls are on the band. About 20 hours of battery and IPX5 protection."
+      }
+    },
+    {
+      "sku": "ACH-W05",
+      "brand": "achoen",
+      "category": "headphones",
+      "isQuoteOnly": false,
+      "priceVnd": 290000,
+      "priceUsd": 12,
+      "stock": 80,
+      "warrantyMonths": 6,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "3.5mm"
+        ],
+        "driverSizeMm": [
+          "10"
+        ],
+        "cableLengthM": [
+          "1.2"
+        ]
+      },
+      "vi": {
+        "name": "Tai nghe nhét tai có dây ACHOEN ACH-W05",
+        "slug": "tai-nghe-nhet-tai-co-day-achoen-ach-w05",
+        "description": "Tai nghe nhét tai có dây với thân kim loại và dây bện chống rối dài 1,2m. Dùng giắc 3.5mm, cắm là nghe, không cần sạc. Phù hợp với máy tính, máy nghe nhạc và điện thoại còn cổng tai nghe."
+      },
+      "en": {
+        "name": "ACHOEN ACH-W05 wired in-ear earphones",
+        "slug": "achoen-ach-w05-wired-in-ear-earphones",
+        "description": "Wired in-ear earphones with metal housings and a 1.2m braided cable that resists tangling. The 3.5mm plug works straight away with no charging. They suit computers, music players and phones that still have a headphone jack."
+      }
+    },
+    {
+      "sku": "ACH-P60",
+      "brand": "achoen",
+      "category": "speakers",
+      "isQuoteOnly": false,
+      "priceVnd": 1390000,
+      "priceUsd": 55,
+      "stock": 28,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "USB"
+        ],
+        "batteryLifeHours": [
+          "15"
+        ],
+        "maxPowerWatts": [
+          "20"
+        ],
+        "waterResistance": [
+          "IPX7"
+        ]
+      },
+      "vi": {
+        "name": "Loa Bluetooth di động 20W ACHOEN ACH-P60",
+        "slug": "loa-bluetooth-di-dong-20w-achoen-ach-p60",
+        "description": "Loa Bluetooth hình trụ bọc vải lưới màu xanh cổ vịt, công suất 20W. Chống nước IPX7 nên mang ra hồ bơi hay đi cắm trại đều được. Pin dùng khoảng 15 giờ, sạc qua cổng USB-C."
+      },
+      "en": {
+        "name": "ACHOEN ACH-P60 20W portable Bluetooth speaker",
+        "slug": "achoen-ach-p60-20w-portable-bluetooth-speaker",
+        "description": "A cylindrical Bluetooth speaker wrapped in teal mesh fabric, with 20W of power. IPX7 protection makes it safe by the pool or at a campsite. The battery lasts about 15 hours and charges over USB-C."
+      }
+    },
+    {
+      "sku": "ACH-P20",
+      "brand": "achoen",
+      "category": "speakers",
+      "isQuoteOnly": false,
+      "priceVnd": 390000,
+      "priceUsd": 16,
+      "stock": 70,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth"
+        ],
+        "batteryLifeHours": [
+          "8"
+        ],
+        "maxPowerWatts": [
+          "5"
+        ],
+        "waterResistance": [
+          "IPX5"
+        ]
+      },
+      "vi": {
+        "name": "Loa mini cầm tay ACHOEN ACH-P20",
+        "slug": "loa-mini-cam-tay-achoen-ach-p20",
+        "description": "Loa Bluetooth tròn màu đỏ san hô, vừa lòng bàn tay, có dây đeo để móc vào ba lô. Công suất 5W, đủ nghe trong phòng ngủ hoặc bàn làm việc. Pin dùng khoảng 8 giờ, chống nước IPX5."
+      },
+      "en": {
+        "name": "ACHOEN ACH-P20 palm-size mini speaker",
+        "slug": "achoen-ach-p20-palm-size-mini-speaker",
+        "description": "A round coral red Bluetooth speaker that fits in your palm, with a strap to hang it on a backpack. Its 5W output suits a bedroom or a desk. About 8 hours of battery and IPX5 protection."
+      }
+    },
+    {
+      "sku": "ACH-R40",
+      "brand": "achoen",
+      "category": "speakers",
+      "isQuoteOnly": true,
+      "stock": 6,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "3.5mm"
+        ],
+        "maxPowerWatts": [
+          "30"
+        ]
+      },
+      "vi": {
+        "name": "Loa gỗ để bàn cổ điển ACHOEN ACH-R40",
+        "slug": "loa-go-de-ban-co-dien-achoen-ach-r40",
+        "description": "Loa để bàn vỏ gỗ óc chó, mặt vải màu be và hai núm xoay màu đồng, công suất 30W. Kết nối Bluetooth hoặc dây 3.5mm. Loa làm theo từng đợt nhỏ nên giá thay đổi theo đợt; gửi yêu cầu để được báo giá."
+      },
+      "en": {
+        "name": "ACHOEN ACH-R40 retro wooden tabletop speaker",
+        "slug": "achoen-ach-r40-retro-wooden-tabletop-speaker",
+        "description": "A tabletop speaker in a walnut case with a beige cloth front and two brass knobs, 30W. It connects over Bluetooth or a 3.5mm cable. It is made in small batches and the price changes with each one, so send a request for a quote."
+      }
+    },
+    {
+      "sku": "ACH-B25",
+      "brand": "achoen",
+      "category": "speakers",
+      "isQuoteOnly": false,
+      "priceVnd": 750000,
+      "priceUsd": 30,
+      "stock": 32,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "3.5mm"
+        ],
+        "maxPowerWatts": [
+          "10"
+        ]
+      },
+      "vi": {
+        "name": "Loa thanh để bàn cho máy tính ACHOEN ACH-B25",
+        "slug": "loa-thanh-de-ban-cho-may-tinh-achoen-ach-b25",
+        "description": "Loa thanh mỏng màu đen đặt gọn dưới màn hình máy tính, có núm xoay chỉnh âm lượng ở một đầu. Lấy điện từ cổng USB nên không cần ổ cắm riêng, âm thanh qua dây 3.5mm. Công suất 10W."
+      },
+      "en": {
+        "name": "ACHOEN ACH-B25 desktop soundbar for computers",
+        "slug": "achoen-ach-b25-desktop-soundbar-for-computers",
+        "description": "A slim black soundbar that fits under a computer monitor, with a volume knob at one end. It is powered by a USB port, so it needs no wall socket, and takes sound over a 3.5mm cable. Output is 10W."
+      }
+    },
+    {
+      "sku": "ACH-K75",
+      "brand": "achoen",
+      "category": "keyboards",
+      "isQuoteOnly": false,
+      "priceVnd": 1590000,
+      "priceUsd": 63,
+      "stock": 22,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "USB",
+          "Bluetooth",
+          "2.4G"
+        ],
+        "keyboardLayout": [
+          "75%"
+        ],
+        "batteryMah": [
+          "4000"
+        ]
+      },
+      "vi": {
+        "name": "Bàn phím cơ không dây 75% ACHOEN ACH-K75",
+        "slug": "ban-phim-co-khong-day-75-achoen-ach-k75",
+        "description": "Bàn phím cơ cỡ 75% với phím màu kem và xám ấm, phím Esc màu cam làm điểm nhấn. Nối được ba kiểu: dây USB, Bluetooth hoặc đầu thu 2.4G. Pin 4000mAh. Vẫn đủ hàng phím chức năng và phím mũi tên mà gọn hơn bàn phím thường."
+      },
+      "en": {
+        "name": "ACHOEN ACH-K75 75% wireless mechanical keyboard",
+        "slug": "achoen-ach-k75-75-wireless-mechanical-keyboard",
+        "description": "A 75% mechanical keyboard with cream and warm grey keycaps and an orange Esc key. It connects three ways: USB cable, Bluetooth or a 2.4G receiver, with a 4000mAh battery. It keeps the function row and arrow keys in a smaller frame."
+      }
+    },
+    {
+      "sku": "ACH-K87",
+      "brand": "achoen",
+      "category": "keyboards",
+      "isQuoteOnly": false,
+      "priceVnd": 990000,
+      "priceUsd": 39,
+      "stock": 40,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "USB"
+        ],
+        "keyboardLayout": [
+          "TKL"
+        ]
+      },
+      "vi": {
+        "name": "Bàn phím cơ có dây 87 phím ACHOEN ACH-K87",
+        "slug": "ban-phim-co-co-day-87-phim-achoen-ach-k87",
+        "description": "Bàn phím cơ màu đen 87 phím, bỏ cụm phím số để chuột có thêm chỗ di chuyển. Đèn nền trắng dịu giúp nhìn rõ phím khi làm việc buổi tối. Kết nối qua dây USB nên không phải sạc."
+      },
+      "en": {
+        "name": "ACHOEN ACH-K87 87-key wired mechanical keyboard",
+        "slug": "achoen-ach-k87-87-key-wired-mechanical-keyboard",
+        "description": "A black 87-key mechanical keyboard without a number pad, which leaves more room for the mouse. The soft white backlight keeps the keys readable at night. It connects over USB, so there is nothing to charge."
+      }
+    },
+    {
+      "sku": "ACH-K10",
+      "brand": "achoen",
+      "category": "keyboards",
+      "isQuoteOnly": false,
+      "priceVnd": 590000,
+      "priceUsd": 24,
+      "stock": 48,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "2.4G"
+        ],
+        "keyboardLayout": [
+          "75%"
+        ],
+        "batteryMah": [
+          "500"
+        ]
+      },
+      "vi": {
+        "name": "Bàn phím không dây siêu mỏng ACHOEN ACH-K10",
+        "slug": "ban-phim-khong-day-sieu-mong-achoen-ach-k10",
+        "description": "Bàn phím trắng mỏng, phím thấp gõ êm, phù hợp với văn phòng và quán cà phê. Kết nối Bluetooth hoặc đầu thu 2.4G nên dùng được cả với máy tính bảng. Pin 500mAh, sạc lại được."
+      },
+      "en": {
+        "name": "ACHOEN ACH-K10 ultra-slim wireless keyboard",
+        "slug": "achoen-ach-k10-ultra-slim-wireless-keyboard",
+        "description": "A thin white keyboard with quiet low-profile keys, made for offices and cafes. It connects over Bluetooth or a 2.4G receiver, so it also works with tablets. The 500mAh battery is rechargeable."
+      }
+    },
+    {
+      "sku": "ACH-M90",
+      "brand": "achoen",
+      "category": "mice",
+      "isQuoteOnly": false,
+      "priceVnd": 850000,
+      "priceUsd": 34,
+      "stock": 36,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "2.4G"
+        ],
+        "maxDpi": [
+          "4000"
+        ],
+        "batteryMah": [
+          "500"
+        ]
+      },
+      "vi": {
+        "name": "Chuột không dây công thái học ACHOEN ACH-M90",
+        "slug": "chuot-khong-day-cong-thai-hoc-achoen-ach-m90",
+        "description": "Chuột không dây màu đen nhám có chỗ tựa ngón cái, giúp cổ tay thoải mái khi làm việc nhiều giờ. Con lăn kim loại cuộn mượt qua bảng tính dài. Kết nối Bluetooth hoặc 2.4G, độ nhạy tới 4000 DPI."
+      },
+      "en": {
+        "name": "ACHOEN ACH-M90 ergonomic wireless mouse",
+        "slug": "achoen-ach-m90-ergonomic-wireless-mouse",
+        "description": "A matte black wireless mouse with a thumb rest that keeps the wrist comfortable through long working days. The metal wheel scrolls smoothly through long spreadsheets. It connects over Bluetooth or 2.4G and reaches 4000 DPI."
+      }
+    },
+    {
+      "sku": "ACH-M60",
+      "brand": "achoen",
+      "category": "mice",
+      "isQuoteOnly": false,
+      "priceVnd": 690000,
+      "priceUsd": 27,
+      "stock": 42,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "USB"
+        ],
+        "maxDpi": [
+          "12000"
+        ]
+      },
+      "vi": {
+        "name": "Chuột chơi game siêu nhẹ ACHOEN ACH-M60",
+        "slug": "chuot-choi-game-sieu-nhe-achoen-ach-m60",
+        "description": "Chuột chơi game màu trắng với vỏ tổ ong giảm trọng lượng và viền đèn xanh hai bên. Dây bện mềm ít vướng khi vung chuột nhanh. Độ nhạy tới 12000 DPI, kết nối USB."
+      },
+      "en": {
+        "name": "ACHOEN ACH-M60 lightweight gaming mouse",
+        "slug": "achoen-ach-m60-lightweight-gaming-mouse",
+        "description": "A white gaming mouse with a honeycomb shell that cuts weight and a thin blue light along each side. The soft braided cable drags less in fast moves. Up to 12000 DPI over USB."
+      }
+    },
+    {
+      "sku": "ACH-M10",
+      "brand": "achoen",
+      "category": "mice",
+      "isQuoteOnly": false,
+      "priceVnd": 250000,
+      "priceUsd": 10,
+      "stock": 90,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "2.4G"
+        ],
+        "maxDpi": [
+          "1600"
+        ]
+      },
+      "vi": {
+        "name": "Chuột không dây mỏng nhẹ ACHOEN ACH-M10",
+        "slug": "chuot-khong-day-mong-nhe-achoen-ach-m10",
+        "description": "Chuột không dây màu xám nhạt, dáng mỏng dễ bỏ vào túi laptop. Cắm đầu thu 2.4G là dùng được ngay, không cần cài phần mềm. Độ nhạy 1600 DPI, thiết kế đối xứng nên thuận cả hai tay."
+      },
+      "en": {
+        "name": "ACHOEN ACH-M10 slim wireless mouse",
+        "slug": "achoen-ach-m10-slim-wireless-mouse",
+        "description": "A light grey wireless mouse with a slim body that slips into a laptop bag. Plug in the 2.4G receiver and it works, with no software to install. 1600 DPI, and the symmetrical shape suits either hand."
+      }
+    },
+    {
+      "sku": "ACH-M80",
+      "brand": "achoen",
+      "category": "mice",
+      "isQuoteOnly": false,
+      "priceVnd": 1150000,
+      "priceUsd": 46,
+      "stock": 18,
+      "warrantyMonths": 24,
+      "imageCount": 1,
+      "specs": {
+        "connectivity": [
+          "Bluetooth",
+          "2.4G"
+        ],
+        "maxDpi": [
+          "2000"
+        ]
+      },
+      "vi": {
+        "name": "Chuột bi xoay ngón cái ACHOEN ACH-M80",
+        "slug": "chuot-bi-xoay-ngon-cai-achoen-ach-m80",
+        "description": "Chuột bi xoay màu xám đậm với viên bi xanh điều khiển bằng ngón cái, cả bàn tay đứng yên khi di chuyển con trỏ. Hợp với bàn làm việc chật hoặc người hay mỏi cổ tay. Kết nối Bluetooth hoặc 2.4G, độ nhạy tới 2000 DPI."
+      },
+      "en": {
+        "name": "ACHOEN ACH-M80 thumb trackball mouse",
+        "slug": "achoen-ach-m80-thumb-trackball-mouse",
+        "description": "A dark grey trackball mouse with a blue ball moved by the thumb, so your hand stays still while the pointer travels. It helps on small desks and for tired wrists. Bluetooth or 2.4G, up to 2000 DPI."
+      }
+    },
+    {
+      "sku": "ACH-C65",
+      "brand": "achoen",
+      "category": "charging",
+      "isQuoteOnly": false,
+      "priceVnd": 590000,
+      "priceUsd": 24,
+      "stock": 55,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "maxPowerWatts": [
+          "65"
+        ],
+        "ports": [
+          "2 x USB-C",
+          "1 x USB-A"
+        ]
+      },
+      "vi": {
+        "name": "Củ sạc nhanh 65W 3 cổng ACHOEN ACH-C65",
+        "slug": "cu-sac-nhanh-65w-3-cong-achoen-ach-c65",
+        "description": "Củ sạc nhỏ gọn màu trắng, công suất tối đa 65W, đủ sạc laptop mỏng nhẹ, máy tính bảng và điện thoại. Có hai cổng USB-C và một cổng USB-A để sạc ba thiết bị cùng lúc. Chân cắm dẹt dùng được với ổ điện phổ biến ở Việt Nam."
+      },
+      "en": {
+        "name": "ACHOEN ACH-C65 65W 3-port fast charger",
+        "slug": "achoen-ach-c65-65w-3-port-fast-charger",
+        "description": "A compact white charger with up to 65W, enough for a thin laptop, a tablet and a phone. Two USB-C ports and one USB-A port charge three devices at once. The flat two-pin plug fits common sockets in Vietnam."
+      }
+    },
+    {
+      "sku": "ACH-B10",
+      "brand": "achoen",
+      "category": "charging",
+      "isQuoteOnly": false,
+      "priceVnd": 490000,
+      "priceUsd": 20,
+      "stock": 65,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "batteryMah": [
+          "10000"
+        ],
+        "maxPowerWatts": [
+          "20"
+        ],
+        "ports": [
+          "1 x USB-C",
+          "1 x USB-A"
+        ]
+      },
+      "vi": {
+        "name": "Pin sạc dự phòng 10000mAh ACHOEN ACH-B10",
+        "slug": "pin-sac-du-phong-10000mah-achoen-ach-b10",
+        "description": "Pin dự phòng mỏng màu xanh đậm, dung lượng 10000mAh, bỏ vừa túi quần. Có một cổng USB-C và một cổng USB-A, công suất tối đa 20W. Bốn đèn nhỏ báo mức pin còn lại."
+      },
+      "en": {
+        "name": "ACHOEN ACH-B10 10000mAh power bank",
+        "slug": "achoen-ach-b10-10000mah-power-bank",
+        "description": "A slim dark blue 10000mAh power bank that fits in a pocket. It has one USB-C and one USB-A port with up to 20W. Four small lights show how much charge is left."
+      }
+    },
+    {
+      "sku": "ACH-M05",
+      "brand": "achoen",
+      "category": "charging",
+      "isQuoteOnly": false,
+      "priceVnd": 590000,
+      "priceUsd": 24,
+      "stock": 38,
+      "warrantyMonths": 12,
+      "imageCount": 1,
+      "specs": {
+        "batteryMah": [
+          "5000"
+        ],
+        "maxPowerWatts": [
+          "15"
+        ],
+        "ports": [
+          "1 x USB-C"
+        ]
+      },
+      "vi": {
+        "name": "Pin dự phòng không dây hít từ ACHOEN ACH-M05",
+        "slug": "pin-du-phong-khong-day-hit-tu-achoen-ach-m05",
+        "description": "Pin dự phòng 5000mAh màu tím nhạt, hít vào lưng điện thoại hỗ trợ sạc từ tính và sạc không cần dây. Công suất sạc không dây tối đa 15W, sạc lại cho pin qua cổng USB-C. Nhỏ gọn, vẫn cầm điện thoại dùng bình thường khi đang sạc."
+      },
+      "en": {
+        "name": "ACHOEN ACH-M05 magnetic wireless power bank",
+        "slug": "achoen-ach-m05-magnetic-wireless-power-bank",
+        "description": "A lavender 5000mAh power bank that snaps onto the back of phones with magnetic charging and charges without a cable. Wireless output is up to 15W, and it recharges over USB-C. It is small enough to keep using the phone while it charges."
+      }
+    },
+    {
+      "sku": "ACH-L20",
+      "brand": "achoen",
+      "category": "charging",
+      "isQuoteOnly": false,
+      "priceVnd": 150000,
+      "priceUsd": 6,
+      "stock": 120,
+      "warrantyMonths": 6,
+      "imageCount": 1,
+      "specs": {
+        "maxPowerWatts": [
+          "100"
+        ],
+        "cableLengthM": [
+          "2"
+        ]
+      },
+      "vi": {
+        "name": "Cáp sạc bện USB-C 2m ACHOEN ACH-L20",
+        "slug": "cap-sac-ben-usb-c-2m-achoen-ach-l20",
+        "description": "Cáp hai đầu USB-C dài 2m, vỏ bện màu đen và đầu cắm kim loại, chịu uốn gập tốt hơn cáp nhựa. Hỗ trợ sạc tới 100W, dùng được cho laptop, máy tính bảng và điện thoại. Có dây dán để cuộn gọn."
+      },
+      "en": {
+        "name": "ACHOEN ACH-L20 2m braided USB-C cable",
+        "slug": "achoen-ach-l20-2m-braided-usb-c-cable",
+        "description": "A 2m cable with USB-C at both ends, a black braided sleeve and metal plugs that take bending better than plastic cables. It carries up to 100W for laptops, tablets and phones. A strap keeps it neatly coiled."
       }
     }
   ]

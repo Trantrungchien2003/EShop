@@ -1,6 +1,6 @@
 ---
 name: ACHOEN
-description: Online store for POS equipment; a crisp Vietnamese tech-retail storefront in brand red with a sea-blue-to-white light theme, a warm-black dark theme, and an autumn-cat emblem.
+description: Online store for POS equipment and tech accessories; a crisp Vietnamese tech-retail storefront in brand red with a sea-blue-to-white light theme, a warm-black dark theme, and an autumn-cat emblem.
 colors:
   page-ground: "#ffffff"
   page-ground-top: "#dff0fc"
@@ -124,7 +124,7 @@ components:
 
 **Creative North Star: "The Crisp Red Counter"**
 
-ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning across both a light and a dark theme. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available POS hardware and clear prices. Both customer and staff pages switch between a light theme (a pale sea-blue page fade to white with flat white `12px`-rounded cards) and a dark theme (warm black `#0c0809` with dark-red and burnt-orange glows and charcoal `#171213` cards), anchored by Vietnamese tech-retail Brand Red (`#d70018`) for the sticky header, filled primary actions, badges, and wishlist hearts, paired with tokenised red text (`#d70018` in customer light, `#ff6b77` in dark) for crisp selling prices and links.
+ACHOEN is a clean, high-density Vietnamese electronics retail storefront built for fast scanning across both a light and a dark theme. Search, categories, sliding banners, deals, and product rows share the first screens so a buyer immediately sees available products and clear prices. Both customer and staff pages switch between a light theme (a pale sea-blue page fade to white with flat white `12px`-rounded cards) and a dark theme (warm black `#0c0809` with dark-red and burnt-orange glows and charcoal `#171213` cards), anchored by Vietnamese tech-retail Brand Red (`#d70018`) for the sticky header, filled primary actions, badges, and wishlist hearts, paired with tokenised red text (`#d70018` in customer light, `#ff6b77` in dark) for crisp selling prices and links.
 
 `data-theme="light"|"dark"` sits on `<html>`, set before the first paint by an inline script in the `<head>` of both root layouts (`frontend/lib/theme/theme-script.ts`) from the visitor's saved choice (`localStorage` `"theme"`) or the device's colour scheme. Tailwind's `dark:` variant reads `[data-theme="dark"]`. The theme switch (`frontend/components/theme-switch.tsx`) sits in the customer header's red bar next to the language switcher, in the staff top bar, and at the top right of the staff sign-in page.
 
@@ -206,7 +206,7 @@ ACHOEN pairs one Brand Red (`#d70018`) across a sea-blue-to-white light theme an
 ### Hierarchy
 - **Display** (800, 2.25rem on wide screens, 1.5rem on phones, line height 1.15, tracking -0.02em): hero banner headlines.
 - **Headline** (800, 1.25rem on phones and 1.5rem from 640px, tracking -0.015em): home section headings led by a 4px vertical Brand Red bar.
-- **Title** (700, 15px, line height 1.375): category, industry, and promo tile names; product card titles use 500 weight clamped to 2 lines.
+- **Title** (700, 15px, line height 1.375): category, need, and promo tile names; product card titles use 500 weight clamped to 2 lines.
 - **Price** (700, 18px on cards and 30px on detail pages, tabular numerals, tracking -0.01em): bold `text-primary-text` / `text-sale-text` (`#d70018` light, `#ff6b77` dark) selling price; struck-through original price at 12px–16px in secondary ink (`#6b6b6b` light, `#b4aaa8` dark).
 - **Body** (400, 15–16px, line height 1.625): descriptions and policy text.
 - **Label** (600, 12–13px): filter chips, counts, badges, and countdown labels.

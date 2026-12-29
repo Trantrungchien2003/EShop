@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="198" cy="336" rx="124" ry="13" fill="#000000" opacity="0.08"/>
+  <ellipse cx="516" cy="336" rx="64" ry="11" fill="#000000" opacity="0.08"/>
+
+  <!-- Highlight halo on speaker USB-C port -->
+  <circle cx="294" cy="264" r="26" fill="#ffd6da"/>
+
+  <!-- Power cable connecting charger to speaker -->
+  <path d="M 354 264 C 402 264 416 296 462 296" stroke="#2b2f36" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Speaker side/rear view -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="82" y="176" width="224" height="148" rx="30" fill="#3a3f47"/>
+    <rect x="98" y="192" width="164" height="116" rx="20" fill="#50565f"/>
+    <!-- Speaker grille dots -->
+    <circle cx="136" cy="228" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="164" cy="228" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="192" cy="228" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="220" cy="228" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="136" cy="252" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="164" cy="252" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="192" cy="252" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="220" cy="252" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="136" cy="276" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="164" cy="276" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="192" cy="276" r="6" fill="#3a3f47" stroke="none"/>
+    <circle cx="220" cy="276" r="6" fill="#3a3f47" stroke="none"/>
+    <!-- Recessed USB-C port on right edge -->
+    <rect x="282" y="250" width="24" height="28" rx="6" fill="#eef1f4"/>
+    <rect x="288" y="258" width="12" height="12" rx="4" fill="#2b2f36"/>
+
+    <!-- USB-C cable plug -->
+    <rect x="330" y="254" width="28" height="20" rx="5" fill="#50565f"/>
+    <rect x="318" y="259" width="12" height="10" rx="2" fill="#eef1f4"/>
+  </g>
+
+  <!-- Red plug-in arrow -->
+  <line x1="344" y1="234" x2="318" y2="234" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="308,234 322,226 322,242" fill="#d70018"/>
+
+  <!-- Port label -->
+  <text x="336" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#d70018">USB-C</text>
+
+  <!-- Wall charger & outlet -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wall socket plate -->
+    <rect x="536" y="220" width="44" height="106" rx="8" fill="#eef1f4"/>
+    <circle cx="558" cy="273" r="14" fill="#dfe4ea"/>
+    <!-- Charger brick plugged into wall -->
+    <rect x="462" y="254" width="66" height="62" rx="12" fill="#ffffff"/>
+    <rect x="528" y="266" width="16" height="6" rx="2" fill="#c9d1da"/>
+    <rect x="528" y="282" width="16" height="6" rx="2" fill="#c9d1da"/>
+    <circle cx="484" cy="274" r="4" fill="#d70018" stroke="none"/>
+  </g>
+
+  <!-- Top battery charging indicator -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="262" y="66" width="132" height="66" rx="12" fill="#ffffff"/>
+    <rect x="394" y="85" width="12" height="28" rx="4" fill="#3a3f47"/>
+    <rect x="274" y="78" width="28" height="42" rx="4" fill="#50565f" stroke="none"/>
+    <rect x="310" y="78" width="28" height="42" rx="4" fill="#50565f" stroke="none"/>
+    <rect x="346" y="78" width="28" height="42" rx="4" fill="#d70018" stroke="none"/>
+    <circle cx="246" cy="99" r="18" fill="#ffd6da" stroke="none"/>
+    <polygon points="249,85 236,101 245,101 242,113 256,97 247,97" fill="#d70018" stroke="#2b2f36" stroke-width="2"/>
+  </g>
+</svg>

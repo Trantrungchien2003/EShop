@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildBestSellersQuery,
   buildHomeProductsQuery,
-  buildIndustrySearchHref,
+  buildNeedSearchHref,
   formatProductCount,
   getCountdownParts,
   getDisplayPrice,
@@ -70,12 +70,12 @@ describe("formatProductCount", () => {
   });
 });
 
-describe("buildIndustrySearchHref", () => {
+describe("buildNeedSearchHref", () => {
   it("encodes search words for the target language", () => {
-    expect(buildIndustrySearchHref("en", "receipt printer")).toBe(
+    expect(buildNeedSearchHref("en", "receipt printer")).toBe(
       "/en/search?q=receipt+printer",
     );
-    expect(buildIndustrySearchHref("vi", "máy in hóa đơn")).toBe(
+    expect(buildNeedSearchHref("vi", "máy in hóa đơn")).toBe(
       "/vi/search?q=m%C3%A1y+in+h%C3%B3a+%C4%91%C6%A1n",
     );
   });

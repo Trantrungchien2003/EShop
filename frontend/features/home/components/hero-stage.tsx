@@ -7,7 +7,7 @@ type StageDevice = {
   src: string;
   width: number;
   height: number;
-  /** Rendered height of the machine in pixels at full size. */
+  /** Rendered height of the product in pixels at full size. */
   size: number;
   /** Position of the device's centre, as a percentage of the stage width. */
   x: number;
@@ -25,18 +25,18 @@ const DEVICES: readonly StageDevice[] = [
     width: 626,
     height: 652,
     size: 118,
-    x: 22,
-    y: 130,
+    x: 20,
+    y: 122,
     zIndex: 10,
     land: 140,
   },
   {
-    src: "/images/home/ecd-410g.webp",
-    width: 720,
-    height: 691,
-    size: 102,
-    x: 74,
-    y: 126,
+    src: "/images/home/ach-h70.webp",
+    width: 565,
+    height: 720,
+    size: 128,
+    x: 78,
+    y: 112,
     zIndex: 8,
     land: 240,
   },
@@ -44,21 +44,31 @@ const DEVICES: readonly StageDevice[] = [
     src: "/images/home/pos-1528.webp",
     width: 653,
     height: 677,
-    size: 196,
-    x: 46,
-    y: 28,
+    size: 190,
+    x: 48,
+    y: 52,
     zIndex: 20,
     land: 80,
   },
   {
-    src: "/images/home/ocbs-w289.webp",
-    width: 333,
-    height: 720,
-    size: 140,
-    x: 80,
-    y: 24,
+    src: "/images/home/ach-k87.webp",
+    width: 720,
+    height: 369,
+    size: 84,
+    x: 34,
+    y: 10,
     zIndex: 24,
     land: 190,
+  },
+  {
+    src: "/images/home/ach-m90.webp",
+    width: 446,
+    height: 720,
+    size: 88,
+    x: 72,
+    y: 8,
+    zIndex: 26,
+    land: 220,
   },
 ];
 

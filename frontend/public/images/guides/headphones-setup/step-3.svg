@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="164" cy="348" rx="92" ry="12" fill="#000000" opacity="0.08"/>
+  <ellipse cx="454" cy="194" rx="112" ry="10" fill="#000000" opacity="0.06"/>
+  <ellipse cx="454" cy="344" rx="112" ry="10" fill="#000000" opacity="0.08"/>
+
+  <!-- Left: Head silhouette wearing over-ear headphones -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shoulders -->
+    <path d="M 88 336 C 92 292 126 276 164 276 C 202 276 236 292 240 336 Z" fill="#dfe4ea"/>
+    <!-- Head -->
+    <ellipse cx="164" cy="198" rx="58" ry="70" fill="#eef1f4"/>
+    <!-- Headband -->
+    <path d="M 96 196 C 96 102 232 102 232 196 L 218 196 C 218 118 110 118 110 196 Z" fill="#3a3f47"/>
+    <!-- Left earcup -->
+    <rect x="82" y="176" width="26" height="60" rx="12" fill="#3a3f47"/>
+    <rect x="102" y="174" width="14" height="64" rx="7" fill="#50565f"/>
+    <!-- Right earcup -->
+    <rect x="212" y="174" width="14" height="64" rx="7" fill="#50565f"/>
+    <rect x="220" y="176" width="26" height="60" rx="12" fill="#3a3f47"/>
+  </g>
+
+  <!-- Red adjustment arrows beside headband slider -->
+  <g stroke="#d70018" stroke-width="3.5" stroke-linecap="round">
+    <line x1="262" y1="158" x2="262" y2="198"/>
+  </g>
+  <polygon points="262,148 255,160 269,160" fill="#d70018"/>
+  <polygon points="262,208 255,196 269,196" fill="#d70018"/>
+
+  <!-- Top-right: Earbud and 3 ear tip sizes -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- In-ear earbud -->
+    <path d="M 332 132 C 332 114 348 106 364 110 L 386 118 C 394 121 398 128 398 136 C 398 144 394 150 386 152 L 364 158 C 348 162 332 152 332 132 Z" fill="#3a3f47"/>
+    <rect x="346" y="154" width="14" height="32" rx="6" fill="#50565f"/>
+    <rect x="396" y="128" width="14" height="16" rx="3" fill="#c9d1da"/>
+  </g>
+
+  <!-- Highlight halo on medium ear tip -->
+  <circle cx="512" cy="144" r="24" fill="#ffd6da"/>
+
+  <!-- Red arrow pointing ear tip toward nozzle -->
+  <line x1="444" y1="136" x2="420" y2="136" stroke="#d70018" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="412,136 424,129 424,143" fill="#d70018"/>
+
+  <!-- Small, Medium, Large silicone ear tips -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Small -->
+    <path d="M 456 156 C 456 140 478 140 478 156 Z" fill="#dfe4ea"/>
+    <rect x="462" y="156" width="10" height="6" rx="2" fill="#50565f"/>
+    <!-- Medium (highlighted) -->
+    <path d="M 498 156 C 498 134 526 134 526 156 Z" fill="#ffffff"/>
+    <rect x="506" y="156" width="12" height="7" rx="2" fill="#d70018"/>
+    <!-- Large -->
+    <path d="M 544 156 C 544 128 578 128 578 156 Z" fill="#dfe4ea"/>
+    <rect x="554" y="156" width="14" height="8" rx="2" fill="#50565f"/>
+  </g>
+
+  <!-- Bottom-right: 3.5 mm wired jack plugging into port -->
+  <circle cx="526" cy="292" r="26" fill="#ffd6da"/>
+
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Device edge with 3.5 mm jack socket -->
+    <rect x="504" y="250" width="76" height="84" rx="14" fill="#3a3f47"/>
+    <circle cx="526" cy="292" r="14" fill="#eef1f4"/>
+    <circle cx="526" cy="292" r="7" fill="#2b2f36"/>
+
+    <!-- Cord -->
+    <path d="M 318 326 C 328 298 344 292 362 292" fill="none" stroke-width="5"/>
+    <!-- 3.5 mm plug grip -->
+    <rect x="362" y="280" width="44" height="24" rx="6" fill="#50565f"/>
+    <line x1="374" y1="284" x2="374" y2="300" stroke="#c9d1da" stroke-width="2.5"/>
+    <line x1="382" y1="284" x2="382" y2="300" stroke="#c9d1da" stroke-width="2.5"/>
+    <!-- Metal TRS tip -->
+    <rect x="406" y="287" width="44" height="10" rx="3" fill="#eef1f4"/>
+    <line x1="422" y1="287" x2="422" y2="297" stroke="#2b2f36" stroke-width="2.5"/>
+    <line x1="434" y1="287" x2="434" y2="297" stroke="#2b2f36" stroke-width="2.5"/>
+  </g>
+
+  <!-- Red plug-in arrow -->
+  <line x1="460" y1="292" x2="486" y2="292" stroke="#d70018" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="496,292 482,284 482,300" fill="#d70018"/>
+
+  <!-- Port label -->
+  <text x="556" y="298" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#ffffff">3.5</text>
+</svg>

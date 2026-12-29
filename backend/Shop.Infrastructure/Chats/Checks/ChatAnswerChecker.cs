@@ -246,7 +246,7 @@ public sealed partial class ChatAnswerChecker
             && EnglishWord().Matches(words).Select(match => match.Value).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 2;
     }
 
-    [GeneratedRegex(@"(?<![\w-])(?:(?i:(?:OCPP|OCBS|OCBP|OCPC|POS|ECD)(?:-[a-z0-9]+(?:-[a-z0-9]+)*|[a-z]*\d[a-z0-9]*))" +
+    [GeneratedRegex(@"(?<![\w-])(?:(?i:(?:ACH|OCPP|OCBS|OCBP|OCPC|POS|ECD)(?:-[a-z0-9]+(?:-[a-z0-9]+)*|[a-z]*\d[a-z0-9]*))" +
         @"|[A-Z]{2,}[A-Z0-9]*-[A-Z0-9][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*)(?![\w-])")]
     private static partial Regex ModelCode();
 

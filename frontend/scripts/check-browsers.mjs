@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { chromium, devices, webkit } from "playwright-core";
 
 const CART_STORAGE_KEY = "eshop-cart";
-const SEARCH_QUERY = "máy in";
+const SEARCH_QUERY = "tai nghe";
 const CHECKOUT_CONSENT_LABEL =
   "Tôi đồng ý để cửa hàng lưu thông tin trên nhằm xử lý và giao đơn hàng này.";
 

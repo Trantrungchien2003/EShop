@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <ellipse cx="144" cy="336" rx="74" ry="11" fill="#000000" opacity="0.08"/>
+  <ellipse cx="332" cy="336" rx="78" ry="11" fill="#000000" opacity="0.08"/>
+  <ellipse cx="516" cy="336" rx="68" ry="11" fill="#000000" opacity="0.08"/>
+
+  <!-- Left: Compact wall charger with USB-C port -->
+  <circle cx="196" cy="214" r="24" fill="#ffd6da"/>
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- AC prongs -->
+    <rect x="64" y="188" width="24" height="10" rx="3" fill="#c9d1da"/>
+    <rect x="64" y="230" width="24" height="10" rx="3" fill="#c9d1da"/>
+    <!-- Charger brick body -->
+    <rect x="88" y="152" width="114" height="124" rx="18" fill="#ffffff"/>
+    <rect x="102" y="166" width="86" height="96" rx="12" fill="#eef1f4" stroke="none"/>
+    <!-- Power lightning badge on side -->
+    <circle cx="142" cy="214" r="22" fill="#ffd6da" stroke="none"/>
+    <polygon points="145,198 131,216 141,216 138,230 153,210 143,210" fill="#d70018" stroke="#2b2f36" stroke-width="2"/>
+    <!-- USB-C port on right edge -->
+    <rect x="190" y="200" width="12" height="28" rx="5" fill="#2b2f36"/>
+  </g>
+  <text x="196" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#d70018">USB-C</text>
+
+  <!-- Center: Intact sturdy coiled USB-C cable with checkmark -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="332" cy="216" rx="48" ry="62" fill="none" stroke-width="5"/>
+    <ellipse cx="332" cy="216" rx="36" ry="50" fill="none" stroke-width="4"/>
+    <!-- Top plug -->
+    <rect x="320" y="126" width="24" height="30" rx="5" fill="#50565f"/>
+    <rect x="326" y="114" width="12" height="12" rx="2" fill="#eef1f4"/>
+    <!-- Bottom plug -->
+    <rect x="320" y="276" width="24" height="30" rx="5" fill="#50565f"/>
+    <rect x="326" y="306" width="12" height="12" rx="2" fill="#eef1f4"/>
+  </g>
+  <!-- Good checkmark badge -->
+  <circle cx="386" cy="126" r="22" fill="#ffd6da"/>
+  <circle cx="386" cy="126" r="16" fill="#3a3f47" stroke="#2b2f36" stroke-width="3"/>
+  <polyline points="379,126 384,131 394,120" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Damaged frayed cable crossed out -->
+  <g stroke="#2b2f36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top broken cable half -->
+    <rect x="504" y="132" width="24" height="28" rx="5" fill="#50565f"/>
+    <rect x="510" y="120" width="12" height="12" rx="2" fill="#eef1f4"/>
+    <path d="M 516 160 L 516 196 L 502 208" fill="none" stroke-width="5"/>
+    <!-- Frayed inner wires -->
+    <line x1="502" y1="208" x2="492" y2="218" stroke="#d70018" stroke-width="2.5"/>
+    <line x1="506" y1="210" x2="514" y2="220" stroke="#50565f" stroke-width="2.5"/>
+    <!-- Bottom broken cable half -->
+    <path d="M 526 226 L 516 240 L 516 292" fill="none" stroke-width="5"/>
+    <line x1="526" y1="226" x2="536" y2="216" stroke="#d70018" stroke-width="2.5"/>
+    <line x1="522" y1="224" x2="516" y2="214" stroke="#50565f" stroke-width="2.5"/>
+  </g>
+  <!-- Red prohibition circle-slash -->
+  <circle cx="516" cy="214" r="54" stroke="#d70018" stroke-width="4.5"/>
+  <line x1="478" y1="176" x2="554" y2="252" stroke="#d70018" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

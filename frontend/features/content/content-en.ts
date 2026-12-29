@@ -18,10 +18,10 @@ export const CONTENT_EN: SiteContentBundle = {
       slug: "warranty",
       title: "Warranty policy",
       description:
-        "Warranty coverage details for POS machines, barcode scanners, thermal printers, and cash drawers at ACHOEN.",
+        "Warranty coverage details for point-of-sale equipment and tech accessories at ACHOEN.",
       breadcrumb: "Warranty policy",
       intro:
-        "Warranty terms apply to POS machines, barcode scanners, thermal printers, and cash drawers purchased from our store, with the duration specified per product.",
+        "Warranty terms apply to POS machines, printers, barcode scanners, cash drawers, headphones, speakers, keyboards, mice, and charging accessories purchased from our store, with the duration specified per product.",
       sections: [
         {
           heading: "Warranty duration",
@@ -33,7 +33,7 @@ export const CONTENT_EN: SiteContentBundle = {
         {
           heading: "How to request warranty support",
           paragraphs: [
-            "If a device develops a technical issue within its warranty period, please contact our store with your order code, the phone number used to order, and a brief description of the issue.",
+            "If a product develops a technical issue within its warranty period, please contact our store with your order code, the phone number used to order, and a brief description of the issue.",
             "Our staff will verify your order details and guide you through the inspection and warranty process.",
           ],
         },
@@ -177,7 +177,7 @@ export const CONTENT_EN: SiteContentBundle = {
           ],
           items: [
             "To process, confirm, and deliver your order.",
-            "To prepare quotes, recommend suitable equipment, and contact you about your request.",
+            "To prepare quotes, recommend suitable products, and contact you about your request.",
             "To provide warranty support and meet accounting record obligations.",
             "To run your account: showing the orders you placed while signed in and filling in your details when you order.",
           ],
@@ -245,21 +245,24 @@ export const CONTENT_EN: SiteContentBundle = {
   about: {
     title: "About us",
     description:
-      "Learn about ACHOEN — a store supplying POS machines, barcode scanners, thermal printers, and cash drawers.",
+      "Learn about ACHOEN — a store selling POS machines, thermal printers, barcode scanners, cash drawers, and tech accessories.",
     breadcrumb: "About us",
     intro:
-      "ACHOEN supplies point-of-sale hardware for checkout counters, retail shops, restaurants, and warehouses.",
+      "ACHOEN sells equipment for checkout counters, restaurants, and warehouses, and tech accessories for your desk and your free time.",
     sections: [
       {
         heading: "What we sell",
         paragraphs: [
-          "We focus on practical hardware built for daily retail, hospitality, and warehouse operations:",
+          "We sell two kinds of goods: equipment for selling and stock keeping, and accessories you use every day with your computer and phone:",
         ],
         items: [
-          "POS machines and counter terminals.",
+          "Touch, tabletop, and handheld POS machines.",
           "Corded, wireless, and desktop barcode scanners.",
-          "Thermal receipt printers and label printers.",
-          "Cash drawers and compatible accessories.",
+          "Thermal receipt printers, label printers, and cash drawers.",
+          "Over-ear, wireless, gaming, and sport headphones.",
+          "Portable and tabletop speakers, and soundbars for computers.",
+          "Mechanical and wireless keyboards, and computer mice.",
+          "Fast chargers, power banks, and charging cables.",
         ],
       },
       {
@@ -272,11 +275,11 @@ export const CONTENT_EN: SiteContentBundle = {
     ],
     categoriesHeading: "Browse by category",
     categoriesDescription:
-      "Explore the equipment categories currently available in our catalog.",
+      "Explore the product categories currently available in our catalog.",
     categoriesNavLabel: "Product categories",
-    contactHeading: "Need help choosing hardware?",
+    contactHeading: "Need help choosing?",
     contactDescription:
-      "Tell us about your store setup and our staff will recommend suitable equipment.",
+      "Tell us about your store or the devices you use, and our staff will recommend suitable products.",
     contactLinkLabel: "Contact us",
     quoteLinkLabel: "Request a quote",
   },
@@ -292,7 +295,7 @@ export const CONTENT_EN: SiteContentBundle = {
       "Use the consultation form to leave your details and our store staff will follow up with you.",
     formHeading: "Send a consultation request",
     formDescription:
-      "Share your contact details and equipment needs so our staff can follow up.",
+      "Share your contact details and what you are looking for so our staff can follow up.",
     quoteLinkLabel: "Need a detailed quote? Open the quote request page",
   },
 };

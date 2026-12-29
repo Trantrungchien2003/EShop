@@ -28,14 +28,14 @@ function product(id: number): CatalogProduct {
 const CATEGORIES = [
   {
     id: 1,
-    name: "Thermal printers",
-    slug: "thermal-printers",
+    name: "Headphones",
+    slug: "headphones",
     products: [product(101), product(102)],
   },
   {
     id: 2,
-    name: "Barcode scanners",
-    slug: "barcode-scanners",
+    name: "Keyboards",
+    slug: "keyboards",
     products: [product(201)],
   },
 ];
@@ -102,7 +102,7 @@ describe("buildFeaturedTabs and resolveFeaturedSelection", () => {
 
     expect(onSaleTab.promoText).toBe("Thiết bị đang giảm giá.");
     expect(onSaleTab.availableCategories).toEqual([
-      { id: 1, name: "Thermal printers", slug: "thermal-printers" },
+      { id: 1, name: "Headphones", slug: "headphones" },
     ]);
     expect(resolveFeaturedSelection(onSaleTab, null, "vi")).toEqual({
       products: [product(101)],
@@ -111,7 +111,7 @@ describe("buildFeaturedTabs and resolveFeaturedSelection", () => {
 
     expect(resolveFeaturedSelection(bestSellersTab, 2, "vi")).toEqual({
       products: [product(201)],
-      seeAllHref: "/vi/categories/barcode-scanners",
+      seeAllHref: "/vi/categories/keyboards",
     });
 
     // Unknown category falls back cleanly to all items of the active tab.
@@ -129,21 +129,21 @@ describe("buildFeaturedCategoryCards", () => {
       categories: [
         {
           id: 1,
-          name: "Thermal printers",
-          slug: "thermal-printers",
-          viSlug: "may-in-nhiet",
-          enSlug: "thermal-printers",
+          name: "Headphones",
+          slug: "headphones",
+          viSlug: "tai-nghe",
+          enSlug: "headphones",
           totalCount: 5,
           newestImageUrl: "/images/products/p1/1.webp",
         },
         {
           id: 2,
-          name: "Handheld POS and PDA",
-          slug: "handheld-pos-and-pda",
-          viSlug: "may-pos-cam-tay-va-pda",
-          enSlug: "handheld-pos-and-pda",
+          name: "Smart watches",
+          slug: "smart-watches",
+          viSlug: "dong-ho-thong-minh",
+          enSlug: "smart-watches",
           totalCount: 1,
-          newestImageUrl: "/images/products/pda/1.webp",
+          newestImageUrl: "/images/products/watch/1.webp",
         },
         {
           id: 3,
@@ -171,15 +171,15 @@ describe("buildFeaturedCategoryCards", () => {
     expect(cards).toHaveLength(3);
     expect(cards[0]).toMatchObject({
       id: 1,
-      href: "/en/categories/thermal-printers",
+      href: "/en/categories/headphones",
       countLabel: "5 products",
-      visual: { kind: "cutout", src: "/images/home/ocpp-80a.webp" },
+      visual: { kind: "cutout", src: "/images/home/ach-h70.webp" },
     });
     expect(cards[1]).toMatchObject({
       id: 2,
-      href: "/en/categories/handheld-pos-and-pda",
+      href: "/en/categories/smart-watches",
       countLabel: "1 product",
-      visual: { kind: "product", src: "/images/products/pda/1.webp" },
+      visual: { kind: "product", src: "/images/products/watch/1.webp" },
     });
     expect(cards[2]).toMatchObject({
       id: 3,
