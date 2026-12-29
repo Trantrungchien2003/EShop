@@ -23,4 +23,12 @@ describe("getSecurityHeaders", () => {
     expect(keys(false)).not.toContain("Strict-Transport-Security");
     expect(keys(true)).toContain("Strict-Transport-Security");
   });
+
+  it("keeps only a demo out of search results", () => {
+    expect(keys(true)).not.toContain("X-Robots-Tag");
+    expect(getSecurityHeaders(true, true)).toContainEqual({
+      key: "X-Robots-Tag",
+      value: "noindex, nofollow",
+    });
+  });
 });

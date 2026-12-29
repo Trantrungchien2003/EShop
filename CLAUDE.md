@@ -50,6 +50,14 @@ dotnet ef migrations add <Name> --project backend/Shop.Infrastructure --startup-
 
 Backups (`ops/backup`, Windows PowerShell): `Backup-EShop.ps1` saves the database and the uploads folder with a manifest of row counts and hashes, `Restore-EShop.ps1` restores into a new database and an empty folder and compares the counts, and `Register-EShopBackupTask.ps1` schedules the daily run. `ops/backup/README.md` (Vietnamese) has the steps and the log of restore tests. Backups hold personal data: the scripts refuse any destination inside a Git repository, and `*.bak` is ignored. They call Windows' own `tar.exe`, because the GNU tar that Git puts in PATH reads `C:` as a host name.
 
+Public demo (a portfolio, not a trading shop): the website on Vercel (root directory `frontend`, `vercel.json` picks the region) and the API with its database on a free Windows host.
+
+- `DEMO_MODE=true` (read by `lib/demo-mode.ts` when building) puts a notice above the header of every customer page and adds `X-Robots-Tag: noindex`. `API_URL` and `SITE_URL` are needed too.
+- `DataProtection:KeysPath` keeps the keys that sign cookies and emailed links in a folder, relative to the content root like `FileStorage:RootPath`. Set it on a host that forgets them at a restart, or everyone is signed out each time. Both folders must be outside the program's folder.
+- The free host stops an idle site and sends no email, so the demo runs with `BackgroundJobs:Enabled=false`. Visitors arrive through Vercel and share one address, so its `RateLimits:*` are higher.
+- Accounts handed to visitors are limited by `UseDemoAccounts` (`Shop.Api/Security`): `Demo:ViewOnlyAccounts` see the whole admin area but every change answers 403, and `Demo:SharedAccounts` cannot change their password or profile or delete themselves. An admin GET must stay free of side effects.
+- The demo has its own database with sample contact details and a bank account that does not exist (BIN `999999`), so nobody can transfer money. Never copy the shop's own settings, customers or orders into it. `README.md` and `README.vi.md` say the same thing in two languages: update both, and take their pictures in `docs/images` from the demo.
+
 Run the frontend commands from `frontend/` (Node.js 26, npm):
 
 ```bash

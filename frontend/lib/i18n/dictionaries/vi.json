@@ -1,4 +1,7 @@
 {
+  "demo": {
+    "notice": "Đây là web demo của một dự án cá nhân, không bán hàng và không gửi email. Vui lòng đừng nhập thông tin cá nhân thật, dữ liệu có thể bị xóa bất cứ lúc nào."
+  },
   "questions": {
     "title": "Hỏi đáp",
     "empty": "Chưa có câu hỏi nào được trả lời.",

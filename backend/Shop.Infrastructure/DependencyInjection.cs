@@ -2,6 +2,7 @@ using Hangfire;
 using Hangfire.SqlServer;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -69,6 +70,7 @@ public static class DependencyInjection
             connectionString,
             sqlServer => sqlServer.UseCompatibilityLevel(SqlServerCompatibilityLevel)));
         services.AddSingleton(TimeProvider.System);
+        services.AddSessionKeys(configuration, contentRootPath);
         services.AddSingleton<IFileStorage>(provider => new LocalFileStorage(
             Path.GetFullPath(uploadsPath, contentRootPath),
             provider.GetRequiredService<ILogger<LocalFileStorage>>()));
@@ -141,6 +143,25 @@ public static class DependencyInjection
 
         user.EmailConfirmed = true;
         return (await manager.UpdateAsync(user)).Succeeded;
+    }
+
+    /// <summary>
+    /// Keeps the keys that sign cookies and emailed links in a folder, for hosts that forget them at every restart.
+    /// Without the setting, ASP.NET Core picks the place itself.
+    /// </summary>
+    private static void AddSessionKeys(
+        this IServiceCollection services, IConfiguration configuration, string contentRootPath)
+    {
+        var keysPath = configuration["DataProtection:KeysPath"];
+        if (string.IsNullOrWhiteSpace(keysPath))
+        {
+            return;
+        }
+
+        // The name is fixed because the default is the program's folder, which a new deployment may change.
+        services.AddDataProtection()
+            .SetApplicationName("Shop")
+            .PersistKeysToFileSystem(new DirectoryInfo(Path.GetFullPath(keysPath, contentRootPath)));
     }
 
     private static void AddNotifications(

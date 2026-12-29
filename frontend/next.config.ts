@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import { API_URL } from "./lib/api-url";
+import { isDemoMode } from "./lib/demo-mode";
 import { getSecurityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
@@ -19,7 +20,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: getSecurityHeaders(process.env.NODE_ENV === "production"),
+        headers: getSecurityHeaders(
+          process.env.NODE_ENV === "production",
+          isDemoMode(),
+        ),
       },
     ];
   },

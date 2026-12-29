@@ -4,7 +4,10 @@ type Header = { key: string; value: string };
  * Headers sent with every page and API answer. No script policy yet: Next.js inline scripts would need nonces,
  * which make every page dynamic. These directives limit framing, plugins, forms and file sniffing instead.
  */
-export function getSecurityHeaders(isProduction: boolean): Header[] {
+export function getSecurityHeaders(
+  isProduction: boolean,
+  isDemo = false,
+): Header[] {
   const headers: Header[] = [
     {
       key: "Content-Security-Policy",
@@ -26,6 +29,11 @@ export function getSecurityHeaders(isProduction: boolean): Header[] {
       key: "Strict-Transport-Security",
       value: "max-age=63072000",
     });
+  }
+
+  // A demo sells nothing, so it must not turn up in search results as a shop.
+  if (isDemo) {
+    headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
   }
 
   return headers;

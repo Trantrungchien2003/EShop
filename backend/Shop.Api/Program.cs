@@ -101,6 +101,7 @@ app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseDemoAccounts(app.Configuration);
 
 app.MapControllers();
 app.MapHealthChecks("/health").AllowAnonymous();

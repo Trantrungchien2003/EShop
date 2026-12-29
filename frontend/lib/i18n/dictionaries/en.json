@@ -1,4 +1,7 @@
 {
+  "demo": {
+    "notice": "This is a demo of a personal project. It sells nothing and sends no email. Please do not enter real personal details; data may be erased at any time."
+  },
   "questions": {
     "title": "Questions and answers",
     "empty": "No questions have been answered yet.",
